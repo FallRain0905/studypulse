@@ -5,21 +5,19 @@ import {
   ChevronDown,
   ChevronRight,
   Download,
-  Eye,
   FileCode2,
   FilePlus,
   FileSpreadsheet,
   FileText,
   FolderOpen,
-  Loader2,
   Maximize2,
   Minimize2,
   Play,
+  Square,
   RotateCcw,
   Search,
   Settings,
   Sparkles,
-  Terminal,
   Trash2,
   Upload,
   X,
@@ -27,13 +25,18 @@ import {
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CODING_LABS } from '../data/codingLabs';
 import type { PythonDiagnostic, PythonRunResponse } from '../types';
-import { checkPythonSyntax, runPythonCode } from '../utils/pythonRunner';
+import { checkPythonSyntax } from '../utils/pythonRunner';
 import { soundEngine } from '../utils/sound';
 import {
   type CodeMirrorEditorHandle,
   CodeMirrorPythonEditor,
   type IdeThemeMode,
 } from './CodeMirrorPythonEditor';
+import {
+  InteractiveTerminal,
+  type InteractiveTerminalHandle,
+  type TerminalRunPayload,
+} from './InteractiveTerminal';
 
 const IDE_STORAGE_KEY = 'pypulse_vscode_ide_workspace_v1';
 
@@ -161,31 +164,6 @@ function parseTracebackErrors(stderr: string): Array<{ file: string; line: numbe
   return results;
 }
 
-function visualizeWhitespace(text: string): React.ReactNode {
-  return text.split('\n').map((line, i, arr) => (
-    <div key={i} className="leading-6">
-      {line.split('').map((ch, j) => {
-        if (ch === ' ') {
-          return (
-            <span key={j} className="text-amber-400/70 select-none">
-              ·
-            </span>
-          );
-        }
-        if (ch === '\t') {
-          return (
-            <span key={j} className="text-cyan-400/70 select-none">
-              →   
-            </span>
-          );
-        }
-        return <React.Fragment key={j}>{ch}</React.Fragment>;
-      })}
-      {i < arr.length - 1 && <span className="text-sky-400/60 select-none">↵</span>}
-    </div>
-  ));
-}
-
 export function PythonIdeView({
   externalPayload,
   appDarkMode = true,
@@ -232,7 +210,6 @@ export function PythonIdeView({
   }, [appDarkMode]);
   const [fontSize, setFontSize] = useState<number>(14);
   const [wordWrap, setWordWrap] = useState<boolean>(false);
-  const [showWhitespace, setShowWhitespace] = useState<boolean>(false);
 
   // File creation / search / status
   const [creatingFile, setCreatingFile] = useState(false);
@@ -241,11 +218,13 @@ export function PythonIdeView({
   const [stdin, setStdin] = useState('');
   const [running, setRunning] = useState(false);
   const [runResult, setRunResult] = useState<PythonRunResponse | null>(null);
+  const [runPayload, setRunPayload] = useState<TerminalRunPayload | null>(null);
   const [syntaxDiags, setSyntaxDiags] = useState<PythonDiagnostic[]>([]);
   const [cursor, setCursor] = useState({ line: 1, col: 1, selected: 0 });
   const [toast, setToast] = useState<string | null>(null);
 
   const editorRef = useRef<CodeMirrorEditorHandle>(null);
+  const terminalRef = useRef<InteractiveTerminalHandle>(null);
   const uploadRef = useRef<HTMLInputElement>(null);
   const resizingRef = useRef(false);
 
@@ -300,24 +279,50 @@ export function PythonIdeView({
     return Object.keys(files).find((f) => f.toLowerCase().endsWith('.py')) ?? 'main.py';
   }, [activeFile, files]);
 
-  const handleRun = useCallback(async () => {
-    setRunning(true);
-    setBottomTab('terminal');
+  const handleRun = useCallback(() => {
+    if (running) {
+      setToast('程序正在运行，请在终端中直接输入，或点击「停止」中断');
+      setTimeout(() => setToast(null), 2200);
+      terminalRef.current?.focus();
+      return;
+    }
     soundEngine.click();
-    const res = await runPythonCode({
+    setBottomTab('terminal');
+    setRunPayload({
+      nonce: Date.now(),
       code: files[entryPyFile] ?? '',
       entryFile: entryPyFile,
-      stdin,
       files,
+      stdin,
     });
+  }, [files, entryPyFile, running, stdin]);
+
+  const handleStopRun = useCallback(() => {
+    terminalRef.current?.stop();
+  }, []);
+
+  const handleTerminalRunningChange = useCallback((next: boolean) => {
+    setRunning(next);
+    if (next) setBottomTab('terminal');
+  }, []);
+
+  const handleTerminalResult = useCallback((res: PythonRunResponse) => {
     setRunResult(res);
-    setRunning(false);
     if (res.ok) {
       soundEngine.correct(1);
     } else {
       soundEngine.wrong();
     }
-  }, [files, entryPyFile, stdin]);
+  }, []);
+
+  const handleTerminalNotice = useCallback((message: string) => {
+    setToast(message);
+    setTimeout(() => setToast(null), 2600);
+  }, []);
+
+  const handleClearTerminal = useCallback(() => {
+    terminalRef.current?.clear();
+  }, []);
 
   const handleSaveToast = useCallback(() => {
     setToast(`已自动保存 ${activeFile} 到本地工作区`);
@@ -539,21 +544,22 @@ export function PythonIdeView({
 
         <div className="flex items-center gap-1.5 shrink-0">
           <button
-            onClick={handleRun}
-            disabled={running}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg font-extrabold text-xs shadow-sm disabled:opacity-60 cursor-pointer transition-colors ${
-              isLightTheme
-                ? 'bg-zinc-900 hover:bg-zinc-800 text-white'
-                : 'bg-zinc-100 hover:bg-white text-zinc-950'
+            onClick={running ? handleStopRun : handleRun}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg font-extrabold text-xs shadow-sm cursor-pointer transition-colors ${
+              running
+                ? 'bg-rose-500 hover:bg-rose-600 text-white'
+                : isLightTheme
+                  ? 'bg-zinc-900 hover:bg-zinc-800 text-white'
+                  : 'bg-zinc-100 hover:bg-white text-zinc-950'
             }`}
-            title="运行 Python 代码 (Ctrl+Enter 或 F5)"
+            title={running ? '停止当前 Python 进程' : '运行 Python 代码 (Ctrl+Enter 或 F5)'}
           >
             {running ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Square className="w-3 h-3 fill-current" />
             ) : (
               <Play className="w-3.5 h-3.5 fill-current text-emerald-500 dark:text-emerald-600" />
             )}
-            运行 {entryPyFile}
+            {running ? '停止运行' : `运行 ${entryPyFile}`}
           </button>
 
           <button
@@ -861,6 +867,7 @@ export function PythonIdeView({
                 <div className="rounded-xl bg-slate-500/10 p-3 space-y-1 text-[11px] text-slate-400">
                   <div className="font-bold text-slate-300 mb-1">内置 VS Code 快捷键</div>
                   <div>• <code className="text-cyan-400">Ctrl+Enter / F5</code> 运行代码</div>
+                  <div>• 运行中直接在终端输入，<code className="text-cyan-400">Ctrl+C</code> 中断</div>
                   <div>• <code className="text-cyan-400">Ctrl+F / Ctrl+H</code> 查找替换</div>
                   <div>• <code className="text-cyan-400">Ctrl+/</code> 切换注释</div>
                   <div>• <code className="text-cyan-400">Ctrl+Space</code> 触发智能补全</div>
@@ -989,8 +996,8 @@ export function PythonIdeView({
               <div className="flex items-center gap-4">
                 {(
                   [
-                    { id: 'terminal' as const, label: '终端 OUTPUT' },
-                    { id: 'stdin' as const, label: `标准输入 STDIN${stdin.trim() ? ' ●' : ''}` },
+                    { id: 'terminal' as const, label: '终端 TERMINAL' },
+                    { id: 'stdin' as const, label: `STDIN 备用${stdin.trim() ? ' ●' : ''}` },
                     {
                       id: 'problems' as const,
                       label: `问题 PROBLEMS (${allProblems.length})`,
@@ -1023,107 +1030,48 @@ export function PythonIdeView({
               <div className="flex items-center gap-2">
                 {bottomTab === 'terminal' && (
                   <>
-                    <button
-                      onClick={() => setShowWhitespace((v) => !v)}
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono cursor-pointer ${
-                        showWhitespace
-                          ? 'bg-amber-500/20 text-amber-400 border border-amber-400/40'
-                          : 'bg-slate-500/15 text-slate-400 hover:text-slate-200'
-                      }`}
-                      title="显示隐藏空格(·)与换行(↵)，上机抠格式神器！"
-                    >
-                      <Eye className="w-3 h-3" /> repr() 空格透视
-                    </button>
-                    {runResult && (
-                      <button
-                        onClick={() => setRunResult(null)}
-                        className="text-[11px] text-slate-400 hover:text-slate-200 cursor-pointer"
-                      >
-                        清空
-                      </button>
+                    {running && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/15 text-emerald-400">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        交互运行中 · 可直接输入
+                      </span>
                     )}
+                    <button
+                      onClick={handleClearTerminal}
+                      className="text-[11px] text-slate-400 hover:text-slate-200 cursor-pointer"
+                      title="清空终端屏幕（保留问题与生成文件列表）"
+                    >
+                      清空
+                    </button>
                   </>
                 )}
               </div>
             </div>
 
             {/* Panel Content */}
-            <div className="flex-1 overflow-auto p-3 font-mono text-xs select-text">
-              {bottomTab === 'terminal' && (
-                <div className="space-y-2">
-                  {!runResult ? (
-                    <div className="text-slate-500 flex items-center gap-2">
-                      <Terminal className="w-4 h-4 text-emerald-500" />
-                      <span>
-                        按 <kbd className="px-1.5 py-0.5 rounded bg-slate-500/20 text-slate-300">Ctrl+Enter</kbd> 或点击右上角「运行 {entryPyFile}」在真实 Python 3 环境中执行...
-                      </span>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 pb-1.5 border-b border-slate-500/15">
-                        <span className="text-cyan-400">$ python -X utf8 {entryPyFile}</span>
-                        <span
-                          className={`px-2 py-0.5 rounded-full font-bold ${
-                            runResult.ok
-                              ? 'bg-emerald-500/15 text-emerald-400'
-                              : 'bg-rose-500/15 text-rose-400'
-                          }`}
-                        >
-                          {runResult.ok ? 'EXIT 0' : `EXIT ${runResult.exitCode}`}
-                        </span>
-                        <span>{runResult.durationMs}ms</span>
-                        <span className="text-slate-500">
-                          [{runResult.runtime === 'pyodide' ? 'Pyodide 浏览器引擎' : '本机 Python 3'}]
-                        </span>
-                      </div>
-
-                      {runResult.stdout && (
-                        <div className={`${isLightTheme ? 'text-emerald-800' : 'text-emerald-300'} whitespace-pre-wrap leading-6`}>
-                          {showWhitespace ? visualizeWhitespace(runResult.stdout) : runResult.stdout}
-                        </div>
-                      )}
-
-                      {runResult.stderr && (
-                        <div className="space-y-1.5 pt-1">
-                          <pre
-                            className={`whitespace-pre-wrap leading-5 p-2.5 rounded-xl border ${
-                              isLightTheme
-                                ? 'text-rose-800 bg-rose-50 border-rose-200'
-                                : 'text-rose-400 bg-rose-950/30 border-rose-500/25'
-                            }`}
-                          >
-                            {runResult.stderr}
-                          </pre>
-                          {tracebackEntries.length > 0 && (
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="text-[11px] text-slate-400">快速跳转报错行：</span>
-                              {tracebackEntries.map((tb, i) => (
-                                <button
-                                  key={i}
-                                  onClick={() => jumpToFileLine(tb.file, tb.line)}
-                                  className="px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 text-[11px] underline cursor-pointer"
-                                >
-                                  {tb.file}:{tb.line}
-                                </button>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                      {!runResult.stdout && !runResult.stderr && (
-                        <div className="text-slate-500">(程序正常结束，无控制台输出)</div>
-                      )}
-                    </>
-                  )}
-                </div>
-              )}
+            <div
+              className={
+                bottomTab === 'terminal'
+                  ? 'flex-1 min-h-0 overflow-hidden font-mono text-xs select-text'
+                  : 'flex-1 overflow-auto p-3 font-mono text-xs select-text'
+              }
+            >
+              <div className={bottomTab === 'terminal' ? 'h-full' : 'hidden'}>
+                <InteractiveTerminal
+                  ref={terminalRef}
+                  payload={runPayload}
+                  themeMode={ideTheme}
+                  active={bottomTab === 'terminal'}
+                  onRunningChange={handleTerminalRunningChange}
+                  onResult={handleTerminalResult}
+                  onNotice={handleTerminalNotice}
+                />
+              </div>
 
               {bottomTab === 'stdin' && (
                 <div className="h-full flex flex-col gap-2">
                   <div className="text-[11px] text-slate-400">
-                    如果代码含 <code className="text-cyan-400">input()</code> 或{' '}
-                    <code className="text-cyan-400">sys.stdin.read()</code>，请在此预先填入多行测试输入：
+                    交互终端已支持运行时直接输入。此区域仅用于单文件离线模式（Pyodide）或需要一次性粘贴多行输入的场景：
                   </div>
                   <textarea
                     value={stdin}

@@ -4,6 +4,13 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import {
+  createPythonSessionHandler,
+  type PythonSessionHandler,
+} from './server/python-session.mjs';
+
+const PYTHON_BIN =
+  process.env.PYTHON_BIN || (process.platform === 'win32' ? 'python' : 'python3');
 
 interface RunBody {
   code?: string;
@@ -82,7 +89,7 @@ async function executePython(body: RunBody) {
       exitCode: number | null;
       timedOut: boolean;
     }>((resolve) => {
-      const proc = spawn('python', ['-X', 'utf8', entry], {
+      const proc = spawn(PYTHON_BIN, ['-X', 'utf8', entry], {
         cwd: tmpDir,
         env: {
           ...process.env,
@@ -201,7 +208,7 @@ except SyntaxError as e:
 `;
 
   return new Promise<{ ok: boolean; diagnostics: unknown[] }>((resolve) => {
-    const proc = spawn('python', ['-X', 'utf8', '-c', checkerScript], {
+    const proc = spawn(PYTHON_BIN, ['-X', 'utf8', '-c', checkerScript], {
       env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
       stdio: ['pipe', 'pipe', 'pipe'],
     });
@@ -231,12 +238,46 @@ except SyntaxError as e:
   });
 }
 
+let sessionHandler: PythonSessionHandler | null = null;
+
+function getSessionHandler(): PythonSessionHandler {
+  if (!sessionHandler) {
+    sessionHandler = createPythonSessionHandler({ pythonBin: PYTHON_BIN });
+  }
+  return sessionHandler;
+}
+
 function attachMiddleware(middlewares: {
   use: (
     path: string,
     handler: (req: IncomingMessage, res: ServerResponse, next: () => void) => void
   ) => void;
 }) {
+  // Interactive terminal sessions (/api/python/session/...). Mounted at root
+  // so the shared handler can inspect the complete pathname itself.
+  middlewares.use('/', (req, res, next) => {
+    getSessionHandler()
+      .handle(req, res)
+      .then((handled) => {
+        if (!handled) next();
+      })
+      .catch((err: unknown) => {
+        if (res.writableEnded) return;
+        if (!res.headersSent) {
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(
+            JSON.stringify({
+              ok: false,
+              error: err instanceof Error ? err.message : String(err),
+            })
+          );
+        } else {
+          res.end();
+        }
+      });
+  });
+
   middlewares.use('/api/run-python', (req, res, next) => {
     if (req.method !== 'POST') {
       if (req.method === 'GET') {

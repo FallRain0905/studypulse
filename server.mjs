@@ -5,6 +5,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createPythonSessionHandler } from './server/python-session.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -16,6 +17,11 @@ const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 3456);
 const BASE_PREFIX = (process.env.BASE_PREFIX ?? '').replace(/\/+$/, '');
 const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === 'win32' ? 'python' : 'python3');
+
+const pythonSessionHandler = createPythonSessionHandler({
+  pythonBin: PYTHON_BIN,
+  routePrefix: `${BASE_PREFIX}/api/python/session`,
+});
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -348,6 +354,11 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const result = await checkPythonSyntax(body);
       sendJson(res, 200, result);
+      return;
+    }
+
+    // ===== Interactive Python terminal sessions (streaming stdout + live stdin) =====
+    if (await pythonSessionHandler.handle(req, res)) {
       return;
     }
 
