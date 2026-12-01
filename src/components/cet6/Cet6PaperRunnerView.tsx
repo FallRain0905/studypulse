@@ -516,7 +516,7 @@ export function Cet6PaperRunnerView({
   return (
     <div className="space-y-4 pb-14">
       {/* Sticky Top Exam Control Bar */}
-      <div className="glass-panel-strong rounded-2xl p-3.5 md:p-4 space-y-3 sticky top-16 z-20 border border-zinc-200/80 dark:border-white/[0.09] shadow-lg">
+      <div className="glass-panel-strong rounded-2xl p-3 sm:p-3.5 md:p-4 space-y-3 md:sticky md:top-16 z-20 border border-zinc-200/80 dark:border-white/[0.09] shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
@@ -652,8 +652,8 @@ export function Cet6PaperRunnerView({
       {/* ================= PART I: WRITING ================= */}
       {activeSection === 'writing' && paper.writing && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div className="lg:col-span-7 glass-panel-strong rounded-3xl p-6 space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="lg:col-span-7 glass-panel-strong rounded-3xl p-4 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-300">
                 <PenTool className="w-4 h-4" /> Part I · Writing (30 minutes · 满分 106.5)
               </span>
@@ -704,7 +704,7 @@ export function Cet6PaperRunnerView({
                 }
                 className="w-full accent-amber-500 cursor-pointer"
               />
-              <div className="grid grid-cols-4 gap-1.5 text-[11px]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
                 {[
                   { label: '需加强 55', val: 55 },
                   { label: '及格 66', val: 66 },
@@ -969,7 +969,7 @@ export function Cet6PaperRunnerView({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Passage with interactive blank chips */}
-            <div className="lg:col-span-8 glass-panel-strong rounded-3xl p-6 space-y-4">
+            <div className="lg:col-span-8 glass-panel-strong rounded-3xl p-4 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-amber-600 dark:text-amber-300">
                   Part III Section A · 选词填空（15 选 10 · 每空 3.55 分）
@@ -1360,7 +1360,7 @@ export function Cet6PaperRunnerView({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left Passage */}
-            <div className="lg:col-span-6 glass-panel-strong rounded-3xl p-6 space-y-4 lg:max-h-[74vh] lg:overflow-y-auto">
+            <div className="lg:col-span-6 glass-panel-strong rounded-3xl p-4 sm:p-6 space-y-4 lg:max-h-[74vh] lg:overflow-y-auto">
               <div className="flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-300">
                 <span className="inline-flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4" /> {activeCarefulPassage.label} · 仔细阅读（每题 14.2 分）
@@ -1470,7 +1470,7 @@ export function Cet6PaperRunnerView({
         <div className="space-y-5">
           {paper.translations.map((tr, idx) => (
             <div key={tr.p} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <div className="lg:col-span-7 glass-panel-strong rounded-3xl p-6 space-y-4">
+              <div className="lg:col-span-7 glass-panel-strong rounded-3xl p-4 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-300">
                     <Languages className="w-4 h-4" />
@@ -1552,7 +1552,7 @@ export function Cet6PaperRunnerView({
       {/* ================= 710-POINT SCORE REPORT ================= */}
       {activeSection === 'report' && attempt.submitted && scoreBreakdown && (
         <div className="space-y-5">
-          <div className="glass-panel-strong rounded-3xl p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 border border-amber-500/25">
+          <div className="glass-panel-strong rounded-3xl p-5 sm:p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6 border border-amber-500/25">
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <ProgressRing
                 percent={Math.round((scoreBreakdown.totalEstimated710 / 710) * 100)}

@@ -839,10 +839,10 @@ export default function App() {
               <Menu className="w-4 h-4" />
             </button>
             <div className="flex items-center gap-2 text-xs min-w-0">
-              <span className="font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">
+              <span className="hidden sm:inline font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">
                 {breadcrumb.group}
               </span>
-              <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+              <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-zinc-400 shrink-0" />
               <span className="font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
                 {breadcrumb.page}
               </span>
@@ -904,8 +904,8 @@ export default function App() {
         <main
           className={
             subject === 'python' && activeTab === 'ide'
-              ? 'w-full max-w-[1640px] mx-auto px-3 sm:px-5 pt-4 flex-1'
-              : 'w-full max-w-[1320px] mx-auto px-4 sm:px-6 pt-5 flex-1'
+              ? 'w-full max-w-[1640px] mx-auto px-0 sm:px-5 pt-0 sm:pt-4 pb-[env(safe-area-inset-bottom)] flex-1'
+              : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
           }
         >
           <AnimatePresence mode="wait">

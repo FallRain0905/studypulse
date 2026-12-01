@@ -240,7 +240,7 @@ export function TutorialReaderView({
             className="space-y-6"
           >
             {/* Chapter Hero Header */}
-            <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 dark:border-white/[0.09] bg-gradient-to-br from-white via-zinc-50/90 to-amber-50/40 dark:from-[#16161a] dark:via-[#141418] dark:to-[#191714] text-zinc-900 dark:text-zinc-100 p-6 md:p-8 shadow-lg shadow-zinc-950/[0.04] dark:shadow-xl space-y-5">
+            <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 dark:border-white/[0.09] bg-gradient-to-br from-white via-zinc-50/90 to-amber-50/40 dark:from-[#16161a] dark:via-[#141418] dark:to-[#191714] text-zinc-900 dark:text-zinc-100 p-5 sm:p-6 md:p-8 shadow-lg shadow-zinc-950/[0.04] dark:shadow-xl space-y-5">
               <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-amber-300/15 dark:bg-amber-300/[0.045] blur-3xl" />
 
               <div className="relative z-10 space-y-3">
@@ -309,7 +309,7 @@ export function TutorialReaderView({
                   <section
                     key={sec.id}
                     id={`sec-${sec.id}`}
-                    className="glass-panel-strong rounded-3xl p-6 md:p-7 space-y-5 scroll-mt-24 border border-slate-500/18"
+                    className="glass-panel-strong rounded-3xl p-4 sm:p-6 md:p-7 space-y-5 scroll-mt-24 border border-slate-500/18"
                   >
                     {/* Section Header */}
                     <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-500/12">
@@ -656,7 +656,7 @@ export function TutorialReaderView({
             {/* Chapter Cheatsheet */}
             <div
               id="cheatsheet-anchor"
-              className="glass-panel-strong rounded-3xl p-6 space-y-4 scroll-mt-24"
+              className="glass-panel-strong rounded-3xl p-4 sm:p-6 space-y-4 scroll-mt-24"
             >
               <h3 className="font-extrabold text-base flex items-center gap-2">
                 <ListChecks className="w-5 h-5 text-cyan-400" />

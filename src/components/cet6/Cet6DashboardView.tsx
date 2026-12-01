@@ -116,7 +116,7 @@ export function Cet6DashboardView({
   return (
     <div className="space-y-6 pb-12">
       {/* Studio Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-zinc-200/90 dark:border-white/[0.08] bg-gradient-to-br from-white via-zinc-50/90 to-amber-50/45 dark:from-[#16161a] dark:via-[#141418] dark:to-[#191714] text-zinc-900 dark:text-zinc-100 p-6 md:p-8 shadow-lg shadow-zinc-950/[0.04] dark:shadow-2xl">
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-200/90 dark:border-white/[0.08] bg-gradient-to-br from-white via-zinc-50/90 to-amber-50/45 dark:from-[#16161a] dark:via-[#141418] dark:to-[#191714] text-zinc-900 dark:text-zinc-100 p-5 sm:p-6 md:p-8 shadow-lg shadow-zinc-950/[0.04] dark:shadow-2xl">
         <div className="pointer-events-none absolute -right-14 -top-14 h-60 w-60 rounded-full bg-amber-300/18 dark:bg-amber-300/[0.05] blur-3xl" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -146,7 +146,7 @@ export function Cet6DashboardView({
               {recommendedPaper && (
                 <button
                   onClick={() => onOpenPaper(recommendedPaper.id, 'mock')}
-                  className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-bold text-sm shadow-sm cursor-pointer transition-all"
+                  className="btn-shimmer inline-flex w-full sm:w-auto justify-center items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-bold text-sm shadow-sm cursor-pointer transition-all"
                 >
                   <Play className="w-4 h-4 fill-current text-amber-400 dark:text-amber-600" />
                   开考 710 分模考：{recommendedPaper.folder}

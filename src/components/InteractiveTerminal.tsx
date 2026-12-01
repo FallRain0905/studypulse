@@ -28,12 +28,15 @@ export interface InteractiveTerminalHandle {
   clear: () => void;
   focus: () => void;
   stop: () => void;
+  /** Feed a raw terminal key sequence (used by the mobile quick-key bar). */
+  sendKey: (data: string) => void;
 }
 
 export interface InteractiveTerminalProps {
   payload: TerminalRunPayload | null;
   themeMode: IdeThemeMode;
   active: boolean;
+  fontSize?: number;
   onRunningChange: (running: boolean) => void;
   onResult: (result: PythonRunResponse) => void;
   onNotice?: (message: string) => void;
@@ -115,7 +118,7 @@ export const InteractiveTerminal = forwardRef<
   InteractiveTerminalHandle,
   InteractiveTerminalProps
 >(function InteractiveTerminal(
-  { payload, themeMode, active, onRunningChange, onResult, onNotice },
+  { payload, themeMode, active, fontSize = 13, onRunningChange, onResult, onNotice },
   ref
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -143,7 +146,9 @@ export const InteractiveTerminal = forwardRef<
   callbacksRef.current = { onRunningChange, onResult, onNotice };
 
   const themeModeRef = useRef(themeMode);
+  const fontSizeRef = useRef(fontSize);
   themeModeRef.current = themeMode;
+  fontSizeRef.current = fontSize;
 
   function safeFit() {
     const fit = fitRef.current;
@@ -507,21 +512,23 @@ export const InteractiveTerminal = forwardRef<
         streamError = err instanceof Error ? err.message : String(err);
       }
     } finally {
-      if (runId !== runSeqRef.current || disposedRef.current) {
+      const stale = runId !== runSeqRef.current || disposedRef.current;
+      if (stale) {
         if (activeSessionId) void closePythonSession(activeSessionId);
-        return;
+      } else {
+        if (activeSessionId && activeSessionId !== sessionIdRef.current) {
+          void closePythonSession(activeSessionId);
+        }
+        runningRef.current = false;
+        sessionIdRef.current = null;
+        abortRef.current = null;
+        term.options.disableStdin = true;
+        resetInputState();
+        callbacksRef.current.onRunningChange(false);
       }
-      if (activeSessionId && activeSessionId !== sessionIdRef.current) {
-        void closePythonSession(activeSessionId);
-      }
-      runningRef.current = false;
-      sessionIdRef.current = null;
-      abortRef.current = null;
-      term.options.disableStdin = true;
-      resetInputState();
-      callbacksRef.current.onRunningChange(false);
     }
 
+    if (runId !== runSeqRef.current || disposedRef.current) return;
     if (cancelRequestedRef.current && !exitEvent) return;
 
     if (exitEvent) {
@@ -570,6 +577,9 @@ export const InteractiveTerminal = forwardRef<
     },
     focus: () => termRef.current?.focus(),
     stop: stopRun,
+    sendKey: (data: string) => {
+      if (runningRef.current) handleTerminalData(data);
+    },
   }));
 
   useEffect(() => {
@@ -591,7 +601,7 @@ export const InteractiveTerminal = forwardRef<
           cursorBlink: true,
           cursorStyle: 'bar',
           fontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
-          fontSize: 13,
+          fontSize: fontSizeRef.current,
           lineHeight: 1.35,
           scrollback: 3000,
           disableStdin: true,
@@ -654,6 +664,13 @@ export const InteractiveTerminal = forwardRef<
     const term = termRef.current;
     if (term) term.options.theme = terminalTheme(themeMode);
   }, [themeMode]);
+
+  useEffect(() => {
+    const term = termRef.current;
+    if (!term) return;
+    term.options.fontSize = fontSize;
+    requestAnimationFrame(() => safeFit());
+  }, [fontSize]);
 
   useEffect(() => {
     if (!active) {

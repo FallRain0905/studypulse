@@ -349,7 +349,7 @@ export function QuizView({
                 }
                 exit={{ opacity: 0, x: -direction * 26 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="glass-panel-strong rounded-3xl p-6 md:p-7 shadow-xl space-y-6"
+                className="glass-panel-strong rounded-3xl p-4 sm:p-6 md:p-7 shadow-xl space-y-5 sm:space-y-6"
               >
                 {/* Question Meta Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -606,7 +606,7 @@ export function QuizView({
 
           {/* Right Answer Sheet Navigator */}
           {showNavGrid && (
-            <div className="xl:col-span-4 glass-panel rounded-3xl p-5 space-y-4 sticky top-24">
+            <div className="xl:col-span-4 glass-panel rounded-3xl p-4 sm:p-5 space-y-4 xl:sticky xl:top-24">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-sm">答题卡快速导航</h3>
                 <div className="flex items-center gap-2 text-[11px] text-slate-400">

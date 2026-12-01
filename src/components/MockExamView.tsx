@@ -191,7 +191,7 @@ export function MockExamView({
   if (stage === 'setup') {
     return (
       <div className="space-y-6 pb-10">
-        <div className="glass-panel-strong rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="glass-panel-strong rounded-3xl p-5 sm:p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500">
               <Award className="w-4 h-4" /> 全真考场环境 · 交卷前隐藏答案 · 错题自动归档
@@ -288,7 +288,7 @@ export function MockExamView({
     return (
       <div className="space-y-5 pb-12">
         {/* Top Exam Status Bar */}
-        <div className="glass-panel-strong rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-20 z-20">
+        <div className="glass-panel-strong rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 md:sticky md:top-20 z-20">
           <div className="flex items-center gap-3">
             <span className="font-bold text-sm">{examTitle}</span>
             <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-500/12 text-slate-400">
@@ -318,7 +318,7 @@ export function MockExamView({
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-          <div className="xl:col-span-8 glass-panel-strong rounded-3xl p-6 md:p-7 space-y-6">
+          <div className="xl:col-span-8 glass-panel-strong rounded-3xl p-4 sm:p-6 md:p-7 space-y-5 sm:space-y-6">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-900/[0.06] dark:bg-white/[0.08] text-zinc-700 dark:text-zinc-200">
                 第 {currentIdx + 1} / {questions.length} 题 · 第 {q.chapter} 章
@@ -401,7 +401,7 @@ export function MockExamView({
 
           <div className="xl:col-span-4 glass-panel rounded-3xl p-5 space-y-3">
             <h3 className="font-bold text-sm">考场答题卡</h3>
-            <div className="grid grid-cols-6 gap-2">
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
               {questions.map((item, idx) => {
                 const done = Boolean(answers[item.id]);
                 const isFlag = Boolean(flagged[item.id]);
@@ -441,7 +441,7 @@ export function MockExamView({
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="glass-panel-strong rounded-3xl p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6"
+        className="glass-panel-strong rounded-3xl p-5 sm:p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6"
       >
         <div className="flex items-center gap-6">
           <ProgressRing

@@ -208,7 +208,7 @@ export function FlashcardsView({
                 <motion.div
                   animate={{ rotateY: flipped ? 180 : 0 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="relative h-[390px] md:h-[410px] w-full preserve-3d"
+                  className="relative h-[350px] sm:h-[390px] md:h-[410px] w-full preserve-3d"
                 >
                   {/* FRONT FACE */}
                   <div

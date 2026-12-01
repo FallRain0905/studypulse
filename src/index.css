@@ -49,6 +49,40 @@
     text-rendering: optimizeLegibility;
     font-kerning: normal;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  button,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  /* iOS zooms the page when a focused form control is under 16px. */
+  @media (max-width: 639px) {
+    input:not([type='range']):not([type='checkbox']):not([type='radio']):not([type='file']),
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Keep the interactive terminal comfortable on touch screens. */
+  @media (max-width: 1023px) {
+    .xterm {
+      padding-bottom: 2px;
+    }
+    .xterm .xterm-viewport {
+      overscroll-behavior: contain;
+    }
   }
 
   code,

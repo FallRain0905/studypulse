@@ -97,7 +97,7 @@ export function Cet6ListeningPlayer({
   }
 
   return (
-    <div className="rounded-2xl bg-white/90 dark:bg-[#141418] border border-zinc-200/90 dark:border-white/[0.09] p-4 space-y-3 shadow-sm">
+    <div className="rounded-2xl bg-white/90 dark:bg-[#141418] border border-zinc-200/90 dark:border-white/[0.09] p-3 sm:p-4 space-y-3 shadow-sm">
       <audio
         ref={audioRef}
         src={audioUrl}
@@ -216,6 +216,24 @@ export function Cet6ListeningPlayer({
             下一段
           </button>
         </div>
+      </div>
+
+      {/* Mobile segment navigation (desktop keeps it inline above) */}
+      <div className="sm:hidden flex items-center gap-2">
+        <button
+          onClick={onPrevSegment}
+          disabled={!onPrevSegment}
+          className="flex-1 px-2.5 py-2 rounded-lg bg-zinc-500/10 active:bg-zinc-500/20 disabled:opacity-35 text-[11px] font-semibold cursor-pointer"
+        >
+          ← 上一段
+        </button>
+        <button
+          onClick={onNextSegment}
+          disabled={!onNextSegment}
+          className="flex-1 px-2.5 py-2 rounded-lg bg-zinc-500/10 active:bg-zinc-500/20 disabled:opacity-35 text-[11px] font-semibold cursor-pointer"
+        >
+          下一段 →
+        </button>
       </div>
 
       {audioError && <div className="text-xs text-rose-500">{audioError}</div>}

@@ -192,13 +192,30 @@ export function PythonIdeView({
     files['main.py'] !== undefined ? 'main.py' : Object.keys(files)[0] ?? 'main.py'
   );
 
-  // Workbench UI state
+  // Workbench UI state — phones start with the explorer collapsed so the
+  // editor keeps the full viewport width.
   const [sidebarMode, setSidebarMode] = useState<'explorer' | 'templates' | 'search' | 'settings' | null>(
-    'explorer'
+    () =>
+      typeof window === 'undefined' || window.matchMedia('(min-width: 1024px)').matches
+        ? 'explorer'
+        : null
   );
   const [bottomTab, setBottomTab] = useState<'terminal' | 'stdin' | 'problems' | 'outputs'>('terminal');
-  const [bottomHeight, setBottomHeight] = useState<number>(230);
+  const [bottomHeight, setBottomHeight] = useState<number>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 640 ? 220 : 230
+  );
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.innerWidth < 640
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Editor settings (syncs automatically with global Light/Dark toggle!)
   const [ideTheme, setIdeTheme] = useState<IdeThemeMode>(appDarkMode ? 'vscode-dark' : 'vscode-light');
@@ -333,6 +350,7 @@ export function PythonIdeView({
   function openFile(name: string) {
     setActiveFile(name);
     setOpenTabs((prev) => (prev.includes(name) ? prev : [...prev, name]));
+    if (window.matchMedia('(max-width: 1023px)').matches) setSidebarMode(null);
   }
 
   function closeTab(name: string, e: React.MouseEvent) {
@@ -419,21 +437,24 @@ export function PythonIdeView({
     setTimeout(() => setToast(null), 2500);
   }
 
-  // Drag resize bottom terminal panel
+  // Drag resize bottom terminal panel (mouse + touch via pointer events)
   useEffect(() => {
-    function onMouseMove(e: MouseEvent) {
+    function onPointerMove(e: PointerEvent) {
       if (!resizingRef.current) return;
       const next = window.innerHeight - e.clientY - 36;
-      setBottomHeight(Math.max(120, Math.min(480, next)));
+      const maxHeight = Math.min(480, window.innerHeight * 0.65);
+      setBottomHeight(Math.max(110, Math.min(maxHeight, next)));
     }
-    function onMouseUp() {
+    function onPointerUp() {
       resizingRef.current = false;
     }
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseup', onMouseUp);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mouseup', onMouseUp);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
     };
   }, []);
 
@@ -518,21 +539,21 @@ export function PythonIdeView({
     <div
       className={`${
         isFullscreen
-          ? 'fixed inset-0 z-50 rounded-none'
-          : 'h-[calc(100vh-6.2rem)] min-h-[620px] rounded-2xl shadow-2xl mb-6'
-      } flex flex-col overflow-hidden border select-none ${shellBg}`}
+          ? 'fixed inset-0 z-50 rounded-none pb-[env(safe-area-inset-bottom)]'
+          : 'h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-4.5rem)] lg:h-[calc(100dvh-6.2rem)] min-h-0 lg:min-h-[620px] rounded-none sm:rounded-2xl shadow-none sm:shadow-2xl mb-0 sm:mb-6 border-0 sm:border'
+      } flex flex-col overflow-hidden select-none ${shellBg}`}
     >
       {/* Top IDE Mini Title/Command Strip */}
       <div
-        className={`h-10 px-3 flex items-center justify-between border-b text-xs shrink-0 ${tabBarBg}`}
+        className={`h-10 px-2 sm:px-3 flex items-center justify-between gap-2 border-b text-xs shrink-0 ${tabBarBg}`}
       >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div className="hidden sm:flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
           </div>
-          <span className="font-mono font-bold tracking-tight truncate">
+          <span className="font-mono font-bold tracking-tight truncate text-[11px] sm:text-xs">
             PyPulse Code Studio — {activeFile}
           </span>
           {toast && (
@@ -545,7 +566,7 @@ export function PythonIdeView({
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={running ? handleStopRun : handleRun}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg font-extrabold text-xs shadow-sm cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs shadow-sm cursor-pointer transition-colors shrink-0 ${
               running
                 ? 'bg-rose-500 hover:bg-rose-600 text-white'
                 : isLightTheme
@@ -559,19 +580,20 @@ export function PythonIdeView({
             ) : (
               <Play className="w-3.5 h-3.5 fill-current text-emerald-500 dark:text-emerald-600" />
             )}
-            {running ? '停止运行' : `运行 ${entryPyFile}`}
+            <span className="sm:hidden">{running ? '停止' : '运行'}</span>
+            <span className="hidden sm:inline">{running ? '停止运行' : `运行 ${entryPyFile}`}</span>
           </button>
 
           <button
             onClick={handleDownloadFile}
-            className="p-1.5 rounded-lg hover:bg-slate-500/20 text-slate-400 hover:text-slate-100 cursor-pointer"
+            className="inline-flex p-1 sm:p-1.5 rounded-lg hover:bg-slate-500/20 text-slate-400 hover:text-slate-100 cursor-pointer"
             title={`下载当前文件 ${activeFile}`}
           >
             <Download className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => uploadRef.current?.click()}
-            className="p-1.5 rounded-lg hover:bg-slate-500/20 text-slate-400 hover:text-slate-100 cursor-pointer"
+            className="inline-flex p-1 sm:p-1.5 rounded-lg hover:bg-slate-500/20 text-slate-400 hover:text-slate-100 cursor-pointer"
             title="导入本地 .py / .txt / .csv 文件"
           >
             <Upload className="w-3.5 h-3.5" />
@@ -595,9 +617,9 @@ export function PythonIdeView({
       </div>
 
       {/* Main Middle Workbench Body */}
-      <div className="flex-1 flex min-h-0 overflow-hidden">
+      <div className="relative flex-1 flex min-h-0 overflow-hidden">
         {/* Far-Left VS Code Activity Bar */}
-        <div className={`w-11 shrink-0 border-r flex flex-col items-center py-2 gap-1 ${activityBg}`}>
+        <div className={`relative z-40 w-9 sm:w-11 shrink-0 border-r flex flex-col items-center py-1.5 sm:py-2 gap-0.5 sm:gap-1 ${activityBg}`}>
           {(
             [
               { id: 'explorer' as const, icon: FolderOpen, label: '资源管理器（多文件）' },
@@ -612,7 +634,7 @@ export function PythonIdeView({
                 key={item.id}
                 onClick={() => setSidebarMode(active ? null : item.id)}
                 title={item.label}
-                className={`relative w-10 h-10 flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                className={`relative w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                   active
                     ? isLightTheme
                       ? 'text-zinc-900 bg-black/[0.06]'
@@ -631,9 +653,16 @@ export function PythonIdeView({
           })}
         </div>
 
-        {/* Collapsible Side Panel */}
+        {/* Collapsible Side Panel: inline on desktop, overlay drawer on touch screens */}
         {sidebarMode && (
-          <div className={`w-60 shrink-0 border-r flex flex-col min-h-0 overflow-hidden ${sideBg}`}>
+          <>
+            <div
+              onClick={() => setSidebarMode(null)}
+              className="lg:hidden absolute inset-0 left-9 z-20 bg-black/45 backdrop-blur-[1px]"
+            />
+          <div
+            className={`absolute left-9 inset-y-0 z-30 w-[82vw] max-w-64 sm:max-w-72 shrink-0 border-r flex flex-col min-h-0 overflow-hidden shadow-2xl lg:static lg:left-auto lg:inset-y-auto lg:z-auto lg:w-60 lg:max-w-none lg:shadow-none ${sideBg}`}
+          >
             {sidebarMode === 'explorer' && (
               <>
                 <div className="px-3 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-500/15">
@@ -877,6 +906,7 @@ export function PythonIdeView({
               </div>
             )}
           </div>
+          </>
         )}
 
         {/* Right Main Editor + Resizable Bottom Terminal Panel */}
@@ -889,7 +919,7 @@ export function PythonIdeView({
                 <div
                   key={tabName}
                   onClick={() => setActiveFile(tabName)}
-                  className={`group relative h-full px-3 flex items-center gap-2 text-xs font-mono border-r border-zinc-500/15 cursor-pointer shrink-0 transition-colors ${
+                  className={`group relative h-full px-2.5 sm:px-3 flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono border-r border-zinc-500/15 cursor-pointer shrink-0 transition-colors ${
                     active
                       ? isLightTheme
                         ? 'bg-white text-zinc-900 font-bold'
@@ -925,10 +955,10 @@ export function PythonIdeView({
                   : 'bg-[#1e1e1e] border-[#2d2d2d] text-zinc-400'
             }`}
           >
-            <div className="flex items-center gap-1 font-mono">
-              <span>pypulse-workspace</span>
-              <ChevronRight className="w-3 h-3" />
-              <span className="text-amber-600 dark:text-amber-300 font-semibold">{activeFile}</span>
+            <div className="flex items-center gap-1 font-mono min-w-0">
+              <span className="hidden sm:inline">pypulse-workspace</span>
+              <ChevronRight className="hidden sm:block w-3 h-3" />
+              <span className="text-amber-600 dark:text-amber-300 font-semibold truncate">{activeFile}</span>
             </div>
             <div className="flex items-center gap-3">
               {isActivePy && (
@@ -973,17 +1003,18 @@ export function PythonIdeView({
 
           {/* Drag Handle for Resizing Bottom Terminal Panel */}
           <div
-            onMouseDown={() => {
+            onPointerDown={(e) => {
+              e.preventDefault();
               resizingRef.current = true;
             }}
-            className="h-1.5 cursor-row-resize bg-zinc-500/15 hover:bg-amber-400/60 transition-colors shrink-0"
+            className="h-2 touch-none cursor-row-resize bg-zinc-500/15 hover:bg-amber-400/60 transition-colors shrink-0"
             title="上下拖拽调整终端面板高度"
           />
 
           {/* Integrated VS Code Bottom Panel */}
           <div
             style={{ height: bottomHeight }}
-            className={`shrink-0 flex flex-col border-t ${
+            className={`shrink-0 max-h-[48%] lg:max-h-none flex flex-col border-t ${
               isLightTheme
                 ? 'bg-[#fafafa] border-zinc-300'
                 : ideTheme === 'aurora-dark'
@@ -992,26 +1023,32 @@ export function PythonIdeView({
             }`}
           >
             {/* Panel Tabs */}
-            <div className="h-9 px-3 flex items-center justify-between border-b border-zinc-500/15 shrink-0 text-xs">
-              <div className="flex items-center gap-4">
+            <div className="h-9 px-2 sm:px-3 flex items-center justify-between gap-2 border-b border-zinc-500/15 shrink-0 text-xs">
+              <div className="flex items-center gap-3 sm:gap-4 overflow-x-auto">
                 {(
                   [
-                    { id: 'terminal' as const, label: '终端 TERMINAL' },
-                    { id: 'stdin' as const, label: `STDIN 备用${stdin.trim() ? ' ●' : ''}` },
+                    { id: 'terminal' as const, label: '终端 TERMINAL', short: '终端' },
+                    {
+                      id: 'stdin' as const,
+                      label: `STDIN 备用${stdin.trim() ? ' ●' : ''}`,
+                      short: `STDIN${stdin.trim() ? ' ●' : ''}`,
+                    },
                     {
                       id: 'problems' as const,
                       label: `问题 PROBLEMS (${allProblems.length})`,
+                      short: `问题 (${allProblems.length})`,
                     },
                     {
                       id: 'outputs' as const,
                       label: `生成文件 (${changedFileEntries.length})`,
+                      short: `文件 (${changedFileEntries.length})`,
                     },
                   ]
                 ).map((t) => (
                   <button
                     key={t.id}
                     onClick={() => setBottomTab(t.id)}
-                    className={`h-9 relative font-semibold text-[11px] tracking-wide cursor-pointer transition-colors ${
+                    className={`h-9 relative shrink-0 font-semibold text-[11px] tracking-wide cursor-pointer transition-colors ${
                       bottomTab === t.id
                         ? isLightTheme
                           ? 'text-zinc-900'
@@ -1019,7 +1056,8 @@ export function PythonIdeView({
                         : 'text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
-                    {t.label}
+                    <span className="sm:hidden">{t.short}</span>
+                    <span className="hidden sm:inline">{t.label}</span>
                     {bottomTab === t.id && (
                       <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-amber-400" />
                     )}
@@ -1027,11 +1065,11 @@ export function PythonIdeView({
                 ))}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 {bottomTab === 'terminal' && (
                   <>
                     {running && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/15 text-emerald-400">
+                      <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/15 text-emerald-400">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         交互运行中 · 可直接输入
                       </span>
@@ -1048,6 +1086,35 @@ export function PythonIdeView({
               </div>
             </div>
 
+            {/* Touch quick keys: mobile keyboards lack arrows / Ctrl combinations */}
+            {bottomTab === 'terminal' && (
+              <div className="lg:hidden flex items-center gap-1 px-2 py-1 border-b border-zinc-500/12 shrink-0 overflow-x-auto">
+                <span className="text-[10px] text-slate-500 shrink-0 mr-0.5">快捷键</span>
+                {[
+                  { label: 'Ctrl+C', data: '\x03' },
+                  { label: 'Ctrl+D', data: '\x04' },
+                  { label: '↑', data: '\x1b[A' },
+                  { label: '↓', data: '\x1b[B' },
+                  { label: '←', data: '\x1b[D' },
+                  { label: '→', data: '\x1b[C' },
+                  { label: 'Enter', data: '\r' },
+                ].map((key) => (
+                  <button
+                    key={key.label}
+                    onClick={() => {
+                      terminalRef.current?.sendKey(key.data);
+                      terminalRef.current?.focus();
+                    }}
+                    className={`shrink-0 px-2 py-0.5 rounded-md bg-zinc-500/12 active:bg-amber-500/25 text-[10px] font-mono cursor-pointer ${
+                      isLightTheme ? 'text-zinc-600' : 'text-slate-300'
+                    }`}
+                  >
+                    {key.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {/* Panel Content */}
             <div
               className={
@@ -1062,6 +1129,7 @@ export function PythonIdeView({
                   payload={runPayload}
                   themeMode={ideTheme}
                   active={bottomTab === 'terminal'}
+                  fontSize={isMobileViewport ? 11 : 13}
                   onRunningChange={handleTerminalRunningChange}
                   onResult={handleTerminalResult}
                   onNotice={handleTerminalNotice}
@@ -1161,14 +1229,14 @@ export function PythonIdeView({
 
       {/* Studio Bottom Status Bar */}
       <div
-        className={`h-6 px-3 text-[11px] flex items-center justify-between shrink-0 font-mono border-t ${
+        className={`h-7 lg:h-6 px-2 sm:px-3 text-[10px] sm:text-[11px] flex items-center justify-between gap-2 shrink-0 font-mono border-t ${
           isLightTheme
             ? 'bg-zinc-900 text-zinc-200 border-zinc-800'
             : 'bg-[#1a1a1f] text-zinc-300 border-white/[0.08]'
         }`}
       >
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 font-semibold">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span className="flex items-center gap-1.5 font-semibold truncate">
             <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
             {typeof window !== 'undefined' && window.location.protocol === 'file:'
               ? 'Pyodide 浏览器 Python'
@@ -1183,7 +1251,7 @@ export function PythonIdeView({
           <span className="hidden md:inline opacity-85">入口: {entryPyFile}</span>
         </div>
 
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
           <span>
             行 {cursor.line}, 列 {cursor.col}
             {cursor.selected > 0 ? ` (已选 ${cursor.selected})` : ''}

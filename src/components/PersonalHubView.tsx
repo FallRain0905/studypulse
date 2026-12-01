@@ -131,7 +131,7 @@ export function PersonalHubView({
   return (
     <div className="space-y-6 pb-12">
       {/* Studio Welcome Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-zinc-200/90 dark:border-white/[0.08] bg-gradient-to-br from-white via-zinc-50/90 to-amber-50/40 dark:from-[#16161a] dark:via-[#141418] dark:to-[#191714] text-zinc-900 dark:text-zinc-100 p-6 md:p-8 shadow-lg shadow-zinc-950/[0.04] dark:shadow-2xl">
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-200/90 dark:border-white/[0.08] bg-gradient-to-br from-white via-zinc-50/90 to-amber-50/40 dark:from-[#16161a] dark:via-[#141418] dark:to-[#191714] text-zinc-900 dark:text-zinc-100 p-5 sm:p-6 md:p-8 shadow-lg shadow-zinc-950/[0.04] dark:shadow-2xl">
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-300/18 dark:bg-amber-300/[0.05] blur-3xl" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -143,7 +143,7 @@ export function PersonalHubView({
 
             <h1 className="font-editorial text-2xl sm:text-3xl md:text-[34px] leading-[1.22]">
               把所有备考资料，收进一个
-              <span className="text-amber-600 dark:text-amber-300">专注且顺手的桌面工作台</span>
+              <span className="text-amber-600 dark:text-amber-300">专注且顺手的工作台</span>
             </h1>
 
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -192,7 +192,7 @@ export function PersonalHubView({
           </div>
 
           {/* Right Quick Daily Metrics */}
-          <div className="grid grid-cols-2 gap-3 shrink-0 min-w-[260px]">
+          <div className="grid grid-cols-2 gap-3 w-full lg:w-auto lg:shrink-0 lg:min-w-[260px]">
             <div className="rounded-2xl bg-white/80 dark:bg-white/[0.04] border border-zinc-200/80 dark:border-white/[0.08] p-4 space-y-1">
               <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" /> 今日学习活跃
