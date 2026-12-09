@@ -1,5 +1,5 @@
 import type { CodingLab } from '../types';
-import { MOCK_EXAM_LABS } from './mockExamData';
+import { EXAM_TYPE_LABS } from './examTypeLabs';
 
 const COURSE_LABS: CodingLab[] = [
   // === ★ 4~8 章最新考试范围：51600 CSV 文件读写 课堂练习 (4 题) ===
@@ -1237,5 +1237,5 @@ print(f"{fee:.2f}")`,
   },
 ];
 
-/** 课程实训（22 题）+ 2026 秋季模拟考试填空/编程题（6 题） */
-export const CODING_LABS: CodingLab[] = [...COURSE_LABS, ...MOCK_EXAM_LABS];
+/** 课程实训（22 题）+ 考试题型补题（13 题）。模拟考试题已独立成卷 */
+export const CODING_LABS: CodingLab[] = [...COURSE_LABS, ...EXAM_TYPE_LABS];

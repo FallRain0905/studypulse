@@ -14,9 +14,11 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { CHAPTERS } from '../data/knowledgeData';
 import { MCQ_QUESTIONS } from '../data/questions';
+import { MOCK_EXAM_META } from '../data/mockExamData';
 import type { ExamHistoryItem, McqQuestion, OptionKey } from '../types';
 import { PythonCodeBlock, RichText } from '../utils/highlight';
 import { soundEngine } from '../utils/sound';
+import { MockExamPaperView } from './MockExamPaperView';
 import { ProgressRing, SpotlightCard } from './MotionPrimitives';
 
 const OPTION_KEYS: OptionKey[] = ['A', 'B', 'C', 'D'];
@@ -80,6 +82,7 @@ export function MockExamView({
     answers: Array<{ questionId: number; selected: OptionKey; isCorrect: boolean }>
   ) => void;
 }) {
+  const [showPaper, setShowPaper] = useState(false);
   const [stage, setStage] = useState<'setup' | 'running' | 'result'>('setup');
   const [examTitle, setExamTitle] = useState('');
   const [questions, setQuestions] = useState<McqQuestion[]>([]);
@@ -188,6 +191,10 @@ export function MockExamView({
     return { correct, total: questions.length, pct, byChapter };
   }, [stage, questions, answers]);
 
+  if (showPaper) {
+    return <MockExamPaperView onBack={() => setShowPaper(false)} />;
+  }
+
   if (stage === 'setup') {
     return (
       <div className="space-y-6 pb-10">
@@ -205,6 +212,37 @@ export function MockExamView({
             已完成模考：<strong className="text-emerald-400 text-base">{examHistory.length}</strong> 场
           </div>
         </div>
+
+        {/* 独立模拟试卷入口 */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative overflow-hidden rounded-3xl border border-amber-500/35 bg-gradient-to-br from-amber-500/[0.08] via-transparent to-emerald-500/[0.06] p-5 sm:p-6 md:p-7 space-y-4"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-700 dark:text-amber-300">
+                <Sparkles className="w-3.5 h-3.5" /> 独立试卷 · 真题结构
+              </div>
+              <h2 className="font-editorial text-xl sm:text-2xl">{MOCK_EXAM_META.title}</h2>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                按老师《考试说明》的三大题型组织：单选 {MOCK_EXAM_META.structure[0].count} 题 × 2 分 +
+                填空 {MOCK_EXAM_META.structure[1].count} 题 × 10 分 + 编程{' '}
+                {MOCK_EXAM_META.structure[2].count} 题 × 10 分 = {MOCK_EXAM_META.totalScore} 分。
+                交卷后单选立即判分，编程题逐题运行 Python 校验输出。
+              </p>
+            </div>
+            <button
+              onClick={() => {
+                setShowPaper(true);
+                soundEngine.click();
+              }}
+              className="btn-shimmer shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-extrabold text-sm shadow-lg cursor-pointer"
+            >
+              <Play className="w-4 h-4 fill-current" /> 进入试卷（{MOCK_EXAM_META.durationMinutes} 分钟）
+            </button>
+          </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {PRESETS.map((p, idx) => (

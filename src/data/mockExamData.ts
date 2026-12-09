@@ -1,11 +1,23 @@
 /**
- * 2026 秋季考试前模拟（26 题）题库
+ * 2026 秋季考试前模拟（26 题）—— 独立试卷
  *
  * 来源：《Python 课程资料库 · 考试复习版 / 02-重点题目 / 03-模拟考试-26题含答案解析.md》
  * 结构：单选 20 题 × 2 分 + 程序片段填空 3 题 × 10 分 + 编程题 3 题 × 10 分 = 100 分
+ *
+ * 这是一份完整的独立考试，不混入日常题库（MCQ_QUESTIONS）与编程实验（CODING_LABS）。
  * 注意：平台官方答案不对外开放，这里的解析为逐题推导，关键题已用代码实测验证。
  */
 import type { CodingLab, McqQuestion, OptionKey } from '../types';
+
+export interface MockExamSection {
+  id: 'mcq' | 'fill' | 'coding';
+  /** 对应考试说明里的题型序号 */
+  examTypeNo: string;
+  name: string;
+  count: number;
+  each: number;
+  total: number;
+}
 
 export const MOCK_EXAM_META = {
   title: '2026 秋季考试前模拟',
@@ -16,7 +28,7 @@ export const MOCK_EXAM_META = {
     { name: '单选题', count: 20, each: 2, total: 40 },
     { name: '程序片段填空题', count: 3, each: 10, total: 30 },
     { name: '编程题', count: 3, each: 10, total: 30 },
-  ],
+  ] as MockExamSection[],
   notes: [
     '闭卷、断网，可使用 PyCharm。',
     '作业中涉及的知识点一定要掌握；选做作业涉及的知识点不考（集合元组、继承多态等）。',
@@ -734,7 +746,7 @@ print(f"BMI最大值：{round(df['BMI'].max(), 2)}")`,
     id: 'mock-fill-3-password',
     chapter: 5,
     title: '模拟考填空 3：定义函数分析密码强度',
-    type: 'coding',
+    type: 'fill-blank',
     source: '2026 秋季模拟考试 · 程序片段填空',
     scoreLabel: '10 分',
     isExamScope: true,
@@ -745,14 +757,13 @@ print(f"BMI最大值：{round(df['BMI'].max(), 2)}")`,
       '先判长度：不满足长度直接返回「弱，长度不足」（中文逗号，文案与样例一致）。',
       '统计类型数：三种类型分别用 any(... for c in password) 检测。',
       '分级：types ≤ 1 → 弱；== 2 → 中；== 3 → 强。',
-      '均为 return 字符串，调用处 print() 输出。',
+      '均为 return 字符串，调用处 print() 输出（模板已给）。',
     ],
     sampleInputDesc: '第一行输入密码，第二行输入 min_length（可空）',
     sampleOutputDesc: '输出「弱，长度不足」/「弱」/「中」/「强」之一',
-    starterCode: `def check_password(password, min_length=8):
-    # TODO: 先判长度，再统计字符类型数，最后分级返回
-    pass
-
+    starterCode: '# 填空题：请补全 check_password 函数体（须自带 4 空格缩进）\n',
+    templateCode: `def check_password(password, min_length=8):
+{{1}}
 
 pwd = input()
 min_len = input()
@@ -760,6 +771,31 @@ if min_len.strip():
     print(check_password(pwd, int(min_len)))
 else:
     print(check_password(pwd))`,
+    blanks: [
+      {
+        id: '1',
+        label: '空 1：补全函数体',
+        placeholder:
+          '    if len(password) < min_length:\n        return "弱，长度不足"\n    ...',
+        indentHint: '函数体内，须自带 4 空格缩进',
+        answer: `    if len(password) < min_length:
+        return "弱，长度不足"
+    types = 0
+    if any(c.islower() for c in password):
+        types += 1
+    if any(c.isupper() for c in password):
+        types += 1
+    if any(c.isdigit() for c in password):
+        types += 1
+    if types <= 1:
+        return "弱"
+    elif types == 2:
+        return "中"
+    else:
+        return "强"`,
+        multiline: true,
+      },
+    ],
     defaultStdin: 'ABCDE123\n6\n',
     expectedOutput: '中',
     referenceAnswer: `def check_password(password, min_length=8):

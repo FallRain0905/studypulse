@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { CODING_LABS } from '../data/codingLabs';
+import { MCQ_QUESTIONS } from '../data/questions';
 import type { CodingLab, PythonRunResponse, UserProgress } from '../types';
 import { PythonCodeBlock } from '../utils/highlight';
 import { normalizeOutput, runPythonCode } from '../utils/pythonRunner';
@@ -47,17 +48,20 @@ export function CodingLabView({
   onOpenInIde?: (payload: { title: string; filename: string; code: string; stdin?: string; files?: Record<string, string> }) => void;
 }) {
   const [filter, setFilter] = useState<'all' | 'exam' | 'mock' | '51600' | '51601' | '51603'>('all');
+  const [questionType, setQuestionType] = useState<'all' | 'coding' | 'fill-blank'>('all');
   const [activeId, setActiveId] = useState<string>(initialLabId || CODING_LABS[0].id);
 
   useEffect(() => {
     if (initialLabId) {
       setActiveId(initialLabId);
       setFilter('all');
+      setQuestionType('all');
     }
   }, [initialLabId]);
 
   const filteredLabs = useMemo(() => {
     return CODING_LABS.filter((l) => {
+      if (questionType !== 'all' && l.type !== questionType) return false;
       if (filter === 'exam') return l.isExamScope;
       if (filter === 'mock') return l.id.startsWith('mock-');
       if (filter === '51600') return l.source.includes('51600');
@@ -65,7 +69,14 @@ export function CodingLabView({
       if (filter === '51603') return l.source.includes('51603');
       return true;
     });
-  }, [filter]);
+  }, [filter, questionType]);
+
+  // 考试三大题型统计（按考试说明：选择题 / 编程题 / 程序片段填空）
+  const typeStats = useMemo(() => {
+    const coding = CODING_LABS.filter((l) => l.type === 'coding').length;
+    const fillBlank = CODING_LABS.filter((l) => l.type === 'fill-blank').length;
+    return { coding, fillBlank, total: CODING_LABS.length };
+  }, []);
 
   const lab = useMemo(
     () => CODING_LABS.find((l) => l.id === activeId) ?? filteredLabs[0] ?? CODING_LABS[0],
@@ -177,6 +188,38 @@ export function CodingLabView({
     <div className="space-y-5 pb-12">
       {/* Lab Filter + Horizontal Selector */}
       <div className="glass-panel rounded-2xl p-4 space-y-3">
+        {/* 考试题型切换 */}
+        <div className="flex flex-wrap items-center gap-2 pb-2.5 border-b border-zinc-500/12">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300">
+            考试题型
+          </span>
+          {(
+            [
+              ['all', `全部 (${typeStats.total})`],
+              ['coding', `② 编程题 (${typeStats.coding})`],
+              ['fill-blank', `③ 程序片段填空 (${typeStats.fillBlank})`],
+            ] as const
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              onClick={() => {
+                setQuestionType(k);
+                soundEngine.click();
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                questionType === k
+                  ? 'bg-amber-500 dark:bg-amber-400 text-zinc-950 shadow-sm'
+                  : 'bg-zinc-500/10 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/18'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+          <span className="ml-auto text-[11px] text-slate-400">
+            ① 选择题在「智能刷题」页（{MCQ_QUESTIONS.length} 题）
+          </span>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {(
