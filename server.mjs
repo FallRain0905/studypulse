@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createPythonSessionHandler } from './server/python-session.mjs';
+import { probePythonDeps } from './server/python-deps.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -354,6 +355,13 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const result = await checkPythonSyntax(body);
       sendJson(res, 200, result);
+      return;
+    }
+
+    // ===== Python 运行时依赖探测（判断 numpy/pandas/matplotlib 是否已安装） =====
+    if (cleanPath === '/api/python/deps' && req.method === 'GET') {
+      const report = await probePythonDeps(PYTHON_BIN);
+      sendJson(res, 200, { ...report, pythonBin: PYTHON_BIN });
       return;
     }
 

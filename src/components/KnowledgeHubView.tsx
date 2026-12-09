@@ -418,7 +418,7 @@ export function KnowledgeHubView({
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-1.5">
             {[
-              { id: 'exam' as const, label: '★ 考纲 4~8 章' },
+              { id: 'exam' as const, label: '★ 考试范围' },
               { id: 'all' as const, label: '全部章节' },
               ...CHAPTERS.map((c) => ({ id: c.chapter, label: `第${c.chapter}章 ${c.title}` })),
             ].map((item) => (
@@ -459,7 +459,7 @@ export function KnowledgeHubView({
                             </span>
                             {kp.isExamScope && (
                               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30">
-                                ★ 考纲 4~8 章
+                                ★ 考试范围
                               </span>
                             )}
                           </div>
@@ -637,7 +637,7 @@ export function KnowledgeHubView({
             <div>
               <h3 className="font-bold text-base">课程 20047 全部 21 份作业归档清单</h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                已收录最新 51601 继承与多态归档 · ★ 标记为最新第 4~8 章考试范围
+                已收录最新 51601 继承与多态归档 · ★ 标记为考试范围
               </p>
             </div>
           </div>

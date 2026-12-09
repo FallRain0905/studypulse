@@ -177,4 +177,4 @@ export interface Cet6Progress {
   dailyActivity: Record<string, number>;
 }
 
-export type Cet6Tab = 'overview' | 'papers' | 'runner' | 'history';
+export type Cet6Tab = 'overview' | 'papers' | 'runner' | 'history' | 'writing';

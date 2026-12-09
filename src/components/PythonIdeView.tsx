@@ -26,6 +26,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CODING_LABS } from '../data/codingLabs';
 import type { PythonDiagnostic, PythonRunResponse } from '../types';
 import { checkPythonSyntax } from '../utils/pythonRunner';
+import {
+  buildInstallCommand,
+  fetchPythonDeps,
+  findMissingDeps,
+  type MissingDep,
+  type PythonDepsReport,
+} from '../utils/pythonDeps';
 import { soundEngine } from '../utils/sound';
 import {
   type CodeMirrorEditorHandle,
@@ -39,6 +46,12 @@ import {
 } from './InteractiveTerminal';
 
 const IDE_STORAGE_KEY = 'pypulse_vscode_ide_workspace_v1';
+
+function formatMissing(missing: MissingDep[], report: PythonDepsReport | null): string {
+  const names = missing.map((m) => `${m.module}（${m.label}）`).join('、');
+  const bin = report?.pythonBin || 'python3';
+  return `当前 Python 缺少依赖：${names}。运行前请在服务器 / 本机终端执行：${buildInstallCommand(missing, bin)}`;
+}
 
 export interface IdeExternalPayload {
   nonce: number;
@@ -239,6 +252,7 @@ export function PythonIdeView({
   const [syntaxDiags, setSyntaxDiags] = useState<PythonDiagnostic[]>([]);
   const [cursor, setCursor] = useState({ line: 1, col: 1, selected: 0 });
   const [toast, setToast] = useState<string | null>(null);
+  const [depWarning, setDepWarning] = useState<string | null>(null);
 
   const editorRef = useRef<CodeMirrorEditorHandle>(null);
   const terminalRef = useRef<InteractiveTerminalHandle>(null);
@@ -296,7 +310,7 @@ export function PythonIdeView({
     return Object.keys(files).find((f) => f.toLowerCase().endsWith('.py')) ?? 'main.py';
   }, [activeFile, files]);
 
-  const handleRun = useCallback(() => {
+  const handleRun = useCallback(async () => {
     if (running) {
       setToast('程序正在运行，请在终端中直接输入，或点击「停止」中断');
       setTimeout(() => setToast(null), 2200);
@@ -305,6 +319,23 @@ export function PythonIdeView({
     }
     soundEngine.click();
     setBottomTab('terminal');
+
+    // 运行前预检：import 的第三方包是否已安装
+    const report = await fetchPythonDeps();
+    if (report && !report.ok) {
+      setDepWarning(
+        `无法探测 Python 依赖（${report.error || '未知错误'}）。运行可能因缺少 numpy / pandas / matplotlib 而失败。`
+      );
+    } else {
+      const missing = findMissingDeps(
+        Object.values(files).filter((_, i) =>
+          Object.keys(files)[i]?.toLowerCase().endsWith('.py')
+        ),
+        report
+      );
+      setDepWarning(missing.length > 0 ? formatMissing(missing, report) : null);
+    }
+
     setRunPayload({
       nonce: Date.now(),
       code: files[entryPyFile] ?? '',
@@ -1112,6 +1143,27 @@ export function PythonIdeView({
                     {key.label}
                   </button>
                 ))}
+              </div>
+            )}
+
+            {/* 依赖缺失提示 */}
+            {bottomTab === 'terminal' && depWarning && (
+              <div className="px-3 py-2 border-b border-amber-500/30 bg-amber-500/[0.08] shrink-0 flex items-start gap-2">
+                <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                    运行前提醒
+                  </div>
+                  <div className="text-[11px] text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
+                    {depWarning}
+                  </div>
+                </div>
+                <button
+                  onClick={() => setDepWarning(null)}
+                  className="text-[11px] text-zinc-400 hover:text-zinc-200 shrink-0 cursor-pointer"
+                >
+                  关闭
+                </button>
               </div>
             )}
 

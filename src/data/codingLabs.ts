@@ -1,6 +1,7 @@
 import type { CodingLab } from '../types';
+import { MOCK_EXAM_LABS } from './mockExamData';
 
-export const CODING_LABS: CodingLab[] = [
+const COURSE_LABS: CodingLab[] = [
   // === ★ 4~8 章最新考试范围：51600 CSV 文件读写 课堂练习 (4 题) ===
   {
     id: 'lab-51600-1',
@@ -1235,3 +1236,6 @@ print(f"{fee:.2f}")`,
     explanation: ['500 度 = 180×0.5(90) + 220×0.55(121) + 100×0.8(80) = 291.00 元。'],
   },
 ];
+
+/** 课程实训（22 题）+ 2026 秋季模拟考试填空/编程题（6 题） */
+export const CODING_LABS: CodingLab[] = [...COURSE_LABS, ...MOCK_EXAM_LABS];

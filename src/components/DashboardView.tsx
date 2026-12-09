@@ -132,8 +132,8 @@ export function DashboardView({
               </span>
             </h1>
             <p className="text-sm md:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              已切换至最新考纲 <strong className="text-zinc-900 dark:text-zinc-100">★ 第 4~8 章（循环结构 → 函数 → 列表 → 字典集合元组 → 数据文件与 CSV）</strong>
-              ，同步收录 4~8 章教案（考点地图/套路/15分钟自测）与作业 51601 继承多态全部原题。
+              已切换至最新考纲 <strong className="text-zinc-900 dark:text-zinc-100">★ 第 1~8、10~12 章（基础语法 → 字符串 → 选择 → 循环 → 函数 → 列表 → 字典 → 文件 → 面向对象 → Pandas → Matplotlib）</strong>
+              ，新增《Python 课程资料库》完整版与考试复习版两套教案（12 章），并收录 2026 秋季模拟考试 26 题。
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
@@ -141,7 +141,7 @@ export function DashboardView({
                 className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white px-5 py-2.5 text-sm font-bold text-white dark:text-zinc-950 shadow-md active:scale-[0.98] transition-all cursor-pointer"
               >
                 <Zap className="w-4 h-4 fill-current text-amber-400 dark:text-amber-600" />
-                冲刺 ★ 考纲 4~8 章（{stats.examTotal} 题）
+                冲刺 ★ 考试范围（{stats.examTotal} 题）
               </button>
               <button
                 onClick={onOpenLessonPlan}
@@ -277,7 +277,7 @@ export function DashboardView({
               <h2 className="text-lg font-bold tracking-tight flex items-center gap-2">
                 按章节掌握度全景
                 <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/25">
-                  ★ 第 4~8 章最新考试范围
+                  ★ 考试范围
                 </span>
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -417,8 +417,8 @@ export function DashboardView({
               {[
                 {
                   step: '第 1 轮',
-                  title: '读透 4~8 章教案考点地图与套路',
-                  desc: '循环/函数/列表/字典集合/文件逐章定位，再刷 68 道核心单选。',
+                  title: '读透考试范围教案考点地图与套路',
+                  desc: '基础/字符串/选择/循环/函数/列表/字典/文件/面向对象/Pandas/Matplotlib 逐章定位，再刷核心单选。',
                   action: onOpenLessonPlan,
                 },
                 {

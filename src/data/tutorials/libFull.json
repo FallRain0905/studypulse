@@ -1,0 +1,3507 @@
+[
+ {
+  "chapter": 1,
+  "title": "第 1 章 基础语法与输入输出",
+  "subtitle": "print / input / 类型转换 / 运算符 / f-string / math",
+  "isExamScope": true,
+  "estimatedMinutes": 120,
+  "learningGoals": [
+   "掌握 print 的输出控制（sep、end）",
+   "理解 input 返回字符串，会用 int / float / eval / map+split 转换",
+   "熟练使用 + - * / // % ** 七种运算符",
+   "会用 // 和 % 提取整数的各位数字",
+   "会用 f-string 控制小数位数和宽度",
+   "会使用 math 模块取 π、求平方根"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖基础语法与输入输出的完整考点。\n\n语法要点共 9 节，配可运行代码与样例输入输出；精讲例题 6 道，均含完整参考代码。\n\n另附 8 道课后作业题（作业 1-1：四则运算、作业 1-2：立方和、作业 1-3：圆的面积和周长、作业 1-4：摄氏转华氏、作业 1-5：数位剥离、作业 1-6：两点间距离、作业 1-7：三角形面积、作业 1-8：倒置四位数），建议先独立写完再对照本章例题套路。",
+  "sections": [
+   {
+    "id": "ch1-s1-输出-print",
+    "title": "输出：print()",
+    "concept": "print 可以直接输出表达式结果；多个值用逗号分隔，默认以空格分开。sep 改分隔符，end 改结尾（默认换行）。\n\n\n\n\nend=\"\" 在循环里最常用，可以让一行输出多个值而不换行。",
+    "keyRules": [
+     "input() 返回字符串，忘记 int() / float() 会报 TypeError。",
+     "c * 9 不报错却是字符串重复，错误往往延后到 / 或 + 才出现。"
+    ],
+    "codeDemo": {
+     "title": "输出：print()",
+     "code": "print(\"Hello Python\")\nprint(1 + 2)\nprint(\"结果:\", 3 + 4)\nprint(\"a\", \"b\", \"c\", sep=\"-\")\nprint(\"同一行前半\", end=\"\")\nprint(\"后半\")",
+     "expectedOutput": "Hello Python\n3\n结果: 7\na-b-c\n同一行前半后半",
+     "lineByLine": [
+      "本节共 6 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s2-输入-input-返回的一定是字符串",
+    "title": "输入：input() 返回的一定是字符串",
+    "concept": "input() 拿到的是 str，直接参与算术运算会出错。str * int 是「重复字符串」，所以 c * 9 不会报错，直到遇到 / 才崩。\n\n\n\n\n\n这是整个课程最常考的坑：先转换，再计算。",
+    "keyRules": [
+     "整数结果题误用 .2f，会输出 36.00 被判输出错误。",
+     "空格分隔的输入用 eval() 会 SyntaxError，要用 split()。"
+    ],
+    "codeDemo": {
+     "title": "输入：input() 返回的一定是字符串",
+     "code": "s = input()\nprint(type(s).__name__)\nn = int(s)\nprint(n * 2)",
+     "expectedOutput": "str\n42",
+     "stdin": "21",
+     "lineByLine": [
+      "本节共 4 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s3-一行读多个数-split-map",
+    "title": "一行读多个数：split + map",
+    "concept": "输入用空格分隔多个数时，用 split() 切开，map(int, ...) 批量转换。\n\n\n\n\n\n小数用 map(float, input().split())。",
+    "keyRules": [
+     "/ 和 // 混用：4/2 是 2.0，不是 2。",
+     "^ 不是乘方，乘方是 **。"
+    ],
+    "codeDemo": {
+     "title": "一行读多个数：split + map",
+     "code": "a, b = map(int, input().split())\nprint(a + b)",
+     "expectedOutput": "8",
+     "stdin": "3 5",
+     "lineByLine": [
+      "本节共 2 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s4-逗号分隔的输入-eval",
+    "title": "逗号分隔的输入：eval",
+    "concept": "输入形如 1,2,3 时，eval 会把它当成一个元组，正好可以拆包。注意：eval 只认合法表达式，空格分隔的 \"1 2 3\" 会 SyntaxError。\n\n\n\n\n\n看到样例是逗号分隔才用 eval；空格分隔一律用 split。",
+    "keyRules": [
+     "输出格式严格照抄样例，多一个字符都算错。"
+    ],
+    "codeDemo": {
+     "title": "逗号分隔的输入：eval",
+     "code": "a, b, c = eval(input())\nprint(a + b + c)",
+     "expectedOutput": "6",
+     "stdin": "1,2,3",
+     "lineByLine": [
+      "本节共 2 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s5-数据类型与转换",
+    "title": "数据类型与转换",
+    "concept": "常用的三类：int 整数、float 浮点数、str 字符串；bool 只有 True / False。int() 直接截断小数，不四舍五入。\n\n\n\n\nfloat 是「带小数点的数」，不是「能计算的数」——int 一样能算。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "数据类型与转换",
+     "code": "x = 10\ny = 3.14\ns = \"hello\"\nok = True\nprint(type(x).__name__, type(y).__name__, type(s).__name__, type(ok).__name__)\nprint(int(3.9), float(\"36\"), str(456))",
+     "expectedOutput": "int float str bool\n3 36.0 456",
+     "lineByLine": [
+      "本节共 6 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s6-算术运算符",
+    "title": "算术运算符",
+    "concept": "重点区分 / 和 //：/ 的结果一定是 float，// 是整除（向下取整）。% 取余，** 乘方。\n\n\n\n\n4 / 2 得到 2.0，4 // 2 才是 2。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "算术运算符",
+     "code": "print(7 / 2, 7 // 2, 7 % 2, 2 ** 3)\nprint(4 / 2, 4 // 2)\nprint(-7 // 2)",
+     "expectedOutput": "3.5 3 1 8\n2.0 2\n-4",
+     "lineByLine": [
+      "本节共 3 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s7-数位提取-和-的组合",
+    "title": "数位提取：// 和 % 的组合",
+    "concept": "取个位 n % 10；取十位 n // 10 % 10；去掉后三位 n // 1000。这是第 1、4 章反复出现的套路。\n\n\n\n\n位数不确定时可以先 len(str(n)) 求位数，再用循环处理。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "数位提取：// 和 % 的组合",
+     "code": "n = 12345\nprint(n // 10000)\nprint(n // 1000 % 10)\nprint(n // 100 % 10)\nprint(n // 10 % 10)\nprint(n % 10)",
+     "expectedOutput": "1\n2\n3\n4\n5",
+     "lineByLine": [
+      "本节共 6 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s8-格式化输出-f-string",
+    "title": "格式化输出：f-string",
+    "concept": "保留小数用 :.2f；宽度对齐用 :>10（右对齐）或 :<10（左对齐）；整数宽度用 :5d。\n\n\n\n\n旧写法 \"{:.2f}\".format(x) 效果相同，课程代码里会出现，认识即可。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "格式化输出：f-string",
+     "code": "x = 3.14159\nprint(f\"{x:.2f}\")\nprint(f\"{x:>10.2f}\")\nprint(f\"{42:5d}\")",
+     "expectedOutput": "3.14\n      3.14\n   42",
+     "lineByLine": [
+      "本节共 4 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch1-s9-math-模块",
+    "title": "math 模块",
+    "concept": "math.pi 是 π，math.sqrt() 求平方根。import 写在文件开头。\n\n\n\n\nmath.sqrt 返回 float，即使是 16 也是 4.0。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "math 模块",
+     "code": "import math\nprint(f\"{math.pi:.4f}\")\nprint(math.sqrt(16))",
+     "expectedOutput": "3.1416\n4.0",
+     "lineByLine": [
+      "本节共 3 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch1-we1-圆的面积和周长",
+    "title": "例题 1：圆的面积和周长",
+    "difficulty": "入门",
+    "source": "资料库 第 1 章 基础语法与输入输出 精讲例题",
+    "problemStatement": "输入半径 r，输出面积和周长，各占一行，保留 2 位小数。",
+    "thinkingSteps": [
+     "考点：圆的面积和周长",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "import math\n\nr = float(input())\narea = math.pi * r ** 2\nperimeter = 2 * math.pi * r\nprint(f\"面积={area:.2f}\")\nprint(f\"周长={perimeter:.2f}\")",
+    "stdin": "2",
+    "sampleOutput": "面积=12.57\n周长=12.57",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入半径 r，输出面积和周长，各占一行，保留 2 位小数。"
+     }
+    ],
+    "commonMistakes": [
+     "π 用 math.pi，不要手写 3.14，精度会不够。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch1-we2-摄氏温度转华氏温度",
+    "title": "例题 2：摄氏温度转华氏温度",
+    "difficulty": "入门",
+    "source": "资料库 第 1 章 基础语法与输入输出 精讲例题",
+    "problemStatement": "公式 F = C × 9/5 + 32，输出保留 2 位小数。",
+    "thinkingSteps": [
+     "考点：摄氏温度转华氏温度",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "c = float(input())\nf = c * 9 / 5 + 32\nprint(f\"{f:.2f}\")",
+    "stdin": "36.5",
+    "sampleOutput": "97.70",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "公式 F = C × 9/5 + 32，输出保留 2 位小数。"
+     }
+    ],
+    "commonMistakes": [
+     "温度可能是小数，所以用 float 而不是 int。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch1-we3-三角形面积-海伦公式",
+    "title": "例题 3：三角形面积（海伦公式）",
+    "difficulty": "常考",
+    "source": "资料库 第 1 章 基础语法与输入输出 精讲例题",
+    "problemStatement": "输入三条边长，输出面积保留 2 位小数。p = (a+b+c)/2，面积 = sqrt(p(p-a)(p-b)(p-c))。",
+    "thinkingSteps": [
+     "考点：三角形面积（海伦公式）",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "import math\n\na, b, c = map(float, input().split())\np = (a + b + c) / 2\narea = math.sqrt(p * (p - a) * (p - b) * (p - c))\nprint(f\"{area:.2f}\")",
+    "stdin": "3 4 5",
+    "sampleOutput": "6.00",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入三条边长，输出面积保留 2 位小数。p = (a+b+c)/2，面积 = sqrt(p(p-a)(p-b)(p-c))。"
+     }
+    ],
+    "commonMistakes": [
+     "注意括号：p * (p-a) * (p-b) * (p-c) 整体放进 sqrt。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch1-we4-两点间距离",
+    "title": "例题 4：两点间距离",
+    "difficulty": "常考",
+    "source": "资料库 第 1 章 基础语法与输入输出 精讲例题",
+    "problemStatement": "输入 x1 y1 x2 y2，输出距离保留 2 位小数。",
+    "thinkingSteps": [
+     "考点：两点间距离",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "import math\n\nx1, y1, x2, y2 = map(float, input().split())\nd = math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)\nprint(f\"{d:.2f}\")",
+    "stdin": "0 0 3 4",
+    "sampleOutput": "5.00",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入 x1 y1 x2 y2，输出距离保留 2 位小数。"
+     }
+    ],
+    "commonMistakes": [
+     "平方用 ** 2，不要写成 ^ 2（^ 在 Python 里是按位异或）。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch1-we5-五位数剥离输出",
+    "title": "例题 5：五位数剥离输出",
+    "difficulty": "常考",
+    "source": "资料库 第 1 章 基础语法与输入输出 精讲例题",
+    "problemStatement": "输入一个五位数，按「万 千 百 十 个」输出每一位，数字之间用 3 个空格分隔。",
+    "thinkingSteps": [
+     "考点：五位数剥离输出",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "n = int(input())\nprint(n // 10000, n // 1000 % 10, n // 100 % 10, n // 10 % 10, n % 10, sep=\"   \")",
+    "stdin": "12345",
+    "sampleOutput": "1   2   3   4   5",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入一个五位数，按「万 千 百 十 个」输出每一位，数字之间用 3 个空格分隔。"
+     }
+    ],
+    "commonMistakes": [
+     "题目要求制表符就把 sep 换成 \"\\t\"；要求 3 个空格就是 sep=\"   \"。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch1-we6-倒置四位数",
+    "title": "例题 6：倒置四位数",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 1 章 基础语法与输入输出 精讲例题",
+    "problemStatement": "输入一个四位数（末尾可能是 0），输出倒过来的整数，前导 0 要去掉。",
+    "thinkingSteps": [
+     "考点：倒置四位数",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "n = int(input())\nrev = (n % 10) * 1000 + (n // 10 % 10) * 100 + (n // 100 % 10) * 10 + n // 1000\nprint(rev)",
+    "stdin": "1200",
+    "sampleOutput": "21",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入一个四位数（末尾可能是 0），输出倒过来的整数，前导 0 要去掉。"
+     }
+    ],
+    "commonMistakes": [
+     "用字符串切片要做 int() 转换，否则会输出 0021。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "能说出 input() 返回什么类型",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "能解释 c * 9 为什么不报错",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "能区分 / 和 // 的结果类型",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "能用 // 和 % 写出任意一位数字",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "能根据样例输出判断要不要用 .2f",
+    "snippet": "自查项",
+    "note": "自测清单"
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "title": "第 2 章 字符串处理",
+  "subtitle": "索引切片 / 常用方法 / ASCII 互转 / 不可变性",
+  "isExamScope": true,
+  "estimatedMinutes": 110,
+  "learningGoals": [
+   "掌握字符串的正负索引与切片（含 [::-1] 反转）",
+   "会用 len、in 和遍历",
+   "熟练掌握 strip / split / join / replace / find / count / upper 等常用方法",
+   "理解 ord / chr 与 ASCII 码",
+   "知道字符串是不可变类型"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖字符串处理的完整考点。\n\n语法要点共 5 节，配可运行代码与样例输入输出；精讲例题 7 道，均含完整参考代码。\n\n另附 7 道课后作业题（作业 2-1：字符转 ASCII、作业 2-2：首字母大写、作业 2-3：反转字符串、作业 2-4：身份证出生日期、作业 2-5：文件名与扩展名、作业 2-6：子串出现次数、作业 2-7：姓名重排），建议先独立写完再对照本章例题套路。",
+  "sections": [
+   {
+    "id": "ch2-s1-索引与切片",
+    "title": "索引与切片",
+    "concept": "索引从 0 开始，-1 表示最后一个字符。切片 [start:stop:step] 含头不含尾，step 为负可反转。\n\n\n\n\ns[::-1] 是最常用的字符串反转写法。",
+    "keyRules": [
+     "切片 s[a:b] 不含 b，多取一位或少取一位是最常见错误。",
+     "split() 返回列表，不是字符串。"
+    ],
+    "codeDemo": {
+     "title": "索引与切片",
+     "code": "s = \"Python\"\nprint(s[0], s[1], s[-1])\nprint(s[0:3], s[:2], s[2:], s[::-1])\nprint(len(s))",
+     "expectedOutput": "P y n\nPyt Py thon nohtyP\n6",
+     "lineByLine": [
+      "本节共 4 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch2-s2-遍历与-in",
+    "title": "遍历与 in",
+    "concept": "字符串可以直接用 for 遍历每个字符；in 判断子串是否存在。\n\n\n\n\n注意 print() 单独一行用来换行。",
+    "keyRules": [
+     "join 的写法是 sep.join(列表)，不是 列表.join(sep)。",
+     "字符串不可变，s[0] = 'X' 会报错。"
+    ],
+    "codeDemo": {
+     "title": "遍历与 in",
+     "code": "s = \"abc\"\nfor ch in s:\n    print(ch, end=\" \")\nprint()\nprint(\"b\" in s, \"z\" in s)",
+     "expectedOutput": "a b c \nTrue False",
+     "lineByLine": [
+      "本节共 5 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch2-s3-常用方法",
+    "title": "常用方法",
+    "concept": "strip 去首尾空白，upper/lower 大小写，split 切分，join 拼接，replace 替换，count 计数，find 找位置。\n\n\n\n\nsplit() 返回列表；join 的参数是列表，返回字符串。",
+    "keyRules": [
+     "ord 只接受长度为 1 的字符串。",
+     "转成整数的反转字符串记得 int()，否则前导 0 会保留。"
+    ],
+    "codeDemo": {
+     "title": "常用方法",
+     "code": "s = \"  Hello World  \"\nprint(s.strip())\nprint(s.strip().upper())\nprint(s.strip().lower())\nprint(\"a,b,c\".split(\",\"))\nprint(\"-\".join([\"a\", \"b\", \"c\"]))\nprint(\"banana\".count(\"a\"))\nprint(\"banana\".find(\"na\"))\nprint(\"abcabc\".replace(\"a\", \"X\"))\nprint(\"abc\".startswith(\"ab\"), \"abc\".endswith(\"bc\"))\nprint(\"123\".isdigit(), \"abc\".isalpha())",
+     "expectedOutput": "Hello World\nHELLO WORLD\nhello world\n['a', 'b', 'c']\na-b-c\n3\n2\nXbcXbc\nTrue True\nTrue True",
+     "lineByLine": [
+      "本节共 11 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch2-s4-ascii-ord-与-chr",
+    "title": "ASCII：ord 与 chr",
+    "concept": "ord(字符) 得到编码，chr(整数) 得到字符。大小写字母编码相差 32。\n\n\n\n\n凯撒加密（第 4 章）会用到 ord/chr 的加减。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "ASCII：ord 与 chr",
+     "code": "print(ord(\"A\"), ord(\"a\"), ord(\"0\"))\nprint(chr(65), chr(97), chr(48))",
+     "expectedOutput": "65 97 48\nA a 0",
+     "lineByLine": [
+      "本节共 2 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch2-s5-字符串不可变",
+    "title": "字符串不可变",
+    "concept": "所有方法都返回新字符串，原字符串不变。想修改只能重新赋值。\n\n\n\n\ns[0] = 'X' 会报 TypeError，因为字符串不支持原地修改。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "字符串不可变",
+     "code": "s = \"abc\"\ns2 = s.upper()\nprint(s, s2)\ns = s + \"d\"\nprint(s)",
+     "expectedOutput": "abc ABC\nabcd",
+     "lineByLine": [
+      "本节共 5 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch2-we1-首字母大写",
+    "title": "例题 1：首字母大写",
+    "difficulty": "入门",
+    "source": "资料库 第 2 章 字符串处理 精讲例题",
+    "problemStatement": "输入一个字符串，把第一个字母变成大写，其余不变。",
+    "thinkingSteps": [
+     "考点：首字母大写",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "s = input()\nprint(s[0].upper() + s[1:])",
+    "stdin": "hello world",
+    "sampleOutput": "Hello world",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入一个字符串，把第一个字母变成大写，其余不变。"
+     }
+    ],
+    "commonMistakes": [
+     "只改首字母用切片拼接；每个单词首字母都大写用 s.title()。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch2-we2-反转字符串",
+    "title": "例题 2：反转字符串",
+    "difficulty": "入门",
+    "source": "资料库 第 2 章 字符串处理 精讲例题",
+    "problemStatement": "输入一个字符串，输出反转结果。",
+    "thinkingSteps": [
+     "考点：反转字符串",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "s = input()\nprint(s[::-1])",
+    "stdin": "abc123",
+    "sampleOutput": "321cba",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入一个字符串，输出反转结果。"
+     }
+    ],
+    "commonMistakes": [
+     "切片反转是 O(n)，可直接用于考试。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch2-we3-字符转-ascii-码",
+    "title": "例题 3：字符转 ASCII 码",
+    "difficulty": "常考",
+    "source": "资料库 第 2 章 字符串处理 精讲例题",
+    "problemStatement": "输入一个字符，输出它的 ASCII 码。",
+    "thinkingSteps": [
+     "考点：字符转 ASCII 码",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "ch = input()\nprint(ord(ch))",
+    "stdin": "A",
+    "sampleOutput": "65",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入一个字符，输出它的 ASCII 码。"
+     }
+    ],
+    "commonMistakes": [
+     "反向题（输入整数输出字符）用 chr()。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch2-we4-身份证提取出生日期",
+    "title": "例题 4：身份证提取出生日期",
+    "difficulty": "常考",
+    "source": "资料库 第 2 章 字符串处理 精讲例题",
+    "problemStatement": "18 位身份证第 7~14 位是 yyyymmdd，输出格式 yyyy-mm-dd。",
+    "thinkingSteps": [
+     "考点：身份证提取出生日期",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "s = input()\nbirth = s[6:14]\nprint(birth[0:4] + \"-\" + birth[4:6] + \"-\" + birth[6:8])",
+    "stdin": "110101199003071234",
+    "sampleOutput": "1990-03-07",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "18 位身份证第 7~14 位是 yyyymmdd，输出格式 yyyy-mm-dd。"
+     }
+    ],
+    "commonMistakes": [
+     "切片是左闭右开：s[6:14] 取第 7 到第 14 位，共 8 位。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch2-we5-文件名与扩展名",
+    "title": "例题 5：文件名与扩展名",
+    "difficulty": "常考",
+    "source": "资料库 第 2 章 字符串处理 精讲例题",
+    "problemStatement": "输入文件路径，输出文件名和扩展名，用一个空格分隔。",
+    "thinkingSteps": [
+     "考点：文件名与扩展名",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "path = input()\nname = path.split(\"/\")[-1]\nprint(name, name.split(\".\")[-1])",
+    "stdin": "C:/Users/test/report.txt",
+    "sampleOutput": "report.txt txt",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入文件路径，输出文件名和扩展名，用一个空格分隔。"
+     }
+    ],
+    "commonMistakes": [
+     "Windows 路径如果是反斜杠，用 split(\"\\\\\")，或者统一 rsplit。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch2-we6-删除子串",
+    "title": "例题 6：删除子串",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 2 章 字符串处理 精讲例题",
+    "problemStatement": "输入一个字符串和一个子串，输出去掉所有该子串后的结果。",
+    "thinkingSteps": [
+     "考点：删除子串",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "s = input()\nsub = input()\nprint(s.replace(sub, \"\"))",
+    "stdin": "abcabc\nab",
+    "sampleOutput": "cc",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入一个字符串和一个子串，输出去掉所有该子串后的结果。"
+     }
+    ],
+    "commonMistakes": [
+     "replace 默认替换全部，不需要写次数。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch2-we7-姓名重排",
+    "title": "例题 7：姓名重排",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 2 章 字符串处理 精讲例题",
+    "problemStatement": "输入 \"Zhang San\"，输出 \"San Zhang\"（名在前，姓在后）。",
+    "thinkingSteps": [
+     "考点：姓名重排",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "s = input()\nfirst, last = s.split()\nprint(last + \" \" + first)",
+    "stdin": "Zhang San",
+    "sampleOutput": "San Zhang",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入 \"Zhang San\"，输出 \"San Zhang\"（名在前，姓在后）。"
+     }
+    ],
+    "commonMistakes": [
+     "split() 不带参数时按任意空白切分。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "能说出 s[1:4] 取的是哪几个字符",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "会用 [::-1] 反转",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "能区分 split 和 join",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "会用 ord / chr 做字符与编码互转",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "知道字符串不可变意味着什么",
+    "snippet": "自查项",
+    "note": "自测清单"
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "title": "第 3 章 选择结构",
+  "subtitle": "关系与逻辑运算 / if-elif-else / 嵌套分支",
+  "isExamScope": true,
+  "estimatedMinutes": 120,
+  "learningGoals": [
+   "掌握 == != > = <= 六个比较运算符",
+   "会用 and / or / not，并理解短路求值",
+   "熟练写 if / elif / else 多分支",
+   "会写嵌套判断",
+   "理解非零、非空即为 True",
+   "掌握三数排序的交换写法"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖选择结构的完整考点。\n\n语法要点共 5 节，配可运行代码与样例输入输出；精讲例题 7 道，均含完整参考代码。\n\n另附 7 道课后作业题（作业 3-1：判断闰年、作业 3-2：百分制转五分制、作业 3-3：BMI、作业 3-4：阶梯电价、作业 3-5：三角形类型、作业 3-6：一元二次方程、作业 3-7：三数排序），建议先独立写完再对照本章例题套路。",
+  "sections": [
+   {
+    "id": "ch3-s1-比较与逻辑运算",
+    "title": "比较与逻辑运算",
+    "concept": "比较运算返回 bool。and 两边都真才真，or 一边真就真，not 取反。\n\n\n\n\nand / or 会短路：左边已能决定结果时右边不再计算。",
+    "keyRules": [
+     "elif 的条件顺序写反（先判 >=80 再判 >=90，90 分会被判成 B）。",
+     "把 and / or 的优先级记错，混用时不加括号。"
+    ],
+    "codeDemo": {
+     "title": "比较与逻辑运算",
+     "code": "a, b = 5, 3\nprint(a > b, a == b, a != b)\nprint(a > 0 and b > 0)\nprint(a > 10 or b > 0)\nprint(not (a > b))",
+     "expectedOutput": "True False True\nTrue\nTrue\nFalse",
+     "lineByLine": [
+      "本节共 5 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch3-s2-if-elif-else",
+    "title": "if / elif / else",
+    "concept": "从上到下判断，命中第一个为真的分支后就跳出。elif 可以有很多个。\n\n\n\n\n\n条件顺序很重要：>=90 必须写在 >=80 前面。",
+    "keyRules": [
+     "用 == 比较浮点数，应该用 abs(x - y) < 1e-9。",
+     "if 后面漏写冒号，或缩进不一致。"
+    ],
+    "codeDemo": {
+     "title": "if / elif / else",
+     "code": "score = int(input())\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"C\")",
+     "expectedOutput": "B",
+     "stdin": "85",
+     "lineByLine": [
+      "本节共 7 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch3-s3-嵌套判断",
+    "title": "嵌套判断",
+    "concept": "先判断大类，再在大类里细分。注意缩进层级。\n\n\n\n\n\na == b == c 是链式比较，等价于 a == b and b == c。",
+    "keyRules": [
+     "三角形判断漏掉「先判能否构成」。",
+     "阶梯计费把总电量乘单一单价。"
+    ],
+    "codeDemo": {
+     "title": "嵌套判断",
+     "code": "a, b, c = map(int, input().split())\nif a + b > c and a + c > b and b + c > a:\n    if a == b == c:\n        print(\"等边\")\n    else:\n        print(\"普通\")\nelse:\n    print(\"不能构成\")",
+     "expectedOutput": "普通",
+     "stdin": "3 4 5",
+     "lineByLine": [
+      "本节共 8 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch3-s4-真值判断",
+    "title": "真值判断",
+    "concept": "0、空字符串、空列表、None 都算 False，其他算 True。所以可以直接写 if s: 判断非空。\n\n\n\n\nif n: 等价于 if n != 0；if s: 等价于 if len(s) > 0。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "真值判断",
+     "code": "print(bool(0), bool(1), bool(\"\"), bool(\"a\"), bool([]))",
+     "expectedOutput": "False True False True False",
+     "lineByLine": [
+      "本节共 1 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch3-s5-三数排序-交换变量",
+    "title": "三数排序：交换变量",
+    "concept": "Python 可以不借助临时变量直接交换：a, b = b, a。三个数两两比较三次即可排序。\n\n\n\n\n三次比较的顺序不能乱：先 a/b，再 b/c，最后再 a/b。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "三数排序：交换变量",
+     "code": "a, b, c = 3, 1, 2\nif a > b:\n    a, b = b, a\nif b > c:\n    b, c = c, b\nif a > b:\n    a, b = b, a\nprint(a, b, c)",
+     "expectedOutput": "1 2 3",
+     "lineByLine": [
+      "本节共 8 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch3-we1-判断闰年",
+    "title": "例题 1：判断闰年",
+    "difficulty": "入门",
+    "source": "资料库 第 3 章 选择结构 精讲例题",
+    "problemStatement": "能被 4 整除且不能被 100 整除，或者能被 400 整除。输出 True / False。",
+    "thinkingSteps": [
+     "考点：判断闰年",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "year = int(input())\nprint((year % 4 == 0 and year % 100 != 0) or year % 400 == 0)",
+    "stdin": "2020",
+    "sampleOutput": "True",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "能被 4 整除且不能被 100 整除，或者能被 400 整除。输出 True / False。"
+     }
+    ],
+    "commonMistakes": [
+     "括号不能省：or 的优先级低于 and。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch3-we2-百分制转五分制",
+    "title": "例题 2：百分制转五分制",
+    "difficulty": "入门",
+    "source": "资料库 第 3 章 选择结构 精讲例题",
+    "problemStatement": "90+ 优，80+ 良，70+ 中，60+ 及格，其余不及格。",
+    "thinkingSteps": [
+     "考点：百分制转五分制",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "score = int(input())\nif score >= 90:\n    print(\"优\")\nelif score >= 80:\n    print(\"良\")\nelif score >= 70:\n    print(\"中\")\nelif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")",
+    "stdin": "85",
+    "sampleOutput": "良",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "90+ 优，80+ 良，70+ 中，60+ 及格，其余不及格。"
+     }
+    ],
+    "commonMistakes": [
+     "只需要写下限，因为上面的分支已经排除了更高的区间。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch3-we3-bmi-计算与分级",
+    "title": "例题 3：BMI 计算与分级",
+    "difficulty": "常考",
+    "source": "资料库 第 3 章 选择结构 精讲例题",
+    "problemStatement": "输入身高（米）和体重（千克），输出 BMI（保留 2 位）和等级。BMI<18.5 偏瘦，18.5~24 正常，24~28 偏胖，>=28 肥胖。",
+    "thinkingSteps": [
+     "考点：BMI 计算与分级",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "h, w = map(float, input().split())\nbmi = w / (h ** 2)\nif bmi < 18.5:\n    level = \"偏瘦\"\nelif bmi < 24:\n    level = \"正常\"\nelif bmi < 28:\n    level = \"偏胖\"\nelse:\n    level = \"肥胖\"\nprint(f\"{bmi:.2f} {level}\")",
+    "stdin": "1.75 68",
+    "sampleOutput": "22.20 正常",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入身高（米）和体重（千克），输出 BMI（保留 2 位）和等级。BMI<18.5 偏瘦，18.5~24 正常，24~28 偏胖，>=28 肥胖。"
+     }
+    ],
+    "commonMistakes": [
+     "身高单位是米，若给的是厘米要先除以 100。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch3-we4-阶梯电价",
+    "title": "例题 4：阶梯电价",
+    "difficulty": "常考",
+    "source": "资料库 第 3 章 选择结构 精讲例题",
+    "problemStatement": "月用电量 0~180 度每度 0.5 元；181~400 度超出部分每度 0.55 元；400 度以上超出部分每度 0.8 元。输出电费保留 2 位。",
+    "thinkingSteps": [
+     "考点：阶梯电价",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "kwh = float(input())\nif kwh <= 180:\n    fee = kwh * 0.5\nelif kwh <= 400:\n    fee = 180 * 0.5 + (kwh - 180) * 0.55\nelse:\n    fee = 180 * 0.5 + 220 * 0.55 + (kwh - 400) * 0.8\nprint(f\"{fee:.2f}\")",
+    "stdin": "200",
+    "sampleOutput": "101.00",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "月用电量 0~180 度每度 0.5 元；181~400 度超出部分每度 0.55 元；400 度以上超出部分每度 0.8 元。输出电费保留 2 位。"
+     }
+    ],
+    "commonMistakes": [
+     "阶梯电价是分段累加，不是总电量乘一个单价。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch3-we5-一元二次方程",
+    "title": "例题 5：一元二次方程",
+    "difficulty": "常考",
+    "source": "资料库 第 3 章 选择结构 精讲例题",
+    "problemStatement": "输入 a b c，输出两个实根（保留 2 位），按 x1=大根 x2=小根；无实根输出「无实数解」。",
+    "thinkingSteps": [
+     "考点：一元二次方程",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "import math\n\na, b, c = map(float, input().split())\ndelta = b ** 2 - 4 * a * c\nif delta < 0:\n    print(\"无实数解\")\nelse:\n    x1 = (-b + math.sqrt(delta)) / (2 * a)\n    x2 = (-b - math.sqrt(delta)) / (2 * a)\n    print(f\"x1={x1:.2f} x2={x2:.2f}\")",
+    "stdin": "1 -3 2",
+    "sampleOutput": "x1=2.00 x2=1.00",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入 a b c，输出两个实根（保留 2 位），按 x1=大根 x2=小根；无实根输出「无实数解」。"
+     }
+    ],
+    "commonMistakes": [
+     "delta = 0 时两根本应相等，用这个写法仍然正确。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch3-we6-三角形类型",
+    "title": "例题 6：三角形类型",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 3 章 选择结构 精讲例题",
+    "problemStatement": "输入三边，输出「等边三角形」「等腰三角形」「普通三角形」或「不能构成三角形」。",
+    "thinkingSteps": [
+     "考点：三角形类型",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "a, b, c = map(int, input().split())\nif a + b <= c or a + c <= b or b + c <= a:\n    print(\"不能构成三角形\")\nelif a == b == c:\n    print(\"等边三角形\")\nelif a == b or a == c or b == c:\n    print(\"等腰三角形\")\nelse:\n    print(\"普通三角形\")",
+    "stdin": "3 3 4",
+    "sampleOutput": "等腰三角形",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入三边，输出「等边三角形」「等腰三角形」「普通三角形」或「不能构成三角形」。"
+     }
+    ],
+    "commonMistakes": [
+     "先判能否构成，再判类型；否则 0 0 0 会被误判为等边。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   },
+   {
+    "id": "ch3-we7-三个数从小到大输出",
+    "title": "例题 7：三个数从小到大输出",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 3 章 选择结构 精讲例题",
+    "problemStatement": "输入三个整数，按从小到大输出，空格分隔。",
+    "thinkingSteps": [
+     "考点：三个数从小到大输出",
+     "读题明确输入格式（空格分隔 / 逗号分隔 / 单值）。",
+     "按「读入 → 计算 → 按样例格式输出」三步实现。"
+    ],
+    "code": "a, b, c = map(int, input().split())\nif a > b:\n    a, b = b, a\nif b > c:\n    b, c = c, b\nif a > b:\n    a, b = b, a\nprint(a, b, c)",
+    "stdin": "3 1 2",
+    "sampleOutput": "1 2 3",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "输入三个整数，按从小到大输出，空格分隔。"
+     }
+    ],
+    "commonMistakes": [
+     "也可以用 sorted([a,b,c])，但考试可能要求用 if 实现。"
+    ],
+    "variationTip": "同一考点换数据或换情境，核心写法不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "能解释 elif 的条件为什么只需要写下限",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "能写出判闰年的完整条件",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "知道阶梯计费要分段累加",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "会用 a, b = b, a 交换",
+    "snippet": "自查项",
+    "note": "自测清单"
+   },
+   {
+    "label": "知道 0 和空字符串是 False",
+    "snippet": "自查项",
+    "note": "自测清单"
+   }
+  ]
+ },
+ {
+  "chapter": 4,
+  "title": "第 4 章 循环结构",
+  "subtitle": "for & range / while / break & continue / 循环嵌套",
+  "isExamScope": true,
+  "estimatedMinutes": 130,
+  "learningGoals": [
+   "for + range 三种形式",
+   "while 循环与循环变量更新",
+   "break / continue",
+   "累加 / 累乘 / 计数",
+   "哨兵循环（读到特定值结束）",
+   "嵌套循环",
+   "素数判断"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖循环结构的完整考点。\n\n考点地图共列出 12 个知识点，其中 7 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 7 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch4-s1-for-与-range",
+    "title": "for 与 range",
+    "concept": "三种遍历形态：",
+    "keyRules": [
+     "range(1, n) 少算 n —— 要含 n 就写 range(1, n+1)",
+     "累乘变量初始写成 0，结果永远 0"
+    ],
+    "codeDemo": {
+     "title": "for 与 range",
+     "code": "range(5)          # 0 1 2 3 4        —— 含头不含尾\nrange(1, 6)       # 1 2 3 4 5\nrange(1, 10, 3)   # 1 4 7\nrange(10, 0, -2)  # 10 8 6 4 2       —— 倒序给负步长",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：0 1 2 3 4        —— 含头不含尾",
+      "第 2 行：1 2 3 4 5",
+      "第 3 行：1 4 7",
+      "第 4 行：10 8 6 4 2       —— 倒序给负步长"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s2-while-与循环变量",
+    "title": "while 与循环变量",
+    "concept": "**原则**：次数已知用 for，次数未知（依赖条件/输入）用 while。while 体内一定要有让条件趋向结束的语句。",
+    "keyRules": [
+     "while 忘了更新循环变量 → 死循环",
+     "素数判断漏掉 n < 2（1 不是素数）",
+     "原则"
+    ],
+    "codeDemo": {
+     "title": "while 与循环变量",
+     "code": "n = 5\ns = 0\nwhile n > 0:\n    s += n        # 累加\n    n -= 1        # ← 必须有！否则死循环\nprint(s)          # 15",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 4 行：累加",
+      "第 5 行：← 必须有！否则死循环",
+      "第 6 行：15"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s3-break-与-continue",
+    "title": "break 与 continue",
+    "concept": "- 循环的 `else` 子句：循环**正常结束**（没被 break）才执行。",
+    "keyRules": [
+     "哨兵循环里先判正负再判 0，0 被算进负数",
+     "嵌套循环内层变量名与外层重名",
+     "循环的 `else` 子句：循环**正常结束**（没被 break）才执行。"
+    ],
+    "codeDemo": {
+     "title": "break 与 continue",
+     "code": "for i in range(1, 10):\n    if i == 3:\n        continue      # 跳过本轮，3 不打印\n    if i == 6:\n        break         # 整个循环结束\n    print(i, end=\" \") # 输出：1 2 4 5",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：跳过本轮，3 不打印",
+      "第 5 行：整个循环结束",
+      "第 6 行：输出：1 2 4 5"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s4-累加-累乘-计数三种模式",
+    "title": "累加、累乘、计数三种模式",
+    "concept": "本节讲解：累加、累乘、计数三种模式。请对照下方代码逐行阅读。",
+    "keyRules": [
+     "break 只跳出当前这一层，不是所有层",
+     "\"*\" * 0 是空字符串，画三角形从 1 开始"
+    ],
+    "codeDemo": {
+     "title": "累加、累乘、计数三种模式",
+     "code": "s = 0                     # 累加初始 0\nfor i in range(1, 101):\n    s += i                # 5050\n\np = 1                     # 累乘初始 1（不是 0！）\nfor i in range(1, 6):\n    p *= i                # 120（5!）\n\ncnt = 0                   # 计数初始 0\nfor x in [3, -2, 5]:\n    if x > 0:\n        cnt += 1          # 2",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：累加初始 0",
+      "第 3 行：5050",
+      "第 5 行：累乘初始 1（不是 0！）",
+      "第 7 行：120（5!）",
+      "第 9 行：计数初始 0",
+      "第 12 行：2"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s5-哨兵循环-最高频考点",
+    "title": "哨兵循环（最高频考点）",
+    "concept": "\"不断读入，遇到结束标志就停\"：\n\n\n\n统计正负数（哨兵 + 双分支）：\n\n\n\n**易错**：先判 `x > 0` 再判 0，会让 0 落入 else 被算成负数。",
+    "keyRules": [
+     "易错"
+    ],
+    "codeDemo": {
+     "title": "哨兵循环（最高频考点）",
+     "code": "total = 0\ncount = 0\nwhile True:\n    x = int(input())\n    if x == 0:            # 哨兵判断必须放最前\n        break\n    total += x\n    count += 1\nprint(count, total)",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：哨兵判断必须放最前"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s6-素数判断-必背模板",
+    "title": "素数判断（必背模板）",
+    "concept": "输出区间内素数（每行 8 个、宽度 6 右对齐）：",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "素数判断（必背模板）",
+     "code": "n = int(input())\nok = n >= 2               # 1 和负数不是素数——这一步最易漏\ni = 2\nwhile ok and i * i <= n:  # 试除到 √n\n    if n % i == 0:\n        ok = False\n    i += 1\nprint(\"是素数\" if ok else \"不是素数\")",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：1 和负数不是素数——这一步最易漏",
+      "第 4 行：试除到 √n"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s7-枚举找解-韩信点兵",
+    "title": "枚举找解（韩信点兵）",
+    "concept": "\"3 人一组余 2，5 人一组余 3，7 人一组余 2，求最小数\"：\n\n\n\n从小到大枚举 + 命中即 break = 最小解。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "枚举找解（韩信点兵）",
+     "code": "n = 1\nwhile True:\n    if n % 3 == 2 and n % 5 == 3 and n % 7 == 2:\n        print(n)          # 23\n        break\n    n += 1",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 4 行：23"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s8-递推-fibonacci",
+    "title": "递推（Fibonacci）",
+    "concept": "用列表保存每一项：",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "递推（Fibonacci）",
+     "code": "n = int(input())\na, b = 1, 1\nfor i in range(1, n + 1):\n    print(f\"{a:>10}\", end=\"\")\n    if i % 6 == 0:\n        print()\n    a, b = b, a + b       # 同时更新，右边先算完\nif n % 6 != 0:\n    print()",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 7 行：同时更新，右边先算完"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s9-嵌套循环",
+    "title": "嵌套循环",
+    "concept": "平台版乘法表要求每格后跟 `\\t`：`print(f'{j}*{i}={j*i}\\t', end='')` 每行末尾再 `print()`。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "嵌套循环",
+     "code": "# 九九乘法表前 n 行（每行内用空格分隔）\nn = int(input())\nfor i in range(1, n + 1):\n    row = []\n    for j in range(1, i + 1):\n        row.append(f\"{j}*{i}={j*i}\")\n    print(\" \".join(row))",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：九九乘法表前 n 行（每行内用空格分隔）"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s10-字符循环与加密",
+    "title": "字符循环与加密",
+    "concept": "本节讲解：字符循环与加密。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "字符循环与加密",
+     "code": "# 凯撒加密：每字母后移 k 位，超过 z 回到 a\ns = input()\nk = int(input())\nres = \"\"\nfor ch in s:\n    res += chr((ord(ch) - ord(\"a\") + k) % 26 + ord(\"a\"))\nprint(res)",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：凯撒加密：每字母后移 k 位，超过 z 回到 a"
+     ]
+    }
+   },
+   {
+    "id": "ch4-s11-随机数与循环",
+    "title": "随机数与循环",
+    "concept": "本节讲解：随机数与循环。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "随机数与循环",
+     "code": "import random\nrandom.seed(10)               # 固定种子 → 结果可复现（判题必需）\nsecret = random.randint(1, 100)\n\n# 猜数循环\nwhile True:\n    g = int(input())\n    if g == secret:\n        print(\"猜对了\")\n        break\n    elif g > secret:\n        print(\"偏大\")\n    else:\n        print(\"偏小\")",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：固定种子 → 结果可复现（判题必需）",
+      "第 5 行：猜数循环"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch4-we1-输出-1-100-中所有能被-7-整除的",
+    "title": "自测题 1：输出 1~100 中所有能被 7 整除的数，每行 5 个。",
+    "difficulty": "入门",
+    "source": "资料库 第 4 章 循环结构 自测题",
+    "problemStatement": "输出 1~100 中所有能被 7 整除的数，每行 5 个。",
+    "thinkingSteps": [
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 请在此自行编写完整代码",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "对照考点地图中的对应套路实现。"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch4-we2-输入-n-输出-n-阶乘-并验证-n",
+    "title": "自测题 2：输入 n，输出 n!（阶乘），并验证 n=0 时输出 1。",
+    "difficulty": "常考",
+    "source": "资料库 第 4 章 循环结构 自测题",
+    "problemStatement": "输入 n，输出 n!（阶乘），并验证 n=0 时输出 1。",
+    "thinkingSteps": [
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 请在此自行编写完整代码",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "对照考点地图中的对应套路实现。"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch4-we3-输入若干整数-以-1-结束-输出最大",
+    "title": "自测题 3：输入若干整数（以 -1 结束），输出最大值和平均值（保留 2 位）。",
+    "difficulty": "常考",
+    "source": "资料库 第 4 章 循环结构 自测题",
+    "problemStatement": "输入若干整数（以 -1 结束），输出最大值和平均值（保留 2 位）。",
+    "thinkingSteps": [
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 请在此自行编写完整代码",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "对照考点地图中的对应套路实现。"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch4-we4-求-100-200-之间第一个素数",
+    "title": "自测题 4：求 100~200 之间第一个素数。",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 4 章 循环结构 自测题",
+    "problemStatement": "求 100~200 之间第一个素数。",
+    "thinkingSteps": [
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 请在此自行编写完整代码",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "对照考点地图中的对应套路实现。"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "输入若干数，以 0/负数结束",
+    "snippet": "while True: + 首行判哨兵 break",
+    "note": "题型套路"
+   },
+   {
+    "label": "求 n 以内素数",
+    "snippet": "双重循环 + i*i<=x + flag",
+    "note": "题型套路"
+   },
+   {
+    "label": "最小满足某某条件的数",
+    "snippet": "n=1; while True: if 条件: break; n+=1",
+    "note": "题型套路"
+   },
+   {
+    "label": "前 n 项 / 递推",
+    "snippet": "列表存历史项 或 a,b=b,a+b",
+    "note": "题型套路"
+   },
+   {
+    "label": "打印图案 / 乘法表",
+    "snippet": "外层行、内层列，\"*\"*i 或 join",
+    "note": "题型套路"
+   },
+   {
+    "label": "统计各类字符/数",
+    "snippet": "多个计数器 + 遍历 + if/elif",
+    "note": "题型套路"
+   },
+   {
+    "label": "加密/移位",
+    "snippet": "(ord-c0+k)%26+c0",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 5,
+  "title": "第 5 章 函数",
+  "subtitle": "def & return / 默认参数 / 模块化 / 经典算法函数",
+  "isExamScope": true,
+  "estimatedMinutes": 100,
+  "learningGoals": [
+   "def 定义、参数、return",
+   "函数间调用 / 主函数 main",
+   "返回值（含无 return 返回 None）",
+   "多函数协作（模块化）",
+   "数学/经典算法函数化"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖函数的完整考点。\n\n考点地图共列出 7 个知识点，其中 5 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 5 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch5-s1-定义与调用",
+    "title": "定义与调用",
+    "concept": "- 无 return（或 `return` 不带值）→ 返回 `None`\n- 参数按位置传递；`def f(a, b=10)` 中 b 有默认值，`f(5)` 时 b=10",
+    "keyRules": [
+     "忘记 return → 调用处拿到 None",
+     "函数定义在调用之后（Python 要求先定义）",
+     "无 return（或 `return` 不带值）→ 返回 `None`",
+     "参数按位置传递；`def f(a, b=10)` 中 b 有默认值，`f(5)` 时 b=10"
+    ],
+    "codeDemo": {
+     "title": "定义与调用",
+     "code": "def is_prime(x):          # 函数头：def 名字(参数):\n    if x < 2:\n        return False      # return 立即结束函数\n    i = 2\n    while i * i <= x:\n        if x % i == 0:\n            return False\n        i += 1\n    return True\n\nprint(is_prime(17))       # True —— 先定义后调用",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：函数头：def 名字(参数):",
+      "第 3 行：return 立即结束函数",
+      "第 11 行：True —— 先定义后调用"
+     ]
+    }
+   },
+   {
+    "id": "ch5-s2-标准主函数结构-所有作业都这么写",
+    "title": "标准主函数结构（所有作业都这么写）",
+    "concept": "本节讲解：标准主函数结构（所有作业都这么写）。请对照下方代码逐行阅读。",
+    "keyRules": [
+     "参数名与全局变量重名，作用域搞混",
+     "默认参数写成可变对象（def f(a=[])）——不在考试范围但别踩"
+    ],
+    "codeDemo": {
+     "title": "标准主函数结构（所有作业都这么写）",
+     "code": "def main():\n    n = int(input())\n    print(solve(n))\n\ndef solve(n):\n    return n * 2\n\nmain()                    # 最后调用",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 8 行：最后调用"
+     ]
+    }
+   },
+   {
+    "id": "ch5-s3-模块化-把大问题拆成小函数",
+    "title": "模块化：把大问题拆成小函数",
+    "concept": "以**万年历**为例——题目要求输出任意年月的月历，正确拆法：\n\n\n\n**模块化要点**：每个函数只做一件事；用参数传数据、用 return 回传结果；高层函数调用底层函数，读起来像目录。",
+    "keyRules": [
+     "补函数题里改了框架已有代码",
+     "递归不要求，但误用递归会超时/超深",
+     "万年历",
+     "模块化要点"
+    ],
+    "codeDemo": {
+     "title": "模块化：把大问题拆成小函数",
+     "code": "def printMonth(year, month):\n    printMonthTitle(year, month)      # 标题\n    printMonthBody(year, month)       # 正文\n\ndef printMonthTitle(year, month):\n    print(\"{:8s}{} {}\".format(' ', getMonthName(month), year))\n    print(\"{:29s}\".format('-'*29))\n    print(\" Sun Mon Tue Wed Thu Fri Sat\")\n\ndef printMonthBody(year, month):\n    startDay = getStartDay(year, month)          # 1 号是星期几\n    days = getNumberOfDaysInMonth(year, month)\n    for _ in range(startDay):\n        print(\" \"*4, end=\"\")\n    for i in range(1, days + 1):\n        print(\"{:4d}\".format(i), end=\"\")\n        if (i + startDay) % 7 == 0:\n            print()\n\ndef getStartDay(year, month):\n    return (getTotalNumberOfDays(year, month) + 3) % 7   # 1800-1-1 是周三\n\ndef getTotalNumberOfDays(year, month):\n    total = 0\n    for y in range(1800, year):\n        total += 366 if isLeapYear(y) else 365\n    for m in range(1, month):\n        total += getNumberOfDaysInMonth(year, m)\n    return total\n\ndef getNumberOfDaysInMonth(year, month):\n    if month in (1, 3, 5, 7, 8, 10, 12):\n        return 31\n    if month in (4, 6, 9, 11):\n        return 30\n    return 29 if isLeapYear(year) else 28\n\ndef isLeapYear(year):\n    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：标题",
+      "第 3 行：正文",
+      "第 11 行：1 号是星期几",
+      "第 21 行：1800-1-1 是周三"
+     ]
+    }
+   },
+   {
+    "id": "ch5-s4-经典算法函数",
+    "title": "经典算法函数",
+    "concept": "**最大公约数（辗转相除）+ 最小公倍数**：\n\n\n\n**阶乘**：\n\n\n\n**因子和（亲密数用）**：\n\n\n\n**可逆素数**（素数 + 反转后仍是素数）：\n\n\n\n**哥德巴赫猜想**（偶数 = 两个素数之和）：\n\n\n\n**成绩等级（多分支 return）**：\n\n\n\n**回文/反转整数**：",
+    "keyRules": [
+     "最大公约数（辗转相除）+ 最小公倍数",
+     "阶乘",
+     "因子和（亲密数用）",
+     "可逆素数"
+    ],
+    "codeDemo": {
+     "title": "经典算法函数",
+     "code": "def whileGCD(one, two):\n    while two != 0:\n        one, two = two, one % two\n    return one\n\ndef forLCM(one, two):\n    for i in range(max(one, two), one * two + 1):\n        if i % one == 0 and i % two == 0:\n            return i\n\na, b = map(int, input().split())\ng = whileGCD(a, b)\nprint(g, a // g * b)          # LCM = a // GCD * b（先除后乘）",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 13 行：LCM = a // GCD * b（先除后乘）"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [],
+  "summaryCheatsheet": [
+   {
+    "label": "定义函数 f(x) 返回…",
+    "snippet": "def f(x): ... return 结果，主程序调用后打印",
+    "note": "题型套路"
+   },
+   {
+    "label": "判断是否…\" 类",
+    "snippet": "返回 True/False 的布尔函数，调用处用 if",
+    "note": "题型套路"
+   },
+   {
+    "label": "多个函数协作",
+    "snippet": "按职责拆分，高层调底层，main 串联",
+    "note": "题型套路"
+   },
+   {
+    "label": "在给定框架里补函数",
+    "snippet": "只写指定函数，不要动已有代码",
+    "note": "题型套路"
+   },
+   {
+    "label": "GCD/LCM",
+    "snippet": "辗转相除 + a//g*b",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 6,
+  "title": "第 6 章 列表",
+  "subtitle": "常用方法 / 引用赋值 / 计数数组 / 二维列表 / 推导式",
+  "isExamScope": true,
+  "estimatedMinutes": 110,
+  "learningGoals": [
+   "创建、索引、负索引",
+   "切片（含 [::-1] 反转）",
+   "append / remove / index / sort / reverse",
+   "min / max / sum / len / in",
+   "列表当计数数组",
+   "二维列表 a[i][j]",
+   "引用赋值陷阱（s2 = s1）",
+   "列表 + 循环累积结果"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖列表的完整考点。\n\n考点地图共列出 10 个知识点，其中 8 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 6 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch6-s1-创建与访问",
+    "title": "创建与访问",
+    "concept": "本节讲解：创建与访问。请对照下方代码逐行阅读。",
+    "keyRules": [
+     "s2 = s1 是引用不是复制",
+     "append([4,5]) 把列表整体当一个元素（要合并用 extend 或 +）"
+    ],
+    "codeDemo": {
+     "title": "创建与访问",
+     "code": "ls = [1, 2, 3]\nls2 = [0] * 26            # 26 个 0（计数数组）\nls3 = list(range(5))      # [0,1,2,3,4]\n\nls[0]                     # 1\nls[-1]                    # 3（最后一个）\nls[1:3]                   # [2, 3]（含头不含尾）\nlen(ls)                   # 3",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：26 个 0（计数数组）",
+      "第 3 行：[0,1,2,3,4]",
+      "第 5 行：1",
+      "第 6 行：3（最后一个）",
+      "第 7 行：[2, 3]（含头不含尾）",
+      "第 8 行：3"
+     ]
+    }
+   },
+   {
+    "id": "ch6-s2-常用方法-分清-原地-与-返回新",
+    "title": "常用方法（分清\"原地\"与\"返回新\"）",
+    "concept": "**引用陷阱（必考）**：",
+    "keyRules": [
+     "reverse() 返回 None，别写 ls = ls.reverse()",
+     "remove 只删第一个匹配；index 只报第一个位置",
+     "引用陷阱（必考）"
+    ],
+    "codeDemo": {
+     "title": "常用方法（分清\"原地\"与\"返回新\"）",
+     "code": "ls.append(x)        # 尾部加一个元素（原地，返回 None）\nls.remove(x)        # 删除第一个等于 x 的元素\nls.pop()            # 弹出最后一个（或 pop(i)）\nls.index(x)         # x 首次出现的下标\nls.sort()           # 原地升序\nls.sort(reverse=True)  # 原地降序\nls.reverse()        # 原地反转 → 返回 None\nls[::-1]            # 返回反转的新列表，原列表不动\nmin(ls) / max(ls) / sum(ls)\nx in ls             # 成员判断\nls.count(x)         # 出现次数",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：尾部加一个元素（原地，返回 None）",
+      "第 2 行：删除第一个等于 x 的元素",
+      "第 3 行：弹出最后一个（或 pop(i)）",
+      "第 4 行：x 首次出现的下标",
+      "第 5 行：原地升序",
+      "第 6 行：原地降序",
+      "第 7 行：原地反转 → 返回 None",
+      "第 8 行：返回反转的新列表，原列表不动",
+      "第 10 行：成员判断",
+      "第 11 行：出现次数"
+     ]
+    }
+   },
+   {
+    "id": "ch6-s3-遍历与统计",
+    "title": "遍历与统计",
+    "concept": "求最小值及其下标：",
+    "keyRules": [
+     "切片越界不报错但结果可能为空",
+     "二维列表 a[i][j] 写反成 a[j][i]"
+    ],
+    "codeDemo": {
+     "title": "遍历与统计",
+     "code": "ls = [3, -2, 5]\nfor x in ls:             # 只要值\n    print(x)\nfor i, x in enumerate(ls):   # 要下标 + 值\n    print(i, x)",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：只要值",
+      "第 4 行：要下标 + 值"
+     ]
+    }
+   },
+   {
+    "id": "ch6-s4-列表当计数数组-高频",
+    "title": "列表当计数数组（高频）",
+    "concept": "本节讲解：列表当计数数组（高频）。请对照下方代码逐行阅读。",
+    "keyRules": [
+     "[2] in [1,2,3] 是 False（元素级匹配，不是子列表匹配）",
+     "遍历时删除元素会跳过（用副本 for x in ls[:]）"
+    ],
+    "codeDemo": {
+     "title": "列表当计数数组（高频）",
+     "code": "s = input()\ncounts = [0] * 26\nfor ch in s.lower():\n    if 'a' <= ch <= 'z':\n        counts[ord(ch) - ord('a')] += 1    # 字母 → 0~25 下标\n# 输出\nfor i in range(26):\n    if counts[i] > 0:\n        print(chr(ord('a') + i), counts[i])",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：字母 → 0~25 下标",
+      "第 6 行：输出"
+     ]
+    }
+   },
+   {
+    "id": "ch6-s5-列表当映射表",
+    "title": "列表当映射表",
+    "concept": "本节讲解：列表当映射表。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "列表当映射表",
+     "code": "# 身份证第 18 位校验码\nweights = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]\ncodes = \"10X98765432\"\ns = sum(int(id17[i]) * weights[i] for i in range(17))\ncheck = codes[s % 11]\n\n# 月份名映射\nmonth_names = [\"January\", \"February\", \"March\", \"April\", \"May\", \"June\",\n               \"July\", \"August\", \"September\", \"October\", \"November\", \"December\"]\nname = month_names[int(mm) - 1]",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：身份证第 18 位校验码",
+      "第 7 行：月份名映射"
+     ]
+    }
+   },
+   {
+    "id": "ch6-s6-二维列表",
+    "title": "二维列表",
+    "concept": "成绩评分（每人一行答案，逐题比对）：",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "二维列表",
+     "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\na[1][2]              # 6（第 2 行第 3 个）\n\n# 遍历\nfor i in range(len(a)):\n    for j in range(len(a[i])):\n        print(a[i][j], end=\" \")\n    print()\n\n# 主对角线\np = 1\nfor i in range(len(a)):\n    p *= a[i][i]     # 1*5*9 = 45",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：6（第 2 行第 3 个）",
+      "第 4 行：遍历",
+      "第 10 行：主对角线",
+      "第 13 行：1*5*9 = 45"
+     ]
+    }
+   },
+   {
+    "id": "ch6-s7-列表-循环构造结果",
+    "title": "列表 + 循环构造结果",
+    "concept": "本节讲解：列表 + 循环构造结果。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "列表 + 循环构造结果",
+     "code": "# 一年中第几天\ndays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\nif leap: days[1] = 29\nprint(sum(days[:month - 1]) + day)\n\n# 素数列表\nres = []\nfor x in range(2, n + 1):\n    if is_prime(x):\n        res.append(str(x))\nprint(\" \".join(res))\n\n# 数列翻转\nfor x in ls[::-1]:\n    print(x, end=\" \")",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：一年中第几天",
+      "第 6 行：素数列表",
+      "第 13 行：数列翻转"
+     ]
+    }
+   },
+   {
+    "id": "ch6-s8-列表推导式",
+    "title": "列表推导式",
+    "concept": "本节讲解：列表推导式。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "列表推导式",
+     "code": "[x * 2 for x in range(5)]          # [0,2,4,6,8]\n[x for x in ls if x > 0]           # 筛正数\nsum(x for x in ls if x % 2 == 0)   # 偶数和",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：[0,2,4,6,8]",
+      "第 2 行：筛正数",
+      "第 3 行：偶数和"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [],
+  "summaryCheatsheet": [
+   {
+    "label": "求最小/最大值及下标",
+    "snippet": "min(ls) + ls.index(m)",
+    "note": "题型套路"
+   },
+   {
+    "label": "按某规则排序后输出",
+    "snippet": "ls.sort(key=...); for x in ls: print(...)",
+    "note": "题型套路"
+   },
+   {
+    "label": "统计每个元素次数",
+    "snippet": "字典 或 计数数组",
+    "note": "题型套路"
+   },
+   {
+    "label": "二维成绩/矩阵",
+    "snippet": "双重循环 a[i][j]",
+    "note": "题型套路"
+   },
+   {
+    "label": "用列表当\"表\"查值",
+    "snippet": "下标即索引（月份、校验码）",
+    "note": "题型套路"
+   },
+   {
+    "label": "筛选后输出",
+    "snippet": "列表推导 / append + join",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 7,
+  "title": "第 7 章 字典、集合与元组",
+  "subtitle": "字典计数三件套 / get / 集合四运算 / 元组解包",
+  "isExamScope": true,
+  "estimatedMinutes": 110,
+  "learningGoals": [
+   "字典创建、键访问、KeyError",
+   "get(键, 默认值)",
+   "增/改键值对",
+   "遍历 key / items / values",
+   "字典计数（最高频）",
+   "集合创建、去重"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖字典、集合与元组的完整考点。\n\n考点地图共列出 12 个知识点，其中 6 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 8 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch7-s1-字典基础",
+    "title": "字典基础",
+    "concept": "**重复键规则**（单选高频）：",
+    "keyRules": [
+     "{} 是空字典，空集合必须 set()",
+     "d[k] 键不存在报 KeyError，要用 get",
+     "重复键规则"
+    ],
+    "codeDemo": {
+     "title": "字典基础",
+     "code": "d = {\"a\": 5, \"b\": 3, \"c\": 4}\n\nd[\"a\"]                  # 5\nd[\"p\"]                  # KeyError！键不存在直接报错\nd.get(\"p\", 888)         # 888（不报错，返回默认值）\nd.get(\"a\", 888)         # 5（键存在返回真值）\n\nd[\"a\"] = 666            # 已存在 → 修改\nd[\"t\"] = 999            # 不存在 → 新增\ndel d[\"b\"]              # 删除键\nlen(d)                  # 键值对个数\n\"a\" in d                # 键是否存在",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：5",
+      "第 4 行：KeyError！键不存在直接报错",
+      "第 5 行：888（不报错，返回默认值）",
+      "第 6 行：5（键存在返回真值）",
+      "第 8 行：已存在 → 修改",
+      "第 9 行：不存在 → 新增",
+      "第 10 行：删除键",
+      "第 11 行：键值对个数",
+      "第 12 行：键是否存在"
+     ]
+    }
+   },
+   {
+    "id": "ch7-s2-遍历",
+    "title": "遍历",
+    "concept": "本节讲解：遍历。请对照下方代码逐行阅读。",
+    "keyRules": [
+     "重复键：值取最后一次，顺序按首次出现",
+     "集合无序：pop() 结果不确定，不能依赖顺序"
+    ],
+    "codeDemo": {
+     "title": "遍历",
+     "code": "for k in d:                  # 遍历键（默认）\n    print(k, d[k])\nfor k, v in d.items():       # 键值对\n    print(k, v)\nfor v in d.values():         # 只取值\n    print(v)",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：遍历键（默认）",
+      "第 3 行：键值对",
+      "第 5 行：只取值"
+     ]
+    }
+   },
+   {
+    "id": "ch7-s3-字典计数-必背模板",
+    "title": "字典计数（必背模板）",
+    "concept": "按字母序输出（只输出出现过的）：\n\n\n\n按次数降序（同次数保持首次出现顺序）：",
+    "keyRules": [
+     "集合不能索引 s[0]（TypeError）",
+     "set(ls) 去重后丢掉原顺序"
+    ],
+    "codeDemo": {
+     "title": "字典计数（必背模板）",
+     "code": "s = input()\ncnt = {}\nfor ch in s:\n    if ch.isalpha():\n        cnt[ch] = cnt.get(ch, 0) + 1     # 有则 +1，无则建 1",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：有则 +1，无则建 1"
+     ]
+    }
+   },
+   {
+    "id": "ch7-s4-集合",
+    "title": "集合",
+    "concept": "**去重循环**（凑够 5 个不同数据）：\n\n\n\n**选课问题**（交并差实战）：",
+    "keyRules": [
+     "元组不可变，t[0]=1 报错",
+     "字典遍历默认是键，不是值",
+     "去重循环",
+     "选课问题"
+    ],
+    "codeDemo": {
+     "title": "集合",
+     "code": "s = {3, 2, 5, 6, 2, 8}    # 自动去重 → 无序\ns = set()                  # 空集合（{} 是空字典！）\ns.add(x)\ns.discard(x)               # 不存在不报错\ns.remove(x)                # 不存在报 KeyError\ns.pop()                    # 弹出任意元素（无序，结果不确定）\nlen(s) / x in s\n\nA & B    # 交\nA | B    # 并\nA - B    # 差（A 有 B 无）\nA ^ B    # 对称差（并减交）",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：自动去重 → 无序",
+      "第 2 行：空集合（{} 是空字典！）",
+      "第 4 行：不存在不报错",
+      "第 5 行：不存在报 KeyError",
+      "第 6 行：弹出任意元素（无序，结果不确定）",
+      "第 9 行：交",
+      "第 10 行：并",
+      "第 11 行：差（A 有 B 无）",
+      "第 12 行：对称差（并减交）"
+     ]
+    }
+   },
+   {
+    "id": "ch7-s5-元组",
+    "title": "元组",
+    "concept": "本节讲解：元组。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "元组",
+     "code": "t = (1, 2, 3)\nt[0]              # 1（可读）\nt[0] = 9          # TypeError（不可变）\na, b, c = t       # 解包\na, b = b, a       # 交换的本质是元组解包",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：1（可读）",
+      "第 3 行：TypeError（不可变）",
+      "第 4 行：解包",
+      "第 5 行：交换的本质是元组解包"
+     ]
+    }
+   },
+   {
+    "id": "ch7-s6-字典嵌套-了解",
+    "title": "字典嵌套（了解）",
+    "concept": "本节讲解：字典嵌套（了解）。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "字典嵌套（了解）",
+     "code": "students = {\n    \"001\": {\"name\": \"张三\", \"score\": 90},\n    \"002\": {\"name\": \"李四\", \"score\": 85},\n}\nprint(students[\"001\"][\"name\"])    # 张三",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：张三"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [],
+  "summaryCheatsheet": [
+   {
+    "label": "查某人的电话/译文，没有输出 not found",
+    "snippet": "d.get(key, \"not found\")",
+    "note": "题型套路"
+   },
+   {
+    "label": "统计每个字符/单词出现次数",
+    "snippet": "d[k] = d.get(k,0)+1",
+    "note": "题型套路"
+   },
+   {
+    "label": "按字母序输出统计结果",
+    "snippet": "for k in sorted(d)",
+    "note": "题型套路"
+   },
+   {
+    "label": "按次数排序取前 N",
+    "snippet": "sorted(d.items(), key=lambda kv: -kv[1])[:N]",
+    "note": "题型套路"
+   },
+   {
+    "label": "求不同元素的个数",
+    "snippet": "len(set(...))",
+    "note": "题型套路"
+   },
+   {
+    "label": "同时选/只选某几门",
+    "snippet": "集合 `&",
+    "note": "题型套路"
+   },
+   {
+    "label": "输入不重复的 N 个数",
+    "snippet": "while len(s) < N: s.add(...)",
+    "note": "题型套路"
+   },
+   {
+    "label": "多用户登录验证",
+    "snippet": "字典存用户名→密码，d.get(name) == pwd",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 8,
+  "title": "第 8 章 数据文件与 CSV",
+  "subtitle": "with open / 路径 / CSV 读写 / 词频流程",
+  "isExamScope": true,
+  "estimatedMinutes": 120,
+  "learningGoals": [
+   "open 模式 r/w/a、encoding",
+   "with 语句自动关闭",
+   "read() / readlines() / 逐行遍历",
+   "write() 不自动换行",
+   "逐行解析 strip + split",
+   "try/except FileNotFoundError 回退 stdin",
+   "词频统计完整流程",
+   "列表↔文件：读入建表、写出逐行",
+   "csv.reader / csv.writer",
+   "csv 引号包裹陷阱"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖数据文件与 CSV的完整考点。\n\n考点地图共列出 11 个知识点，其中 10 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 8 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch8-s1-打开文件的三种模式",
+    "title": "打开文件的三种模式",
+    "concept": "| 模式 | 含义 |\n|---|---|\n| `\"r\"` | 只读（默认），文件不存在报错 |\n| `\"w\"` | 只写，**清空**已有内容 |\n| `\"a\"` | 追加到末尾 |\n| `\"r+\"` | 读写 |\n\n- **`with` 的好处**：块结束时自动 close，异常时也能正确关闭。\n- **encoding**：中文文件显式 `encoding=\"utf-8\"`，否则 Windows 默认 gbk 可能解码失败；给 Excel 看的中文 CSV 用 `utf-8-sig`。",
+    "keyRules": [
+     "\"w\" 模式会清空原文件；要保留用 \"a\"",
+     "write() 不自动换行，每行自己补 \\n",
+     "忘记 encoding=\"utf-8\" → Windows 下中文乱码/报错",
+     "读入的行带 \\n，split 前先 .strip()",
+     "**`with` 的好处**：块结束时自动 close，异常时也能正确关闭。",
+     "**encoding**：中文文件显式 `encoding=\"utf-8\"`，否则 Windows 默认 gbk 可能解码失败；给 Excel 看的中文 CSV 用 `utf-8-sig`。"
+    ],
+    "codeDemo": {
+     "title": "打开文件的三种模式",
+     "code": "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:   # 读\n    text = f.read()                    # 整个文件 → 一个字符串\n    # 或 lines = f.readlines()         # 列表，每行带 \\n\n    # 或 for line in f: ...            # 逐行（推荐，省内存）",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：读",
+      "第 2 行：整个文件 → 一个字符串",
+      "第 3 行：或 lines = f.readlines()         # 列表，每行带 \\n",
+      "第 4 行：或 for line in f: ...            # 逐行（推荐，省内存）"
+     ]
+    }
+   },
+   {
+    "id": "ch8-s2-文件不存在时的回退-评测环境必备",
+    "title": "文件不存在时的回退（评测环境必备）",
+    "concept": "平台评测可能不提供数据文件，这个写法两种环境都能跑。**文件类题目默认加上这个保护。**",
+    "keyRules": [
+     "csv.writer 自动加引号 → 判题要求无引号时改手写",
+     "写文件后忘记 close（用 with 就不会忘）",
+     "输出文件名拼错（result.txt 写成 results.txt）",
+     "词频题标点串漏弯引号 → 单词切不开，次数全偏",
+     "文件类题目默认加上这个保护。"
+    ],
+    "codeDemo": {
+     "title": "文件不存在时的回退（评测环境必备）",
+     "code": "import sys\n\ndef read_file(filename):\n    try:\n        f = open(filename, \"r\", encoding=\"utf-8\")\n        content = f.read()\n        f.close()\n        return content\n    except FileNotFoundError:\n        return sys.stdin.read()     # 把标准输入当文件内容",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 10 行：把标准输入当文件内容"
+     ]
+    }
+   },
+   {
+    "id": "ch8-s3-逐行解析套路",
+    "title": "逐行解析套路",
+    "concept": "本节讲解：逐行解析套路。请对照下方代码逐行阅读。",
+    "keyRules": [
+     "必背模板（默写）：素数判断、哨兵循环、字典计数、GCD、文件读写 with、CSV 排序",
+     "必查输出：提示符空格、行尾空格、结尾换行、整数不加小数、文件名",
+     "必看易错：range 不含尾、累乘初始 1、s2=s1 是引用、{} 是字典不是集合、csv 引号、write 不换行",
+     "做题顺序：先易后难；编程题先本地跑样例再提交；判错立刻看「详细评判」的期望输出"
+    ],
+    "codeDemo": {
+     "title": "逐行解析套路",
+     "code": "# 每行 \"a运算b\"，如 121+20.5 / 15-2.3\nwith open(\"jisuan.txt\", \"r\", encoding=\"utf-8\") as f:\n    lines = f.read().split()          # 按空白切（更省事）\n\nwith open(\"jieguo.txt\", \"w\", encoding=\"utf-8\") as f:\n    for x in lines:\n        if \"+\" in x:\n            a, b = x.split(\"+\")\n            r = float(a) + float(b)\n        else:\n            a, b = x.split(\"-\")\n            r = float(a) - float(b)\n        f.write(\"{:.2f}\\n\".format(r))",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：每行 \"a运算b\"，如 121+20.5 / 15-2.3",
+      "第 3 行：按空白切（更省事）"
+     ]
+    }
+   },
+   {
+    "id": "ch8-s4-词频统计完整流程-cup-top10",
+    "title": "词频统计完整流程（cup Top10）",
+    "concept": "本节讲解：词频统计完整流程（cup Top10）。请对照下方代码逐行阅读。",
+    "keyRules": [
+     "不要改：框架给的模板代码、给定的函数名/参数名"
+    ],
+    "codeDemo": {
+     "title": "词频统计完整流程（cup Top10）",
+     "code": "f = open(\"cup.txt\", \"r\", encoding=\"utf_8\")\ntext = f.read()\nf.close()\n\nbiaodian = \"#$%&()'’‘“”!\\\"\\\\*+,-./:;<=>?@[]^_{|}~\"    # 注意弯引号！\nfor ch in biaodian:\n    text = text.replace(ch, \" \")\n\ntext = text.lower()\nex = {\"the\", \"and\", \"of\", \"in\", \"with\", \"a\", \"has\", \"to\", \"it\", \"for\", \"at\", \"is\", \"on\", \"from\"}\n\ncnt = {}\nfor w in text.split():\n    if w not in ex:\n        cnt[w] = cnt.get(w, 0) + 1\n\nranked = sorted(cnt.items(), key=lambda kv: -kv[1])    # 稳定排序：同次数保持首现顺序\nfor w, c in ranked[:10]:\n    print(w, c)",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：$%&()'’‘“”!\\\"\\\\*+,-./:;<=>?@[]^_{|}~\"    # 注意弯引号！",
+      "第 17 行：稳定排序：同次数保持首现顺序"
+     ]
+    }
+   },
+   {
+    "id": "ch8-s5-列表-文件",
+    "title": "列表 ↔ 文件",
+    "concept": "**读成列表**：\n\n\n\n**列表写成文件**：",
+    "keyRules": [
+     "读成列表",
+     "列表写成文件"
+    ],
+    "codeDemo": {
+     "title": "列表 ↔ 文件",
+     "code": "with open(\"in.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nwords = sorted(set(text.lower().split()))      # 词汇表：去重 + 排序",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 4 行：词汇表：去重 + 排序"
+     ]
+    }
+   },
+   {
+    "id": "ch8-s6-csv-读写",
+    "title": "CSV 读写",
+    "concept": "`newline=\"\"` 是 csv 模块的官方要求，防止 Windows 下多出空行。\n\n**引号包裹陷阱**：\n\n\n\n若判题期望无引号文本，改手写：",
+    "keyRules": [
+     "引号包裹陷阱"
+    ],
+    "codeDemo": {
+     "title": "CSV 读写",
+     "code": "import csv\n\n# 读：每行 → 字符串列表\nwith open(\"sdjw-in.csv\", \"r\", encoding=\"utf-8\", newline=\"\") as f:\n    rows = list(csv.reader(f))\nheader, data = rows[0], rows[1:]\n\n# 排序（按第 5~9 列总分降序）\ndata.sort(key=lambda x: sum(map(float, x[4:])), reverse=True)\n\n# 写\nwith open(\"sdjw-out.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow(header)\n    writer.writerows(data)",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：读：每行 → 字符串列表",
+      "第 8 行：排序（按第 5~9 列总分降序）",
+      "第 11 行：写"
+     ]
+    }
+   },
+   {
+    "id": "ch8-s7-常用输出格式",
+    "title": "常用输出格式",
+    "concept": "本节讲解：常用输出格式。请对照下方代码逐行阅读。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "常用输出格式",
+     "code": "f.write(\"{:.2f}\\n\".format(v))          # 2 位小数\nf.write(\"{:.3f}\\n\".format(v))          # 3 位小数\nf.write(f\"Max {mx} {' '.join(names)}\\n\")",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：2 位小数",
+      "第 2 行：3 位小数"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [],
+  "summaryCheatsheet": [
+   {
+    "label": "读 xxx.txt 统计…",
+    "snippet": "with open(..., encoding=\"utf-8\") + 逐行/整读",
+    "note": "题型套路"
+   },
+   {
+    "label": "结果写入 yyy.txt",
+    "snippet": "with open(..., \"w\") + f.write(...+\"\\n\")",
+    "note": "题型套路"
+   },
+   {
+    "label": "每行一个结果",
+    "snippet": "循环里 write，记得补 \\n",
+    "note": "题型套路"
+   },
+   {
+    "label": "按行解析表达式/记录",
+    "snippet": "for line in lines: parts = line.split()",
+    "note": "题型套路"
+   },
+   {
+    "label": "统计词频取前 N",
+    "snippet": "标点转空格 → lower → split → dict 计数 → sorted",
+    "note": "题型套路"
+   },
+   {
+    "label": "CSV 排序/加列",
+    "snippet": "csv.reader → list → sort → csv.writer",
+    "note": "题型套路"
+   },
+   {
+    "label": "CSV 输出要求无引号",
+    "snippet": "不用 csv.writer，手写 f.write",
+    "note": "题型套路"
+   },
+   {
+    "label": "文件可能不存在",
+    "snippet": "try/except FileNotFoundError → sys.stdin.read()",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 10,
+  "title": "第 10 章 面向对象：类与对象",
+  "subtitle": "class / __init__ / self / __str__ / getter-setter / 私有属性 / 多类组合",
+  "isExamScope": true,
+  "estimatedMinutes": 150,
+  "learningGoals": [
+   "class 定义类、__init__ 构造方法",
+   "self 的含义与用法",
+   "实例属性（self.xxx）的创建与访问",
+   "成员方法的定义与调用（不传 self）",
+   "按题目要求定义类并创建对象",
+   "__str__ 方法（print 对象时自动调用）",
+   "getter / setter 方法",
+   "多类组合（一个类用另一个类）",
+   "浮点近似比较 math.fabs(n-m)<=0.001"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖面向对象：类与对象的完整考点。\n\n考点地图共列出 14 个知识点，其中 9 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 9 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch10-s1-类的定义与对象的创建",
+    "title": "类的定义与对象的创建",
+    "concept": "类是**模板**，对象是**实例**：\n\n\n\n关键三点：\n\n| 概念 | 说明 |\n|---|---|\n| `__init__` | 构造方法，`Point(1,2,3)` 时**自动执行**，不需要显式调用 |\n| `self` | 当前对象实例。`p.show()` 等价于 `Point.show(p)`，Python 自动绑定 |\n| 属性 | 用 `self.xxx = 值` 在 `__init__` 里创建；也可以创建后动态添加 `p.newAttr = 10` |\n\n**没有 `__init__` 也能创建对象**（用继承自 object 的默认构造）。",
+    "keyRules": [
+     "__init__ 忘记写 self：def __init__(x, y) 会把 x 当成 self，报错。",
+     "调用方法时多传 self：p.show(p) 错；正确是 p.show()。",
+     "__str__ 里用 print：必须 return 字符串，print 会返回 None 导致输出 \"None\"。",
+     "模板",
+     "实例",
+     "自动执行",
+     "没有 `__init__` 也能创建对象"
+    ],
+    "codeDemo": {
+     "title": "类的定义与对象的创建",
+     "code": "class Point:                     # class 类名:  （类名约定大写开头）\n    def __init__(self, x, y, z): # 构造方法：创建对象时自动调用\n        self.x = x               # 实例属性：self.xxx\n        self.y = y\n        self.z = z\n\n    def show(self):              # 成员方法：第一个参数恒为 self\n        print(self.x, self.y, self.z)\n\np = Point(1, 2, 3)               # 创建对象：传 __init__ 的参数，**不传 self**\np.show()                         # 调用方法：也不传 self\nprint(p.x)                       # 访问属性",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：class 类名:  （类名约定大写开头）",
+      "第 2 行：构造方法：创建对象时自动调用",
+      "第 3 行：实例属性：self.xxx",
+      "第 7 行：成员方法：第一个参数恒为 self",
+      "第 10 行：创建对象：传 __init__ 的参数，**不传 self**",
+      "第 11 行：调用方法：也不传 self",
+      "第 12 行：访问属性"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s2-多个对象互相独立",
+    "title": "多个对象互相独立",
+    "concept": "同一个类可以创建任意多个对象，各自持有独立的属性。",
+    "keyRules": [
+     "属性没在 __init__ 里初始化：后面访问报 AttributeError。",
+     "私有属性当公开用：g.__color 报 AttributeError，要用 getColor()。",
+     "浮点比较用 ==：等边判断必须用 math.fabs(...) <= 0.001。"
+    ],
+    "codeDemo": {
+     "title": "多个对象互相独立",
+     "code": "p1 = Point(0, 0, 0)\np2 = Point(1, 1, 1)\np1.x = 99                    # 改 p1 不影响 p2\nprint(p2.x)                  # 1",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：改 p1 不影响 p2",
+      "第 4 行：1"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s3-方法参数可以是同类对象",
+    "title": "方法参数可以是同类对象",
+    "concept": "对象之间通过方法参数协作——`other.x` 访问对方的属性。",
+    "keyRules": [
+     "方法忘记 return：调用处拿到 None。",
+     "类名与方法名混淆：Circle.getArea() 报错（未绑定 self），要用对象调 c.getArea()。",
+     "数值类型：样例输出 20 用 int，20.0 才用 float（Ring 题踩过）。"
+    ],
+    "codeDemo": {
+     "title": "方法参数可以是同类对象",
+     "code": "class Point:\n    def __init__(self, x, y, z):\n        self.x, self.y, self.z = x, y, z\n\n    def dist_from(self, other):        # other 是另一个 Point 对象\n        return math.sqrt((self.x - other.x) ** 2 +\n                         (self.y - other.y) ** 2 +\n                         (self.z - other.z) ** 2)\n\np1, p2 = Point(0, 0, 0), Point(1, 1, 1)\nprint(f\"{p1.dist_from(p2):.2f}\")       # 1.73",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：other 是另一个 Point 对象",
+      "第 11 行：1.73"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s4-str-print-对象时的输出",
+    "title": "__str__：print 对象时的输出",
+    "concept": "- `__str__` 必须 `return` 字符串，不能 `print`。\n- 定义后 `print(对象)` 就不显示内存地址，而是这个字符串。",
+    "keyRules": [
+     "不构成三角形的判断位置：题面常在 main 里已给，类方法只处理合法输入，别重复实现。",
+     "`__str__` 必须 `return` 字符串，不能 `print`。",
+     "定义后 `print(对象)` 就不显示内存地址，而是这个字符串。"
+    ],
+    "codeDemo": {
+     "title": "__str__：print 对象时的输出",
+     "code": "class Time:\n    def __init__(self, h=0, m=0, s=0):\n        self.hour, self.minute, self.second = h, m, s\n\n    def showTime(self):\n        print(\"{:0>2}:{:0>2}:{:0>2}\".format(self.hour, self.minute, self.second))\n\n    def __str__(self):                 # print(t) 时自动调用\n        return f\"{self.hour:02d}:{self.minute:02d}:{self.second:02d}\"\n\nt = Time(19, 3, 25)\nt.showTime()          # 19:03:25\nprint(t)              # 19:03:25（走 __str__）",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 8 行：print(t) 时自动调用",
+      "第 12 行：19:03:25",
+      "第 13 行：19:03:25（走 __str__）"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s5-getter-setter-与封装",
+    "title": "getter / setter 与封装",
+    "concept": "**封装思想**：不让外部直接改数据域，而是通过方法控制读写——这就是\"隐藏内部实现，只暴露安全接口\"。",
+    "keyRules": [
+     "封装思想"
+    ],
+    "codeDemo": {
+     "title": "getter / setter 与封装",
+     "code": "class Circle:\n    def __init__(self, r=0):\n        self.r = r\n\n    def setRadius(self, r):     # setter：带校验地修改\n        if r > 0:               # 非法值（≤0）不修改原值\n            self.r = r\n\n    def getRadius(self):        # getter：读取\n        return self.r\n\n    def perimeter(self):\n        return 2 * math.pi * self.r\n\nc = Circle(1)\nc.setRadius(-5)                 # 无效，r 仍为 1\nc.setRadius(c.getRadius() * 2)  # r → 2\nprint(f\"{c.getRadius():.1f} {c.perimeter():.1f}\")   # 2.0 12.6",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：setter：带校验地修改",
+      "第 6 行：非法值（≤0）不修改原值",
+      "第 9 行：getter：读取",
+      "第 16 行：无效，r 仍为 1",
+      "第 17 行：r → 2",
+      "第 18 行：2.0 12.6"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s6-私有属性-前缀",
+    "title": "私有属性（__ 前缀）",
+    "concept": "**Python 没有 `private` 关键字**（选择题陷阱）。私有靠 `__` 前缀的命名约定实现，外部 `g.__color` 会报错，得通过 getter/setter 访问。",
+    "keyRules": [
+     "Python 没有 `private` 关键字"
+    ],
+    "codeDemo": {
+     "title": "私有属性（__ 前缀）",
+     "code": "class GeometricObject:\n    def __init__(self, color=\"green\", filled=True):\n        self.__color = color       # 双下划线 = 私有（名称改写为 _GeometricObject__color）\n        self.__filled = filled\n\n    def getColor(self):\n        return self.__color\n\n    def setColor(self, color):\n        self.__color = color\n\n    def isFilled(self):\n        return self.__filled\n\n    def setFilled(self, filled):\n        self.__filled = filled\n\n    def __str__(self):\n        return \"color is \" + self.__color + \" and filled is \" + str(self.__filled)\n\ng = GeometricObject()\nprint(g.getColor())        # green\ng.setColor(\"blue\")\nprint(g)                   # color is blue and filled is True",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：双下划线 = 私有（名称改写为 _GeometricObject__color）",
+      "第 22 行：green",
+      "第 24 行：color is blue and filled is True"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s7-super-str-扩展父类输出-选做内容",
+    "title": "super().__str__()：扩展父类输出（选做内容）",
+    "concept": "子类 `__str__` 里拼接父类描述——扩展而非替换。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "super().__str__()：扩展父类输出（选做内容）",
+     "code": "class Circle(GeometricObject):\n    def __str__(self):\n        return \"A circle: radius is \" + str(self.__radius) + \" and \" + super().__str__()",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "本节共 3 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s8-多类组合-考试重点",
+    "title": "多类组合（考试重点）",
+    "concept": "题目常要求\"定义两个类完成一件事\"：\n\n\n\n各司其职：每个类只管自己的算法，main 只负责组合与输出。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "多类组合（考试重点）",
+     "code": "import math\n\nclass Triangle:                       # 三角形类：封装海伦公式\n    def __init__(self, a, b, c):\n        self.a, self.b, self.c = a, b, c\n\n    def getArea(self):\n        p = (self.a + self.b + self.c) / 2\n        return math.sqrt(p * (p - self.a) * (p - self.b) * (p - self.c))\n\nclass Circle:                         # 圆类：封装圆面积\n    def __init__(self, d):\n        self.d = d\n\n    def getArea(self):                # 传入的是直径\n        return math.pi * (self.d / 2) ** 2\n\n# 组合：三角形 + 3 个以边为直径的半圆\na, b, c = map(float, input().split(\",\"))\ntri = Triangle(a, b, c)\ntotal = tri.getArea() + Circle(a).getArea() / 2 \\\n                      + Circle(b).getArea() / 2 \\\n                      + Circle(c).getArea() / 2\nprint(f\"{total:.2f}\")                 # 3,4,5 → 25.63",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：三角形类：封装海伦公式",
+      "第 11 行：圆类：封装圆面积",
+      "第 15 行：传入的是直径",
+      "第 18 行：组合：三角形 + 3 个以边为直径的半圆",
+      "第 24 行：3,4,5 → 25.63"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s9-取模处理循环量",
+    "title": "取模处理循环量",
+    "concept": "只动小时位（分秒不变），`% 24` 处理跨零点。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "取模处理循环量",
+     "code": "class Time:\n    def nextHour(self):               # 24 小时制进位\n        self.hour = (self.hour + 1) % 24     # 23 → 0\n\nt = Time(23, 59, 7)\nt.nextHour()\nt.showTime()                         # 00:59:07",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：24 小时制进位",
+      "第 3 行：23 → 0",
+      "第 7 行：00:59:07"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s10-浮点近似比较",
+    "title": "浮点近似比较",
+    "concept": "浮点有精度误差，**不能直接 `==`**。判等边比较 a≈b 且 b≈c（传递性推出 a≈c）。",
+    "keyRules": [
+     "不能直接 `==`"
+    ],
+    "codeDemo": {
+     "title": "浮点近似比较",
+     "code": "class Triangle:\n    def IsEquilateralTriangle(self):\n        # 题面要求用 math.fabs，k ≤ 0.001\n        return math.fabs(self.a - self.b) <= 0.001 and math.fabs(self.b - self.c) <= 0.001",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：题面要求用 math.fabs，k ≤ 0.001"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s11-布尔方法直接-return-表达式",
+    "title": "布尔方法直接 return 表达式",
+    "concept": "不必写 `if ...: return True else: return False`。",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "布尔方法直接 return 表达式",
+     "code": "class Student:\n    def allPassed(self):              # 全科及格返回 True\n        return self.mathScore >= 60 and self.engScore >= 60 and self.proScore >= 60",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：全科及格返回 True"
+     ]
+    }
+   },
+   {
+    "id": "ch10-s12-默认参数值",
+    "title": "默认参数值",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "默认参数值",
+     "code": "class Time:\n    def __init__(self, h=0, m=0, s=0):     # 都有默认值\n        self.hour, self.minute, self.second = h, m, s\n\nt = Time()            # 合法，全部用默认值\nt2 = Time(19, 3)      # s 用默认 0",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：都有默认值",
+      "第 5 行：合法，全部用默认值",
+      "第 6 行：s 用默认 0"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch10-we1-定义-rectangle-类-宽-w",
+    "title": "自测题 1：定义 Rectangle 类（宽 w、高 h），含 getArea(…",
+    "difficulty": "入门",
+    "source": "资料库 第 10 章 面向对象：类与对象 自测题",
+    "problemStatement": "定义 `Rectangle` 类（宽 w、高 h），含 `getArea()` 返回面积、`getPerimeter()` 返回周长。输入 w h，输出面积和周长（各保留 2 位小数）。",
+    "thinkingSteps": [
+     "参考骨架：`def getArea(self): return self.w * self.h`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`def getArea(self): return self.w * self.h`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`def getArea(self): return self.w * self.h`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch10-we2-定义-bankaccount-类-私",
+    "title": "自测题 2：定义 BankAccount 类：私有属性 __balance（默认…",
+    "difficulty": "常考",
+    "source": "资料库 第 10 章 面向对象：类与对象 自测题",
+    "problemStatement": "定义 `BankAccount` 类：私有属性 `__balance`（默认 0），有 `deposit(amount)`（金额 > 0 才存）、`withdraw(amount)`（余额够才取，否则打印\"余额不足\"）、`getBalance()`。输入初始金额和存取操作，输出最终余额。",
+    "thinkingSteps": [
+     "参考骨架：`if amount > 0: self.__balance += amount` / `if amount <= self.__balance: self.__balance -= amount`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`if amount > 0: self.__balance += amount` / `if amount <= self.__balance: self.__balance -= amount`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`if amount > 0: self.__balance += amount` / `if amount <= self.__balance: self.__balance -= amount`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch10-we3-定义-fraction-类-分子-n",
+    "title": "自测题 3：定义 Fraction 类（分子 num、分母 den），含 sim…",
+    "difficulty": "常考",
+    "source": "资料库 第 10 章 面向对象：类与对象 自测题",
+    "problemStatement": "定义 `Fraction` 类（分子 num、分母 den），含 `simplify()` 约分（用 GCD）、`__str__` 返回 `\"num/den\"` 形式。输入两个整数，输出去分后的字符串。",
+    "thinkingSteps": [
+     "参考骨架：`g = gcd(num, den); self.num //= g; self.den //= g`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`g = gcd(num, den); self.num //= g; self.den //= g`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`g = gcd(num, den); self.num //= g; self.den //= g`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch10-we4-定义-clock-类-时-h-分-m",
+    "title": "自测题 4：定义 Clock 类（时 h、分 m），含 addMinutes(n…",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 10 章 面向对象：类与对象 自测题",
+    "problemStatement": "定义 `Clock` 类（时 h、分 m），含 `addMinutes(n)` 方法：加 n 分钟后正确进位（60 分进 1 时，24 时归零），`__str__` 输出 `\"HH:MM\"`。",
+    "thinkingSteps": [
+     "参考骨架：`total = self.h * 60 + self.m + n; self.h = (total // 60) % 24; self.m = total % 60`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`total = self.h * 60 + self.m + n; self.h = (total // 60) % 24; self.m = total % 60`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`total = self.h * 60 + self.m + n; self.h = (total // 60) % 24; self.m = total % 60`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "定义 XX 类，含数据域 a、b、c 和方法 M",
+    "snippet": "class XX: → __init__ 里 self.a=a… → def M(self)",
+    "note": "题型套路"
+   },
+   {
+    "label": "创建对象并输出其方法返回值",
+    "snippet": "obj = XX(参数) → print(obj.M()) 或 print(f\"{obj.M():.2f}\")",
+    "note": "题型套路"
+   },
+   {
+    "label": "按题目模板补全类的方法",
+    "snippet": "只写指定方法，不改已有代码；注意 self 和 return",
+    "note": "题型套路"
+   },
+   {
+    "label": "判别是否等边/是否及格",
+    "snippet": "布尔方法，return 条件表达式",
+    "note": "题型套路"
+   },
+   {
+    "label": "修改属性为原来的 2 倍",
+    "snippet": "obj.setX(obj.getX() * 2)",
+    "note": "题型套路"
+   },
+   {
+    "label": "输出对象的描述字符串",
+    "snippet": "定义 __str__ 并 return 字符串，print(obj)",
+    "note": "题型套路"
+   },
+   {
+    "label": "定义两个类完成组合图形",
+    "snippet": "各自封装 getArea()，main 里相加",
+    "note": "题型套路"
+   },
+   {
+    "label": "24 小时制进位",
+    "snippet": "self.hour = (self.hour + 1) % 24",
+    "note": "题型套路"
+   },
+   {
+    "label": "浮点是否相等",
+    "snippet": "math.fabs(n - m) <= 0.001",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 11,
+  "title": "第 11 章 Pandas 数据分析",
+  "subtitle": "Series / DataFrame / loc & iloc / 布尔索引 / 统计 / read_csv & to_csv",
+  "isExamScope": true,
+  "estimatedMinutes": 160,
+  "learningGoals": [
+   "pd.Series 创建（列表/字典/range + index）",
+   "Series 属性：index / values / dtype / shape / size / empty / ndim / T",
+   "Series 统计：count/mean/median/max/min/var/std/sum/describe/quantile",
+   "Series 取值：s[键] / s.iloc[位置] / 切片",
+   "idxmin() / idxmax() 找极值位置",
+   "pd.DataFrame 创建（字典 / numpy + index + columns）",
+   "DataFrame 属性：head / shape / dtypes / columns / index",
+   "df.loc（标签）/ df.iloc（位置）",
+   "条件筛选（布尔索引）",
+   "df.mean() 列均值 / df.mean(axis=1) 行均值"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖Pandas 数据分析的完整考点。\n\n考点地图共列出 18 个知识点，其中 10 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 13 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch11-s1-导入与基本约定",
+    "title": "导入与基本约定",
+    "concept": "---",
+    "keyRules": [
+     "axis 方向搞反：df.mean() 是每列（跨行），df.mean(axis=1) 是每行（跨列）。",
+     "多列取值写成单层括号：df['A','B'] 错，要 df[['A','B']]。",
+     "iloc 取不连续行列用切片：要 df.iloc[[0,3],[0,1]]（列表）。"
+    ],
+    "codeDemo": {
+     "title": "导入与基本约定",
+     "code": "import pandas as pd\nimport numpy as np",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "本节共 2 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch11-s2-series-一维带索引数据",
+    "title": "Series：一维带索引数据",
+    "concept": "**三种创建方式**：\n\n\n\n**常用属性**：\n\n\n\n**取值**：\n\n\n\nSeries 的切片是**位置切片**（含头不含尾），与 Python 列表一致。\n\n**统计计算**：\n\n\n\n**极值位置**：\n\n\n\n**修改与删除**：\n\n\n\n**重置索引**（了解）：\n\n\n\n---",
+    "keyRules": [
+     "布尔条件用 and/or：pandas 要用 & |，且每个条件加括号。",
+     "Series 切片当标签切片：s[1:6] 是位置切片，不含 6。",
+     "DataFrame 构造时数据类型：\"B\": \"2013-01-02\" 要字符串而非 Timestamp，否则列宽差 1 字符判格式错误。",
+     "三种创建方式",
+     "常用属性",
+     "取值",
+     "位置切片"
+    ],
+    "codeDemo": {
+     "title": "Series：一维带索引数据",
+     "code": "s = pd.Series([11, 22, 33])                    # 列表 → 默认索引 0,1,2\ns = pd.Series({'a': 1, 'b': 2, 'c': 3})         # 字典 → 索引是键\ns = pd.Series(range(3, 17, 2), index=['周一','周二','周三','周四','周五','周六','周日'])",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：列表 → 默认索引 0,1,2",
+      "第 2 行：字典 → 索引是键"
+     ]
+    }
+   },
+   {
+    "id": "ch11-s3-dataframe-二维表格",
+    "title": "DataFrame：二维表格",
+    "concept": "**创建**：\n\n\n\n**注意**：题目要求某列是字符串时必须写字符串（如 `\"B\": \"2013-01-02\"`）；用 `pd.Timestamp` 会因列宽差 1 字符被判格式错误。\n\n**属性**：\n\n\n\n**取列**：\n\n\n\n---",
+    "keyRules": [
+     "to_csv 忘写 index=False：结果文件多一列行号。",
+     "pandas 版本差异：本机 pandas 3.0 字符串列 dtype 显示 str、DatetimeIndex 为 datetime64[us]；判题机旧版是 object / datetime64[ns]——代码相同则输出随环境，不要为此改代码。",
+     "题面样例可能从邻题复制（如 iloc 题样例值），按题意实现即可。",
+     "创建",
+     "注意",
+     "属性",
+     "取列"
+    ],
+    "codeDemo": {
+     "title": "DataFrame：二维表格",
+     "code": "# 字典 → 列名是键\ndf = pd.DataFrame({\n    \"A\": [1.0, 2.0, 3.0, 4.0],\n    \"B\": \"2013-01-02\",                                    # 单值自动广播到 4 行\n    \"C\": pd.Series(1, index=list(range(4)), dtype=\"float32\"),\n    \"D\": np.array([3] * 4, dtype=\"int32\"),\n    \"E\": pd.Categorical([\"test\", \"train\", \"test\", \"test\"]),\n    \"F\": \"foo\"\n})\n\n# numpy 数组 + 指定行列标签\ndates = pd.date_range('20200101', periods=10)\ndf = pd.DataFrame(np.random.randn(10, 4), index=dates, columns=list('ABCD'))",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：字典 → 列名是键",
+      "第 4 行：单值自动广播到 4 行",
+      "第 11 行：numpy 数组 + 指定行列标签"
+     ]
+    }
+   },
+   {
+    "id": "ch11-s4-loc-与-iloc-核心考点",
+    "title": "loc 与 iloc（核心考点）",
+    "concept": "| 方法 | 依据 | 说明 |\n|---|---|---|\n| `df.loc[行标签, 列标签]` | **标签** | 可用标签名、切片、布尔条件 |\n| `df.iloc[行位置, 列位置]` | **位置（整数）** | 只用整数位置，从 0 开始 |\n\n\n\n**易错**：`iloc` 取指定的多行多列要用**列表** `[[0,3],[0,1]]`，用切片是连续范围。\n\n**布尔索引筛选**：\n\n\n\npandas 的布尔组合用 `&` `|` `~`，**不是** `and` `or` `not`，且每个条件要加括号。\n\n---",
+    "keyRules": [
+     "var()/std() 默认样本统计（ddof=1），与 numpy 的总体统计不同。",
+     "标签",
+     "位置（整数）",
+     "易错",
+     "列表"
+    ],
+    "codeDemo": {
+     "title": "loc 与 iloc（核心考点）",
+     "code": "# loc：按标签\ndf.loc['2020-01-01':'2020-01-05', 'A':'B']     # 标签切片（两端都含）\ndf.loc[:, ['Steps', 'Sleep_Time']]              # 所有行 + 两列\ndf.loc[df['Steps'] > 15000]                     # 布尔条件筛选行\n\n# iloc：按位置\ndf.iloc[4:10, 1:4]          # 第 5~10 行（位置 4~9），第 2~4 列（位置 1~3）\ndf.iloc[:, [0, 2, 4]]       # 所有行，第 0/2/4 列\ndf.iloc[[0, 3], [0, 1]]     # 指定行与列（用**列表**，不是切片）",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：loc：按标签",
+      "第 2 行：标签切片（两端都含）",
+      "第 3 行：所有行 + 两列",
+      "第 4 行：布尔条件筛选行",
+      "第 6 行：iloc：按位置",
+      "第 7 行：第 5~10 行（位置 4~9），第 2~4 列（位置 1~3）",
+      "第 8 行：所有行，第 0/2/4 列",
+      "第 9 行：指定行与列（用**列表**，不是切片）"
+     ]
+    }
+   },
+   {
+    "id": "ch11-s5-统计计算",
+    "title": "统计计算",
+    "concept": "`describe()` 输出示例：\n\n\n\n---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "统计计算",
+     "code": "df.mean()             # 每列的平均值（跨行聚合）\ndf.mean(axis=1)       # 每行的平均值（跨列聚合）\ndf.describe()         # 数值列的基本统计\ndf.describe(include='all')   # 所有列（含非数值列）\ndf['Steps'].quantile(0.75)\ndf['Student_ID'].value_counts()   # 频次统计\ndf['Steps'].idxmax()              # 最大值所在行位置（配合 df.loc 取该行）",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：每列的平均值（跨行聚合）",
+      "第 2 行：每行的平均值（跨列聚合）",
+      "第 3 行：数值列的基本统计",
+      "第 4 行：所有列（含非数值列）",
+      "第 6 行：频次统计",
+      "第 7 行：最大值所在行位置（配合 df.loc 取该行）"
+     ]
+    }
+   },
+   {
+    "id": "ch11-s6-读写文件",
+    "title": "读写文件",
+    "concept": "**读 CSV 后输出信息**（作业原题）：\n\n\n\n---",
+    "keyRules": [
+     "读 CSV 后输出信息"
+    ],
+    "codeDemo": {
+     "title": "读写文件",
+     "code": "# 读\ndf = pd.read_csv('sales.csv')        # 尾部多余逗号会产生 Unnamed: 5 / Unnamed: 6 列\npd1 = pd.read_csv('air_passengers.csv').head(5)   # 读 + 取前 5 行\n\n# 写\ndf.to_csv('result.csv', index=False)   # index=False 不写行索引",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：读",
+      "第 2 行：尾部多余逗号会产生 Unnamed: 5 / Unnamed: 6 列",
+      "第 3 行：读 + 取前 5 行",
+      "第 5 行：写",
+      "第 6 行：index=False 不写行索引"
+     ]
+    }
+   },
+   {
+    "id": "ch11-s7-数据编辑-基础操作-考",
+    "title": "数据编辑（基础操作，考）",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "数据编辑（基础操作，考）",
+     "code": "# 加列\ndf['Activity_Score'] = df['Steps'] / 1000 + df['Study_Time']\n\n# 加行\nnew_row = {'Student_ID': 'S031', 'Steps': 12000, ...}\ndf = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)\n\n# 删列 / 删行\ndf.drop(columns=['Heart_Rate'])\ndf.drop(index=[0, 1, 2])\n\n# 改列名\ndf.rename(columns={'Sleep_Time': 'Sleep_Hours', 'Study_Time': 'Study_Hours'})\n\n# 改某行某列的值\ndf.loc[5, 'Steps'] = 18000\n\n# 批量改（条件）\ndf.loc[df['Sleep_Time'] < 6, 'Sleep_Time'] = 6.0\n\n# 排序\ndf.sort_index(ascending=False)\ndf.sort_values(by='Steps', ascending=False)\ndf.sort_values(by=['Sleep_Time', 'Study_Time'], ascending=[False, True])   # 多列",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：加列",
+      "第 4 行：加行",
+      "第 8 行：删列 / 删行",
+      "第 12 行：改列名",
+      "第 15 行：改某行某列的值",
+      "第 18 行：批量改（条件）",
+      "第 21 行：排序",
+      "第 24 行：多列"
+     ]
+    }
+   },
+   {
+    "id": "ch11-s8-分组聚合与数据清洗-考试不考-仅作了解",
+    "title": "分组聚合与数据清洗（考试不考，仅作了解）",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "分组聚合与数据清洗（考试不考，仅作了解）",
+     "code": "# 分组聚合（不考）\ngrouped = df.groupby('Student_ID')\ngrouped['Steps'].agg(['count', 'sum', 'mean', 'min', 'max', 'std'])\ngrouped.agg({'Steps': ['sum','mean'], 'Sleep_Time': 'mean'})\n\n# 数据清洗（不考）\ndf.dropna()                 # 删除缺失值行\ndf.drop_duplicates()        # 去重\ndf.fillna(0)                # 填充缺失值\n\n# 数据合并（不考）\npd.merge(df1, df2, on='键')\npd.concat([df1, df2])\n\n# 分箱（不考）\ndf['Category'] = pd.cut(df['Steps'], bins=[0,8000,12000], labels=['低','中','高'])",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：分组聚合（不考）",
+      "第 6 行：数据清洗（不考）",
+      "第 7 行：删除缺失值行",
+      "第 8 行：去重",
+      "第 9 行：填充缺失值",
+      "第 11 行：数据合并（不考）",
+      "第 15 行：分箱（不考）"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch11-we1-输入一行整数-创建-series-并输出",
+    "title": "自测题 1：输入一行整数，创建 Series 并输出：前 3 个元素、元素个数、…",
+    "difficulty": "入门",
+    "source": "资料库 第 11 章 Pandas 数据分析 自测题",
+    "problemStatement": "输入一行整数，创建 Series 并输出：前 3 个元素、元素个数、平均值（2 位小数）、最大值所在的索引。",
+    "thinkingSteps": [
+     "参考骨架：`s = pd.Series([int(x) for x in input().split()])`；`s.head(3)`、`s.size`、`f\"{s.mean():.2f}\"`、`s.idxmax()`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`s = pd.Series([int(x) for x in input().split()])`；`s.head(3)`、`s.size`、`f\"{s.mean():.2f}\"`、`s.idxmax()`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`s = pd.Series([int(x) for x in input().split()])`；`s.head(3)`、`s.size`、`f\"{s.mean():.2f}\"`、`s.idxmax()`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch11-we2-已知-df-pd-datafram",
+    "title": "自测题 2：已知 df = pd.DataFrame({'name':['A',…",
+    "difficulty": "常考",
+    "source": "资料库 第 11 章 Pandas 数据分析 自测题",
+    "problemStatement": "已知 `df = pd.DataFrame({'name':['A','B','C','D'], 'score':[85,92,78,95], 'age':[20,21,19,22]})`，输出：形状、列名列表、score 列的平均值、score 大于 80 的所有行。",
+    "thinkingSteps": [
+     "参考骨架：`df.shape` / `list(df.columns)` / `df['score'].mean()` / `df[df['score'] > 80]`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`df.shape` / `list(df.columns)` / `df['score'].mean()` / `df[df['score'] > 80]`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`df.shape` / `list(df.columns)` / `df['score'].mean()` / `df[df['score'] > 80]`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch11-we3-用-iloc-从上题-df-中取出第",
+    "title": "自测题 3：用 iloc 从上题 df 中取出第 2、4 行（位置 1、3）的第…",
+    "difficulty": "常考",
+    "source": "资料库 第 11 章 Pandas 数据分析 自测题",
+    "problemStatement": "用 `iloc` 从上题 df 中取出第 2、4 行（位置 1、3）的第 1、2 列（位置 0、1）。",
+    "thinkingSteps": [
+     "参考骨架：`df.iloc[[1,3],[0,1]]`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`df.iloc[[1,3],[0,1]]`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`df.iloc[[1,3],[0,1]]`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch11-we4-读-iris-csv-统计-sep",
+    "title": "自测题 4：读 iris.csv，统计 Sepal.Length 列的平均值、最…",
+    "difficulty": "常考",
+    "source": "资料库 第 11 章 Pandas 数据分析 自测题",
+    "problemStatement": "读 `iris.csv`，统计 `Sepal.Length` 列的平均值、最小值、最大值（各 2 位小数），写入 `result.txt`，格式为 `平均值: x, 最小值: y, 最大值: z`。",
+    "thinkingSteps": [
+     "参考骨架：`df = pd.read_csv('iris.csv')`；`f.write(f\"平均值: {df['Sepal.Length'].mean():.2f}, ...\")`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`df = pd.read_csv('iris.csv')`；`f.write(f\"平均值: {df['Sepal.Length'].mean():.2f}, ...\")`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`df = pd.read_csv('iris.csv')`；`f.write(f\"平均值: {df['Sepal.Length'].mean():.2f}, ...\")`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch11-we5-给-df-添加新列-total",
+    "title": "自测题 5：给 df 添加新列 total = score + age，然后按 …",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 11 章 Pandas 数据分析 自测题",
+    "problemStatement": "给 df 添加新列 `total` = score + age，然后按 `total` 降序排序，输出排序后的 `name` 和 `total` 两列。",
+    "thinkingSteps": [
+     "参考骨架：`df['total'] = df['score'] + df['age']`；`df.sort_values(by='total', ascending=False)[['name','total']]`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`df['total'] = df['score'] + df['age']`；`df.sort_values(by='total', ascending=False)[['name','total']]`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`df['total'] = df['score'] + df['age']`；`df.sort_values(by='total', ascending=False)[['name','total']]`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "用列表/字典创建 Series",
+    "snippet": "pd.Series(列表) / pd.Series(字典)",
+    "note": "题型套路"
+   },
+   {
+    "label": "输出 Series 的索引/值/类型",
+    "snippet": "s.index / s.values / s.dtype",
+    "note": "题型套路"
+   },
+   {
+    "label": "求平均/中位数/方差/分位数",
+    "snippet": "s.mean() / median() / var() / quantile([...])",
+    "note": "题型套路"
+   },
+   {
+    "label": "找出最小/最大值所在的科目",
+    "snippet": "s.idxmin() / s.idxmax()，再用 s[结果] 取值",
+    "note": "题型套路"
+   },
+   {
+    "label": "创建 DataFrame",
+    "snippet": "pd.DataFrame({'列': 值, ...}) 或 DataFrame(np数组, index=, columns=)",
+    "note": "题型套路"
+   },
+   {
+    "label": "输出表格的行索引/列标/形状",
+    "snippet": "df.index / df.columns / df.shape",
+    "note": "题型套路"
+   },
+   {
+    "label": "按日期范围和列名取子表",
+    "snippet": "df.loc[起:止, 列A:列B]",
+    "note": "题型套路"
+   },
+   {
+    "label": "按行号列号取子表",
+    "snippet": "df.iloc[行切片, 列切片]；指定不连续用列表",
+    "note": "题型套路"
+   },
+   {
+    "label": "抽取满足条件的数据",
+    "snippet": "df[df['列'] > 值]，多条件用 & `",
+    "note": "题型套路"
+   },
+   {
+    "label": "读取 CSV 并输出前 N 行",
+    "snippet": "pd.read_csv('x.csv').head(N)",
+    "note": "题型套路"
+   },
+   {
+    "label": "把结果写入 CSV",
+    "snippet": "df.to_csv('out.csv', index=False)",
+    "note": "题型套路"
+   },
+   {
+    "label": "每列/每行的平均值",
+    "snippet": "df.mean() / df.mean(axis=1)",
+    "note": "题型套路"
+   },
+   {
+    "label": "按某列排序",
+    "snippet": "df.sort_values(by='列', ascending=False)",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 12,
+  "title": "第 12 章 Matplotlib 数据可视化",
+  "subtitle": "plot / scatter / 图表元素 / savefig / 图例位置",
+  "isExamScope": true,
+  "estimatedMinutes": 130,
+  "learningGoals": [
+   "plt.figure() 创建画布",
+   "plt.plot() 折线图 + 参数（marker/color/linestyle/lw/label）",
+   "plt.scatter() 散点图 + 参数（s/c/marker/label）",
+   "plt.title() / xlabel() / ylabel()",
+   "plt.legend(loc=...) 图例及位置",
+   "plt.savefig() 保存图像",
+   "plt.xticks(x, labels) 设置刻度",
+   "plt.ylim() / plt.xlim() / plt.axis()",
+   "figure(figsize=(8,6)) 画布尺寸",
+   "布尔索引筛选 + iloc 取列画图"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖Matplotlib 数据可视化的完整考点。\n\n考点地图共列出 14 个知识点，其中 10 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 10 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch12-s1-绘图四步流程",
+    "title": "绘图四步流程",
+    "concept": "**顺序很重要**：`legend()` 必须在 `plot/scatter` 之后；`savefig()` 必须在 `show()` 之前（否则存出空白图）。\n\n---",
+    "keyRules": [
+     "plt.legend() 写在 plot 之前 → 图例为空。必须先画图再 legend。",
+     "plt.savefig() 写在 show 之后 → 保存空白图。必须先 save 再 show。",
+     "散点大小写成 size= → 正确参数是 s=。",
+     "顺序很重要"
+    ],
+    "codeDemo": {
+     "title": "绘图四步流程",
+     "code": "import matplotlib.pyplot as plt\n\n# 1. 准备数据\nx = [1, 2, 3, 4, 5]\ny = [2, 3, 5, 8, 12]\n\n# 2. 画图（可选先建画布）\nplt.figure()                       # 默认画布；也可用 figsize 指定尺寸\nplt.plot(x, y, marker='o', color='red')\n\n# 3. 设置图表元素\nplt.title('Line Plot Example')\nplt.xlabel('X-axis')\nplt.ylabel('Y-axis')\n\n# 4. 保存 / 显示\nplt.savefig(\"f.jpg\")               # 必须先 save 再 show\n# plt.show()",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：1. 准备数据",
+      "第 7 行：2. 画图（可选先建画布）",
+      "第 8 行：默认画布；也可用 figsize 指定尺寸",
+      "第 11 行：3. 设置图表元素",
+      "第 16 行：4. 保存 / 显示",
+      "第 17 行：必须先 save 再 show",
+      "第 18 行：plt.show()"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s2-折线图-plt-plot",
+    "title": "折线图 plt.plot()",
+    "concept": "**常用 marker**：\n\n| 值 | 形状 |\n|---|---|\n| `'o'` | 圆圈 |\n| `'*'` | 星形 |\n| `'s'` | 方形 |\n| `'^'` | 上三角 |\n| `'.'` | 小点 |\n| `'+'` | 加号 |\n\n**常用 color**：`'r'` 红、`'g'` 绿、`'b'` 蓝、`'k'` 黑、`'c'` 青、`'m'` 洋红、`'y'` 黄。\n\n---",
+    "keyRules": [
+     "axis() 与 ylim() 混淆：axis([x1,x2,y1,y2]) 设两轴；ylim(a,b) 只设 y 轴。",
+     "xticks 只给一个参数 → 刻度只有位置没有标签；要 xticks(x, labels)。",
+     "图例位置拼写错误：'lower left' 中间是空格不是下划线。",
+     "常用 marker",
+     "常用 color"
+    ],
+    "codeDemo": {
+     "title": "折线图 plt.plot()",
+     "code": "plt.plot(x, y,\n         marker='o',        # 数据点标记：'o' 圆圈 '*' 星形 's' 方形 '^' 三角\n         color='red',       # 颜色：'red'/'r'、'green'/'g'、'blue'/'b'\n         linestyle='-',     # 线形：'-' 实线 '--' 虚线 ':' 点线\n         lw=2,              # 线宽（linewidth 缩写）\n         label='sin(x)')    # 图例中显示的名字",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：数据点标记：'o' 圆圈 '*' 星形 's' 方形 '^' 三角",
+      "第 3 行：颜色：'red'/'r'、'green'/'g'、'blue'/'b'",
+      "第 4 行：线形：'-' 实线 '--' 虚线 ':' 点线",
+      "第 5 行：线宽（linewidth 缩写）",
+      "第 6 行：图例中显示的名字"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s3-散点图-plt-scatter",
+    "title": "散点图 plt.scatter()",
+    "concept": "**折线图与散点图对比**：\n\n| | `plot()` | `scatter()` |\n|---|---|---|\n| 点大小 | 无（用 markersize） | `s=` |\n| 颜色 | `color=` | `c=` 或 `color=` |\n| 默认连接 | 用线连接各点 | 只有点，不连线 |\n\n---",
+    "keyRules": [
+     "figure(figsize=...) 写在绘图之后 → 尺寸不生效。",
+     "填空题的空位注释在空位之后：每个空对应它前面的注释描述（如空后面写\"###设置标题为Scatter Plot\"，则该空填 title）。",
+     "判分可能异常：题面已声明画图题机器判分可能出「部分错误（正确率 38%/2%）」甚至 0 分——正常写代码即可，考试以代码复核为准。",
+     "折线图与散点图对比"
+    ],
+    "codeDemo": {
+     "title": "散点图 plt.scatter()",
+     "code": "plt.scatter(x, y,\n            s=大小,            # 点的大小（**是 s 不是 size**）\n            c='blue',          # 颜色（是 c 或 color）\n            marker='*',        # 点形状\n            label='PE')        # 图例名",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：点的大小（**是 s 不是 size**）",
+      "第 3 行：颜色（是 c 或 color）",
+      "第 4 行：点形状",
+      "第 5 行：图例名"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s5-画布尺寸",
+    "title": "画布尺寸",
+    "concept": "---",
+    "keyRules": [
+     "iloc 取列时把编号列当数据列：iris.csv 第 1 列是编号，花萼长度是 iloc[:, 1]。"
+    ],
+    "codeDemo": {
+     "title": "画布尺寸",
+     "code": "plt.figure(figsize=(8, 6))     # 宽 8 英寸、高 6 英寸；必须在绘图前调用",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：宽 8 英寸、高 6 英寸；必须在绘图前调用"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s6-保存图像",
+    "title": "保存图像",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "保存图像",
+     "code": "plt.savefig(\"f.jpg\")     # JPEG\nplt.savefig(\"f.eps\")     # EPS（矢量图，PostScript 后端不支持透明度）\nplt.savefig(\"f.png\")     # PNG",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：JPEG",
+      "第 2 行：EPS（矢量图，PostScript 后端不支持透明度）",
+      "第 3 行：PNG"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s7-中文字体设置-模板常给",
+    "title": "中文字体设置（模板常给）",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "中文字体设置（模板常给）",
+     "code": "plt.rcParams['font.sans-serif'] = ['SimHei']     # 黑体\nplt.rcParams['font.family'] = 'sans-serif'\nplt.rcParams['axes.unicode_minus'] = False       # 负号正常显示",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：黑体",
+      "第 3 行：负号正常显示"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s8-完整示例-带刻度与图例的散点图",
+    "title": "完整示例：带刻度与图例的散点图",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "完整示例：带刻度与图例的散点图",
+     "code": "#-*- coding: utf-8 -*-\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams[\"font.family\"] = \"sans-serif\"\nplt.rcParams['axes.unicode_minus'] = False\n\nstudents = [\"s1\",\"s2\",\"s3\",\"s4\",\"s5\",\"s6\",\"s7\",\"s8\",\"s9\"]\nx = np.arange(len(students))\ny = [90, 65, 79, 81, 48, 70, 80, 24, 76]\n\nplt.scatter(x, y, marker='*', c='blue', label='PE')\nplt.title('Scatter Plot')\nplt.xlabel('student NO')\nplt.xticks(x, students)          # 位置 x，标签 students\nplt.ylabel('grade')\nplt.ylim(0, 110)\nplt.legend(loc='lower left')\nplt.savefig(\"f.jpg\")",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：-*- coding: utf-8 -*-",
+      "第 16 行：位置 x，标签 students"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s9-完整示例-按类别筛选后画多组散点",
+    "title": "完整示例：按类别筛选后画多组散点",
+    "concept": "要点：\n- 布尔索引筛出三个品种的子表。\n- `iloc[:, 1]` 第 2 列（花萼长度）、`iloc[:, 2]` 第 3 列（花萼宽度）——第 1 列是编号。\n- 每组用不同 `marker` + `color` + `label`，一次 `legend()` 就能显示三项图例。\n\n---",
+    "keyRules": [
+     "布尔索引筛出三个品种的子表。",
+     "`iloc[:, 1]` 第 2 列（花萼长度）、`iloc[:, 2]` 第 3 列（花萼宽度）——第 1 列是编号。",
+     "每组用不同 `marker` + `color` + `label`，一次 `legend()` 就能显示三项图例。"
+    ],
+    "codeDemo": {
+     "title": "完整示例：按类别筛选后画多组散点",
+     "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\ndf = pd.read_csv(\"iris.csv\")\nsetosa = df[df['Species'] == 'setosa']\nversicolor = df[df['Species'] == 'versicolor']\nvirginica = df[df['Species'] == 'virginica']\n\nplt.scatter(setosa.iloc[:, 1], setosa.iloc[:, 2], marker='o', c='r', label='setosa')\nplt.scatter(versicolor.iloc[:, 1], versicolor.iloc[:, 2], marker='s', c='b', label='versicolor')\nplt.scatter(virginica.iloc[:, 1], virginica.iloc[:, 2], marker='^', c='g', label='virginica')\nplt.xlabel('Sepal Length', fontsize=14)\nplt.ylabel('Sepal Width', fontsize=14)\nplt.legend(loc='upper right')\nplt.savefig('f.eps')",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "本节共 15 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s10-其他图-了解",
+    "title": "其他图（了解）",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "其他图（了解）",
+     "code": "plt.bar(x, y)           # 柱形图\nplt.barh(x, y)          # 横向柱形图\nplt.hist(data, bins=10) # 直方图\nplt.pie(values, labels=names)   # 饼图\nplt.boxplot(data)       # 箱线图",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：柱形图",
+      "第 2 行：横向柱形图",
+      "第 3 行：直方图",
+      "第 4 行：饼图",
+      "第 5 行：箱线图"
+     ]
+    }
+   },
+   {
+    "id": "ch12-s11-子图-考试不考-仅作了解",
+    "title": "子图（考试不考，仅作了解）",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "子图（考试不考，仅作了解）",
+     "code": "plt.subplot(2, 2, 1)    # 2 行 2 列的第 1 个\nplt.plot(x, y)\nplt.subplot(2, 2, 2)\nplt.scatter(x, y)\nplt.tight_layout()\nplt.savefig('multi.png')",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：2 行 2 列的第 1 个"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch12-we1-输入-n-个整数-空格分隔-绘制折线图",
+    "title": "自测题 1：输入 n 个整数（空格分隔），绘制折线图（方形标记、蓝色），标题 M…",
+    "difficulty": "入门",
+    "source": "资料库 第 12 章 Matplotlib 数据可视化 自测题",
+    "problemStatement": "输入 n 个整数（空格分隔），绘制折线图（方形标记、蓝色），标题 `My Line`，x 轴标签 `index`、y 轴标签 `value`，保存为 `f.png`。",
+    "thinkingSteps": [
+     "参考骨架：`plt.plot(x, y, marker='s', color='blue')`；`plt.title('My Line')`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`plt.plot(x, y, marker='s', color='blue')`；`plt.title('My Line')`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`plt.plot(x, y, marker='s', color='blue')`；`plt.title('My Line')`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch12-we2-绘制-y-cos-x-x-取",
+    "title": "自测题 2：绘制 y = cos(x)（x 取 -3 到 3 的 100 个点）…",
+    "difficulty": "常考",
+    "source": "资料库 第 12 章 Matplotlib 数据可视化 自测题",
+    "problemStatement": "绘制 `y = cos(x)`（x 取 -3 到 3 的 100 个点），画布 `figsize=(6,4)`、橙色、虚线、线宽 1.5、图例名 `cos(x)`、图例右上角、显示网格线、保存 `f.eps`。",
+    "thinkingSteps": [
+     "参考骨架：`x = np.linspace(-3,3,100); y = np.cos(x)`；`plt.figure(figsize=(6,4))`；`plt.plot(x,y,color='orange',linestyle='--',lw=1.5,label='cos(x)')`；`plt.grid()`；`plt.legend(loc='upper right')`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`x = np.linspace(-3,3,100); y = np.cos(x)`；`plt.figure(figsize=(6,4))`；`plt.plot(x,y,color='orange',linestyle='--',lw=1.5,label='cos(x)')`；`plt.grid()`；`plt.legend(loc='upper right')`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`x = np.linspace(-3,3,100); y = np.cos(x)`；`plt.figure(figsize=(6,4))`；`plt.plot(x,y,color='orange',linestyle='--',lw=1.5,label='cos(x)')`；`plt.grid()`；`plt.legend(loc='upper right')`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch12-we3-给定-names-a-b",
+    "title": "自测题 3：给定 names = ['A','B','C','D']、score…",
+    "difficulty": "常考",
+    "source": "资料库 第 12 章 Matplotlib 数据可视化 自测题",
+    "problemStatement": "给定 `names = ['A','B','C','D']`、`scores = [78, 92, 65, 88]`，绘制散点图（三角标记、绿色、点大小 60），x 轴刻度设为 names，y 轴范围 0~100，图例名 `scores`，保存 `f.jpg`。",
+    "thinkingSteps": [
+     "参考骨架：`plt.scatter(range(4), scores, s=60, c='g', marker='^', label='scores')`；`plt.xticks(range(4), names)`；`plt.ylim(0,100)`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`plt.scatter(range(4), scores, s=60, c='g', marker='^', label='scores')`；`plt.xticks(range(4), names)`；`plt.ylim(0,100)`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`plt.scatter(range(4), scores, s=60, c='g', marker='^', label='scores')`；`plt.xticks(range(4), names)`；`plt.ylim(0,100)`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch12-we4-读-iris-csv-筛选-spe",
+    "title": "自测题 4：读 iris.csv，筛选 Species == 'virginic…",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 12 章 Matplotlib 数据可视化 自测题",
+    "problemStatement": "读 `iris.csv`，筛选 `Species == 'virginica'` 的数据，绘制花萼长度（`iloc[:,1]`）与花瓣长度（`iloc[:,3]`）的散点图（菱形 `'D'`、紫色 `'m'`），保存 `f.png`。",
+    "thinkingSteps": [
+     "参考骨架：`sub = df[df['Species']=='virginica']`；`plt.scatter(sub.iloc[:,1], sub.iloc[:,3], marker='D', c='m')`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`sub = df[df['Species']=='virginica']`；`plt.scatter(sub.iloc[:,1], sub.iloc[:,3], marker='D', c='m')`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`sub = df[df['Species']=='virginica']`；`plt.scatter(sub.iloc[:,1], sub.iloc[:,3], marker='D', c='m')`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "绘制折线图，圆圈标记，红色",
+    "snippet": "plt.plot(x, y, marker='o', color='red')",
+    "note": "题型套路"
+   },
+   {
+    "label": "绘制正弦曲线，绿、线宽 2、图例右下",
+    "snippet": "plt.figure(figsize=(8,6)) + plt.plot(x,y,color='green',lw=2,linestyle='-',label='sin(x)')",
+    "note": "题型套路"
+   },
+   {
+    "label": "绘制散点图，* 标记，蓝色",
+    "snippet": "plt.scatter(x, y, marker='*', c='blue', label='PE')",
+    "note": "题型套路"
+   },
+   {
+    "label": "设置标题为 XX",
+    "snippet": "plt.title('XX')",
+    "note": "题型套路"
+   },
+   {
+    "label": "设置 X 轴刻度为 students",
+    "snippet": "plt.xticks(x, students)（两个参数：位置 + 标签）",
+    "note": "题型套路"
+   },
+   {
+    "label": "设置 Y 轴标签为 grade",
+    "snippet": "plt.ylabel('grade')",
+    "note": "题型套路"
+   },
+   {
+    "label": "设置 y 轴范围 0~110",
+    "snippet": "plt.ylim(0, 110)",
+    "note": "题型套路"
+   },
+   {
+    "label": "设置图例在左下角",
+    "snippet": "plt.legend(loc='lower left')",
+    "note": "题型套路"
+   },
+   {
+    "label": "保存到 f.jpg / f.eps",
+    "snippet": "plt.savefig('f.jpg')（模板已给则不用补）",
+    "note": "题型套路"
+   },
+   {
+    "label": "读取 CSV 按类别画三组散点",
+    "snippet": "布尔索引筛 3 个子表 + 3 次 scatter + 1 次 legend",
+    "note": "题型套路"
+   }
+  ]
+ },
+ {
+  "chapter": 13,
+  "title": "第 13 章 Numpy 数值计算",
+  "subtitle": "数组创建 / 属性 / 索引切片 / 布尔索引 / axis 聚合 / argmax",
+  "isExamScope": false,
+  "estimatedMinutes": 130,
+  "learningGoals": [
+   "np.array() 由列表创建数组",
+   "np.linspace(a,b,n) 等距",
+   "np.random.seed() + random/randint/randn",
+   "属性：shape / ndim / size / dtype / nbytes / T",
+   "索引与切片：a[i,j] / a[:,0] / a[1:,2]",
+   "布尔索引：a[a%3==1]",
+   "聚合：np.max/np.sum/np.mean/np.median",
+   "axis=0（每列）/ axis=1（每行）",
+   "np.argmax(a, axis=) 找下标"
+  ],
+  "intro": "本章来自《Python 课程资料库》教案，覆盖Numpy 数值计算的完整考点。\n\n考点地图共列出 13 个知识点，其中 9 个为 ★★★ 高频考点，是本章复习的重点。\n\n题型套路表归纳了 16 种「题目特征 → 解法」对应关系，做题前先对照一遍，能快速定位该用哪个套路。",
+  "sections": [
+   {
+    "id": "ch13-s1-导入",
+    "title": "导入",
+    "concept": "---",
+    "keyRules": [
+     "np.zeros/ones/full 的形状要用元组：np.zeros((3,4)) 正确；np.zeros(3,4) 报错。",
+     "np.random.random 也用元组：(3,4) 正确。",
+     "np.arange 不含尾：np.arange(10,20,2) 到 18 为止。"
+    ],
+    "codeDemo": {
+     "title": "导入",
+     "code": "import numpy as np",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "本节共 1 行代码，建议逐行手敲一遍。"
+     ]
+    }
+   },
+   {
+    "id": "ch13-s2-创建数组",
+    "title": "创建数组",
+    "concept": "**随机数组**（判题要固定种子）：\n\n\n\n**`np.random.rand((3,4))` 会报错**（rand 把元组当参数），要写 `np.random.random((3,4))`。\n\n---",
+    "keyRules": [
+     "np.linspace 含首含尾：linspace(10,100,10) 包含 100。",
+     "axis 方向记反：axis=0 是每列（跨行），axis=1 是每行（跨列）。",
+     "argmax 展平下标不是 (行,列)：np.argmax(a) 返回展平后的一维位置（15 表示第 3 行第 5 列）；要每列的行号用 axis=0。",
+     "随机数组",
+     "`np.random.rand((3,4))` 会报错"
+    ],
+    "codeDemo": {
+     "title": "创建数组",
+     "code": "np.array([1, 2, 3])                  # 一维\nnp.array([[1, 2], [3, 4]])           # 二维\nnp.zeros((3, 4))                     # 全 0（浮点），参数是**元组**\nnp.ones((3, 4))                      # 全 1\nnp.full((3, 4), 5)                   # 全 5\nnp.full((3, 4), 5, dtype=np.float16) # 指定 dtype\n\nnp.arange(10, 20, 2)                 # [10,12,14,16,18] 等差，不含尾\nnp.linspace(10, 100, 10)             # [10,20,...,100] 等距 10 个，含首含尾",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：一维",
+      "第 2 行：二维",
+      "第 3 行：全 0（浮点），参数是**元组**",
+      "第 4 行：全 1",
+      "第 5 行：全 5",
+      "第 6 行：指定 dtype",
+      "第 8 行：[10,12,14,16,18] 等差，不含尾",
+      "第 9 行：[10,20,...,100] 等距 10 个，含首含尾"
+     ]
+    }
+   },
+   {
+    "id": "ch13-s3-数组属性",
+    "title": "数组属性",
+    "concept": "**类型转换**：\n\n\n\n---",
+    "keyRules": [
+     "布尔组合用 and/or：numpy 用 & | ~，每个条件加括号。",
+     "astype 不改原数组：a.astype(float) 生成新数组，要 a = a.astype(float) 才生效。",
+     "忘记固定随机种子：判题要求结果可复现，必须 np.random.seed(k)。",
+     "类型转换"
+    ],
+    "codeDemo": {
+     "title": "数组属性",
+     "code": "a = np.random.randint(100, 200, (4, 5))\n\na.shape     # (4, 5)   形状\na.ndim      # 2        维度\na.size      # 20       元素个数\na.dtype     # int32    元素类型\na.nbytes    # 80       占用字节数 = size × 每元素字节\na.T         # 转置 (5, 4)",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 3 行：(4, 5)   形状",
+      "第 4 行：2        维度",
+      "第 5 行：20       元素个数",
+      "第 6 行：int32    元素类型",
+      "第 7 行：80       占用字节数 = size × 每元素字节",
+      "第 8 行：转置 (5, 4)"
+     ]
+    }
+   },
+   {
+    "id": "ch13-s4-索引与切片",
+    "title": "索引与切片",
+    "concept": "numpy 二维数组是 `a[行, 列]`，**不是** `a[行][列]`（那样虽然也能用但不是推荐写法）。\n\n---",
+    "keyRules": [
+     "用循环做数组运算：题目常明确\"不要用循环，使用 numpy 进行数组运算\"。",
+     "不是"
+    ],
+    "codeDemo": {
+     "title": "索引与切片",
+     "code": "a = np.array([[23, 20, 54],\n              [11, 26, 59],\n              [83, 20, 24]])\n\na[1, 2]        # 59    第 2 行第 3 列（两个下标用逗号分隔）\na[0]           # [23 20 54]   第 1 行\na[:, 0]        # [23 11 83]   第 0 列（**逗号前是所有行**）\na[1:, 2]       # [59 24]      第 1 行起、第 2 列\na[1:3, 0:2]    # 第 1~2 行、第 0~1 列的子块",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：59    第 2 行第 3 列（两个下标用逗号分隔）",
+      "第 6 行：[23 20 54]   第 1 行",
+      "第 7 行：[23 11 83]   第 0 列（**逗号前是所有行**）",
+      "第 8 行：[59 24]      第 1 行起、第 2 列",
+      "第 9 行：第 1~2 行、第 0~1 列的子块"
+     ]
+    }
+   },
+   {
+    "id": "ch13-s5-布尔索引",
+    "title": "布尔索引",
+    "concept": "**条件组合**：\n\n\n\n---",
+    "keyRules": [
+     "条件组合"
+    ],
+    "codeDemo": {
+     "title": "布尔索引",
+     "code": "a = np.arange(10, 20).reshape(2, 5)\n# a = [[10,11,12,13,14],\n#      [15,16,17,18,19]]\n\na % 3 == 1        # 同形状布尔数组\n# [[True, False, False, True, False],\n#  [False, True, False, False, True]]\n\na[a % 3 == 1]     # 取出满足条件的元素 → 一维结果\n# [10 13 16 19]",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 2 行：a = [[10,11,12,13,14],",
+      "第 3 行：[15,16,17,18,19]]",
+      "第 5 行：同形状布尔数组",
+      "第 6 行：[[True, False, False, True, False],",
+      "第 7 行：[False, True, False, False, True]]",
+      "第 9 行：取出满足条件的元素 → 一维结果",
+      "第 10 行：[10 13 16 19]"
+     ]
+    }
+   },
+   {
+    "id": "ch13-s6-数组运算-元素级-广播",
+    "title": "数组运算（元素级 / 广播）",
+    "concept": "**广播**：形状不同的数组运算时，numpy 自动把较小的数组\"扩展\"到相同形状（沿长度为 1 的维度复制）。\n\n---",
+    "keyRules": [
+     "广播"
+    ],
+    "codeDemo": {
+     "title": "数组运算（元素级 / 广播）",
+     "code": "a = np.array([1, 2, 3, 4, 5])\nb = np.array([2, 3, 4, 5, 6])\nn = 20\n\na + b        # [3 5 7 9 11]    对应元素相加\na * n        # [20 40 60 80 100]   标量广播\na - c        # c 是 (5,5) 二维时按广播规则逐元素相减\nc > 50       # 逐元素比较 → 布尔数组\nnp.cos(x)    # 逐元素求 cos",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 5 行：[3 5 7 9 11]    对应元素相加",
+      "第 6 行：[20 40 60 80 100]   标量广播",
+      "第 7 行：c 是 (5,5) 二维时按广播规则逐元素相减",
+      "第 8 行：逐元素比较 → 布尔数组",
+      "第 9 行：逐元素求 cos"
+     ]
+    }
+   },
+   {
+    "id": "ch13-s7-聚合函数与-axis-核心",
+    "title": "聚合函数与 axis（核心）",
+    "concept": "**记忆法**：结果少哪一维，就是沿哪一维聚合。`axis=0` 消掉行维度得列结果；`axis=1` 消掉列维度得行结果。\n\n**完整示例（二维最大值及下标）**：\n\n\n\n**高于中位数的数**：\n\n\n\n---",
+    "keyRules": [
+     "记忆法",
+     "完整示例（二维最大值及下标）",
+     "高于中位数的数"
+    ],
+    "codeDemo": {
+     "title": "聚合函数与 axis（核心）",
+     "code": "np.max(a)              # 全部元素的最大值\nnp.sum(a)              # 全部求和\nnp.mean(a)             # 平均值\nnp.median(a)           # 中位数\n\nnp.max(a, axis=0)      # 每一列的最大值（沿行方向压缩，结果剩列）\nnp.max(a, axis=1)      # 每一行的最大值（沿列方向压缩，结果剩行）\nnp.argmax(a)           # 最大值在**展平后**的位置\nnp.argmax(a, axis=0)   # 每列最大值所在的**行号**\nnp.argmax(a, axis=1)   # 每行最大值所在的**列号**",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 1 行：全部元素的最大值",
+      "第 2 行：全部求和",
+      "第 3 行：平均值",
+      "第 4 行：中位数",
+      "第 6 行：每一列的最大值（沿行方向压缩，结果剩列）",
+      "第 7 行：每一行的最大值（沿列方向压缩，结果剩行）",
+      "第 8 行：最大值在**展平后**的位置",
+      "第 9 行：每列最大值所在的**行号**",
+      "第 10 行：每行最大值所在的**列号**"
+     ]
+    }
+   },
+   {
+    "id": "ch13-s8-完整示例-植物生长数据分析",
+    "title": "完整示例：植物生长数据分析",
+    "concept": "---",
+    "keyRules": [],
+    "codeDemo": {
+     "title": "完整示例：植物生长数据分析",
+     "code": "import numpy as np\n\ndata = np.array([\n    [1, 5.4, 12, 10.2],\n    [2, 6.1, 15, 9.8],\n    [3, 5.7, 13, 10.5],\n    [4, 6.0, 14, 9.7],\n    [5, 5.8, 16, 10.1],\n    [6, 5.6, 12, 10.4],\n    [7, 6.2, 14, 10.3],\n    [8, 5.9, 15, 9.6],\n    [9, 6.0, 13, 10.0],\n    [10, 5.5, 14, 10.2]\n])\n\nprint(\"数组的形状:\", data.shape)        # (10, 4)\nprint(\"数组的维度:\", data.ndim)         # 2\nprint(\"数组的数据类型:\", data.dtype)    # float64\n\ndata = data.astype(float)               # 转浮点\n\navg_growth = np.mean(data[:, 1])        # 第 2 列（周生长量）均值 5.82\navg_leaves = np.mean(data[:, 2])        # 第 3 列（叶片数）均值 13.8\navg_light  = np.mean(data[:, 3])        # 第 4 列（光照时间）均值 10.08\ntotal_growth = np.sum(data[:, 1])       # 58.2\ntotal_light  = np.sum(data[:, 3])       # 100.8",
+     "expectedOutput": "（本节代码在控制台无固定输出，请以实际运行为准）",
+     "lineByLine": [
+      "第 16 行：(10, 4)",
+      "第 17 行：2",
+      "第 18 行：float64",
+      "第 20 行：转浮点",
+      "第 22 行：第 2 列（周生长量）均值 5.82",
+      "第 23 行：第 3 列（叶片数）均值 13.8",
+      "第 24 行：第 4 列（光照时间）均值 10.08",
+      "第 25 行：58.2",
+      "第 26 行：100.8"
+     ]
+    }
+   }
+  ],
+  "workedExamples": [
+   {
+    "id": "ch13-we1-输入两个整数-n-m-用-np-lin",
+    "title": "自测题 1：输入两个整数 n、m，用 np.linspace 生成 n 到 m …",
+    "difficulty": "入门",
+    "source": "资料库 第 13 章 Numpy 数值计算 自测题",
+    "problemStatement": "输入两个整数 n、m，用 `np.linspace` 生成 n 到 m 的 5 个等距数，输出数组及每个数的平方根（2 位小数）。",
+    "thinkingSteps": [
+     "参考骨架：`x = np.linspace(n, m, 5)`；`print(x)`；`print(np.round(np.sqrt(x), 2))`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`x = np.linspace(n, m, 5)`；`print(x)`；`print(np.round(np.sqrt(x), 2))`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`x = np.linspace(n, m, 5)`；`print(x)`；`print(np.round(np.sqrt(x), 2))`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch13-we2-用-np-random-seed-7",
+    "title": "自测题 2：用 np.random.seed(7) 生成 3×4 的 [10,5…",
+    "difficulty": "常考",
+    "source": "资料库 第 13 章 Numpy 数值计算 自测题",
+    "problemStatement": "用 `np.random.seed(7)` 生成 3×4 的 [10,50) 随机整数数组，输出：形状、全部最大值、每行最大值、每列最大值。",
+    "thinkingSteps": [
+     "参考骨架：`a = np.random.randint(10, 50, (3, 4))`；`a.shape` / `np.max(a)` / `np.max(a, axis=1)` / `np.max(a, axis=0)`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`a = np.random.randint(10, 50, (3, 4))`；`a.shape` / `np.max(a)` / `np.max(a, axis=1)` / `np.max(a, axis=0)`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`a = np.random.randint(10, 50, (3, 4))`；`a.shape` / `np.max(a)` / `np.max(a, axis=1)` / `np.max(a, axis=0)`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch13-we3-给定-a-np-arange-1",
+    "title": "自测题 3：给定 a = np.arange(1, 21).reshape(4,…",
+    "difficulty": "常考",
+    "source": "资料库 第 13 章 Numpy 数值计算 自测题",
+    "problemStatement": "给定 `a = np.arange(1, 21).reshape(4, 5)`，输出：第 2 列、最后一行、偶数元素（布尔索引）、所有大于 10 的数。",
+    "thinkingSteps": [
+     "参考骨架：`a[:, 1]` / `a[-1]` / `a[a % 2 == 0]` / `a[a > 10]`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`a[:, 1]` / `a[-1]` / `a[a % 2 == 0]` / `a[a > 10]`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`a[:, 1]` / `a[-1]` / `a[a % 2 == 0]` / `a[a > 10]`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch13-we4-输入-n-用-np-zeros-创建",
+    "title": "自测题 4：输入 n，用 np.zeros 创建 n×n 数组，把对角线元素改为…",
+    "difficulty": "常考",
+    "source": "资料库 第 13 章 Numpy 数值计算 自测题",
+    "problemStatement": "输入 n，用 `np.zeros` 创建 n×n 数组，把对角线元素改为 1，输出该数组。",
+    "thinkingSteps": [
+     "参考骨架：`a = np.zeros((n, n))`；`for i in range(n): a[i, i] = 1`（或 `np.fill_diagonal(a, 1)`）",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`a = np.zeros((n, n))`；`for i in range(n): a[i, i] = 1`（或 `np.fill_diagonal(a, 1)`）",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`a = np.zeros((n, n))`；`for i in range(n): a[i, i] = 1`（或 `np.fill_diagonal(a, 1)`）"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   },
+   {
+    "id": "ch13-we5-生成-100-个-0-1-随机小数",
+    "title": "自测题 5：生成 100 个 [0,1) 随机小数，统计其中大于 0.5 的个数…",
+    "difficulty": "综合压轴",
+    "source": "资料库 第 13 章 Numpy 数值计算 自测题",
+    "problemStatement": "生成 100 个 [0,1) 随机小数，统计其中大于 0.5 的个数，并计算它们的平均值（2 位小数）。",
+    "thinkingSteps": [
+     "参考骨架：`x = np.random.random(100)`；`len(x[x > 0.5])`；`f\"{x[x > 0.5].mean():.2f}\"`",
+     "按题目要求拆解为「读入 → 处理 → 输出」三步。",
+     "输出格式严格对齐题面样例。"
+    ],
+    "code": "# 参考骨架（需自行补全为完整可运行代码）\n`x = np.random.random(100)`；`len(x[x > 0.5])`；`f\"{x[x > 0.5].mean():.2f}\"`",
+    "sampleOutput": "（请自行运行验证，输出需与题面样例一致）",
+    "codeWalkthrough": [
+     {
+      "lines": "整体思路",
+      "explanation": "`x = np.random.random(100)`；`len(x[x > 0.5])`；`f\"{x[x > 0.5].mean():.2f}\"`"
+     }
+    ],
+    "commonMistakes": [
+     "输出格式与样例不一致（多余空格、换行、小数位数）"
+    ],
+    "variationTip": "考试常把同一考点换数据或换情境，核心套路不变。"
+   }
+  ],
+  "summaryCheatsheet": [
+   {
+    "label": "创建 3 行 4 列全 1 数组",
+    "snippet": "np.ones((3, 4))",
+    "note": "题型套路"
+   },
+   {
+    "label": "创建全为 5 的数组",
+    "snippet": "np.full((3, 4), 5)",
+    "note": "题型套路"
+   },
+   {
+    "label": "生成 10 个均匀分布的数",
+    "snippet": "np.linspace(n, m, 10)",
+    "note": "题型套路"
+   },
+   {
+    "label": "按随机种子生成 4×5 数组",
+    "snippet": "np.random.seed(k) + np.random.randint(lo, hi, (4,5))",
+    "note": "题型套路"
+   },
+   {
+    "label": "输出形状/维度/类型",
+    "snippet": "a.shape / a.ndim / a.dtype",
+    "note": "题型套路"
+   },
+   {
+    "label": "取第 0 列",
+    "snippet": "a[:, 0]",
+    "note": "题型套路"
+   },
+   {
+    "label": "取第 1 行起第 2 列",
+    "snippet": "a[1:, 2]",
+    "note": "题型套路"
+   },
+   {
+    "label": "取出满足条件的元素",
+    "snippet": "a[条件]（布尔索引）",
+    "note": "题型套路"
+   },
+   {
+    "label": "全部最大值/总和/中位数",
+    "snippet": "np.max(a) / np.sum(a) / np.median(a)",
+    "note": "题型套路"
+   },
+   {
+    "label": "每列最大值",
+    "snippet": "np.max(a, axis=0)",
+    "note": "题型套路"
+   },
+   {
+    "label": "每行最大值",
+    "snippet": "np.max(a, axis=1)",
+    "note": "题型套路"
+   },
+   {
+    "label": "最大值下标",
+    "snippet": "np.argmax(a)（展平）/ np.argmax(a, axis=0)（每列）",
+    "note": "题型套路"
+   },
+   {
+    "label": "后两行每行最大值",
+    "snippet": "np.max(a[2:], axis=1)",
+    "note": "题型套路"
+   },
+   {
+    "label": "把列表转数组",
+    "snippet": "np.array(列表)",
+    "note": "题型套路"
+   },
+   {
+    "label": "类型转浮点",
+    "snippet": "a.astype(float)",
+    "note": "题型套路"
+   },
+   {
+    "label": "数组加减乘/比较",
+    "snippet": "直接 a + b、a * n、c > 50（不要写循环）",
+    "note": "题型套路"
+   }
+  ]
+ }
+]

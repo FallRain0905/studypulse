@@ -183,7 +183,7 @@ export function QuizView({
               { id: 'all' as const, label: `全部 (${MCQ_QUESTIONS.length})` },
               {
                 id: 'exam' as const,
-                label: `★ 考试范围 4~8 章 (${MCQ_QUESTIONS.filter((q) => q.isExamScope).length})`,
+                label: `★ 考试范围 (${MCQ_QUESTIONS.filter((q) => q.isExamScope).length})`,
               },
               ...CHAPTERS.map((c) => ({ id: c.chapter, label: `第${c.chapter}章` })),
             ].map((item) => {

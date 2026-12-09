@@ -8,6 +8,11 @@ import {
   createPythonSessionHandler,
   type PythonSessionHandler,
 } from './server/python-session.mjs';
+import {
+  buildMissingHint,
+  parseMissingModule,
+  probePythonDeps,
+} from './server/python-deps.mjs';
 
 const PYTHON_BIN =
   process.env.PYTHON_BIN || (process.platform === 'win32' ? 'python' : 'python3');
@@ -95,6 +100,7 @@ async function executePython(body: RunBody) {
           ...process.env,
           PYTHONIOENCODING: 'utf-8',
           PYTHONUTF8: '1',
+          MPLCONFIGDIR: process.env.MPLCONFIGDIR || path.join(os.tmpdir(), 'pypulse-mpl'),
         },
         stdio: ['pipe', 'pipe', 'pipe'],
       });
@@ -164,9 +170,15 @@ async function executePython(body: RunBody) {
     }
 
     const durationMs = Date.now() - start;
-    const finalStderr = result.timedOut
+    let finalStderr = result.timedOut
       ? `${result.stderr}\n[TimeoutError] 代码运行超过 6 秒已自动中止，请检查是否存在死循环或缺少 stdin 输入！`.trim()
       : result.stderr;
+
+    // 缺第三方依赖时，追加可操作的安装提示
+    const missing = parseMissingModule(result.stderr);
+    if (missing) {
+      finalStderr = `${finalStderr}\n${buildMissingHint(missing.module, PYTHON_BIN)}`;
+    }
 
     return {
       ok: !result.timedOut && result.exitCode === 0,
@@ -311,8 +323,21 @@ function attachMiddleware(middlewares: {
       });
   });
 
-  middlewares.use('/api/check-python', (req, res, next) => {
-    if (req.method !== 'POST') {
+  // 依赖探测：前端据此判断 import 的包是否已安装
+  middlewares.use('/api/python/deps', (req, res, next) => {
+    if (req.method !== 'GET') {
+      next();
+      return;
+    }
+    probePythonDeps(PYTHON_BIN).then((report) => {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store');
+      res.end(JSON.stringify({ ...report, pythonBin: PYTHON_BIN }));
+    });
+  });
+
+  middlewares.use('/api/check-python', (req, res, next) => {    if (req.method !== 'POST') {
       next();
       return;
     }

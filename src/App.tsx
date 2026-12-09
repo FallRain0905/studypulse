@@ -18,6 +18,7 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
+  PenTool,
   Plus,
   Search,
   Sun,
@@ -44,7 +45,8 @@ import { Cet6DashboardView } from './components/cet6/Cet6DashboardView';
 import { Cet6HistoryView } from './components/cet6/Cet6HistoryView';
 import { Cet6PaperLibraryView } from './components/cet6/Cet6PaperLibraryView';
 import { Cet6PaperRunnerView } from './components/cet6/Cet6PaperRunnerView';
-import { CHAPTER_TUTORIALS } from './data/tutorials';
+import { Cet6WritingHubView } from './components/cet6/Cet6WritingHubView';
+import { getTutorialsByEdition, type TutorialEdition } from './data/tutorials';
 import type { AppTab, ExamHistoryItem, OptionKey, SubjectId, UserProgress } from './types';
 import type {
   Cet6ExamRecord,
@@ -144,6 +146,22 @@ export default function App() {
   });
   const [labJumpId, setLabJumpId] = useState<string | null>(null);
   const [tutorialChapter, setTutorialChapter] = useState<number>(4);
+  const [tutorialEdition, setTutorialEdition] = useState<TutorialEdition>(() => {
+    const saved = localStorage.getItem('studypulse_tutorial_edition');
+    return saved === 'full' || saved === 'site' || saved === 'exam' ? saved : 'exam';
+  });
+  const tutorialList = useMemo(
+    () => getTutorialsByEdition(tutorialEdition),
+    [tutorialEdition]
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('studypulse_tutorial_edition', tutorialEdition);
+    } catch {
+      // ignore quota
+    }
+  }, [tutorialEdition]);
   const [idePayload, setIdePayload] = useState<IdeExternalPayload | null>(null);
   const [knowledgeJump, setKnowledgeJump] = useState<{
     chapter?: number | 'all' | 'exam';
@@ -422,6 +440,7 @@ export default function App() {
       return { group: grp, page: p?.folder ?? '真题作答' };
     }
     if (curTab === 'papers') return { group: grp, page: `${papers.length} 份真题库` };
+    if (curTab === 'writing') return { group: grp, page: '写作与翻译专栏' };
     if (curTab === 'history') return { group: grp, page: '710分成绩单' };
     return { group: grp, page: `${cn}总览` };
   }, [subject, activeTab, cetTabs, activeCetPapers, cet4Papers, cet6Papers]);
@@ -447,6 +466,7 @@ export default function App() {
     const items: Array<{ id: Cet6Tab; label: string; icon: typeof LayoutDashboard }> = [
       { id: 'overview', label: `${cn}总览`, icon: LayoutDashboard },
       { id: 'papers', label: `${count} 份真题库`, icon: Headphones },
+      { id: 'writing', label: '写作与翻译专栏', icon: PenTool },
       { id: 'history', label: '710分成绩单', icon: Award },
     ];
 
@@ -761,6 +781,9 @@ export default function App() {
         />
       );
     }
+    if (curTab === 'writing') {
+      return <Cet6WritingHubView level={level} />;
+    }
     if (curTab === 'runner' && activePaper) {
       return (
         <Cet6PaperRunnerView
@@ -964,8 +987,10 @@ export default function App() {
 
               {subject === 'python' && activeTab === 'tutorials' && (
                 <TutorialReaderView
-                  key={`tut-${tutorialChapter}`}
-                  tutorials={CHAPTER_TUTORIALS}
+                  key={`tut-${tutorialEdition}-${tutorialChapter}`}
+                  tutorials={tutorialList}
+                  edition={tutorialEdition}
+                  onEditionChange={setTutorialEdition}
                   readSections={progress.readTutorialSections ?? []}
                   initialChapter={tutorialChapter}
                   onToggleReadSection={handleToggleReadTutorialSection}

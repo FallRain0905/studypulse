@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { buildMissingHint, parseMissingModule } from './python-deps.mjs';
 
 const MAX_BODY_BYTES = 512 * 1024;
 const MAX_INPUT_BYTES = 64 * 1024;
@@ -237,6 +238,16 @@ export function createPythonSessionHandler(options = {}) {
     }
 
     const files = await collectFiles(session);
+
+    // 缺第三方依赖时，把堆栈翻译成可操作的提示
+    const missing = parseMissingModule(session.stderr);
+    if (missing) {
+      const hint = buildMissingHint(missing.module, pythonBin);
+      session.stderr = appendCapped(session.stderr, `\n${hint}\n`);
+      session.missingModule = missing.module;
+      emit(session, { type: 'stderr', data: `\n${hint}\n` });
+    }
+
     emit(session, {
       type: 'exit',
       exitCode,
@@ -245,6 +256,7 @@ export function createPythonSessionHandler(options = {}) {
       timedOut: Boolean(session.timedOut),
       outputOverflow: Boolean(session.outputOverflow),
       stopped: Boolean(session.stopped),
+      missingModule: session.missingModule ?? null,
       stdout: session.stdout,
       stderr: session.stderr,
       createdFiles: files.createdFiles,
@@ -301,6 +313,7 @@ export function createPythonSessionHandler(options = {}) {
       replayTrimmed: false,
       outputChars: 0,
       outputOverflow: false,
+      missingModule: null,
       stdout: '',
       stderr: '',
       child: null,
@@ -325,6 +338,8 @@ export function createPythonSessionHandler(options = {}) {
           PYTHONIOENCODING: 'utf-8',
           PYTHONUTF8: '1',
           PYTHONUNBUFFERED: '1',
+          // matplotlib 需要可写缓存目录；systemd ProtectHome 下 HOME 不可写
+          MPLCONFIGDIR: process.env.MPLCONFIGDIR || path.join(os.tmpdir(), 'pypulse-mpl'),
         },
         stdio: ['pipe', 'pipe', 'pipe'],
         windowsHide: true,
@@ -380,7 +395,6 @@ export function createPythonSessionHandler(options = {}) {
 
     return { session };
   }
-
   function sendInput(session, data) {
     if (!session || session.processExited || !session.child) return false;
     const stdin = session.child.stdin;

@@ -17,6 +17,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
+import { TUTORIAL_EDITIONS, type TutorialEdition } from '../data/tutorials';
 import type { ChapterTutorial } from '../types/tutorial';
 import { PythonCodeBlock, RichText } from '../utils/highlight';
 import { soundEngine } from '../utils/sound';
@@ -24,6 +25,8 @@ import { SpotlightCard } from './MotionPrimitives';
 
 export function TutorialReaderView({
   tutorials,
+  edition,
+  onEditionChange,
   readSections,
   initialChapter,
   onToggleReadSection,
@@ -32,6 +35,8 @@ export function TutorialReaderView({
   onJumpFlashcards,
 }: {
   tutorials: ChapterTutorial[];
+  edition: TutorialEdition;
+  onEditionChange: (next: TutorialEdition) => void;
   readSections: string[];
   initialChapter?: number;
   onToggleReadSection: (sectionId: string) => void;
@@ -58,7 +63,8 @@ export function TutorialReaderView({
 
   const examTutorials = tutorials.filter((t) => t.isExamScope);
   const baseTutorials = tutorials.filter((t) => t.chapter <= 3);
-  const extraTutorials = tutorials.filter((t) => t.chapter >= 9);
+  const extraTutorials = tutorials.filter((t) => t.chapter >= 10);
+  const editionInfo = TUTORIAL_EDITIONS.find((e) => e.id === edition) ?? TUTORIAL_EDITIONS[0];
 
   const chapterReadCount = active.sections.filter((s) => readSections.includes(s.id)).length;
   const chapterPct =
@@ -73,7 +79,48 @@ export function TutorialReaderView({
   }
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start pb-14">
+    <div className="space-y-5 pb-14">
+      {/* 教案版本切换 */}
+      <div className="glass-panel rounded-2xl p-3 space-y-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {TUTORIAL_EDITIONS.map((e) => {
+            const active = edition === e.id;
+            return (
+              <button
+                key={e.id}
+                onClick={() => {
+                  onEditionChange(e.id);
+                  soundEngine.click();
+                }}
+                className={`relative px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  active
+                    ? 'text-white dark:text-zinc-950'
+                    : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="tutorial-edition-pill"
+                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-zinc-900 dark:bg-zinc-100 shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{e.label}</span>
+              </button>
+            );
+          })}
+          <span className="ml-auto text-[11px] font-mono text-slate-400">
+            {tutorials.length} 章 ·{' '}
+            {tutorials.reduce((n, t) => n + t.sections.length, 0)} 节 ·{' '}
+            {tutorials.reduce((n, t) => n + t.workedExamples.length, 0)} 例题
+          </span>
+        </div>
+        <div className="px-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+          {editionInfo.description}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
       {/* Left Sticky Chapter & Outline Rail */}
       <aside className="xl:col-span-3 space-y-4 xl:sticky xl:top-20">
         <div className="glass-panel-strong rounded-3xl p-4 space-y-4">
@@ -89,7 +136,7 @@ export function TutorialReaderView({
           {/* Group 1: ★ Exam Scope 4~8 */}
           <div className="space-y-1.5">
             <div className="px-2 text-[10px] font-extrabold uppercase tracking-wider text-amber-500">
-              ★ 最新考试核心（第 4~8 章）
+              ★ 考试范围（{examTutorials.map((t) => t.chapter).join('、')} 章）
             </div>
             {examTutorials.map((t) => {
               const isCur = t.chapter === active.chapter;
@@ -150,7 +197,7 @@ export function TutorialReaderView({
           {extraTutorials.length > 0 && (
             <div className="space-y-1.5 pt-2 border-t border-slate-500/12">
               <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-violet-400">
-                面向对象进阶（51603 + 51601）
+                面向对象与数据分析（第 10~13 章）
               </div>
               {extraTutorials.map((t) => {
                 const isCur = t.chapter === active.chapter;
@@ -250,7 +297,7 @@ export function TutorialReaderView({
                   </span>
                   {active.isExamScope && (
                     <span className="px-3 py-1 rounded-full bg-amber-500/12 dark:bg-amber-400/15 border border-amber-500/30 dark:border-amber-400/30 text-amber-700 dark:text-amber-300 text-xs font-bold">
-                      ★ 最新考试核心范围
+                      ★ 考试范围
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-900/[0.05] dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-400 text-xs">
@@ -705,6 +752,7 @@ export function TutorialReaderView({
             </div>
           </motion.div>
         </AnimatePresence>
+      </div>
       </div>
     </div>
   );
