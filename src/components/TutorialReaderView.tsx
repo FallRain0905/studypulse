@@ -133,7 +133,7 @@ export function TutorialReaderView({
             </span>
           </div>
 
-          {/* Group 1: ★ Exam Scope 4~8 */}
+          {/* Group 1: 考试范围 */}
           <div className="space-y-1.5">
             <div className="px-2 text-[10px] font-extrabold uppercase tracking-wider text-amber-500">
               ★ 考试范围（{examTutorials.map((t) => t.chapter).join('、')} 章）

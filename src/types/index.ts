@@ -20,7 +20,6 @@ export interface ChapterMeta {
   shortTitle: string;
   subtitle: string;
   isExamScope: boolean;
-  homeworkIds: string[];
   accent: 'emerald' | 'cyan' | 'amber' | 'rose' | 'violet' | 'indigo' | 'teal' | 'sky';
   icon: string;
   summary: string;
@@ -54,15 +53,6 @@ export interface PitfallItem {
   rightExample?: string;
   lesson: string;
   source: string;
-}
-
-export interface HomeworkEntry {
-  chapter: number;
-  assignId: string;
-  title: string;
-  coreTask: string;
-  keyTech: string;
-  note?: string;
 }
 
 export interface BlankSlot {

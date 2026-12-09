@@ -1,4 +1,4 @@
-import type { ChapterMeta, HomeworkEntry, KnowledgePoint, PitfallItem } from '../types';
+import type { ChapterMeta, KnowledgePoint, PitfallItem } from '../types';
 
 export const CHAPTERS: ChapterMeta[] = [
   {
@@ -7,7 +7,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 1 章 基础语法',
     subtitle: 'print / input / 类型转换 / 运算符 / 格式化 / math',
     isExamScope: true,
-    homeworkIds: ['50046'],
     accent: 'emerald',
     icon: 'Terminal',
     summary: '★ 考纲第 1 项：input 字符串转换、/ 与 // 整除、数位提取、f-string 与 format 格式输出、math 函数、IPO。',
@@ -18,7 +17,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 2 章 字符串',
     subtitle: '索引切片 / split & join / ASCII 互转 / 不可变性',
     isExamScope: true,
-    homeworkIds: ['50469'],
     accent: 'cyan',
     icon: 'Type',
     summary: '★ 考纲第 1 项：左闭右开切片、s[::-1] 反转、作业涉及的各种字符串方法及 ord/chr 编解码。',
@@ -29,7 +27,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 3 章 选择结构',
     subtitle: 'if-elif-else / 逻辑运算 / 闰年 / 阶梯计费 / 浮点比较',
     isExamScope: true,
-    homeworkIds: ['50585'],
     accent: 'amber',
     icon: 'GitBranch',
     summary: '★ 考纲第 2 项：关系运算符、逻辑运算符（and/or/not）、多分支边界顺序与嵌套分支。',
@@ -40,7 +37,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 4 章 循环结构',
     subtitle: 'for & range / while / for-else / 哨兵 / 素数 / 凯撒 / 递推嵌套',
     isExamScope: true,
-    homeworkIds: ['50693', '51070'],
     accent: 'rose',
     icon: 'Repeat',
     summary: '★ 考纲核心：哨兵循环、√n 素数试除、韩信点兵枚举、Fibonacci 递推与嵌套排版。',
@@ -51,7 +47,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 5 章 函数',
     subtitle: 'def & return / None / 默认参数 / GCD & LCM / 万年历模块化',
     isExamScope: true,
-    homeworkIds: ['51072', '51073', '51402', '51343'],
     accent: 'violet',
     icon: 'Boxes',
     summary: '★ 考纲核心：多函数模块化协作、辗转相除 GCD/LCM、基准日推星期及填空缩进规则。',
@@ -62,7 +57,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 6 章 列表',
     subtitle: '引用语义 / 原地 vs 新建 / 计数数组 / 映射表 / 二维列表',
     isExamScope: true,
-    homeworkIds: ['51581', '51595', '51687'],
     accent: 'indigo',
     icon: 'List',
     summary: '★ 考纲核心：区分原地修改与新列表、s2=s1 引用共享、计数数组、校验码映射与二维遍历。',
@@ -73,7 +67,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 7 章 字典集合元组',
     subtitle: 'get 计数三件套 / 集合交并差对称差 / 元组解包 / 嵌套字典',
     isExamScope: true,
-    homeworkIds: ['51597', '51998', '51598'],
     accent: 'teal',
     icon: 'Database',
     summary: '★ 考纲第 5 项：字典必考；集合与元组不针对备考但不限制使用。',
@@ -84,7 +77,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 8 章 文件与 CSV',
     subtitle: 'with open / stdin 回退 / 词频 Top10 / csv 排序 / 防引号坑',
     isExamScope: true,
-    homeworkIds: ['51599', '52361', '51600'],
     accent: 'sky',
     icon: 'FileSpreadsheet',
     summary: '★ 考纲核心：utf-8/utf-8-sig、FileNotFoundError 回退、CSV 排序及引号/弯引号两大实战坑。',
@@ -95,7 +87,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 10 章 面向对象',
     subtitle: 'class / __init__ / self / __str__ / getter-setter / 私有属性 / 多类组合',
     isExamScope: true,
-    homeworkIds: ['51603', '51601'],
     accent: 'violet',
     icon: 'Cpu',
     summary:
@@ -107,7 +98,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 11 章 Pandas',
     subtitle: 'Series / DataFrame / loc & iloc / 布尔索引 / 统计 / read_csv & to_csv',
     isExamScope: true,
-    homeworkIds: ['53114', '53115'],
     accent: 'indigo',
     icon: 'Table',
     summary:
@@ -119,7 +109,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 12 章 Matplotlib',
     subtitle: 'plot / scatter / 图表元素 / savefig / 图例位置 / 刻度与坐标轴',
     isExamScope: true,
-    homeworkIds: ['53400'],
     accent: 'rose',
     icon: 'LineChart',
     summary: '★ 考纲第 8 项：matplotlib 内容与难度类似作业。多图形与多坐标系（子图）为选做，不考。',
@@ -130,7 +119,6 @@ export const CHAPTERS: ChapterMeta[] = [
     shortTitle: '第 13 章 Numpy',
     subtitle: '数组创建 / 属性 / 索引切片 / 布尔索引 / axis 聚合 / argmax',
     isExamScope: false,
-    homeworkIds: ['53113'],
     accent: 'sky',
     icon: 'Grid',
     summary: '不针对备考，但求解问题不限制使用 numpy；与 pandas 搭配可快速处理数据。',
@@ -144,7 +132,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     chapter: 1,
     title: 'input() 永远返回字符串 & 批量读入',
     summary: '参与算术运算前必须显式转换为 int 或 float，根据分隔符选择 split()+map 或 eval()。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       'input() 无论输入数字还是文字，返回类型恒为 str。',
       '空格分隔一行多个数：a, b = map(int, input().split())。',
@@ -164,7 +152,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     chapter: 1,
     title: '算术运算符与数位提取套路',
     summary: '重点区分普通除法 /（永远返回 float）与向下整除 //，以及 % 10 和 // 10 组合提取任意数位。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       '7 / 2 == 3.5，甚至 4 / 2 == 2.0（普通除法永远返回 float）。',
       '7 // 2 == 3，向下取整：注意 -7 // 2 == -4（不是 -3！）。',
@@ -184,7 +172,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     chapter: 1,
     title: 'print 控制、f-string 格式化与 math 模块',
     summary: '严格按样例格式输出：控制小数位、对齐宽度、sep 分隔符与 end 结尾符。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       'print("a", "b", sep="-") 改变多项之间的分隔符（默认空格）；end="" 控制末尾不换行（默认 "\\n"）。',
       'f"{x:.2f}" 保留 2 位小数；f"{123:>6}" 右对齐总宽 6；f"{x:10.2f}" 宽度与小数组合。',
@@ -206,7 +194,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     chapter: 2,
     title: '字符串索引与切片（左闭右开）',
     summary: '正向从 0 起、负向从 -1 起；切片 s[start:stop:step] 含头不含尾，s[::-1] 一键反转。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       's = "Python"：s[0] 是 "P"，s[-1] 是 "n"，len(s) 为 6。',
       's[0:3] 取下标 0,1,2 -> "Pyt"；s[2:] 从第 3 个到结尾 -> "thon"。',
@@ -226,7 +214,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     chapter: 2,
     title: '常用字符串方法、不可变性与 ASCII',
     summary: '字符串不可变，所有方法都返回新字符串而非原地修改；牢记 ord("A")=65、ord("a")=97、ord("0")=48。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       's.strip() 去首尾空白；s.split(",") 切分返回 list；"-".join(["a","b"]) 拼接返回 str。',
       's.replace(old, new) 替换全部匹配；s.count(sub) 计数；s.find(sub) 找不到返回 -1。',
@@ -248,7 +236,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     chapter: 3,
     title: '选择结构、闰年、阶梯计费与浮点容差',
     summary: '多分支自上而下命中即跳出；牢记闰年复合条件、阶梯分段累加、三数三次比较与浮点容差。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       '闰年：(y % 4 == 0 and y % 100 != 0) or (y % 400 == 0)（1900 不是闰年）。',
       '三角形判定必须先判“能否构成三角形”，再判等边/等腰，否则 0,0,0 会误判为等边。',
@@ -323,7 +311,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
         code: `def gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\ndef lcm(a, b):\n    return a // gcd(a, b) * b\n\ndef is_leap(y):\n    return (y % 4 == 0 and y % 100 != 0) or y % 400 == 0\n\nprint("GCD(48, 18) =", gcd(48, 18), "| LCM =", lcm(48, 18))\nprint("1200 反转去零:", int(str(1200)[::-1]))\nprint("2024 闰年:", is_leap(2024))`,
       },
     ],
-    pitfall: '函数填空题必须先看模板行尾是否自带空格缩进，避免平台二次缩进导致 IndentationError（作业 51073 教训）。',
+    pitfall: '函数填空题必须先看模板行尾是否自带空格缩进，避免平台二次缩进导致 IndentationError（课堂练习教训）。',
   },
 
   // Chapter 6 (★ Exam Scope)
@@ -395,13 +383,13 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     pitfall: 'csv.writer 写出 "[1, 3, 5]" 会自动套双引号判错；write() 漏补 \\n 或文件名拼错直接 0 分！',
   },
 
-  // Chapter 10 (51603 + 51601)
+  // Chapter 10 面向对象
   {
     id: 'ch10-oop-basic',
     chapter: 10,
-    title: '类与对象、__init__、self 与封装思想（51603）',
+    title: '类与对象、__init__、self 与封装思想',
     summary: '类是模板、对象是实例；__init__ 自动调用；self 指向当前实例；封装通过 setter 校验保护数据域。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       '面向对象三大特性：封装、继承、多态（区别于顺序/分支/循环三大控制结构）。',
       '__init__(self, ...) 创建对象时自动执行；调用 c.getArea() 时 Python 自动绑定 self，不手动传。',
@@ -418,9 +406,9 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
   {
     id: 'ch10-oop-inherit',
     chapter: 10,
-    title: '继承、super()、方法重写、多态与私有属性（51601 新更）',
+    title: '继承、super()、方法重写、多态与私有属性',
     summary: '掌握 class Sub(Base)、super().__init__()、super().__str__() 扩展、鸭子类型动态绑定与双下划线私有约定。',
-    isExamScope: false,
+    isExamScope: true,
     bullets: [
       '继承语法：class Circle(GeometricObject):；子类写了自己的 __init__ 后，必须调 super().__init__() 复用父类属性初始化！',
       '方法重写与多态：不同子类实现同名 getArea()/fly()，统一函数 getInfo(g) 调用 g.getArea() 时在运行时动态绑定到实际类型。',
@@ -430,7 +418,7 @@ export const KNOWLEDGE_POINTS: KnowledgePoint[] = [
     ],
     examples: [
       {
-        title: '51601 GeometricObject + Ring 继承与多态演示',
+        title: 'GeometricObject + Ring 继承与多态演示',
         code: `import math\n\nclass GeometricObject:\n    def __init__(self, color="green", filled=True):\n        self.color, self.filled = color, filled\n    def __str__(self):\n        return f"color is {self.color} and filled is {self.filled}"\n    def getArea(self): return 0\n\nclass Ring(GeometricObject):\n    def __init__(self, inner=1, outer=2, rid="001"):\n        super().__init__()\n        self.__inner, self.__outer, self.__rid = inner, outer, rid\n    def getArea(self):\n        return math.pi * (self.__outer**2 - self.__inner**2)\n    def __str__(self):\n        return f"The {self.__rid} Ring's:{super().__str__()},outerRadius is {self.__outer}"\n\nr = Ring(10, 20, "20200101111")\nr.color = "blue"\nprint(r)\nprint(f"The area is {r.getArea():.3f}")`,
       },
     ],
@@ -445,10 +433,10 @@ export const PITFALL_VAULT: PitfallItem[] = [
     category: '格式与判题',
     severity: 'critical',
     title: '程序片段填空：两种缩进行为（两次 0 分血泪教训）',
-    wrongExample: '# 51600 题1 空(1) 直接顶格写：\nwith open(filename, "r", encoding="utf-8") as infile:\n# -> IndentationError 或模板作用域异常',
+    wrongExample: '# 填空题空(1) 直接顶格写：\nwith open(filename, "r", encoding="utf-8") as infile:\n# -> IndentationError 或模板作用域异常',
     rightExample: '# 先看空位前静态代码行尾：\n# 若以 "\\n    " 结尾 -> 平台自动加缩进 -> 顶格写\n# 若以 "\\n" 裸换行结尾 -> 平台不加 -> 自带 4 空格缩进！',
     lesson: '千万不要凭前几次作业的经验假设缩进行为！每个空位都先看模板行尾，再决定顶格还是自带缩进，也看清是完整语句位、表达式位还是继承类名位。',
-    source: '作业 51600 题 1 & 作业 51073 遗留教训',
+    source: '文件与 CSV · 字符统计填空题',
   },
   {
     id: 'pit-csv-quote',
@@ -459,7 +447,7 @@ export const PITFALL_VAULT: PitfallItem[] = [
     wrongExample: 'writer.writerow(["最高分题目序号", "[1, 3, 5]"])\n# 实际输出: 最高分题目序号,"[1, 3, 5]"  ← 多出双引号直接判错！',
     rightExample: 'f.write("最高分题目序号," + "[" + ", ".join(map(str, hi_s)) + "]\\n")\n# 实际输出: 最高分题目序号,[1, 3, 5]  ← 与期望逐字符一致',
     lesson: '先分清题目是「真 CSV 语义」还是「只是扩展名叫 .csv 的纯文本」。只要期望输出包含手写列表或对引号敏感，直接用 f.write() 手写最稳妥！',
-    source: '作业 51600 题 4（体能训练营报告）',
+    source: '文件与 CSV · 体能训练营报告',
   },
   {
     id: 'pit-curly-quotes',
@@ -470,29 +458,29 @@ export const PITFALL_VAULT: PitfallItem[] = [
     wrongExample: 'biaodian = ",.!?\'"  # 漏了 Unicode 弯引号\n# "China’s" 切不开，词频 Top10 全偏！',
     rightExample: 'biaodian = ",.!?\'\\"’‘“”"\nfor ch in biaodian:\n    text = text.replace(ch, " ")',
     lesson: '复制标点串时，U+2018/2019/201C/201D 弯引号极易丢失，一定要显式检查并保留。',
-    source: '作业 51599（cup 简介词频 Top10）',
+    source: '文件与 CSV · 词频 Top10',
   },
   {
-    id: 'pit-51601-int-float',
+    id: 'pit-oop-int-float',
     chapter: 10,
     category: '面向对象',
     severity: 'critical',
-    title: 'Ring 圆环题：输入半径别默认用 float，且别盲目四舍五入（51601 新坑）',
-    wrongExample: 'innerRadius = float(parts[0])  # 输出 The innerRadius is 10.0（样例是 10！）\n# 51601 题6 把 area=7.0685834705770345 手动改 .2f -> 判错！',
+    title: 'Ring 圆环题：输入半径别默认用 float，且别盲目四舍五入',
+    wrongExample: 'innerRadius = float(parts[0])  # 输出 The innerRadius is 10.0（样例是 10！）\n# 把 area=7.0685834705770345 手动改 .2f -> 判错！',
     rightExample: 'innerRadius = int(parts[0])    # 样例输出 10/20 不带小数点 -> 用 int\n# 样例给长浮点精度 -> str(s) 原样直出，不要擅自四舍五入',
     lesson: '输入数值到底用 int 还是 float，完全由样例输出决定：输出 20 用 int，输出 20.0 才用 float！',
-    source: '作业 51601 题 6 & 题 7 实测踩坑',
+    source: '面向对象 · 继承与多态实测',
   },
   {
-    id: 'pit-51601-private-duck',
+    id: 'pit-oop-private-duck',
     chapter: 10,
     category: '面向对象',
     severity: 'high',
-    title: 'Python 没有 private 关键字 + 代码图须放大看继承括号（51601）',
+    title: 'Python 没有 private 关键字 + 代码图须放大看继承括号',
     wrongExample: '# 误以为 Python 有 private 关键字 -> 单选直接踩坑\n# 没看清图片中 class Person(object): 误以为 Person 继承了 Animal',
     rightExample: 'self.__radius = radius   # 双下划线前缀实现私有（名称改写为 _类名__radius）\n# 看清基类括号：class Person(object) 不是 Animal 子类，但鸭子类型仍可传进 fun()',
     lesson: '记住两条铁律：Python 没 private 关键字；看继承关系必须盯紧 class X(父类) 里的基类名。',
-    source: '作业 51601 单选 4 & 单选 5',
+    source: '面向对象 · 概念辨析',
   },
   {
     id: 'pit-mutable-ref',
@@ -529,26 +517,4 @@ export const PITFALL_VAULT: PitfallItem[] = [
   },
 ];
 
-export const HOMEWORK_CATALOG: HomeworkEntry[] = [
-  { chapter: 0, assignId: '50045', title: 'Hello Python', coreTask: 'print 输出、平台提交流程', keyTech: '基础输出' },
-  { chapter: 1, assignId: '50046', title: '基础语法与输入输出（9题）', coreTask: '生日歌/圆周长面积/温标转换/立方和/五位数剥离/两点距离/四则运算/海伦公式/倒置四位数', keyTech: 'int/float, // & %, math.sqrt, .2f' },
-  { chapter: 2, assignId: '50469', title: '字符串处理（8题）', coreTask: 'ASCII互转/身份证日期/跑步速度/首字母大写/删子串/文件路径/姓名解析/网址拆解', keyTech: 'ord/chr, 切片 s[6:14], split/replace/find' },
-  { chapter: 3, assignId: '50585', title: '选择结构（10题）', coreTask: '身份证按位判断/三商品排序/验证码/闰年/字符分类/猜数/一元二次方程/BMI/五分制/阶梯电价', keyTech: 'if-elif-else, 复合条件, 分段累加' },
-  { chapter: 4, assignId: '50693', title: '★ 循环结构（12题）', coreTask: '密码验证/猜数(seed 10)/字符统计/大小写互换/哨兵平均与正负/凯撒加密/蒙特卡罗π/素数/韩信点兵/星号三角', keyTech: 'while+break, 哨兵循环, √n 试除, 移位公式' },
-  { chapter: 4, assignId: '51070', title: '★ 循环进阶（2题）', coreTask: '乘法口诀表前 n 行、Fibonacci 前 n 项排版（宽10右对齐每行6个）', keyTech: '嵌套 for, a,b=b,a+b, {:>10}' },
-  { chapter: 5, assignId: '51072', title: '★ 函数作业（10题）', coreTask: '等级评定/三角形类型/乘法表/整数反转/365天锻炼/月份天数/可逆素数/哥德巴赫/GCD&LCM/亲密数', keyTech: 'def/return, 函数复用, 辗转相除' },
-  { chapter: 5, assignId: '51073', title: '★ 函数课堂作业 1', coreTask: '打印 n×n 乘法表（50分满分）+ 函数实现素数问题（缩进错遗留0分，需重开）', keyTech: '每行8个 %6d, 缩进规则', note: '遗留待重开' },
-  { chapter: 5, assignId: '51402', title: '★ 万年历模块化（100分）', coreTask: '按 1800-1-1 周三基准计算任意年月完整日历', keyTech: 'getStartDay / getTotalNumberOfDays 模块化' },
-  { chapter: 5, assignId: '51343', title: '★ 最大公约数-模块化', coreTask: 'forGCD / whileGCD 双文件上传题（过期未交，需重开）', keyTech: '模块拆分与导入', note: '遗留待重开' },
-  { chapter: 6, assignId: '51581', title: '★ 列表 6-1（单选×6 + 6题）', coreTask: '最小值下标/日期转换/一年第几天/数列翻转/字母最多/一维列表A', keyTech: '引用语义, index/remove/sort, 月天数表' },
-  { chapter: 6, assignId: '51595', title: '★ 列表 6-2（单选×2 + 2题）', coreTask: '成绩评分二维列表（50分）、Fib 前 20 项和（50分）', keyTech: 'records[i][j] 双循环, 对角线乘积' },
-  { chapter: 6, assignId: '51687', title: '★ 列表 6-3（2题）', coreTask: '随机小写字符统计（50分）、身份证 15 位升 18 位（50分）', keyTech: '26元计数数组, 加权因子与校验码映射' },
-  { chapter: 7, assignId: '51597', title: '★ 字典 7-1（4题）', coreTask: '电话簿/字母统计/生词本查词/多用户3次登录模拟', keyTech: 'd.get(k, default), 字典计数' },
-  { chapter: 7, assignId: '51998', title: '★ 字典 7-2（单选×9 + 1题）', coreTask: '字典核心概念 + 随机字符统计-字典实现（28分）', keyTech: 'KeyError, items(), 重复键覆盖' },
-  { chapter: 7, assignId: '51598', title: '★ 集合与元组 7-3（单选×4 + 4题）', coreTask: '维纳年龄(18)/选课集合多问/不同数操作/双色球模拟', keyTech: 'set去重, & | - ^ 运算, while len<5' },
-  { chapter: 8, assignId: '51599', title: '★ 文件读写 8-1（6题）', coreTask: '体能评分/大小写转换/cup词频Top10/文件加减法/生成词汇表/姓名分数统计', keyTech: 'with open, 标点含弯引号转空格, sorted' },
-  { chapter: 8, assignId: '52361', title: '★ 文件读写 8-2（2题）', coreTask: '文件字母频率统计(26列表)、字符统计写 result.txt', keyTech: 'try/except 回退 stdin, f.write 逐行' },
-  { chapter: 8, assignId: '51600', title: '★ CSV 文件读写课堂练习（100分）', coreTask: '字典字符统计填空/成绩排序CSV/加总分列/体能训练营CSV报告', keyTech: 'csv.reader/writer, lambda 排序, 防引号坑' },
-  { chapter: 10, assignId: '51603', title: 'Module10-2 面向对象-类与封装（100分）', coreTask: '概念单选/Point距离/Student调用与allPassed/Time.nextHour/Circle封装/Triangle/组合图形面积', keyTech: 'class, __init__, self, setter 封装, 多类组合' },
-  { chapter: 10, assignId: '51601', title: 'Module10-3 面向对象-继承和多态（新更·满分）', coreTask: '单选×5 + GeometricObject 图形多态5空填空（25分）+ Ring 圆环类实现（25分）', keyTech: 'super().__init__(), __str__扩展, 鸭子类型, __私有域', note: '新更归档' },
-];
+

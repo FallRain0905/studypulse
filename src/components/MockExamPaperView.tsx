@@ -72,7 +72,21 @@ function stitchLab(lab: CodingLab, blankVals: Record<string, string>): string {
   return result;
 }
 
-export function MockExamPaperView({ onBack }: { onBack: () => void }) {
+export function MockExamPaperView({
+  onBack,
+  onComplete,
+}: {
+  onBack: () => void;
+  /** 交卷后把成绩写入历史记录 */
+  onComplete?: (record: {
+    title: string;
+    correct: number;
+    total: number;
+    scorePercent: number;
+    durationSec: number;
+    chapterBreakdown: Record<number, { total: number; correct: number }>;
+  }) => void;
+}) {
   const [stage, setStage] = useState<Stage>('intro');
   const [section, setSection] = useState<SectionId>('mcq');
   const [mcqIdx, setMcqIdx] = useState(0);
@@ -216,6 +230,22 @@ export function MockExamPaperView({ onBack }: { onBack: () => void }) {
     );
     const labScore = Object.values(result).reduce((s, g) => s + g.score, 0);
     const total = mcqScore + labScore;
+
+    // 写入历史：按章节统计单选正确率，便于回看薄弱章节
+    const chapterBreakdown: Record<number, { total: number; correct: number }> = {};
+    for (const q of MOCK_EXAM_MCQ) {
+      if (!chapterBreakdown[q.chapter]) chapterBreakdown[q.chapter] = { total: 0, correct: 0 };
+      chapterBreakdown[q.chapter].total += 1;
+      if (mcqAnswers[q.id] === q.answer) chapterBreakdown[q.chapter].correct += 1;
+    }
+    onComplete?.({
+      title: MOCK_EXAM_META.title,
+      correct: mcqScore + labScore,
+      total: MOCK_EXAM_META.totalScore,
+      scorePercent: total,
+      durationSec: Math.max(1, MOCK_EXAM_META.durationMinutes * 60 - remainingSec),
+      chapterBreakdown,
+    });
 
     if (total >= 80) {
       soundEngine.fanfare();

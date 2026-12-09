@@ -4,7 +4,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.1 print 与输出控制",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "语句 `print(\"a\", \"b\", \"c\", sep=\"-\")` 的输出结果是（　）",
     "code": null,
     "options": {
@@ -22,7 +22,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.1 print 与输出控制",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "要让两次 `print` 的内容输出在同一行，应使用（　）",
     "code": null,
     "options": {
@@ -40,7 +40,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.1 print 与输出控制",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`print(3 + 4)` 的输出是（　）",
     "code": null,
     "options": {
@@ -58,7 +58,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.2 input 与类型转换",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "执行 `x = input()` 后从键盘输入 5，则 `x` 的类型是（　）",
     "code": null,
     "options": {
@@ -76,7 +76,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.2 input 与类型转换",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "要计算输入值的算术运算，下列哪个写法是正确的（　）",
     "code": null,
     "options": {
@@ -94,7 +94,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.2 input 与类型转换",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`int(\"36.5\")` 的结果是（　）",
     "code": null,
     "options": {
@@ -112,7 +112,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.2 input 与类型转换",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "输入一行 `3 5`（空格分隔），要把两个整数分别读入 a、b，正确的写法是（　）",
     "code": null,
     "options": {
@@ -130,7 +130,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.2 input 与类型转换",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "输入 `1,2,3`（逗号分隔），`a, b, c = eval(input())` 执行后 a 的值是（　）",
     "code": null,
     "options": {
@@ -148,7 +148,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.3 数据类型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "下列哪个是合法的变量名（　）",
     "code": null,
     "options": {
@@ -166,7 +166,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.3 数据类型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`type(3.14)` 的返回值是（　）",
     "code": null,
     "options": {
@@ -184,7 +184,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.3 数据类型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`int(3.9)` 的结果是（　）",
     "code": null,
     "options": {
@@ -202,7 +202,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.3 数据类型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "下列哪个值是合法的 bool 字面量（　）",
     "code": null,
     "options": {
@@ -220,7 +220,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.4 算术运算符",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `7 / 2` 的值是（　）",
     "code": null,
     "options": {
@@ -238,7 +238,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.4 算术运算符",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `7 // 2` 的值是（　）",
     "code": null,
     "options": {
@@ -256,7 +256,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.4 算术运算符",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `4 / 2` 的结果类型是（　）",
     "code": null,
     "options": {
@@ -274,7 +274,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.4 算术运算符",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `2 ** 3` 的值是（　）",
     "code": null,
     "options": {
@@ -292,7 +292,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.4 算术运算符",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `10 % 3` 的值是（　）",
     "code": null,
     "options": {
@@ -310,7 +310,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.5 数位提取",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "对于整数 n = 12345，表达式 `n % 10` 的值是（　）",
     "code": null,
     "options": {
@@ -328,7 +328,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.5 数位提取",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "对于整数 n = 12345，表达式 `n // 100 % 10` 的值是（　）",
     "code": null,
     "options": {
@@ -346,7 +346,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.6 格式化输出",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`f\"{3.14159:.2f}\"` 的结果是（　）",
     "code": null,
     "options": {
@@ -364,7 +364,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.6 格式化输出",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "计算结果为整数 36，题目样例输出是 `36`，应该怎么输出（　）",
     "code": null,
     "options": {
@@ -382,7 +382,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.6 格式化输出",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`f\"{123:>6}\"` 的结果是（　）",
     "code": null,
     "options": {
@@ -400,7 +400,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.7 math 模块",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "求 16 的平方根，正确写法是（　）",
     "code": null,
     "options": {
@@ -418,7 +418,7 @@
     "chapter": 1,
     "chapterTitle": "基础语法与输入输出",
     "section": "1.7 math 模块",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`math.sqrt(16)` 的返回类型是（　）",
     "code": null,
     "options": {
@@ -436,7 +436,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.1 索引",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "字符串 s = \"Python\"，`s[0]` 的值是（　）",
     "code": null,
     "options": {
@@ -454,7 +454,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.1 索引",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "字符串 s = \"Python\"，`s[-1]` 的值是（　）",
     "code": null,
     "options": {
@@ -472,7 +472,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.1 索引",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `len(\"Python\")` 的值是（　）",
     "code": null,
     "options": {
@@ -490,7 +490,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.2 切片",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "s = \"Python\"，`s[0:3]` 的值是（　）",
     "code": null,
     "options": {
@@ -508,7 +508,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.2 切片",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "s = \"Python\"，`s[::-1]` 的值是（　）",
     "code": null,
     "options": {
@@ -526,7 +526,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.2 切片",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "18 位身份证号 s，要取出生年月日（第 7~14 位），正确的切片是（　）",
     "code": null,
     "options": {
@@ -544,7 +544,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.2 切片",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "s = \"abcdef\"，`s[1:4]` 的值是（　）",
     "code": null,
     "options": {
@@ -562,7 +562,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.3 常用方法",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"  Hello World  \".strip()` 的结果是（　）",
     "code": null,
     "options": {
@@ -580,7 +580,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.3 常用方法",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"a,b,c\".split(\",\")` 的结果是（　）",
     "code": null,
     "options": {
@@ -598,7 +598,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.3 常用方法",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"-\".join(['a', 'b', 'c'])` 的结果是（　）",
     "code": null,
     "options": {
@@ -616,7 +616,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.3 常用方法",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"banana\".count(\"na\")` 的值是（　）",
     "code": null,
     "options": {
@@ -634,7 +634,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.3 常用方法",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"abc\".replace(\"a\", \"X\")` 执行后原字符串（　）",
     "code": null,
     "options": {
@@ -652,7 +652,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.3 常用方法",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"123\".isdigit()` 的值是（　）",
     "code": null,
     "options": {
@@ -670,7 +670,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.3 常用方法",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"b\" in \"abc\"` 的值是（　）",
     "code": null,
     "options": {
@@ -688,7 +688,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.4 ASCII",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`ord(\"A\")` 的值是（　）",
     "code": null,
     "options": {
@@ -706,7 +706,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.4 ASCII",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`chr(97)` 的值是（　）",
     "code": null,
     "options": {
@@ -724,7 +724,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.4 ASCII",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "要把字符 ch 变成对应的小写字符（假设 ch 是大写字母），可以写（　）",
     "code": null,
     "options": {
@@ -742,7 +742,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.5 综合应用",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "路径 `p = \"C:/Users/test/report.txt\"`，`p.split(\"/\")[-1]` 的值是（　）",
     "code": null,
     "options": {
@@ -760,7 +760,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.5 综合应用",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`name = \"report.txt\"`，`name.split(\".\")[-1]` 的值是（　）",
     "code": null,
     "options": {
@@ -778,7 +778,7 @@
     "chapter": 2,
     "chapterTitle": "字符串",
     "section": "2.5 综合应用",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`\"The book\".split()`（split 不带参数）的结果是（　）",
     "code": null,
     "options": {
@@ -796,7 +796,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.1 比较与逻辑运算",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`5 > 3` 的值是（　）",
     "code": null,
     "options": {
@@ -814,7 +814,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.1 比较与逻辑运算",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `3 > 5 and 2 > 1` 的值是（　）",
     "code": null,
     "options": {
@@ -832,7 +832,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.1 比较与逻辑运算",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `3 > 5 or 2 > 1` 的值是（　）",
     "code": null,
     "options": {
@@ -850,7 +850,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.1 比较与逻辑运算",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `not (5 > 3)` 的值是（　）",
     "code": null,
     "options": {
@@ -868,7 +868,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.2 if / elif / else",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "关于 if 语句的语法，下列正确的是（　）",
     "code": null,
     "options": {
@@ -886,7 +886,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.2 if / elif / else",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "分数 85 分，执行下面的代码输出什么：",
     "code": "if score >= 90: print(\"A\")\nelif score >= 80: print(\"B\")\nelse: print(\"C\")",
     "options": {
@@ -904,7 +904,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.2 if / elif / else",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "百分制转五分制的多分支代码，为什么 elif 分支只需写下限（如 `elif s >= 80`），不需要写 `80 <= s < 90`（　）",
     "code": null,
     "options": {
@@ -922,7 +922,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.2 if / elif / else",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "三角形类型判断中，为什么必须**先**判断\"能否构成三角形\"（a+b>c 等），再判断\"是否等边\"（a==b==c）（　）",
     "code": null,
     "options": {
@@ -940,7 +940,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.3 真值判断",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "下列哪个表达式值为 False（　）",
     "code": null,
     "options": {
@@ -958,7 +958,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.4 典型题型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "判断闰年的正确条件是（　）",
     "code": null,
     "options": {
@@ -976,7 +976,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.4 典型题型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "BMI 计算后分级（<18.5 偏瘦，18.5~24 正常，24~28 偏胖，≥28 肥胖），下列分支顺序正确的是（　）",
     "code": null,
     "options": {
@@ -994,7 +994,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.4 典型题型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "阶梯电价：0~180 度 0.5 元/度，181~400 度超出部分 0.55 元/度，400 度以上超出部分 0.8 元/度。用电 500 度的电费计算式正确的是（　）",
     "code": null,
     "options": {
@@ -1012,7 +1012,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.4 典型题型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "交换两个变量 a、b 的 Python 写法是（　）",
     "code": null,
     "options": {
@@ -1030,7 +1030,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.4 典型题型",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "三数从小到大排序，三次比较的顺序应该是（　）",
     "code": null,
     "options": {
@@ -1048,7 +1048,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.5 链式比较与浮点",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "表达式 `a == b == c` 等价于（　）",
     "code": null,
     "options": {
@@ -1066,7 +1066,7 @@
     "chapter": 3,
     "chapterTitle": "选择结构",
     "section": "3.5 链式比较与浮点",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "判断两个浮点数 x、y 是否相等，推荐写法是（　）",
     "code": null,
     "options": {
@@ -2308,7 +2308,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "定义类的关键字是（　）",
     "code": null,
     "options": {
@@ -2326,7 +2326,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`__init__` 方法的调用时机是（　）",
     "code": null,
     "options": {
@@ -2344,7 +2344,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`self` 表示（　）",
     "code": null,
     "options": {
@@ -2362,7 +2362,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "类 Book，`book1 = Book()` 和 `book2 = Book()` 的关系是（　）",
     "code": null,
     "options": {
@@ -2380,7 +2380,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`def dist_from(self, other):` 中 other 是（　）",
     "code": null,
     "options": {
@@ -2398,7 +2398,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "Time 类 24 小时制 nextHour 方法，正确的写法是（　）",
     "code": null,
     "options": {
@@ -2416,7 +2416,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "setter 方法 `setRadius(self, r): if r > 0: self.r = r` 中 `if r > 0` 的作用是（　）",
     "code": null,
     "options": {
@@ -2434,7 +2434,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "判断两个浮点数 a、b 是否相等（等边三角形边长比较），正确写法是（　）",
     "code": null,
     "options": {
@@ -2452,7 +2452,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "`for kv in d.items():` 中 kv 是什么（　）——本题与第 7 章第 112 题呼应，以类方法角度再考",
     "code": null,
     "options": {
@@ -2470,7 +2470,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "一个类里定义了 `getArea(self)`，创建对象 `c = Circle(5)` 后，正确的调用是（　）",
     "code": null,
     "options": {
@@ -2488,7 +2488,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "图形面积题：边长为 a、b、c 的三角形，三个半圆分别以三边为直径。总面积的组成是（　）",
     "code": null,
     "options": {
@@ -2506,7 +2506,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "面向对象",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "面向对象编程的三大特性是（　）",
     "code": null,
     "options": {
@@ -2524,7 +2524,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "作业 51603 原题",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "阅读 Python 面向对象代码，分析类和对象的相关概念，下列描述正确的是（　）",
     "code": null,
     "options": {
@@ -2542,7 +2542,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "作业 51601 · 继承和多态",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "关于 Python 中类和实例的说法，下列正确的是（　）",
     "code": null,
     "options": {
@@ -2560,7 +2560,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "作业 51601 · 继承和多态",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "阅读下列继承与方法重写代码，`print(dog.make_sound(), cat.make_sound())` 的输出结果是（　）",
     "code": "class Animal:\n    def make_sound(self):\n        return \"动物叫声\"\n\nclass Dog(Animal):\n    def make_sound(self):\n        return \"汪汪汪\"\n\nclass Cat(Animal):\n    pass\n\ndog = Dog()\ncat = Cat()\nprint(dog.make_sound(), cat.make_sound())",
     "options": {
@@ -2578,7 +2578,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "作业 51601 · 继承和多态",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "现有 `Bird`、`Eagle`、`Penguin` 各自实现了 `fly()` 方法，函数 `show_fly(animal)` 统一调用 `animal.fly()`。下列关于多态核心思想的描述正确的是（　）",
     "code": "def show_fly(animal):\n    animal.fly()  # 传 Eagle 输出雄鹰翱翔，传 Penguin 输出企鹅不会飞",
     "options": {
@@ -2596,7 +2596,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "作业 51601 · 继承和多态",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "下列关于 Python 面向对象「封装」的说法中，**错误**的是（　）",
     "code": null,
     "options": {
@@ -2614,7 +2614,7 @@
     "chapter": 10,
     "chapterTitle": "面向对象",
     "section": "作业 51601 · 继承和多态",
-    "isExamScope": false,
+    "isExamScope": true,
     "stem": "阅读下面关于继承、多态与动态绑定的代码，下列说法**错误**的是（　）",
     "code": "class Animal(object):\n    def eat(self): print(\"Animal eats\")\n\nclass Dog(Animal):\n    def eat(self): print(\"Dog eats\")\n\nclass Cat(Animal):\n    def eat(self): print(\"Cat eats\")\n\nclass Person(object):\n    def eat(self): print(\"Person eats\")\n\ndef fun(animal):\n    animal.eat()",
     "options": {

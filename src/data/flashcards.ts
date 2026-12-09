@@ -1,7 +1,7 @@
 import type { Flashcard } from '../types';
 
 export const FLASHCARDS: Flashcard[] = [
-  // Ch 4 (★ Exam Scope 4~8)
+  // Ch 4（考试范围）
   {
     id: 'fc-20',
     chapter: 4,
@@ -60,7 +60,7 @@ export const FLASHCARDS: Flashcard[] = [
     backCode: 'for i in range(3):\n    if input() == "123": break\nelse:\n    print("三次都错")',
   },
 
-  // Ch 5 (★ Exam Scope 4~8)
+  // Ch 5（考试范围）
   {
     id: 'fc-26',
     chapter: 5,
@@ -95,7 +95,7 @@ export const FLASHCARDS: Flashcard[] = [
     back: '若 A 的因子和是 B 且 B 的因子和是 A，不加 B > n 会把 (220, 284) 和 (284, 220) 重复输出两次；加 B > n 保证每对只输出一次且小的在前。',
   },
 
-  // Ch 6 (★ Exam Scope 4~8)
+  // Ch 6（考试范围）
   {
     id: 'fc-28',
     chapter: 6,
@@ -137,7 +137,7 @@ export const FLASHCARDS: Flashcard[] = [
     back: 'counts = [0] * 26，下标 ord(c) - ord("a")；\n身份证校验码："10X98765432"[加权和 % 11]。',
   },
 
-  // Ch 7 (★ Exam Scope 4~8)
+  // Ch 7（考试范围）
   {
     id: 'fc-31',
     chapter: 7,
@@ -172,7 +172,7 @@ export const FLASHCARDS: Flashcard[] = [
     back: '元素不存在时 discard 不报错，remove 直接报 KeyError！\n集合无序，写 s[0] 直接报 TypeError，pop() 弹出结果也不可预测。',
   },
 
-  // Ch 8 (★ Exam Scope 4~8)
+  // Ch 8（考试范围）
   {
     id: 'fc-34',
     chapter: 8,
@@ -216,11 +216,11 @@ export const FLASHCARDS: Flashcard[] = [
     back: '复制标点串时容易丢失 Unicode 弯引号 ’ ‘ “ ”（U+2018/2019/201C/201D），必须把弯引号也放进标点替换列表里！',
   },
 
-  // Ch 10 (51603 + 51601 面向对象)
+  // Ch 10 面向对象
   {
     id: 'fc-37',
     chapter: 10,
-    isExamScope: false,
+    isExamScope: true,
     tag: 'OOP 基石',
     front: '__init__ 何时调用？self 代表什么？调用对象方法时要传 self 吗？',
     back: '__init__ 在创建对象（如 Point(1,2,3)）时自动调用；self 表示当前对象实例；通过对象调用 c.getArea() 时 Python 自动绑定 self，不需要手动传！',
@@ -228,7 +228,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-38',
     chapter: 10,
-    isExamScope: false,
+    isExamScope: true,
     tag: '封装与三大特性',
     front: 'setRadius 里写 if r > 0: self.r = r 体现了什么思想？面向对象三大特性是？',
     back: '防御性校验体现了【封装】思想（通过方法保护数据域合法性）。\n面向对象三大特性：封装、继承、多态！',
@@ -236,16 +236,16 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-47',
     chapter: 10,
-    isExamScope: false,
-    tag: '51601 私有陷阱',
+    isExamScope: true,
+    tag: '私有陷阱',
     front: 'Python 是通过 private 关键字来定义私有属性的吗？',
     back: '错！Python 没有 private 关键字！私有属性依靠双下划线前缀命名约定 self.__radius（底层名称改写为 _类名__radius）。',
   },
   {
     id: 'fc-48',
     chapter: 10,
-    isExamScope: false,
-    tag: '51601 继承与 super',
+    isExamScope: true,
+    tag: '继承与 super',
     front: '子类重写了 __init__ 和 __str__ 时，如何复用父类的初始化与描述串？',
     back: '在子类构造方法首行调 super().__init__()；在子类 __str__ 中拼接 super().__str__() 实现扩展而非替换！',
     backCode: 'class Ring(GeometricObject):\n    def __init__(self, r1=1, r2=2):\n        super().__init__()\n        self.__r1, self.__r2 = r1, r2',
@@ -253,8 +253,8 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-49',
     chapter: 10,
-    isExamScope: false,
-    tag: '51601 多态与鸭子类型',
+    isExamScope: true,
+    tag: '多态与鸭子类型',
     front: '什么是多态？Person(object) 不是 Animal 的子类，为什么也能传进 fun(animal): animal.eat()？',
     back: '多态 = 不同类的实例调用同一方法名表现出不同行为。\nPython 采用「鸭子类型」动态绑定：运行时只看对象有没有 eat() 方法，不检查继承链！但判是否为子类仍要看 class X(父类) 括号。',
   },
@@ -263,7 +263,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-1',
     chapter: 1,
-    isExamScope: false,
+    isExamScope: true,
     tag: '类型陷阱',
     front: '执行 x = input() 并输入 5，x 的类型是什么？',
     back: '永远是 str（字符串）！参与任何数值运算前必须显式用 int() 或 float() 转换。',
@@ -271,7 +271,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-2',
     chapter: 1,
-    isExamScope: false,
+    isExamScope: true,
     tag: '除法必考',
     front: '表达式 4 / 2、7 // 2 和 -7 // 2 的结果分别是？',
     frontCode: '4 / 2\n7 // 2\n-7 // 2',
@@ -280,7 +280,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-3',
     chapter: 1,
-    isExamScope: false,
+    isExamScope: true,
     tag: '运算符坑',
     front: '2 ** 3 和 2 ^ 3 的值一样吗？',
     back: '不一样！** 才是乘方（2 ** 3 == 8）；^ 是按位异或（2 ^ 3 == 1）。',
@@ -288,7 +288,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-4',
     chapter: 1,
-    isExamScope: false,
+    isExamScope: true,
     tag: '转换报错',
     front: 'int("36.5") 和 int(3.9) 分别输出什么？',
     back: 'int("36.5") 直接报 ValueError！带小数点的字符串必须先 float()。\nint(3.9) == 3（直接截断小数，不四舍五入）。',
@@ -296,7 +296,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-5',
     chapter: 1,
-    isExamScope: false,
+    isExamScope: true,
     tag: '数位提取',
     front: '对整数 n = 12345，如何提取个位、十位、百位？',
     back: 'n % 10（个位 5）、n // 10 % 10（十位 4）、n // 100 % 10（百位 3）。',
@@ -304,7 +304,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-9',
     chapter: 2,
-    isExamScope: false,
+    isExamScope: true,
     tag: '切片高频',
     front: '18 位身份证号 s，提取出生年月日（第 7~14 位）切片怎么写？',
     back: 's[6:14]！第 7 位下标是 6，第 14 位下标是 13，切片含头不含尾，所以结束下标是 14（共 8 位）。',
@@ -312,7 +312,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-11',
     chapter: 2,
-    isExamScope: false,
+    isExamScope: true,
     tag: '不可变性',
     front: '执行 s = "abc"; s.replace("a", "X") 后，s 变成了什么？',
     back: 's 仍然是 "abc"！字符串不可变，所有方法都返回新字符串，要生效必须写 s = s.replace("a", "X")。',
@@ -320,7 +320,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-13',
     chapter: 2,
-    isExamScope: false,
+    isExamScope: true,
     tag: 'ASCII 锚点',
     front: '背熟三个关键 ASCII 值：ord("A")、ord("a")、ord("0") 分别是？',
     back: 'A = 65，a = 97，"0" = 48。大写与小写字母编码相差 32（大写 + 32 = 小写）。',
@@ -328,7 +328,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-15',
     chapter: 3,
-    isExamScope: false,
+    isExamScope: true,
     tag: '闰年公式',
     front: '写出判断年份 y 是否为闰年的完整条件表达式（为什么 1900 不是闰年？）',
     back: '(y % 4 == 0 and y % 100 != 0) or (y % 400 == 0)\n1900 能被 100 整除但不能被 400 整除，所以是平年。',
@@ -336,7 +336,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: 'fc-17',
     chapter: 3,
-    isExamScope: false,
+    isExamScope: true,
     tag: '阶梯计费',
     front: '阶梯电价：0~180度 0.5元，181~400度 0.55元，>400度 0.8元。用电 500 度的算式是？',
     back: '分段累加！180*0.5 + 220*0.55 + 100*0.8 = 291.0 元，绝对不是 500 * 0.8！',

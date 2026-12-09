@@ -47,7 +47,7 @@ export function CodingLabView({
   onSaveBlankDraft: (labId: string, blanks: Record<string, string>) => void;
   onOpenInIde?: (payload: { title: string; filename: string; code: string; stdin?: string; files?: Record<string, string> }) => void;
 }) {
-  const [filter, setFilter] = useState<'all' | 'exam' | 'mock' | '51600' | '51601' | '51603'>('all');
+  const [filter, setFilter] = useState<'all' | 'exam'>('all');
   const [questionType, setQuestionType] = useState<'all' | 'coding' | 'fill-blank'>('all');
   const [activeId, setActiveId] = useState<string>(initialLabId || CODING_LABS[0].id);
 
@@ -63,10 +63,6 @@ export function CodingLabView({
     return CODING_LABS.filter((l) => {
       if (questionType !== 'all' && l.type !== questionType) return false;
       if (filter === 'exam') return l.isExamScope;
-      if (filter === 'mock') return l.id.startsWith('mock-');
-      if (filter === '51600') return l.source.includes('51600');
-      if (filter === '51601') return l.source.includes('51601');
-      if (filter === '51603') return l.source.includes('51603');
       return true;
     });
   }, [filter, questionType]);
@@ -226,13 +222,6 @@ export function CodingLabView({
               [
                 ['all', `全部实验 (${CODING_LABS.length})`],
                 ['exam', `★ 考试范围 (${CODING_LABS.filter((l) => l.isExamScope).length})`],
-                [
-                  'mock',
-                  `模拟考试 (${CODING_LABS.filter((l) => l.id.startsWith('mock-')).length})`,
-                ],
-                ['51600', '作业 51600 · CSV'],
-                ['51601', '作业 51601 · 继承多态（新更）'],
-                ['51603', '作业 51603 · 类与封装'],
               ] as const
             ).map(([k, label]) => (
               <button

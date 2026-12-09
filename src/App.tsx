@@ -1019,7 +1019,12 @@ export default function App() {
               {subject === 'python' && activeTab === 'exam' && (
                 <MockExamView
                   examHistory={progress.examHistory}
-                  onCompleteExam={handleCompleteExam}
+                  onCompleteExam={(rec) =>
+                    handleCompleteExam(
+                      { id: `exam-${Date.now()}`, timestamp: Date.now(), ...rec },
+                      []
+                    )
+                  }
                 />
               )}
 

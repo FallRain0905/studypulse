@@ -120,7 +120,7 @@ export function FlashcardsView({
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
-              ['exam', `★ 考纲 4~8 章高频卡 (${FLASHCARDS.filter((c) => c.isExamScope).length})`],
+              ['exam', `★ 考试范围高频卡 (${FLASHCARDS.filter((c) => c.isExamScope).length})`],
               ['all', `全部核心闪卡 (${FLASHCARDS.length})`],
               ['unmastered', '仅未掌握'],
             ] as const

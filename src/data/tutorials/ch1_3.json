@@ -3,7 +3,7 @@
     "chapter": 1,
     "title": "第 1 章 基础语法与输入输出",
     "subtitle": "从第一行 print 到数位剥离：把「输入—计算—输出」跑通",
-    "isExamScope": false,
+    "isExamScope": true,
     "estimatedMinutes": 150,
     "learningGoals": [
       "能独立写出「读入数据 → 计算 → 按格式输出」的完整小程序",
@@ -449,7 +449,7 @@
     "chapter": 2,
     "title": "第 2 章 字符串",
     "subtitle": "把文本当序列：索引、切片、方法与编码",
-    "isExamScope": false,
+    "isExamScope": true,
     "estimatedMinutes": 140,
     "learningGoals": [
       "理解字符串是字符序列，能用正负索引和切片精确取出任意片段",
@@ -915,7 +915,7 @@
     "chapter": 3,
     "title": "第 3 章 选择结构",
     "subtitle": "让程序会判断：布尔、分支、逻辑与分段决策",
-    "isExamScope": false,
+    "isExamScope": true,
     "estimatedMinutes": 160,
     "learningGoals": [
       "理解布尔表达式与比较运算，能写出精确的判断条件",

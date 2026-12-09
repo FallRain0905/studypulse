@@ -197,7 +197,7 @@ export function GlobalSearchModal({
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="全局搜索 146 道题、4~8 章教案、知识点、踩坑记录、22 道编程题（如：super、Ring、csv、素数）..."
+                placeholder="全局搜索 146 道题、全部章节教案、知识点、踩坑记录、35 道编程题（如：super、Ring、csv、素数）..."
                 className="w-full bg-transparent text-sm md:text-base outline-none placeholder:text-slate-400"
               />
               <button

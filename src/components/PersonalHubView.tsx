@@ -395,7 +395,7 @@ export function PersonalHubView({
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-[11px] font-bold">
-                        Python · 考纲 4~8 章
+                        Python · 全部章节范围
                       </span>
                       <span className="text-[11px] font-mono text-zinc-500">含 Web IDE</span>
                     </div>

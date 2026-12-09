@@ -2,7 +2,7 @@
   "chapter": 10,
   "title": "第 10 章 面向对象编程（类、封装、继承与多态）",
   "subtitle": "类与对象 · 封装 · 继承 · 多态 · 魔术方法（51603 + 51601 全解析）",
-  "isExamScope": false,
+  "isExamScope": true,
   "estimatedMinutes": 180,
   "learningGoals": [
     "能用自己的话解释「类 = 蓝图、对象 = 实例」，并说清封装/继承/多态与顺序/分支/循环三大控制结构的区别。",

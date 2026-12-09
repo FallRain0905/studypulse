@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   BookOpen,
   CheckCircle2,
-  ClipboardList,
   Code2,
   Compass,
   Eye,
@@ -16,7 +15,6 @@ import {
 import { useEffect, useState } from 'react';
 import {
   CHAPTERS,
-  HOMEWORK_CATALOG,
   KNOWLEDGE_POINTS,
   PITFALL_VAULT,
 } from '../data/knowledgeData';
@@ -31,7 +29,7 @@ import { PythonCodeBlock } from '../utils/highlight';
 import { soundEngine } from '../utils/sound';
 import { SpotlightCard } from './MotionPrimitives';
 
-export type KnowledgeSubTab = 'lesson' | 'notes' | 'pitfalls' | 'homework';
+export type KnowledgeSubTab = 'lesson' | 'notes' | 'pitfalls';
 
 export function KnowledgeHubView({
   progress,
@@ -84,10 +82,9 @@ export function KnowledgeHubView({
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
-              { id: 'lesson' as const, label: '★ 4~8 章教案与考点地图', icon: Compass },
+              { id: 'lesson' as const, label: '★ 考点地图与题型套路', icon: Compass },
               { id: 'notes' as const, label: '全章知识精讲（可运行）', icon: BookOpen },
               { id: 'pitfalls' as const, label: '高危踩坑 & 平台格式规则', icon: ShieldAlert },
-              { id: 'homework' as const, label: '21 份作业归档总览', icon: ClipboardList },
             ]
           ).map((t) => {
             const active = subTab === t.id;
@@ -126,7 +123,7 @@ export function KnowledgeHubView({
         </div>
       </div>
 
-      {/* Sub-tab 1: NEW Interactive 4~8 Lesson Plan & Exam Blueprint */}
+      {/* Sub-tab 1: 考点地图与题型套路 */}
       {subTab === 'lesson' && (
         <div className="space-y-5">
           {/* Chapter Pill Selector */}
@@ -180,7 +177,7 @@ export function KnowledgeHubView({
                 <div className="glass-panel-strong rounded-3xl p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-amber-500/25">
                   <div>
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 mb-1">
-                      <Sparkles className="w-3.5 h-3.5" /> 复习教案 · 考试范围（第 4~8 章）
+                      <Sparkles className="w-3.5 h-3.5" /> 复习教案 · 考试范围
                     </div>
                     <h2 className="text-xl font-extrabold">{activeLesson.title}</h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -630,67 +627,6 @@ export function KnowledgeHubView({
         </div>
       )}
 
-      {/* Sub-tab 4: 21 Homeworks Table */}
-      {subTab === 'homework' && (
-        <div className="glass-panel-strong rounded-3xl overflow-hidden">
-          <div className="p-5 border-b border-slate-500/15 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="font-bold text-base">课程 20047 全部 21 份作业归档清单</h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                已收录最新 51601 继承与多态归档 · ★ 标记为考试范围
-              </p>
-            </div>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-500/10 text-slate-500 dark:text-slate-300">
-                <tr>
-                  <th className="px-4 py-3 font-bold">章节</th>
-                  <th className="px-4 py-3 font-bold">作业 ID</th>
-                  <th className="px-4 py-3 font-bold">作业名称</th>
-                  <th className="px-4 py-3 font-bold">涵盖题目 / 核心任务</th>
-                  <th className="px-4 py-3 font-bold">关键技术</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-500/12">
-                {HOMEWORK_CATALOG.map((hw) => (
-                  <tr key={hw.assignId} className="hover:bg-zinc-500/[0.06] transition-colors">
-                    <td className="px-4 py-3 font-mono font-bold whitespace-nowrap">
-                      第 {hw.chapter} 章
-                      {hw.chapter >= 4 && hw.chapter <= 8 && (
-                        <span className="ml-1.5 text-[10px] text-amber-400">★</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-amber-700 dark:text-amber-300">
-                      {hw.assignId}
-                    </td>
-                    <td className="px-4 py-3 font-semibold">
-                      {hw.title}
-                      {hw.note && (
-                        <span
-                          className={`ml-2 text-[10px] px-1.5 py-0.5 rounded ${
-                            hw.note.includes('新更')
-                              ? 'bg-emerald-500/20 text-emerald-400'
-                              : 'bg-amber-500/20 text-amber-400'
-                          }`}
-                        >
-                          {hw.note}
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300 max-w-md">
-                      {hw.coreTask}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                      {hw.keyTech}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -132,7 +132,7 @@ export function DashboardView({
               </span>
             </h1>
             <p className="text-sm md:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              已切换至最新考纲 <strong className="text-zinc-900 dark:text-zinc-100">★ 第 1~8、10~12 章（基础语法 → 字符串 → 选择 → 循环 → 函数 → 列表 → 字典 → 文件 → 面向对象 → Pandas → Matplotlib）</strong>
+              考试范围覆盖 <strong className="text-zinc-900 dark:text-zinc-100">全部章节（基础语法 → 字符串 → 选择 → 循环 → 函数 → 列表 → 字典 → 文件 → 面向对象 → Pandas → Matplotlib）</strong>
               ，新增《Python 课程资料库》完整版与考试复习版两套教案（12 章），并收录 2026 秋季模拟考试 26 题。
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -430,7 +430,7 @@ export function DashboardView({
                 {
                   step: '考前冲刺',
                   title: '15 分钟自测写码 + 30 分钟速览',
-                  desc: '在实验室实跑教案 10 题与 51600/51601 真题，抠死格式细节！',
+                  desc: '在实验室实跑教案 10 题与历年真题，抠死格式细节！',
                   action: () => onNavigate('labs'),
                 },
               ].map((item) => (
