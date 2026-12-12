@@ -117,6 +117,26 @@ export interface FlashcardProgress {
   lastReviewed: number;
 }
 
+export interface MockExamLabGradeSnapshot {
+  labId: string;
+  passed: boolean;
+  score: number;
+  maxScore: number;
+  stdout: string;
+  stderr: string;
+  reason: string;
+}
+
+export interface MockExamResultSnapshot {
+  mcqAnswers: Record<number, OptionKey>;
+  labCode: Record<string, string>;
+  labBlanks: Record<string, Record<string, string>>;
+  grades: Record<string, MockExamLabGradeSnapshot>;
+  mcqScore: number;
+  labScore: number;
+  totalScore: number;
+}
+
 export interface ExamHistoryItem {
   id: string;
   timestamp: number;
@@ -126,6 +146,7 @@ export interface ExamHistoryItem {
   scorePercent: number;
   durationSec: number;
   chapterBreakdown: Record<number, { total: number; correct: number }>;
+  snapshot?: MockExamResultSnapshot;
 }
 
 export interface UserProgress {

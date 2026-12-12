@@ -1,6 +1,7 @@
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   Award,
   CheckCircle2,
   ChevronLeft,
@@ -9,6 +10,7 @@ import {
   Code2,
   Eye,
   FileCode2,
+  Filter,
   HelpCircle,
   Loader2,
   Play,
@@ -23,7 +25,14 @@ import {
   MOCK_EXAM_MCQ,
   MOCK_EXAM_META,
 } from '../data/mockExamData';
-import type { CodingLab, McqQuestion, OptionKey } from '../types';
+import type {
+  CodingLab,
+  ExamHistoryItem,
+  McqQuestion,
+  MockExamLabGradeSnapshot,
+  MockExamResultSnapshot,
+  OptionKey,
+} from '../types';
 import { normalizeOutput, runPythonCode } from '../utils/pythonRunner';
 import { PythonCodeBlock, RichText } from '../utils/highlight';
 import { soundEngine } from '../utils/sound';
@@ -35,16 +44,7 @@ type SectionId = 'mcq' | 'fill' | 'coding';
 type Stage = 'intro' | 'running' | 'grading' | 'result';
 
 /** 6 道编程题的判分结果 */
-interface LabGrade {
-  labId: string;
-  passed: boolean;
-  /** 满分 10；填空题按空数折算 */
-  score: number;
-  maxScore: number;
-  stdout: string;
-  stderr: string;
-  reason: string;
-}
+type LabGrade = MockExamLabGradeSnapshot;
 
 const FILL_LABS = MOCK_EXAM_LABS.filter((l) => l.type === 'fill-blank');
 const CODING_LABS = MOCK_EXAM_LABS.filter((l) => l.type === 'coding');
@@ -75,9 +75,10 @@ function stitchLab(lab: CodingLab, blankVals: Record<string, string>): string {
 export function MockExamPaperView({
   onBack,
   onComplete,
+  reviewRecord,
 }: {
   onBack: () => void;
-  /** 交卷后把成绩写入历史记录 */
+  /** 交卷后把成绩与完整作答快照写入历史记录（注意：不卸载本页，留在成绩与解析报告页） */
   onComplete?: (record: {
     title: string;
     correct: number;
@@ -85,23 +86,61 @@ export function MockExamPaperView({
     scorePercent: number;
     durationSec: number;
     chapterBreakdown: Record<number, { total: number; correct: number }>;
+    snapshot: MockExamResultSnapshot;
   }) => void;
+  /** 若传入历史记录快照，则直接以复盘模式打开成绩与错题解析 */
+  reviewRecord?: ExamHistoryItem | null;
 }) {
-  const [stage, setStage] = useState<Stage>('intro');
+  const initialSnap = reviewRecord?.snapshot ?? null;
+
+  const [stage, setStage] = useState<Stage>(() => (initialSnap ? 'result' : 'intro'));
   const [section, setSection] = useState<SectionId>('mcq');
   const [mcqIdx, setMcqIdx] = useState(0);
   const [labIdx, setLabIdx] = useState(0);
+  const [resultFilter, setResultFilter] = useState<'wrong' | 'all'>(() => {
+    if (!initialSnap) return 'wrong';
+    const hasWrongMcq = MOCK_EXAM_MCQ.some((q) => initialSnap.mcqAnswers[q.id] !== q.answer);
+    const hasWrongLab = MOCK_EXAM_LABS.some((l) => !initialSnap.grades[l.id]?.passed);
+    return hasWrongMcq || hasWrongLab ? 'wrong' : 'all';
+  });
 
-  const [mcqAnswers, setMcqAnswers] = useState<Record<number, OptionKey>>({});
-  const [labCode, setLabCode] = useState<Record<string, string>>({});
-  const [labBlanks, setLabBlanks] = useState<Record<string, Record<string, string>>>({});
-  const [grades, setGrades] = useState<Record<string, LabGrade>>({});
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [mcqAnswers, setMcqAnswers] = useState<Record<number, OptionKey>>(
+    () => initialSnap?.mcqAnswers ?? {},
+  );
+  const [labCode, setLabCode] = useState<Record<string, string>>(() => {
+    const code: Record<string, string> = {};
+    for (const lab of MOCK_EXAM_LABS) {
+      code[lab.id] = initialSnap?.labCode?.[lab.id] ?? lab.starterCode;
+    }
+    return code;
+  });
+  const [labBlanks, setLabBlanks] = useState<Record<string, Record<string, string>>>(() => {
+    const blanks: Record<string, Record<string, string>> = {};
+    for (const lab of MOCK_EXAM_LABS) {
+      if (lab.type === 'fill-blank') {
+        blanks[lab.id] = {};
+        for (const slot of lab.blanks ?? []) {
+          blanks[lab.id][slot.id] = initialSnap?.labBlanks?.[lab.id]?.[slot.id] ?? '';
+        }
+      }
+    }
+    return blanks;
+  });
+  const [grades, setGrades] = useState<Record<string, LabGrade>>(() => initialSnap?.grades ?? {});
+  const [revealed, setRevealed] = useState<Record<string, boolean>>(() => {
+    if (!initialSnap) return {};
+    const openMap: Record<string, boolean> = {};
+    for (const lab of MOCK_EXAM_LABS) {
+      if (!initialSnap.grades[lab.id]?.passed) {
+        openMap[lab.id] = true;
+      }
+    }
+    return openMap;
+  });
 
   const [remainingSec, setRemainingSec] = useState(MOCK_EXAM_META.durationMinutes * 60);
 
-  // 初始化编程题作答状态
-  useEffect(() => {
+  function buildInitialLabState() {
     const code: Record<string, string> = {};
     const blanks: Record<string, Record<string, string>> = {};
     for (const lab of MOCK_EXAM_LABS) {
@@ -111,9 +150,8 @@ export function MockExamPaperView({
         for (const slot of lab.blanks ?? []) blanks[lab.id][slot.id] = '';
       }
     }
-    setLabCode(code);
-    setLabBlanks(blanks);
-  }, []);
+    return { code, blanks };
+  }
 
   const answeredMcq = Object.keys(mcqAnswers).length;
   const labs = section === 'fill' ? FILL_LABS : CODING_LABS;
@@ -155,74 +193,118 @@ export function MockExamPaperView({
   }, [stage, remainingSec]);
 
   function startExam() {
+    const { code, blanks } = buildInitialLabState();
     setMcqAnswers({});
+    setLabCode(code);
+    setLabBlanks(blanks);
     setGrades({});
     setRevealed({});
+    setResultFilter('wrong');
     setMcqIdx(0);
     setLabIdx(0);
     setSection('mcq');
     setRemainingSec(MOCK_EXAM_META.durationMinutes * 60);
     setStage('running');
+    window.scrollTo({ top: 0, behavior: 'auto' });
     soundEngine.click();
   }
 
-  /** 交卷：单选直接判，6 道编程题逐题跑 Python */
+  /** 交卷：单选直接判，已作答的编程/填空题并行跑 Python 校验输出（未作答秒判 0 分） */
   async function handleSubmit() {
     setStage('grading');
     soundEngine.click();
 
-    const result: Record<string, LabGrade> = {};
-    for (const lab of MOCK_EXAM_LABS) {
-      const executable =
-        lab.type === 'fill-blank' ? stitchLab(lab, labBlanks[lab.id] ?? {}) : labCode[lab.id] ?? '';
-      try {
-        const res = await runPythonCode({
-          code: executable,
-          stdin: lab.defaultStdin ?? '',
-          files: lab.virtualFiles ?? {},
-          readOutputFile: lab.expectedOutputFile,
-        });
+    const entries = await Promise.all(
+      MOCK_EXAM_LABS.map(async (lab): Promise<[string, LabGrade]> => {
+        const isBlankUnanswered =
+          lab.type === 'fill-blank' &&
+          Object.values(labBlanks[lab.id] ?? {}).every((v) => !v.trim());
+        const isCodingUnanswered =
+          lab.type !== 'fill-blank' &&
+          (!(labCode[lab.id] ?? '').trim() || (labCode[lab.id] ?? '').trim() === lab.starterCode.trim());
 
-        const actualRaw = lab.expectedOutputFile ? (res.outputFileContent ?? '') : res.stdout;
-        let passed: boolean;
-        let reason: string;
-
-        if (!res.ok) {
-          passed = false;
-          reason = res.stderr ? '运行报错' : '运行失败';
-        } else if (lab.expectedOutputFile) {
-          // 文件题：只要求成功生成目标文件且内容非空
-          passed = (res.outputFileContent ?? '').trim().length > 0;
-          reason = passed ? '已生成目标文件' : `未生成 ${lab.expectedOutputFile}`;
-        } else {
-          passed = normalizeOutput(actualRaw) === normalizeOutput(lab.expectedOutput);
-          reason = passed ? '输出与样例一致' : '输出与样例不一致';
+        if (isBlankUnanswered || isCodingUnanswered) {
+          return [
+            lab.id,
+            {
+              labId: lab.id,
+              passed: false,
+              score: 0,
+              maxScore: 10,
+              stdout: '',
+              stderr: '',
+              reason: '未作答',
+            },
+          ];
         }
 
-        result[lab.id] = {
-          labId: lab.id,
-          passed,
-          score: passed ? 10 : 0,
-          maxScore: 10,
-          stdout: res.stdout,
-          stderr: res.stderr,
-          reason,
-        };
-      } catch (err) {
-        result[lab.id] = {
-          labId: lab.id,
-          passed: false,
-          score: 0,
-          maxScore: 10,
-          stdout: '',
-          stderr: err instanceof Error ? err.message : String(err),
-          reason: '判题异常',
-        };
-      }
-    }
+        const executable =
+          lab.type === 'fill-blank' ? stitchLab(lab, labBlanks[lab.id] ?? {}) : labCode[lab.id] ?? '';
+        try {
+          const res = await runPythonCode({
+            code: executable,
+            stdin: lab.defaultStdin ?? '',
+            files: lab.virtualFiles ?? {},
+            readOutputFile: lab.expectedOutputFile,
+          });
+
+          const actualRaw = lab.expectedOutputFile ? (res.outputFileContent ?? '') : res.stdout;
+          let passed: boolean;
+          let reason: string;
+
+          if (!res.ok) {
+            passed = false;
+            reason = res.stderr ? '运行报错' : '运行失败';
+          } else if (lab.expectedOutputFile) {
+            // 文件题：只要求成功生成目标文件且内容非空
+            passed = (res.outputFileContent ?? '').trim().length > 0;
+            reason = passed ? '已生成目标文件' : `未生成 ${lab.expectedOutputFile}`;
+          } else {
+            passed = normalizeOutput(actualRaw) === normalizeOutput(lab.expectedOutput);
+            reason = passed ? '输出与样例一致' : '输出与样例不一致';
+          }
+
+          return [
+            lab.id,
+            {
+              labId: lab.id,
+              passed,
+              score: passed ? 10 : 0,
+              maxScore: 10,
+              stdout: res.stdout,
+              stderr: res.stderr,
+              reason,
+            },
+          ];
+        } catch (err) {
+          return [
+            lab.id,
+            {
+              labId: lab.id,
+              passed: false,
+              score: 0,
+              maxScore: 10,
+              stdout: '',
+              stderr: err instanceof Error ? err.message : String(err),
+              reason: '判题异常',
+            },
+          ];
+        }
+      }),
+    );
+
+    const result: Record<string, LabGrade> = Object.fromEntries(entries);
 
     setGrades(result);
-    setStage('result');
+
+    // 错题默认展开参考答案与解析，省去逐题点击
+    const autoRevealed: Record<string, boolean> = {};
+    for (const lab of MOCK_EXAM_LABS) {
+      if (!result[lab.id]?.passed) {
+        autoRevealed[lab.id] = true;
+      }
+    }
+    setRevealed(autoRevealed);
 
     const mcqScore = MOCK_EXAM_MCQ.reduce(
       (sum, q) => sum + (mcqAnswers[q.id] === q.answer ? 2 : 0),
@@ -230,8 +312,14 @@ export function MockExamPaperView({
     );
     const labScore = Object.values(result).reduce((s, g) => s + g.score, 0);
     const total = mcqScore + labScore;
+    const hasWrong =
+      MOCK_EXAM_MCQ.some((q) => mcqAnswers[q.id] !== q.answer) ||
+      MOCK_EXAM_LABS.some((l) => !result[l.id]?.passed);
+    setResultFilter(hasWrong ? 'wrong' : 'all');
+    setStage('result');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // 写入历史：按章节统计单选正确率，便于回看薄弱章节
+    // 写入历史：按章节统计单选正确率，并保存完整作答快照以供历史随时复盘
     const chapterBreakdown: Record<number, { total: number; correct: number }> = {};
     for (const q of MOCK_EXAM_MCQ) {
       if (!chapterBreakdown[q.chapter]) chapterBreakdown[q.chapter] = { total: 0, correct: 0 };
@@ -240,11 +328,22 @@ export function MockExamPaperView({
     }
     onComplete?.({
       title: MOCK_EXAM_META.title,
-      correct: mcqScore + labScore,
+      correct: total,
       total: MOCK_EXAM_META.totalScore,
       scorePercent: total,
       durationSec: Math.max(1, MOCK_EXAM_META.durationMinutes * 60 - remainingSec),
       chapterBreakdown,
+      snapshot: {
+        mcqAnswers: { ...mcqAnswers },
+        labCode: { ...labCode },
+        labBlanks: Object.fromEntries(
+          Object.entries(labBlanks).map(([k, v]) => [k, { ...v }]),
+        ),
+        grades: result,
+        mcqScore,
+        labScore,
+        totalScore: total,
+      },
     });
 
     if (total >= 80) {
@@ -382,6 +481,29 @@ export function MockExamPaperView({
   /* ============================== 成绩报告 ============================== */
   if (stage === 'result') {
     const passed = totalScore >= 60;
+    const wrongMcqItems = MOCK_EXAM_MCQ.map((q, idx) => ({ q, idx })).filter(
+      ({ q }) => mcqAnswers[q.id] !== q.answer,
+    );
+    const wrongLabItems = MOCK_EXAM_LABS.map((lab, idx) => ({ lab, idx })).filter(
+      ({ lab }) => !grades[lab.id]?.passed,
+    );
+    const totalWrongCount = wrongMcqItems.length + wrongLabItems.length;
+    const displayedMcq =
+      resultFilter === 'wrong'
+        ? wrongMcqItems
+        : MOCK_EXAM_MCQ.map((q, idx) => ({ q, idx }));
+    const displayedLabs =
+      resultFilter === 'wrong'
+        ? wrongLabItems
+        : MOCK_EXAM_LABS.map((lab, idx) => ({ lab, idx }));
+
+    const jumpToElement = (elId: string) => {
+      const el = document.getElementById(elId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
     return (
       <div className="space-y-6 pb-12">
         <motion.div
@@ -399,13 +521,16 @@ export function MockExamPaperView({
             />
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-300">
-                <Sparkles className="w-3.5 h-3.5" /> {MOCK_EXAM_META.title} · 成绩报告
+                <Sparkles className="w-3.5 h-3.5" /> {MOCK_EXAM_META.title} ·{' '}
+                {reviewRecord ? '历史复盘报告' : '成绩报告'}
               </div>
               <h2 className="text-2xl font-extrabold">
                 {totalScore} / {MOCK_EXAM_META.totalScore} 分
               </h2>
               <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                {passed ? '已达 60 分及格线' : '未达 60 分，建议对照解析查漏补缺'}
+                {totalWrongCount === 0
+                  ? '全卷 26 题全部答对，满分通关！'
+                  : `${passed ? '已达 60 分及格线' : '未达 60 分'} · 共错/未答 ${totalWrongCount} 题（单选 ${wrongMcqItems.length} 题，填空/编程 ${wrongLabItems.length} 题），下方已展开完整解析`}
               </p>
             </div>
           </div>
@@ -414,13 +539,13 @@ export function MockExamPaperView({
               onClick={startExam}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-bold text-sm cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" /> 重考
+              <RotateCcw className="w-4 h-4" /> 再考一次
             </button>
             <button
               onClick={onBack}
               className="px-4 py-2.5 rounded-xl bg-zinc-500/12 hover:bg-zinc-500/20 text-sm font-semibold cursor-pointer"
             >
-              返回
+              返回模考中心
             </button>
           </div>
         </motion.div>
@@ -465,6 +590,347 @@ export function MockExamPaperView({
           })}
         </div>
 
+        {/* 错题速览与筛选栏 */}
+        <div className="glass-panel-strong rounded-3xl p-5 space-y-4 border border-rose-500/20">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+              <h3 className="font-extrabold text-sm">
+                错题复盘与逐题解析
+                <span className="ml-2 font-mono text-xs text-rose-500">
+                  错/未答 {totalWrongCount} 题
+                </span>
+              </h3>
+            </div>
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-zinc-900/[0.05] dark:bg-white/[0.06] border border-zinc-900/[0.08] dark:border-white/[0.08]">
+              <button
+                type="button"
+                onClick={() => {
+                  setResultFilter('wrong');
+                  soundEngine.click();
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                  resultFilter === 'wrong'
+                    ? 'bg-rose-500 text-white shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/10'
+                }`}
+              >
+                <Filter className="w-3.5 h-3.5" /> 只看错题 / 未答（{totalWrongCount}）
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setResultFilter('all');
+                  soundEngine.click();
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                  resultFilter === 'all'
+                    ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/10'
+                }`}
+              >
+                全部题目（{MOCK_EXAM_MCQ.length + MOCK_EXAM_LABS.length}）
+              </button>
+            </div>
+          </div>
+
+          {totalWrongCount > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {wrongMcqItems.map(({ q, idx }) => {
+                const picked = mcqAnswers[q.id];
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => jumpToElement(`exam-review-mcq-${q.id}`)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-[11px] font-mono font-bold text-rose-600 dark:text-rose-300 cursor-pointer"
+                  >
+                    <span>单选 #{idx + 1}</span>
+                    <span className="opacity-75">
+                      ({picked ?? '未答'}→{q.answer})
+                    </span>
+                  </button>
+                );
+              })}
+              {wrongLabItems.map(({ lab }) => {
+                const isFill = lab.type === 'fill-blank';
+                const num = isFill
+                  ? FILL_LABS.findIndex((l) => l.id === lab.id) + 1
+                  : CODING_LABS.findIndex((l) => l.id === lab.id) + 1;
+                return (
+                  <button
+                    key={lab.id}
+                    type="button"
+                    onClick={() => jumpToElement(`exam-review-lab-${lab.id}`)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/12 hover:bg-amber-500/22 border border-amber-500/30 text-[11px] font-mono font-bold text-amber-700 dark:text-amber-300 cursor-pointer"
+                  >
+                    <span>
+                      {isFill ? `填空 #${num}` : `编程 #${num}`}
+                    </span>
+                    <span className="opacity-75">({grades[lab.id]?.reason ?? '未通过'})</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4" /> 本场模拟零错题，可切换「全部题目」回顾解析！
+            </div>
+          )}
+        </div>
+
+        {/* 单选解析 */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-extrabold">
+              ① 单选题解析（
+              {resultFilter === 'wrong'
+                ? `错/未答 ${displayedMcq.length} 题 / 共 ${MOCK_EXAM_MCQ.length} 题`
+                : `共 ${MOCK_EXAM_MCQ.length} 题`}
+              ）
+            </h3>
+          </div>
+          {displayedMcq.length === 0 ? (
+            <div className="glass-panel rounded-2xl p-6 text-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              单选题全部答对（20/20）！切换上方「全部题目」可查看每题完整解析。
+            </div>
+          ) : (
+            displayedMcq.map(({ q, idx }) => {
+              const picked = mcqAnswers[q.id];
+              const ok = picked === q.answer;
+              return (
+                <div
+                  key={q.id}
+                  id={`exam-review-mcq-${q.id}`}
+                  className={`scroll-mt-24 glass-panel rounded-2xl p-5 border space-y-3.5 ${
+                    ok ? 'border-emerald-500/25' : 'border-rose-500/35'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-mono font-bold text-zinc-500">
+                      第 {idx + 1} 题 · 第 {q.chapter} 章 · {q.section}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 font-bold ${
+                        ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    >
+                      {ok ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+                      {ok ? '正确 +2 分' : `你的答案：${picked ?? '未答'} ｜ 正确答案：${q.answer}`}
+                    </span>
+                  </div>
+                  <div className="font-semibold text-sm leading-relaxed">
+                    <RichText text={q.stem} />
+                  </div>
+                  {q.code && <PythonCodeBlock code={q.code} compact />}
+
+                  {/* 四选项对照：高亮标出正确答案与你的误选 */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {OPTION_KEYS.map((key) => {
+                      const isCorrectOpt = key === q.answer;
+                      const isWrongPicked = key === picked && !ok;
+                      return (
+                        <div
+                          key={key}
+                          className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs ${
+                            isCorrectOpt
+                              ? 'bg-emerald-500/12 border-emerald-500/40 text-emerald-900 dark:text-emerald-100'
+                              : isWrongPicked
+                                ? 'bg-rose-500/12 border-rose-500/40 text-rose-900 dark:text-rose-100'
+                                : 'bg-zinc-500/[0.04] border-zinc-500/12 text-zinc-600 dark:text-zinc-300'
+                          }`}
+                        >
+                          <span
+                            className={`w-5 h-5 rounded-md font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 ${
+                              isCorrectOpt
+                                ? 'bg-emerald-500 text-white'
+                                : isWrongPicked
+                                  ? 'bg-rose-500 text-white'
+                                  : 'bg-zinc-500/15 text-zinc-500 dark:text-zinc-400'
+                            }`}
+                          >
+                            {key}
+                          </span>
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="leading-relaxed">
+                              <RichText text={q.options[key]} />
+                            </div>
+                            {isCorrectOpt && (
+                              <span className="inline-block text-[10px] font-bold text-emerald-600 dark:text-emerald-300">
+                                ✓ 正确答案
+                              </span>
+                            )}
+                            {isWrongPicked && (
+                              <span className="inline-block text-[10px] font-bold text-rose-600 dark:text-rose-300">
+                                ✕ 你的选择
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="text-xs text-zinc-700 dark:text-zinc-200 bg-emerald-500/[0.07] border border-emerald-500/20 rounded-xl p-3.5 leading-relaxed">
+                    <strong className="text-emerald-700 dark:text-emerald-300">逐题解析：</strong>
+                    <RichText text={q.explanation} />
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* 编程题与填空题解析 */}
+        <div className="space-y-3">
+          <h3 className="text-base font-extrabold">
+            ②③ 填空与编程题解析（
+            {resultFilter === 'wrong'
+              ? `未通过 ${displayedLabs.length} 题 / 共 ${MOCK_EXAM_LABS.length} 题`
+              : `共 ${MOCK_EXAM_LABS.length} 题`}
+            ）
+          </h3>
+          {displayedLabs.length === 0 ? (
+            <div className="glass-panel rounded-2xl p-6 text-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              全部 6 道填空与编程题均运行通过！切换上方「全部题目」可查看参考答案与解析。
+            </div>
+          ) : (
+            displayedLabs.map(({ lab }) => {
+              const g = grades[lab.id];
+              const show = revealed[lab.id] ?? !g?.passed;
+              const submittedCode =
+                lab.type === 'fill-blank'
+                  ? stitchLab(lab, labBlanks[lab.id] ?? {})
+                  : labCode[lab.id] ?? '';
+              return (
+                <div
+                  key={lab.id}
+                  id={`exam-review-lab-${lab.id}`}
+                  className={`scroll-mt-24 glass-panel rounded-2xl p-5 border space-y-3 ${
+                    g?.passed ? 'border-emerald-500/25' : 'border-rose-500/35'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-bold text-sm">
+                      {lab.type === 'fill-blank' ? '③ 程序片段填空' : '② 编程题'} · {lab.title}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 font-bold ${
+                        g?.passed
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    >
+                      {g?.passed ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+                      {g ? `${g.reason} · ${g.score}/${g.maxScore} 分` : '未判分'}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                    {lab.description}
+                  </p>
+
+                  {/* 你的提交内容 */}
+                  {lab.type === 'fill-blank' ? (
+                    <div className="rounded-xl bg-zinc-500/[0.06] border border-zinc-500/15 p-3 space-y-1.5">
+                      <div className="text-[11px] font-bold text-zinc-500">你的填空作答</div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono">
+                        {(lab.blanks ?? []).map((slot) => {
+                          const val = (labBlanks[lab.id]?.[slot.id] ?? '').trim();
+                          return (
+                            <div
+                              key={slot.id}
+                              className="px-2.5 py-1.5 rounded-lg bg-white/70 dark:bg-black/25 border border-zinc-500/15"
+                            >
+                              <span className="text-zinc-400 mr-1.5">{slot.label}：</span>
+                              <span className={val ? 'text-zinc-900 dark:text-zinc-100' : 'text-rose-500'}>
+                                {val || '（未填）'}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : (
+                    submittedCode.trim() && (
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-bold text-zinc-500">你提交的代码</div>
+                        <PythonCodeBlock code={submittedCode} compact />
+                      </div>
+                    )
+                  )}
+
+                  {g && !g.passed && g.stderr && (
+                    <div className="space-y-1">
+                      <div className="text-[11px] font-bold text-rose-500">运行报错信息</div>
+                      <pre className="text-[11px] p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-300 whitespace-pre-wrap overflow-x-auto">
+                        {g.stderr.slice(0, 800)}
+                      </pre>
+                    </div>
+                  )}
+                  {g && g.stdout && (
+                    <div className="space-y-1">
+                      <div className="text-[11px] font-bold text-zinc-500">你的程序输出</div>
+                      <pre className="text-[11px] p-3 rounded-xl bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap overflow-x-auto">
+                        {g.stdout.slice(0, 800)}
+                      </pre>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setRevealed((prev) => ({ ...prev, [lab.id]: !show }))}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-500/12 hover:bg-zinc-500/20 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer"
+                  >
+                    <Eye className="w-3 h-3" /> {show ? '收起参考答案与解析' : '展开参考答案与解析'}
+                  </button>
+
+                  {show && (
+                    <div className="space-y-2.5 pt-2.5 border-t border-zinc-500/12">
+                      {lab.type === 'fill-blank' && lab.blanks && lab.blanks.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-300">
+                            逐空标准答案
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono">
+                            {lab.blanks.map((slot) => (
+                              <div
+                                key={slot.id}
+                                className="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-200"
+                              >
+                                <span className="opacity-70 mr-1.5">{slot.label}：</span>
+                                <span className="font-bold">{slot.answer}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-300">
+                        完整参考答案
+                      </div>
+                      <PythonCodeBlock code={lab.referenceAnswer} compact />
+                      <div className="text-[11px] font-bold text-zinc-500">期望输出</div>
+                      <pre className="text-[11px] p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 whitespace-pre-wrap overflow-x-auto">
+                        {lab.expectedOutput || `（生成文件 ${lab.expectedOutputFile}）`}
+                      </pre>
+                      <div className="text-xs text-zinc-700 dark:text-zinc-200 bg-emerald-500/[0.06] border border-emerald-500/18 rounded-xl p-3 space-y-1">
+                        <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                          思路与解析
+                        </div>
+                        <ul className="space-y-1 leading-relaxed">
+                          {lab.explanation.map((e, i) => (
+                            <li key={i}>• {e}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+
         {/* 易错点速记 */}
         <div className="glass-panel rounded-3xl p-5 space-y-3">
           <h3 className="text-sm font-extrabold flex items-center gap-2">
@@ -474,121 +940,12 @@ export function MockExamPaperView({
             {MOCK_EXAM_META.pitfalls.map((p, i) => (
               <li key={i} className="flex items-start gap-2">
                 <span className="font-mono text-amber-500 shrink-0">{i + 1}.</span>
-                <span>{p}</span>
+                <span>
+                  <RichText text={p} />
+                </span>
               </li>
             ))}
           </ul>
-        </div>
-
-        {/* 单选解析 */}
-        <div className="space-y-3">
-          <h3 className="text-base font-extrabold">① 单选题解析（{MOCK_EXAM_MCQ.length} 题）</h3>
-          {MOCK_EXAM_MCQ.map((q, idx) => {
-            const picked = mcqAnswers[q.id];
-            const ok = picked === q.answer;
-            return (
-              <div
-                key={q.id}
-                className={`glass-panel rounded-2xl p-5 border space-y-3 ${
-                  ok ? 'border-emerald-500/25' : 'border-rose-500/35'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono font-bold text-zinc-500">
-                    第 {idx + 1} 题 · 第 {q.chapter} 章 · {q.section}
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1 font-bold ${
-                      ok ? 'text-emerald-500' : 'text-rose-500'
-                    }`}
-                  >
-                    {ok ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
-                    {ok ? '正确 +2 分' : `你的答案：${picked ?? '未答'} ｜ 正确答案：${q.answer}`}
-                  </span>
-                </div>
-                <div className="font-semibold text-sm">
-                  <RichText text={q.stem} />
-                </div>
-                {q.code && <PythonCodeBlock code={q.code} compact />}
-                <div className="text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-500/10 rounded-xl p-3">
-                  <strong className="text-emerald-600 dark:text-emerald-300">解析：</strong>
-                  <RichText text={q.explanation} />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 编程题解析 */}
-        <div className="space-y-3">
-          <h3 className="text-base font-extrabold">②③ 填空与编程题解析（6 题）</h3>
-          {MOCK_EXAM_LABS.map((lab) => {
-            const g = grades[lab.id];
-            const show = revealed[lab.id];
-            return (
-              <div
-                key={lab.id}
-                className={`glass-panel rounded-2xl p-5 border space-y-3 ${
-                  g?.passed ? 'border-emerald-500/25' : 'border-rose-500/35'
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-bold">
-                    {lab.type === 'fill-blank' ? '③ 填空' : '② 编程'} · {lab.title}
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1 font-bold ${
-                      g?.passed ? 'text-emerald-500' : 'text-rose-500'
-                    }`}
-                  >
-                    {g?.passed ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
-                    {g ? `${g.reason} · ${g.score}/${g.maxScore} 分` : '未判分'}
-                  </span>
-                </div>
-
-                <p className="text-xs text-zinc-600 dark:text-zinc-300">{lab.description}</p>
-
-                {g && !g.passed && g.stderr && (
-                  <pre className="text-[11px] p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-300 whitespace-pre-wrap overflow-x-auto">
-                    {g.stderr.slice(0, 800)}
-                  </pre>
-                )}
-                {g && g.stdout && (
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-bold text-zinc-500">你的程序输出</div>
-                    <pre className="text-[11px] p-3 rounded-xl bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap overflow-x-auto">
-                      {g.stdout.slice(0, 800)}
-                    </pre>
-                  </div>
-                )}
-
-                <button
-                  onClick={() => setRevealed((prev) => ({ ...prev, [lab.id]: !show }))}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-500/12 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 cursor-pointer"
-                >
-                  <Eye className="w-3 h-3" /> {show ? '收起参考答案' : '看参考答案与解析'}
-                </button>
-
-                {show && (
-                  <div className="space-y-2.5 pt-2 border-t border-zinc-500/12">
-                    <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-300">
-                      参考答案
-                    </div>
-                    <PythonCodeBlock code={lab.referenceAnswer} compact />
-                    <div className="text-[11px] font-bold text-zinc-500">期望输出</div>
-                    <pre className="text-[11px] p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 whitespace-pre-wrap overflow-x-auto">
-                      {lab.expectedOutput || `（生成文件 ${lab.expectedOutputFile}）`}
-                    </pre>
-                    <ul className="space-y-1 text-xs text-zinc-600 dark:text-zinc-300">
-                      {lab.explanation.map((e, i) => (
-                        <li key={i}>• {e}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            );
-          })}
         </div>
       </div>
     );
