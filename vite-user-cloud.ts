@@ -15,7 +15,8 @@ export function userCloudLocalPlugin(): Plugin {
         if (
           !url.startsWith('/api/auth/') &&
           !url.startsWith('/api/sync/') &&
-          !url.startsWith('/api/drive/')
+          !url.startsWith('/api/drive/') &&
+          !url.startsWith('/api/admin/')
         ) {
           next();
           return;

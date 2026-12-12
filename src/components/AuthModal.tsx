@@ -8,6 +8,7 @@ import {
   LogIn,
   LogOut,
   RefreshCw,
+  Shield,
   ShieldCheck,
   UserPlus,
   X,
@@ -33,6 +34,7 @@ export function AuthModal({
   onAuthSuccess,
   onLogoutSuccess,
   onManualSync,
+  onOpenAdmin,
 }: {
   open: boolean;
   user: AuthUser | null;
@@ -43,6 +45,7 @@ export function AuthModal({
   onAuthSuccess: (user: AuthUser, quota: DriveQuota, isNewRegistration: boolean) => Promise<void>;
   onLogoutSuccess: () => void;
   onManualSync: () => Promise<void>;
+  onOpenAdmin?: () => void;
 }) {
   const [mode, setMode] = useState<'login' | 'register'>('register');
   const [username, setUsername] = useState('');
@@ -187,7 +190,14 @@ export function AuthModal({
                       {user.displayName.slice(0, 1).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="font-bold text-sm truncate">{user.displayName}</div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-bold text-sm truncate">{user.displayName}</span>
+                        {user.isAdmin && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-amber-500/18 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold shrink-0">
+                            管理员
+                          </span>
+                        )}
+                      </div>
                       <div className="text-xs font-mono text-zinc-500 truncate">@{user.username}</div>
                     </div>
                   </div>
@@ -275,6 +285,20 @@ export function AuthModal({
                       </button>
                     </div>
                   </form>
+                )}
+
+                {user.isAdmin && onOpenAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenAdmin();
+                      onClose();
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/22 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-extrabold cursor-pointer"
+                  >
+                    <Shield className="w-3.5 h-3.5" />
+                    进入管理员控制台（服务器监控 & 账户管理）
+                  </button>
                 )}
 
                 <div className="flex flex-wrap items-center gap-2 pt-1">

@@ -30,6 +30,12 @@ import type { ChapterTutorial } from '../types/tutorial';
 import { PythonCodeBlock, RichText } from '../utils/highlight';
 import { buildCheatsheetClip, buildExampleClip, buildSectionClip } from '../utils/noteClippers';
 import { soundEngine } from '../utils/sound';
+import {
+  getTutorialScroll,
+  loadTutorialMemory,
+  saveTutorialChapter,
+  saveTutorialScroll,
+} from '../utils/tutorialMemory';
 import { LessonCodeLab, type LessonSnippetOption } from './LessonCodeLab';
 import { SpotlightCard } from './MotionPrimitives';
 
@@ -73,6 +79,8 @@ export function TutorialReaderView({
   onEditionChange,
   readSections,
   initialChapter,
+  jumpNonce,
+  onChapterChange,
   onToggleReadSection,
   onRunCode,
   onJumpChapterQuiz,
@@ -85,6 +93,8 @@ export function TutorialReaderView({
   onEditionChange: (next: TutorialEdition) => void;
   readSections: string[];
   initialChapter?: number;
+  jumpNonce?: number;
+  onChapterChange?: (chapter: number) => void;
   onToggleReadSection: (sectionId: string) => void;
   onRunCode: (title: string, code: string, stdin?: string) => void;
   onJumpChapterQuiz: (chapter: number) => void;
@@ -92,7 +102,9 @@ export function TutorialReaderView({
   onOpenInIde?: (code: string, stdin: string, title: string) => void;
   onClipToNotes?: (clip: NoteClipPayload) => void;
 }) {
-  const [selectedChapter, setSelectedChapter] = useState<number>(initialChapter ?? 4);
+  const [selectedChapter, setSelectedChapter] = useState<number>(
+    () => initialChapter ?? loadTutorialMemory().chapter,
+  );
   const [openWalkthroughs, setOpenWalkthroughs] = useState<Record<string, boolean>>({});
   const [openExampleSolutions, setOpenExampleSolutions] = useState<Record<string, boolean>>({});
   const [chapterMenuOpen, setChapterMenuOpen] = useState(false);
@@ -125,6 +137,12 @@ export function TutorialReaderView({
   const chapterMenuRef = useRef<HTMLDivElement>(null);
   const sectionMenuRef = useRef<HTMLDivElement>(null);
   const splitContainerRef = useRef<HTMLDivElement>(null);
+  const isRestoringScrollRef = useRef(false);
+  const suppressScrollSaveRef = useRef(false);
+  const lastScrollYRef = useRef(0);
+  const hasUserScrolledRef = useRef(false);
+  const lastHandledJumpNonceRef = useRef<number>(jumpNonce ?? 0);
+  const restoredScrollKeyRef = useRef<string | null>(null);
 
   // 点击目录外部或按 Esc 关闭弹出菜单
   useEffect(() => {
@@ -241,6 +259,142 @@ export function TutorialReaderView({
     });
   }, [active?.chapter, edition, chapterSnippets]);
 
+  // 响应外部主动跳转（如 Ctrl+K 全局搜索或总览指定章节）
+  useEffect(() => {
+    if (jumpNonce === undefined || jumpNonce === lastHandledJumpNonceRef.current) return;
+    lastHandledJumpNonceRef.current = jumpNonce;
+    if (initialChapter !== undefined) {
+      suppressScrollSaveRef.current = true;
+      hasUserScrolledRef.current = false;
+      restoredScrollKeyRef.current = `${edition}:${initialChapter}`;
+      setSelectedChapter(initialChapter);
+      saveTutorialChapter(initialChapter);
+      saveTutorialScroll(edition, initialChapter, 0);
+      lastScrollYRef.current = 0;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      const timer = window.setTimeout(() => {
+        suppressScrollSaveRef.current = false;
+      }, 220);
+      return () => window.clearTimeout(timer);
+    }
+  }, [jumpNonce, initialChapter, edition]);
+
+  // 挂载或切换版本时无缝恢复上次阅读章节对应的精确滚动位置（兼容 React StrictMode）
+  useEffect(() => {
+    if (!active) return;
+    const ch = active.chapter;
+    const restoreKey = `${edition}:${ch}`;
+    saveTutorialChapter(ch);
+    onChapterChange?.(ch);
+
+    if (restoredScrollKeyRef.current === restoreKey) return;
+
+    const savedY = getTutorialScroll(edition, ch);
+    lastScrollYRef.current = savedY;
+    hasUserScrolledRef.current = false;
+
+    if (savedY <= 16) {
+      restoredScrollKeyRef.current = restoreKey;
+      return;
+    }
+
+    isRestoringScrollRef.current = true;
+    let userInteracted = false;
+    let cancelled = false;
+
+    const cancelRestore = () => {
+      userInteracted = true;
+      isRestoringScrollRef.current = false;
+      restoredScrollKeyRef.current = restoreKey;
+    };
+
+    const applyScroll = () => {
+      if (userInteracted || cancelled) return;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = maxY > 0 ? Math.min(savedY, maxY) : savedY;
+      window.scrollTo({ top: targetY, behavior: 'auto' });
+    };
+
+    window.addEventListener('wheel', cancelRestore, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelRestore, { passive: true, once: true });
+    window.addEventListener('keydown', cancelRestore, { passive: true, once: true });
+
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      applyScroll();
+      raf2 = window.requestAnimationFrame(applyScroll);
+    });
+    const t1 = window.setTimeout(() => {
+      if (!userInteracted && !cancelled && Math.abs(window.scrollY - savedY) > 8) {
+        applyScroll();
+      }
+    }, 90);
+    const t2 = window.setTimeout(() => {
+      if (!userInteracted && !cancelled && Math.abs(window.scrollY - savedY) > 8) {
+        applyScroll();
+      }
+    }, 220);
+    const tDone = window.setTimeout(() => {
+      if (cancelled) return;
+      isRestoringScrollRef.current = false;
+      restoredScrollKeyRef.current = restoreKey;
+      window.removeEventListener('wheel', cancelRestore);
+      window.removeEventListener('touchstart', cancelRestore);
+      window.removeEventListener('keydown', cancelRestore);
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(tDone);
+      window.removeEventListener('wheel', cancelRestore);
+      window.removeEventListener('touchstart', cancelRestore);
+      window.removeEventListener('keydown', cancelRestore);
+      isRestoringScrollRef.current = false;
+    };
+  }, [active?.chapter, edition, onChapterChange]);
+
+  // 实时记忆当前章节的滚动位置（仅在用户真实滚动后更新，杜绝切换页面或 StrictMode 误写 0）
+  useEffect(() => {
+    if (!active) return;
+    const ch = active.chapter;
+    let throttleTimer: number | null = null;
+
+    const flushNow = () => {
+      if (!hasUserScrolledRef.current || isRestoringScrollRef.current || suppressScrollSaveRef.current) {
+        return;
+      }
+      saveTutorialScroll(edition, ch, lastScrollYRef.current);
+    };
+
+    const onScroll = () => {
+      if (isRestoringScrollRef.current || suppressScrollSaveRef.current) return;
+      hasUserScrolledRef.current = true;
+      lastScrollYRef.current = window.scrollY;
+      if (throttleTimer === null) {
+        throttleTimer = window.setTimeout(() => {
+          throttleTimer = null;
+          flushNow();
+        }, 100);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', flushNow);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', flushNow);
+      if (throttleTimer !== null) {
+        window.clearTimeout(throttleTimer);
+        throttleTimer = null;
+      }
+      flushNow();
+    };
+  }, [edition, active?.chapter]);
+
   if (!active) {
     return (
       <div className="glass-panel rounded-3xl p-12 text-center text-slate-400">
@@ -263,11 +417,24 @@ export function TutorialReaderView({
   const totalExamplesAll = tutorials.reduce((n, t) => n + t.workedExamples.length, 0);
 
   function selectChapter(ch: number) {
-    setSelectedChapter(ch);
     soundEngine.click();
     setChapterMenuOpen(false);
     setSectionMenuOpen(false);
+    if (ch === active.chapter) return;
+
+    saveTutorialScroll(edition, active.chapter, window.scrollY);
+    suppressScrollSaveRef.current = true;
+    hasUserScrolledRef.current = false;
+    restoredScrollKeyRef.current = `${edition}:${ch}`;
+    setSelectedChapter(ch);
+    onChapterChange?.(ch);
+    saveTutorialChapter(ch);
+    saveTutorialScroll(edition, ch, 0);
+    lastScrollYRef.current = 0;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.setTimeout(() => {
+      suppressScrollSaveRef.current = false;
+    }, 360);
   }
 
   function loadIntoLab(id: string, title: string, code: string, stdin?: string) {

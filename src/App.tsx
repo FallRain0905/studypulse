@@ -24,6 +24,7 @@ import {
   PenTool,
   Plus,
   Search,
+  Shield,
   Sun,
   Terminal,
   Volume2,
@@ -31,6 +32,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AdminDashboardView } from './components/AdminDashboardView';
 import { AuthModal } from './components/AuthModal';
 import { CloudDriveView } from './components/CloudDriveView';
 import { CodingLabView } from './components/CodingLabView';
@@ -88,6 +90,11 @@ import {
   recordMcqAnswer,
   saveProgress,
 } from './utils/storage';
+import {
+  loadTutorialMemory,
+  saveTutorialChapter,
+  saveTutorialScroll,
+} from './utils/tutorialMemory';
 
 const DEFAULT_SANDBOX_CODE = `# 欢迎使用 StudyPulse 本地 Python 3 沙盒！
 # 随时验证易错表达式或考前小代码：
@@ -190,7 +197,8 @@ export default function App() {
     status: 'all',
   });
   const [labJumpId, setLabJumpId] = useState<string | null>(null);
-  const [tutorialChapter, setTutorialChapter] = useState<number>(4);
+  const [tutorialChapter, setTutorialChapter] = useState<number>(() => loadTutorialMemory().chapter);
+  const [tutorialJumpNonce, setTutorialJumpNonce] = useState<number>(0);
   const [tutorialEdition, setTutorialEdition] = useState<TutorialEdition>(() => {
     const saved = localStorage.getItem('studypulse_tutorial_edition');
     return saved === 'full' || saved === 'site' || saved === 'exam' ? saved : 'exam';
@@ -333,6 +341,7 @@ export default function App() {
   const handleLogoutSuccess = useCallback(() => {
     cloudHydratedRef.current = false;
     setAuthUser(null);
+    setSubject((cur) => (cur === 'admin' ? 'hub' : cur));
     setSyncStatus('guest');
     setLastSyncedAt(null);
     setDriveQuota({
@@ -457,6 +466,14 @@ export default function App() {
     setPythonGroupOpen(true);
     setMobileMenuOpen(false);
     soundEngine.click();
+  }
+
+  function jumpToTutorialChapter(chapter: number) {
+    saveTutorialChapter(chapter);
+    saveTutorialScroll(tutorialEdition, chapter, 0);
+    setTutorialChapter(chapter);
+    setTutorialJumpNonce((n) => n + 1);
+    navigatePython('tutorials');
   }
 
   function navigateCet(level: CetLevel, tab: Cet6Tab = 'overview') {
@@ -625,6 +642,7 @@ export default function App() {
     if (subject === 'hub') return { group: '个人工作台', page: '全科总览' };
     if (subject === 'notes') return { group: '知识整理', page: '我的笔记 · Notion 工作台' };
     if (subject === 'drive') return { group: '云端空间', page: '学习资料云盘' };
+    if (subject === 'admin') return { group: '系统管理', page: '管理员控制台' };
     if (subject === 'python') {
       const item = PYTHON_NAV_ITEMS.find((i) => i.id === activeTab);
       return { group: 'Python 课程', page: item?.label ?? '总览' };
@@ -652,9 +670,14 @@ export default function App() {
         ? 'notes'
         : subject === 'drive'
           ? 'drive'
-          : subject === 'python'
-            ? `py-${activeTab}`
-            : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
+          : subject === 'admin'
+            ? 'admin'
+            : subject === 'python'
+              ? `py-${activeTab}`
+              : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
+
+  const activeViewKeyRef = useRef(activeViewKey);
+  activeViewKeyRef.current = activeViewKey;
 
   const renderCetSidebarGroup = (level: CetLevel, compact: boolean) => {
     const isCet4 = level === 'cet4';
@@ -911,6 +934,40 @@ export default function App() {
                 </span>
               )}
             </button>
+
+            {authUser?.isAdmin && (
+              <button
+                onClick={() => {
+                  setSubject('admin');
+                  setMobileMenuOpen(false);
+                  soundEngine.click();
+                }}
+                title="管理员控制台（服务器监控与账户管理）"
+                className={`w-full flex items-center ${
+                  compact ? 'justify-center px-0' : 'justify-between px-3'
+                } py-2 rounded-xl text-xs font-bold transition-[background-color,box-shadow] cursor-pointer ${
+                  subject === 'admin'
+                    ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                    : 'text-amber-700 dark:text-amber-300 bg-amber-500/[0.07] hover:bg-amber-500/15'
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Shield className="w-4 h-4 shrink-0 text-amber-500" />
+                  {!compact && <span className="truncate">管理员面板</span>}
+                </span>
+                {!compact && (
+                  <span
+                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
+                      subject === 'admin'
+                        ? 'bg-white/15 dark:bg-black/15'
+                        : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                    }`}
+                  >
+                    ADMIN
+                  </span>
+                )}
+              </button>
+            )}
           </div>
 
           {/* Subject Group 1: CET-4 */}
@@ -1082,7 +1139,7 @@ export default function App() {
 
       {/* Desktop Viewport-Fixed Left Global Subject Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-30 border-r border-zinc-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#111114]/94 backdrop-blur-xl transition-all duration-200 ${
+        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-30 border-r border-zinc-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#111114]/94 backdrop-blur-xl transition-[width] duration-200 ${
           sidebarCollapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
@@ -1148,10 +1205,11 @@ export default function App() {
                   ['hub', '总览'],
                   ['notes', '笔记'],
                   ['drive', '云盘'],
+                  ...(authUser?.isAdmin ? ([['admin', '管理']] as const) : []),
                   ['cet4', 'CET-4 四级'],
                   ['cet6', 'CET-6 六级'],
                   ['python', 'Python'],
-                ] as const
+                ] as ReadonlyArray<readonly [SubjectId, string]>
               ).map(([id, label]) => (
                 <button
                   key={id}
@@ -1159,7 +1217,7 @@ export default function App() {
                     setSubject(id);
                     soundEngine.click();
                   }}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-[background-color] cursor-pointer ${
                     subject === id
                       ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950'
                       : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -1188,7 +1246,7 @@ export default function App() {
                 setAuthModalOpen(true);
                 soundEngine.click();
               }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-[background-color,border-color] cursor-pointer ${
                 authUser
                   ? 'bg-emerald-500/[0.09] hover:bg-emerald-500/15 border-emerald-500/25 text-zinc-800 dark:text-zinc-100'
                   : 'bg-amber-500/12 hover:bg-amber-500/20 border-amber-500/25 text-amber-800 dark:text-amber-200'
@@ -1236,12 +1294,21 @@ export default function App() {
           className={
             subject === 'python' && activeTab === 'ide'
               ? 'w-full max-w-[1640px] mx-auto px-0 sm:px-5 pt-0 sm:pt-4 pb-[env(safe-area-inset-bottom)] flex-1'
-              : subject === 'notes' || subject === 'drive' || (subject === 'python' && activeTab === 'tutorials')
-                ? 'w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-6 flex-1'
-                : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
+              : subject === 'admin'
+                ? 'w-full max-w-[1520px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
+                : subject === 'notes' || subject === 'drive' || (subject === 'python' && activeTab === 'tutorials')
+                  ? 'w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-6 flex-1'
+                  : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
           }
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence
+            mode="wait"
+            onExitComplete={() => {
+              if (activeViewKeyRef.current !== 'py-tutorials') {
+                window.scrollTo({ top: 0, behavior: 'auto' });
+              }
+            }}
+          >
             <motion.div
               key={activeViewKey}
               initial={{ opacity: 0, y: 10 }}
@@ -1288,6 +1355,16 @@ export default function App() {
                 />
               )}
 
+              {/* 1.7 ADMIN CONSOLE */}
+              {subject === 'admin' && (
+                <AdminDashboardView
+                  currentUser={authUser}
+                  onSelfQuotaUpdated={(limitBytes) =>
+                    setDriveQuota((prev) => ({ ...prev, limitBytes }))
+                  }
+                />
+              )}
+
               {/* 2. CET-4 MODULE */}
               {subject === 'cet4' && renderCetWorkspace('cet4')}
 
@@ -1308,11 +1385,9 @@ export default function App() {
                     navigatePython('quiz');
                   }}
                   onJumpKnowledgeChapter={(chapter) => {
-                    setTutorialChapter(chapter);
-                    navigatePython('tutorials');
+                    jumpToTutorialChapter(chapter);
                   }}
                   onOpenLessonPlan={() => {
-                    setTutorialChapter(4);
                     navigatePython('tutorials');
                   }}
                 />
@@ -1320,12 +1395,14 @@ export default function App() {
 
               {subject === 'python' && activeTab === 'tutorials' && (
                 <TutorialReaderView
-                  key={`tut-${tutorialEdition}-${tutorialChapter}`}
+                  key={`tut-${tutorialEdition}`}
                   tutorials={tutorialList}
                   edition={tutorialEdition}
                   onEditionChange={setTutorialEdition}
                   readSections={progress.readTutorialSections ?? []}
                   initialChapter={tutorialChapter}
+                  jumpNonce={tutorialJumpNonce}
+                  onChapterChange={setTutorialChapter}
                   onToggleReadSection={handleToggleReadTutorialSection}
                   onRunCode={(title, code, stdin) =>
                     setSandboxState({ open: true, title: `教案实跑：${title}`, code, stdin })
@@ -1454,8 +1531,7 @@ export default function App() {
           navigatePython('labs');
         }}
         onJumpTutorial={(chapter) => {
-          setTutorialChapter(chapter);
-          navigatePython('tutorials');
+          jumpToTutorialChapter(chapter);
         }}
       />
 
@@ -1470,6 +1546,10 @@ export default function App() {
         onAuthSuccess={handleAuthSuccess}
         onLogoutSuccess={handleLogoutSuccess}
         onManualSync={handleManualSync}
+        onOpenAdmin={() => {
+          setSubject('admin');
+          soundEngine.click();
+        }}
       />
 
       {/* Global Clip-to-Notes Toast */}

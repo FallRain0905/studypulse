@@ -1,16 +1,37 @@
 import crypto from 'node:crypto';
 import { createReadStream, createWriteStream, existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 
 const SESSION_COOKIE = 'sp_session';
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
-const USER_QUOTA_BYTES = 150 * 1024 * 1024; // 150 MB per user
+const USER_QUOTA_BYTES = 150 * 1024 * 1024; // 150 MB default per user
+const MIN_USER_QUOTA_MB = 10;
+const MAX_USER_QUOTA_MB = 2048;
 const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20 MB per file
 const MAX_FILES_PER_USER = 200;
 const GLOBAL_DRIVE_CAP_BYTES = 4 * 1024 * 1024 * 1024; // 4 GB total drive cap across all users
 const MIN_FREE_DISK_BYTES = 1536 * 1024 * 1024; // Keep at least 1.5 GB free on disk
 const MAX_SYNC_BYTES = 8 * 1024 * 1024; // 8 MB sync payload max
+
+const ADMIN_USERNAME_SET = new Set(
+  String(process.env.ADMIN_USERNAMES || 'fallrain')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean),
+);
+
+function isBuiltInAdminUser(u) {
+  if (!u) return false;
+  const uname = String(u.usernameLower || u.username || '').toLowerCase();
+  return ADMIN_USERNAME_SET.has(uname);
+}
+
+function isUserAdmin(u) {
+  if (!u) return false;
+  return u.role === 'admin' || isBuiltInAdminUser(u);
+}
 
 const ALLOWED_EXTENSIONS = new Set([
   '.pdf',
@@ -224,6 +245,7 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
   const rootDir = path.resolve(dataDir);
   const usersPath = path.join(rootDir, 'users.json');
   const sessionsPath = path.join(rootDir, 'sessions.json');
+  const configPath = path.join(rootDir, 'config.json');
   const stateDir = path.join(rootDir, 'state');
   const driveDir = path.join(rootDir, 'drive');
 
@@ -258,10 +280,28 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
   // Lazy-loaded in-memory caches synced atomically to disk
   let usersCache = null;
   let sessionsCache = null;
+  let configCache = null;
 
   async function ensureDirs() {
     await fs.mkdir(stateDir, { recursive: true });
     await fs.mkdir(driveDir, { recursive: true });
+  }
+
+  async function getConfig() {
+    if (!configCache) {
+      await ensureDirs();
+      const loaded = await readJsonFile(configPath, {});
+      configCache = {
+        allowRegistration: loaded?.allowRegistration !== false,
+        updatedAt: Number(loaded?.updatedAt) || Date.now(),
+      };
+    }
+    return configCache;
+  }
+
+  async function persistConfig() {
+    const cfg = await getConfig();
+    await writeJsonAtomic(configPath, cfg);
   }
 
   async function getUsers() {
@@ -299,11 +339,28 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
     await writeJsonAtomic(sessionsPath, sessions);
   }
 
+  async function revokeUserSessions(userId) {
+    await enqueue('sessions', async () => {
+      const sessions = await getSessions();
+      let changed = false;
+      for (const [k, v] of Object.entries(sessions)) {
+        if (v && v.userId === userId) {
+          delete sessions[k];
+          changed = true;
+        }
+      }
+      if (changed) await persistSessions();
+    });
+  }
+
   function publicUser(u) {
+    const admin = isUserAdmin(u);
     return {
       id: u.id,
       username: u.username,
       displayName: u.displayName || u.username,
+      role: admin ? 'admin' : 'user',
+      isAdmin: admin,
       createdAt: u.createdAt,
     };
   }
@@ -323,7 +380,11 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
     }
     const users = await getUsers();
     const user = users.byId[sess.userId];
-    if (!user) return null;
+    if (!user || user.disabled) {
+      delete sessions[tokenHash];
+      void enqueue('sessions', () => persistSessions());
+      return null;
+    }
     return { user, tokenHash };
   }
 
@@ -345,14 +406,161 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
   }
 
   async function buildUserQuota(userId) {
+    const users = await getUsers();
+    const user = users.byId[userId];
+    const limitBytes = Number(user?.quotaBytes) || USER_QUOTA_BYTES;
     const files = await loadUserDriveFiles(userId);
     const usedBytes = files.reduce((sum, f) => sum + (Number(f.size) || 0), 0);
     return {
       usedBytes,
-      limitBytes: USER_QUOTA_BYTES,
+      limitBytes,
       fileCount: files.length,
       maxFiles: MAX_FILES_PER_USER,
       maxFileBytes: MAX_FILE_BYTES,
+    };
+  }
+
+  async function getDiskTelemetry() {
+    try {
+      await ensureDirs();
+      if (typeof fs.statfs === 'function') {
+        const st = await fs.statfs(rootDir);
+        const blockSize = Number(st.bsize) || 4096;
+        const totalBytes = Number(st.blocks) * blockSize;
+        const freeBytes = Number(st.bfree) * blockSize;
+        const availBytes = Number(st.bavail) * blockSize;
+        if (Number.isFinite(totalBytes) && totalBytes > 0) {
+          const usedBytes = Math.max(0, totalBytes - freeBytes);
+          return {
+            totalBytes,
+            freeBytes,
+            availBytes,
+            usedBytes,
+            usedPct: Math.min(100, Math.round((usedBytes / totalBytes) * 1000) / 10),
+          };
+        }
+      }
+    } catch {
+      // ignore if unsupported
+    }
+    return null;
+  }
+
+  async function buildAdminUserRow(u, activeSessionsByUser) {
+    const state = await readJsonFile(path.join(stateDir, `${u.id}.json`), null);
+    const driveFiles = await loadUserDriveFiles(u.id);
+    const driveUsedBytes = driveFiles.reduce((sum, f) => sum + (Number(f.size) || 0), 0);
+    const noteCount = Array.isArray(state?.notes?.pages) ? state.notes.pages.length : 0;
+    const pythonAnswered = state?.pythonProgress?.records
+      ? Object.keys(state.pythonProgress.records).length
+      : 0;
+    const cet4Submitted = Array.isArray(state?.cet4Progress?.examHistory)
+      ? state.cet4Progress.examHistory.length
+      : 0;
+    const cet6Submitted = Array.isArray(state?.cet6Progress?.examHistory)
+      ? state.cet6Progress.examHistory.length
+      : 0;
+    const admin = isUserAdmin(u);
+    return {
+      id: u.id,
+      username: u.username,
+      displayName: u.displayName || u.username,
+      role: admin ? 'admin' : 'user',
+      isAdmin: admin,
+      isBuiltInAdmin: isBuiltInAdminUser(u),
+      disabled: Boolean(u.disabled),
+      createdAt: u.createdAt,
+      updatedAt: u.updatedAt || u.createdAt,
+      lastSyncedAt: Number(state?.updatedAt) || null,
+      noteCount,
+      pythonAnswered,
+      cet4Submitted,
+      cet6Submitted,
+      driveFileCount: driveFiles.length,
+      driveUsedBytes,
+      quotaBytes: Number(u.quotaBytes) || USER_QUOTA_BYTES,
+      activeSessions: activeSessionsByUser.get(u.id) || 0,
+    };
+  }
+
+  async function buildAdminUserList() {
+    const users = await getUsers();
+    const sessions = await getSessions();
+    const now = Date.now();
+    const activeByUser = new Map();
+    for (const sess of Object.values(sessions)) {
+      if (sess && sess.expiresAt > now) {
+        activeByUser.set(sess.userId, (activeByUser.get(sess.userId) || 0) + 1);
+      }
+    }
+    const list = await Promise.all(
+      Object.values(users.byId).map((u) => buildAdminUserRow(u, activeByUser)),
+    );
+    list.sort((a, b) => {
+      if (a.isAdmin !== b.isAdmin) return a.isAdmin ? -1 : 1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    return list;
+  }
+
+  async function buildAdminOverview() {
+    const [userRows, config, disk] = await Promise.all([
+      buildAdminUserList(),
+      getConfig(),
+      getDiskTelemetry(),
+    ]);
+    const memTotalBytes = os.totalmem();
+    const memFreeBytes = os.freemem();
+    const memUsedBytes = Math.max(0, memTotalBytes - memFreeBytes);
+    const memUsedPct =
+      memTotalBytes > 0 ? Math.min(100, Math.round((memUsedBytes / memTotalBytes) * 1000) / 10) : 0;
+    const procMem = process.memoryUsage();
+    const cpus = os.cpus() || [];
+
+    const totalNotes = userRows.reduce((s, r) => s + r.noteCount, 0);
+    const totalDriveFiles = userRows.reduce((s, r) => s + r.driveFileCount, 0);
+    const totalDriveBytes = userRows.reduce((s, r) => s + r.driveUsedBytes, 0);
+    const activeSessionCount = userRows.reduce((s, r) => s + r.activeSessions, 0);
+    const adminCount = userRows.filter((r) => r.isAdmin).length;
+    const disabledCount = userRows.filter((r) => r.disabled).length;
+
+    return {
+      timestamp: Date.now(),
+      server: {
+        hostname: os.hostname(),
+        platform: process.platform,
+        release: os.release(),
+        arch: process.arch,
+        nodeVersion: process.version,
+        cpuCount: cpus.length,
+        cpuModel: cpus[0]?.model || '',
+        loadAvg: os.loadavg().map((n) => Math.round(n * 100) / 100),
+        memTotalBytes,
+        memFreeBytes,
+        memUsedBytes,
+        memUsedPct,
+        processRssBytes: procMem.rss,
+        heapUsedBytes: procMem.heapUsed,
+        processUptimeSec: Math.round(process.uptime()),
+        hostUptimeSec: Math.round(os.uptime()),
+        dataDir: rootDir,
+      },
+      disk,
+      stats: {
+        userCount: userRows.length,
+        adminCount,
+        disabledCount,
+        activeSessionCount,
+        totalNotes,
+        totalDriveFiles,
+        totalDriveBytes,
+        globalDriveCapBytes: GLOBAL_DRIVE_CAP_BYTES,
+        minFreeDiskBytes: MIN_FREE_DISK_BYTES,
+      },
+      config: {
+        allowRegistration: config.allowRegistration,
+        updatedAt: config.updatedAt,
+      },
     };
   }
 
@@ -420,7 +628,8 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
     if (
       !cleanPath.startsWith('/api/auth/') &&
       !cleanPath.startsWith('/api/sync/') &&
-      !cleanPath.startsWith('/api/drive/')
+      !cleanPath.startsWith('/api/drive/') &&
+      !cleanPath.startsWith('/api/admin/')
     ) {
       return false;
     }
@@ -472,6 +681,11 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
         }
 
         const usernameLower = username.toLowerCase();
+        const cfg = await getConfig();
+        if (!cfg.allowRegistration && !ADMIN_USERNAME_SET.has(usernameLower)) {
+          sendJson(res, 403, { ok: false, error: '管理员当前已暂停开放注册' });
+          return true;
+        }
         const created = await enqueue('users', async () => {
           const users = await getUsers();
           if (users.byName[usernameLower]) {
@@ -486,6 +700,8 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
             username,
             usernameLower,
             displayName,
+            role: ADMIN_USERNAME_SET.has(usernameLower) ? 'admin' : 'user',
+            disabled: false,
             salt,
             passwordHash,
             createdAt: now,
@@ -533,6 +749,10 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
         const user = uid ? users.byId[uid] : null;
         if (!user || !(await verifyPassword(password, user.salt, user.passwordHash))) {
           sendJson(res, 401, { ok: false, error: '用户名或密码不正确' });
+          return true;
+        }
+        if (user.disabled) {
+          sendJson(res, 403, { ok: false, error: '该账号已被管理员停用，请联系管理员处理' });
           return true;
         }
         const token = await createSessionForUser(user.id);
@@ -688,6 +908,7 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
         }
 
         const quotaBefore = await buildUserQuota(auth.user.id);
+        const userLimitBytes = quotaBefore.limitBytes;
         if (quotaBefore.fileCount >= MAX_FILES_PER_USER) {
           sendJson(res, 400, {
             ok: false,
@@ -695,10 +916,10 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
           });
           return true;
         }
-        if (declaredLen > 0 && quotaBefore.usedBytes + declaredLen > USER_QUOTA_BYTES) {
+        if (declaredLen > 0 && quotaBefore.usedBytes + declaredLen > userLimitBytes) {
           sendJson(res, 413, {
             ok: false,
-            error: `超出个人云盘配额（上限 ${Math.round(USER_QUOTA_BYTES / 1024 / 1024)} MB）`,
+            error: `超出个人云盘配额（上限 ${Math.round(userLimitBytes / 1024 / 1024)} MB）`,
           });
           return true;
         }
@@ -727,8 +948,8 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
               overflowError = `单文件不能超过 ${Math.round(MAX_FILE_BYTES / 1024 / 1024)} MB`;
               ws.destroy();
               req.resume();
-            } else if (quotaBefore.usedBytes + received > USER_QUOTA_BYTES) {
-              overflowError = `超出个人云盘配额（上限 ${Math.round(USER_QUOTA_BYTES / 1024 / 1024)} MB）`;
+            } else if (quotaBefore.usedBytes + received > userLimitBytes) {
+              overflowError = `超出个人云盘配额（上限 ${Math.round(userLimitBytes / 1024 / 1024)} MB）`;
               ws.destroy();
               req.resume();
             } else {
@@ -955,6 +1176,181 @@ export function createUserCloudHandler({ dataDir, basePrefix = '' }) {
         }
         createReadStream(blobPath).pipe(res);
         return true;
+      }
+
+      // ==================== ADMIN MANAGEMENT ENDPOINTS ====================
+      if (cleanPath.startsWith('/api/admin/')) {
+        const auth = await authenticate(req);
+        if (!auth) {
+          sendJson(res, 401, { ok: false, error: '请先登录管理员账号' });
+          return true;
+        }
+        if (!isUserAdmin(auth.user)) {
+          sendJson(res, 403, { ok: false, error: '权限不足：仅管理员可访问管理后台' });
+          return true;
+        }
+
+        if (cleanPath === '/api/admin/overview' && req.method === 'GET') {
+          const overview = await buildAdminOverview();
+          sendJson(res, 200, { ok: true, overview });
+          return true;
+        }
+
+        if (cleanPath === '/api/admin/config' && req.method === 'PATCH') {
+          const body = await readJsonBody(req, 16 * 1024);
+          const nextConfig = await enqueue('config', async () => {
+            const cfg = await getConfig();
+            if (typeof body.allowRegistration === 'boolean') {
+              cfg.allowRegistration = body.allowRegistration;
+            }
+            cfg.updatedAt = Date.now();
+            await persistConfig();
+            return { ...cfg };
+          });
+          sendJson(res, 200, { ok: true, config: nextConfig });
+          return true;
+        }
+
+        if (cleanPath === '/api/admin/users' && req.method === 'GET') {
+          const users = await buildAdminUserList();
+          sendJson(res, 200, { ok: true, users });
+          return true;
+        }
+
+        if (cleanPath === '/api/admin/users' && req.method === 'PATCH') {
+          const body = await readJsonBody(req, 32 * 1024);
+          const userId = String(body.userId || '').trim();
+          if (!userId) {
+            sendJson(res, 400, { ok: false, error: '缺少目标用户 ID' });
+            return true;
+          }
+
+          let shouldRevoke = false;
+          const outcome = await enqueue('users', async () => {
+            const users = await getUsers();
+            const target = users.byId[userId];
+            if (!target) return { status: 404, error: '用户不存在' };
+
+            const isSelf = target.id === auth.user.id;
+            const builtIn = isBuiltInAdminUser(target);
+
+            if (typeof body.disabled === 'boolean') {
+              if (body.disabled && (isSelf || builtIn)) {
+                return { status: 400, error: '不能停用当前管理员或主管理员账号' };
+              }
+              target.disabled = body.disabled;
+              if (body.disabled) shouldRevoke = true;
+            }
+
+            if (body.role === 'admin' || body.role === 'user') {
+              if (body.role === 'user' && (isSelf || builtIn)) {
+                return { status: 400, error: '不能取消当前管理员或主管理员权限' };
+              }
+              target.role = body.role;
+            }
+
+            if (body.quotaMb !== undefined) {
+              const mb = Number(body.quotaMb);
+              if (!Number.isFinite(mb) || mb < MIN_USER_QUOTA_MB || mb > MAX_USER_QUOTA_MB) {
+                return {
+                  status: 400,
+                  error: `配额需在 ${MIN_USER_QUOTA_MB} MB 到 ${MAX_USER_QUOTA_MB} MB 之间`,
+                };
+              }
+              target.quotaBytes = Math.round(mb * 1024 * 1024);
+            }
+
+            if (typeof body.displayName === 'string' && body.displayName.trim()) {
+              target.displayName = body.displayName.trim().slice(0, 24);
+            }
+
+            target.updatedAt = Date.now();
+            await persistUsers();
+            return { status: 200, user: target };
+          });
+
+          if (outcome.error) {
+            sendJson(res, outcome.status, { ok: false, error: outcome.error });
+            return true;
+          }
+          if (shouldRevoke) {
+            await revokeUserSessions(userId);
+          }
+
+          const allUsers = await buildAdminUserList();
+          const updatedRow = allUsers.find((u) => u.id === userId) || null;
+          sendJson(res, 200, { ok: true, user: updatedRow });
+          return true;
+        }
+
+        if (cleanPath === '/api/admin/users/reset-password' && req.method === 'POST') {
+          const body = await readJsonBody(req, 32 * 1024);
+          const userId = String(body.userId || '').trim();
+          const newPassword = String(body.newPassword || '');
+          if (!userId) {
+            sendJson(res, 400, { ok: false, error: '缺少目标用户 ID' });
+            return true;
+          }
+          if (newPassword.length < 6 || newPassword.length > 72) {
+            sendJson(res, 400, { ok: false, error: '新密码长度需在 6–72 位之间' });
+            return true;
+          }
+
+          const outcome = await enqueue('users', async () => {
+            const users = await getUsers();
+            const target = users.byId[userId];
+            if (!target) return { status: 404, error: '用户不存在' };
+            target.salt = crypto.randomBytes(16).toString('hex');
+            target.passwordHash = await hashPassword(newPassword, target.salt);
+            target.updatedAt = Date.now();
+            await persistUsers();
+            return { status: 200 };
+          });
+
+          if (outcome.error) {
+            sendJson(res, outcome.status, { ok: false, error: outcome.error });
+            return true;
+          }
+          if (userId !== auth.user.id) {
+            await revokeUserSessions(userId);
+          }
+          sendJson(res, 200, { ok: true });
+          return true;
+        }
+
+        if (cleanPath === '/api/admin/users' && req.method === 'DELETE') {
+          const userId = parsedUrl.searchParams.get('id') || '';
+          if (!userId) {
+            sendJson(res, 400, { ok: false, error: '缺少用户 ID' });
+            return true;
+          }
+
+          const outcome = await enqueue('users', async () => {
+            const users = await getUsers();
+            const target = users.byId[userId];
+            if (!target) return { status: 404, error: '用户不存在' };
+            if (target.id === auth.user.id || isBuiltInAdminUser(target)) {
+              return { status: 400, error: '不能删除当前管理员或主管理员账号' };
+            }
+            delete users.byId[userId];
+            if (users.byName[target.usernameLower] === userId) {
+              delete users.byName[target.usernameLower];
+            }
+            await persistUsers();
+            return { status: 200 };
+          });
+
+          if (outcome.error) {
+            sendJson(res, outcome.status, { ok: false, error: outcome.error });
+            return true;
+          }
+
+          await revokeUserSessions(userId);
+          await fs.unlink(path.join(stateDir, `${userId}.json`)).catch(() => {});
+          await fs.rm(userDriveDir(userId), { recursive: true, force: true }).catch(() => {});
+          sendJson(res, 200, { ok: true });
+          return true;
+        }
       }
 
       sendJson(res, 405, { ok: false, error: 'Method not allowed' });

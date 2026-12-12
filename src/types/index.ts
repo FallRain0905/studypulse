@@ -175,7 +175,7 @@ export interface PythonRunResponse {
   error?: string;
 }
 
-export type SubjectId = 'hub' | 'notes' | 'drive' | 'cet4' | 'cet6' | 'python';
+export type SubjectId = 'hub' | 'notes' | 'drive' | 'admin' | 'cet4' | 'cet6' | 'python';
 
 export type AppTab =
   | 'dashboard'

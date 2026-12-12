@@ -1,6 +1,9 @@
 import type { UserProgress } from '../types';
 import type { Cet6Progress } from '../types/cet6';
 import type {
+  AdminConfig,
+  AdminOverview,
+  AdminUserRow,
   AuthUser,
   CloudSyncedPayload,
   DriveFileMeta,
@@ -204,6 +207,71 @@ export async function fetchDriveFileText(id: string): Promise<{ file: DriveFileM
 export function getDriveFileUrl(id: string, download = false): string {
   const qs = new URLSearchParams({ id, ...(download ? { download: '1' } : {}) });
   return `${apiBase()}/api/drive/file?${qs.toString()}`;
+}
+
+// ==================== ADMIN MANAGEMENT API ====================
+
+export async function fetchAdminOverview(): Promise<AdminOverview> {
+  const res = await fetch(`${apiBase()}/api/admin/overview`, { credentials: 'include' });
+  const data = await parseJsonRes<{ ok: true; overview: AdminOverview }>(res);
+  return data.overview;
+}
+
+export async function updateAdminConfig(payload: {
+  allowRegistration?: boolean;
+}): Promise<AdminConfig> {
+  const res = await fetch(`${apiBase()}/api/admin/config`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await parseJsonRes<{ ok: true; config: AdminConfig }>(res);
+  return data.config;
+}
+
+export async function fetchAdminUsers(): Promise<AdminUserRow[]> {
+  const res = await fetch(`${apiBase()}/api/admin/users`, { credentials: 'include' });
+  const data = await parseJsonRes<{ ok: true; users: AdminUserRow[] }>(res);
+  return data.users;
+}
+
+export async function updateAdminUser(payload: {
+  userId: string;
+  role?: 'admin' | 'user';
+  disabled?: boolean;
+  quotaMb?: number;
+  displayName?: string;
+}): Promise<AdminUserRow> {
+  const res = await fetch(`${apiBase()}/api/admin/users`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await parseJsonRes<{ ok: true; user: AdminUserRow }>(res);
+  return data.user;
+}
+
+export async function resetAdminUserPassword(payload: {
+  userId: string;
+  newPassword: string;
+}): Promise<void> {
+  const res = await fetch(`${apiBase()}/api/admin/users/reset-password`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  await parseJsonRes<{ ok: true }>(res);
+}
+
+export async function deleteAdminUser(userId: string): Promise<void> {
+  const res = await fetch(`${apiBase()}/api/admin/users?id=${encodeURIComponent(userId)}`, {
+    method: 'DELETE',
+    credentials: 'include',
+  });
+  await parseJsonRes<{ ok: true }>(res);
 }
 
 // ==================== SMART LOCAL + CLOUD MERGE HELPERS ====================

@@ -6,7 +6,83 @@ export interface AuthUser {
   id: string;
   username: string;
   displayName: string;
+  role: 'admin' | 'user';
+  isAdmin: boolean;
   createdAt: number;
+}
+
+export interface AdminServerInfo {
+  hostname: string;
+  platform: string;
+  release: string;
+  arch: string;
+  nodeVersion: string;
+  cpuCount: number;
+  cpuModel: string;
+  loadAvg: number[];
+  memTotalBytes: number;
+  memFreeBytes: number;
+  memUsedBytes: number;
+  memUsedPct: number;
+  processRssBytes: number;
+  heapUsedBytes: number;
+  processUptimeSec: number;
+  hostUptimeSec: number;
+  dataDir: string;
+}
+
+export interface AdminDiskInfo {
+  totalBytes: number;
+  freeBytes: number;
+  availBytes: number;
+  usedBytes: number;
+  usedPct: number;
+}
+
+export interface AdminStats {
+  userCount: number;
+  adminCount: number;
+  disabledCount: number;
+  activeSessionCount: number;
+  totalNotes: number;
+  totalDriveFiles: number;
+  totalDriveBytes: number;
+  globalDriveCapBytes: number;
+  minFreeDiskBytes: number;
+}
+
+export interface AdminConfig {
+  allowRegistration: boolean;
+  updatedAt: number;
+}
+
+export interface AdminOverview {
+  timestamp: number;
+  server: AdminServerInfo;
+  disk: AdminDiskInfo | null;
+  stats: AdminStats;
+  config: AdminConfig;
+}
+
+export interface AdminUserRow {
+  id: string;
+  username: string;
+  displayName: string;
+  role: 'admin' | 'user';
+  isAdmin: boolean;
+  isBuiltInAdmin: boolean;
+  disabled: boolean;
+  createdAt: number;
+  updatedAt: number;
+  lastSyncedAt: number | null;
+  noteCount: number;
+  pythonAnswered: number;
+  cet4Submitted: number;
+  cet6Submitted: number;
+  driveFileCount: number;
+  driveUsedBytes: number;
+  quotaBytes: number;
+  activeSessions: number;
 }
 
 export interface DriveQuota {
