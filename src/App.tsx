@@ -5,9 +5,11 @@ import {
   BookOpen,
   ChevronDown,
   ChevronRight,
+  Cloud,
   Code2,
   FileText,
   GraduationCap,
+  HardDrive,
   Headphones,
   HelpCircle,
   Home,
@@ -28,7 +30,9 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AuthModal } from './components/AuthModal';
+import { CloudDriveView } from './components/CloudDriveView';
 import { CodingLabView } from './components/CodingLabView';
 import { DashboardView } from './components/DashboardView';
 import { FlashcardsView } from './components/FlashcardsView';
@@ -50,6 +54,7 @@ import { Cet6PaperRunnerView } from './components/cet6/Cet6PaperRunnerView';
 import { Cet6WritingHubView } from './components/cet6/Cet6WritingHubView';
 import { getTutorialsByEdition, type TutorialEdition } from './data/tutorials';
 import type { AppTab, ExamHistoryItem, OptionKey, SubjectId, UserProgress } from './types';
+import type { AuthUser, CloudSyncStatus, DriveQuota } from './types/cloud';
 import type { NoteClipPayload, NotesStoreState } from './types/notes';
 import type {
   Cet6ExamRecord,
@@ -68,6 +73,14 @@ import {
   saveCetProgress,
 } from './utils/cet6Storage';
 import { soundEngine } from './utils/sound';
+import {
+  fetchAuthMe,
+  fetchCloudState,
+  mergeCetProgress,
+  mergeNotesStates,
+  mergePythonProgress,
+  pushCloudState,
+} from './utils/cloudApi';
 import { applyClipToNotes, loadNotesState, saveNotesState } from './utils/notesStorage';
 import {
   createInitialProgress,
@@ -134,6 +147,32 @@ export default function App() {
   const [notesState, setNotesState] = useState<NotesStoreState>(() => loadNotesState());
   const [clipToast, setClipToast] = useState<{ title: string; pageId: string } | null>(null);
 
+  // Cloud Auth, Sync & Drive Quota states
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [driveQuota, setDriveQuota] = useState<DriveQuota>({
+    usedBytes: 0,
+    limitBytes: 150 * 1024 * 1024,
+    fileCount: 0,
+    maxFiles: 200,
+    maxFileBytes: 20 * 1024 * 1024,
+  });
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<CloudSyncStatus>('guest');
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
+  const cloudHydratedRef = useRef(false);
+  const latestDataRef = useRef({
+    notes: notesState,
+    pythonProgress: progress,
+    cet4Progress,
+    cet6Progress,
+  });
+  latestDataRef.current = {
+    notes: notesState,
+    pythonProgress: progress,
+    cet4Progress,
+    cet6Progress,
+  };
+
   // CET-4 & CET-6 catalogs loaded from server
   const [cet4Papers, setCet4Papers] = useState<Cet6PaperSummary[]>([]);
   const [cet4Loading, setCet4Loading] = useState(true);
@@ -172,6 +211,138 @@ export default function App() {
   useEffect(() => {
     saveNotesState(notesState);
   }, [notesState]);
+
+  // Hydrate existing login session & merge cloud state on initial app boot
+  useEffect(() => {
+    let cancelled = false;
+    fetchAuthMe()
+      .then(async ({ user, quota }) => {
+        if (cancelled) return;
+        setDriveQuota(quota);
+        if (!user) {
+          setAuthUser(null);
+          setSyncStatus('guest');
+          cloudHydratedRef.current = false;
+          return;
+        }
+        setAuthUser(user);
+        setSyncStatus('loading');
+        try {
+          const cloud = await fetchCloudState();
+          if (cancelled) return;
+          if (cloud) {
+            const cur = latestDataRef.current;
+            const mergedNotes = mergeNotesStates(cur.notes, cloud.notes);
+            const mergedPy = mergePythonProgress(cur.pythonProgress, cloud.pythonProgress);
+            const mergedC4 = mergeCetProgress(cur.cet4Progress, cloud.cet4Progress);
+            const mergedC6 = mergeCetProgress(cur.cet6Progress, cloud.cet6Progress);
+            setNotesState(mergedNotes);
+            setProgress(mergedPy);
+            setCet4Progress(mergedC4);
+            setCet6Progress(mergedC6);
+            setLastSyncedAt(cloud.updatedAt ?? Date.now());
+          }
+          cloudHydratedRef.current = true;
+          setSyncStatus('synced');
+        } catch {
+          if (!cancelled) {
+            cloudHydratedRef.current = true;
+            setSyncStatus('error');
+          }
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSyncStatus('guest');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Debounced cloud autosave whenever signed-in user modifies notes or progress
+  useEffect(() => {
+    if (!authUser || !cloudHydratedRef.current) return;
+    setSyncStatus('syncing');
+    const timer = window.setTimeout(() => {
+      pushCloudState({
+        notes: notesState,
+        pythonProgress: progress,
+        cet4Progress,
+        cet6Progress,
+      })
+        .then((res) => {
+          setLastSyncedAt(res.updatedAt);
+          setSyncStatus('synced');
+        })
+        .catch(() => {
+          setSyncStatus('error');
+        });
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [authUser, notesState, progress, cet4Progress, cet6Progress]);
+
+  const handleAuthSuccess = useCallback(
+    async (user: AuthUser, quota: DriveQuota, isNewRegistration: boolean) => {
+      cloudHydratedRef.current = false;
+      setAuthUser(user);
+      setDriveQuota(quota);
+      setSyncStatus('loading');
+      try {
+        const cloud = isNewRegistration ? null : await fetchCloudState();
+        const cur = latestDataRef.current;
+        const mergedNotes = mergeNotesStates(cur.notes, cloud?.notes ?? null);
+        const mergedPy = mergePythonProgress(cur.pythonProgress, cloud?.pythonProgress ?? null);
+        const mergedC4 = mergeCetProgress(cur.cet4Progress, cloud?.cet4Progress ?? null);
+        const mergedC6 = mergeCetProgress(cur.cet6Progress, cloud?.cet6Progress ?? null);
+        setNotesState(mergedNotes);
+        setProgress(mergedPy);
+        setCet4Progress(mergedC4);
+        setCet6Progress(mergedC6);
+        const pushed = await pushCloudState({
+          notes: mergedNotes,
+          pythonProgress: mergedPy,
+          cet4Progress: mergedC4,
+          cet6Progress: mergedC6,
+        });
+        setLastSyncedAt(pushed.updatedAt);
+        cloudHydratedRef.current = true;
+        setSyncStatus('synced');
+      } catch {
+        cloudHydratedRef.current = true;
+        setSyncStatus('error');
+      }
+    },
+    [],
+  );
+
+  const handleManualSync = useCallback(async () => {
+    if (!authUser) return;
+    setSyncStatus('syncing');
+    try {
+      const cur = latestDataRef.current;
+      const res = await pushCloudState(cur);
+      setLastSyncedAt(res.updatedAt);
+      setSyncStatus('synced');
+      soundEngine.correct(1);
+    } catch {
+      setSyncStatus('error');
+      soundEngine.wrong();
+    }
+  }, [authUser]);
+
+  const handleLogoutSuccess = useCallback(() => {
+    cloudHydratedRef.current = false;
+    setAuthUser(null);
+    setSyncStatus('guest');
+    setLastSyncedAt(null);
+    setDriveQuota({
+      usedBytes: 0,
+      limitBytes: 150 * 1024 * 1024,
+      fileCount: 0,
+      maxFiles: 200,
+      maxFileBytes: 20 * 1024 * 1024,
+    });
+  }, []);
 
   function handleClipToNotes(clip: NoteClipPayload) {
     setNotesState((prev) => {
@@ -453,6 +624,7 @@ export default function App() {
   const breadcrumb = useMemo(() => {
     if (subject === 'hub') return { group: '个人工作台', page: '全科总览' };
     if (subject === 'notes') return { group: '知识整理', page: '我的笔记 · Notion 工作台' };
+    if (subject === 'drive') return { group: '云端空间', page: '学习资料云盘' };
     if (subject === 'python') {
       const item = PYTHON_NAV_ITEMS.find((i) => i.id === activeTab);
       return { group: 'Python 课程', page: item?.label ?? '总览' };
@@ -478,9 +650,11 @@ export default function App() {
       ? 'hub'
       : subject === 'notes'
         ? 'notes'
-        : subject === 'python'
-          ? `py-${activeTab}`
-          : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
+        : subject === 'drive'
+          ? 'drive'
+          : subject === 'python'
+            ? `py-${activeTab}`
+            : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
 
   const renderCetSidebarGroup = (level: CetLevel, compact: boolean) => {
     const isCet4 = level === 'cet4';
@@ -702,6 +876,38 @@ export default function App() {
                   }`}
                 >
                   {notesState.pages.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={() => {
+                setSubject('drive');
+                setMobileMenuOpen(false);
+                soundEngine.click();
+              }}
+              title="学习资料云盘（150 MB 免费云空间）"
+              className={`w-full flex items-center ${
+                compact ? 'justify-center px-0' : 'justify-between px-3'
+              } py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                subject === 'drive'
+                  ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/10'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <HardDrive className="w-4 h-4 shrink-0 text-sky-500" />
+                {!compact && <span className="truncate">学习资料云盘</span>}
+              </span>
+              {!compact && (
+                <span
+                  className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
+                    subject === 'drive'
+                      ? 'bg-white/15 dark:bg-black/15'
+                      : 'bg-sky-500/12 text-sky-700 dark:text-sky-300'
+                  }`}
+                >
+                  {authUser ? driveQuota.fileCount : '云'}
                 </span>
               )}
             </button>
@@ -941,6 +1147,7 @@ export default function App() {
                 [
                   ['hub', '总览'],
                   ['notes', '笔记'],
+                  ['drive', '云盘'],
                   ['cet4', 'CET-4 四级'],
                   ['cet6', 'CET-6 六级'],
                   ['python', 'Python'],
@@ -975,6 +1182,44 @@ export default function App() {
               </kbd>
             </button>
 
+            <button
+              type="button"
+              onClick={() => {
+                setAuthModalOpen(true);
+                soundEngine.click();
+              }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                authUser
+                  ? 'bg-emerald-500/[0.09] hover:bg-emerald-500/15 border-emerald-500/25 text-zinc-800 dark:text-zinc-100'
+                  : 'bg-amber-500/12 hover:bg-amber-500/20 border-amber-500/25 text-amber-800 dark:text-amber-200'
+              }`}
+              title={
+                authUser
+                  ? `已登录 @${authUser.username} · 点击管理云端同步与账号`
+                  : '登录或免费注册，开启笔记跨设备同步与 150MB 资料云盘'
+              }
+            >
+              {authUser ? (
+                <>
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      syncStatus === 'syncing' || syncStatus === 'loading'
+                        ? 'bg-amber-400 animate-pulse'
+                        : syncStatus === 'error'
+                          ? 'bg-rose-500'
+                          : 'bg-emerald-500'
+                    }`}
+                  />
+                  <span className="max-w-[84px] truncate">{authUser.displayName}</span>
+                </>
+              ) : (
+                <>
+                  <Cloud className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">登录同步</span>
+                </>
+              )}
+            </button>
+
             <motion.button
               whileTap={{ rotate: 180, scale: 0.9 }}
               onClick={() => setDarkMode((v) => !v)}
@@ -991,7 +1236,7 @@ export default function App() {
           className={
             subject === 'python' && activeTab === 'ide'
               ? 'w-full max-w-[1640px] mx-auto px-0 sm:px-5 pt-0 sm:pt-4 pb-[env(safe-area-inset-bottom)] flex-1'
-              : subject === 'notes' || (subject === 'python' && activeTab === 'tutorials')
+              : subject === 'notes' || subject === 'drive' || (subject === 'python' && activeTab === 'tutorials')
                 ? 'w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-6 flex-1'
                 : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
           }
@@ -1029,6 +1274,17 @@ export default function App() {
                   onRunCode={(title, code, stdin) =>
                     setSandboxState({ open: true, title, code, stdin })
                   }
+                />
+              )}
+
+              {/* 1.6 STUDY CLOUD DRIVE */}
+              {subject === 'drive' && (
+                <CloudDriveView
+                  user={authUser}
+                  quota={driveQuota}
+                  onQuotaChange={setDriveQuota}
+                  onOpenAuth={() => setAuthModalOpen(true)}
+                  onClipToNotes={handleClipToNotes}
                 />
               )}
 
@@ -1201,6 +1457,19 @@ export default function App() {
           setTutorialChapter(chapter);
           navigatePython('tutorials');
         }}
+      />
+
+      {/* Cloud Account & Sync Modal */}
+      <AuthModal
+        open={authModalOpen}
+        user={authUser}
+        quota={driveQuota}
+        syncStatus={syncStatus}
+        lastSyncedAt={lastSyncedAt}
+        onClose={() => setAuthModalOpen(false)}
+        onAuthSuccess={handleAuthSuccess}
+        onLogoutSuccess={handleLogoutSuccess}
+        onManualSync={handleManualSync}
       />
 
       {/* Global Clip-to-Notes Toast */}

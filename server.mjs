@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createPythonSessionHandler } from './server/python-session.mjs';
 import { probePythonDeps } from './server/python-deps.mjs';
+import { createUserCloudHandler } from './server/user-cloud.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -18,10 +19,16 @@ const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 3456);
 const BASE_PREFIX = (process.env.BASE_PREFIX ?? '').replace(/\/+$/, '');
 const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === 'win32' ? 'python' : 'python3');
+const USER_DATA_DIR = process.env.USER_DATA_DIR || path.join(__dirname, 'user-data');
 
 const pythonSessionHandler = createPythonSessionHandler({
   pythonBin: PYTHON_BIN,
   routePrefix: `${BASE_PREFIX}/api/python/session`,
+});
+
+const userCloudHandler = createUserCloudHandler({
+  dataDir: USER_DATA_DIR,
+  basePrefix: BASE_PREFIX,
 });
 
 const MIME_TYPES = {
@@ -362,6 +369,11 @@ const server = http.createServer(async (req, res) => {
     if (cleanPath === '/api/python/deps' && req.method === 'GET') {
       const report = await probePythonDeps(PYTHON_BIN);
       sendJson(res, 200, { ...report, pythonBin: PYTHON_BIN });
+      return;
+    }
+
+    // ===== Auth, Cloud Sync & Study Cloud Drive =====
+    if (await userCloudHandler.handle(req, res)) {
       return;
     }
 
