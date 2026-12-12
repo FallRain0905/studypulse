@@ -16,6 +16,7 @@ import {
   Layers,
   Lightbulb,
   ListChecks,
+  NotebookPen,
   PanelRightClose,
   PanelRightOpen,
   Play,
@@ -24,8 +25,10 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TUTORIAL_EDITIONS, type TutorialEdition } from '../data/tutorials';
+import type { NoteClipPayload } from '../types/notes';
 import type { ChapterTutorial } from '../types/tutorial';
 import { PythonCodeBlock, RichText } from '../utils/highlight';
+import { buildCheatsheetClip, buildExampleClip, buildSectionClip } from '../utils/noteClippers';
 import { soundEngine } from '../utils/sound';
 import { LessonCodeLab, type LessonSnippetOption } from './LessonCodeLab';
 import { SpotlightCard } from './MotionPrimitives';
@@ -75,6 +78,7 @@ export function TutorialReaderView({
   onJumpChapterQuiz,
   onJumpFlashcards,
   onOpenInIde,
+  onClipToNotes,
 }: {
   tutorials: ChapterTutorial[];
   edition: TutorialEdition;
@@ -86,6 +90,7 @@ export function TutorialReaderView({
   onJumpChapterQuiz: (chapter: number) => void;
   onJumpFlashcards: () => void;
   onOpenInIde?: (code: string, stdin: string, title: string) => void;
+  onClipToNotes?: (clip: NoteClipPayload) => void;
 }) {
   const [selectedChapter, setSelectedChapter] = useState<number>(initialChapter ?? 4);
   const [openWalkthroughs, setOpenWalkthroughs] = useState<Record<string, boolean>>({});
@@ -444,20 +449,33 @@ export function TutorialReaderView({
                     </h2>
                   </div>
 
-                  <button
-                    onClick={() => {
-                      onToggleReadSection(sec.id);
-                      soundEngine.click();
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                      isRead
-                        ? 'bg-emerald-500/18 border-emerald-500/40 text-emerald-600 dark:text-emerald-400'
-                        : 'bg-zinc-500/10 border-zinc-500/20 text-zinc-500 dark:text-zinc-400 hover:border-emerald-400/40'
-                    }`}
-                  >
-                    <BookOpenCheck className="w-3.5 h-3.5" />
-                    {isRead ? '已学完' : '标为已读'}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {onClipToNotes && (
+                      <button
+                        type="button"
+                        onClick={() => onClipToNotes(buildSectionClip(active, sec, idx))}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-500/25 bg-amber-500/10 hover:bg-amber-500/18 text-amber-700 dark:text-amber-300 transition-colors cursor-pointer"
+                        title="把本节教案、代码和避坑要点一键摘录到 Notion 笔记"
+                      >
+                        <NotebookPen className="w-3.5 h-3.5" />
+                        摘录笔记
+                      </button>
+                    )}
+                    <button
+                      onClick={() => {
+                        onToggleReadSection(sec.id);
+                        soundEngine.click();
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                        isRead
+                          ? 'bg-emerald-500/18 border-emerald-500/40 text-emerald-600 dark:text-emerald-400'
+                          : 'bg-zinc-500/10 border-zinc-500/20 text-zinc-500 dark:text-zinc-400 hover:border-emerald-400/40'
+                      }`}
+                    >
+                      <BookOpenCheck className="w-3.5 h-3.5" />
+                      {isRead ? '已学完' : '标为已读'}
+                    </button>
+                  </div>
                 </div>
 
                 {/* Narrative Concept Explanation */}
@@ -686,6 +704,15 @@ export function TutorialReaderView({
                       <span className="text-xs text-zinc-400">{ex.source}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
+                      {onClipToNotes && (
+                        <button
+                          type="button"
+                          onClick={() => onClipToNotes(buildExampleClip(active, ex, eIdx))}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/12 hover:bg-amber-500/20 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer"
+                        >
+                          <NotebookPen className="w-3 h-3" /> 摘录笔记
+                        </button>
+                      )}
                       <button
                         onClick={() =>
                           loadIntoLab(
@@ -834,10 +861,21 @@ export function TutorialReaderView({
           id="cheatsheet-anchor"
           className="glass-panel-strong rounded-3xl p-4 sm:p-6 space-y-4 scroll-mt-36"
         >
-          <h3 className="font-editorial text-lg flex items-center gap-2">
-            <ListChecks className="w-5 h-5 text-cyan-500" />
-            第 {active.chapter} 章 · 考前速查小抄
-          </h3>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-editorial text-lg flex items-center gap-2">
+              <ListChecks className="w-5 h-5 text-cyan-500" />
+              第 {active.chapter} 章 · 考前速查小抄
+            </h3>
+            {onClipToNotes && (
+              <button
+                type="button"
+                onClick={() => onClipToNotes(buildCheatsheetClip(active))}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/12 hover:bg-amber-500/20 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer"
+              >
+                <NotebookPen className="w-3.5 h-3.5" /> 整章小抄记笔记
+              </button>
+            )}
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {active.summaryCheatsheet.map((item, idx) => (
               <div

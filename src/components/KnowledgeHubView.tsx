@@ -7,6 +7,7 @@ import {
   Compass,
   Eye,
   Flame,
+  NotebookPen,
   Play,
   ShieldAlert,
   Sparkles,
@@ -25,7 +26,9 @@ import {
   PLATFORM_FORMAT_RULES,
 } from '../data/lessonPlanData';
 import type { UserProgress } from '../types';
+import type { NoteClipPayload } from '../types/notes';
 import { PythonCodeBlock } from '../utils/highlight';
+import { buildKnowledgePointClip, buildPitfallClip } from '../utils/noteClippers';
 import { soundEngine } from '../utils/sound';
 import { SpotlightCard } from './MotionPrimitives';
 
@@ -38,6 +41,7 @@ export function KnowledgeHubView({
   onToggleMastered,
   onRunSnippet,
   onJumpLab,
+  onClipToNotes,
 }: {
   progress: UserProgress;
   initialChapter?: number | 'all' | 'exam';
@@ -45,6 +49,7 @@ export function KnowledgeHubView({
   onToggleMastered: (kpId: string) => void;
   onRunSnippet: (title: string, code: string, stdin?: string) => void;
   onJumpLab: (labId: string) => void;
+  onClipToNotes?: (clip: NoteClipPayload) => void;
 }) {
   const [subTab, setSubTab] = useState<KnowledgeSubTab>(initialSubTab ?? 'lesson');
   const [chapterFilter, setChapterFilter] = useState<number | 'all' | 'exam'>(
@@ -466,20 +471,32 @@ export function KnowledgeHubView({
                           </p>
                         </div>
 
-                        <button
-                          onClick={() => {
-                            onToggleMastered(kp.id);
-                            soundEngine.click();
-                          }}
-                          className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                            mastered
-                              ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
-                              : 'bg-slate-500/10 border-slate-500/20 text-slate-400 hover:border-emerald-500/40'
-                          }`}
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          {mastered ? '已掌握' : '标记掌握'}
-                        </button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {onClipToNotes && (
+                            <button
+                              type="button"
+                              onClick={() => onClipToNotes(buildKnowledgePointClip(kp))}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-500/25 bg-amber-500/10 hover:bg-amber-500/18 text-amber-700 dark:text-amber-300 transition-colors cursor-pointer"
+                              title="摘录本考点到我的笔记"
+                            >
+                              <NotebookPen className="w-3.5 h-3.5" /> 记笔记
+                            </button>
+                          )}
+                          <button
+                            onClick={() => {
+                              onToggleMastered(kp.id);
+                              soundEngine.click();
+                            }}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                              mastered
+                                ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                                : 'bg-slate-500/10 border-slate-500/20 text-slate-400 hover:border-emerald-500/40'
+                            }`}
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            {mastered ? '已掌握' : '标记掌握'}
+                          </button>
+                        </div>
                       </div>
 
                       <ul className="space-y-1.5 text-xs md:text-[13px] text-slate-600 dark:text-slate-300">
@@ -549,7 +566,18 @@ export function KnowledgeHubView({
                     </span>
                     <span className="text-xs text-slate-400">{pf.category}</span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">{pf.source}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-mono text-slate-400">{pf.source}</span>
+                    {onClipToNotes && (
+                      <button
+                        type="button"
+                        onClick={() => onClipToNotes(buildPitfallClip(pf))}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/12 hover:bg-amber-500/20 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-semibold cursor-pointer"
+                      >
+                        <NotebookPen className="w-3 h-3" /> 记笔记
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <h3 className="text-base font-extrabold">{pf.title}</h3>

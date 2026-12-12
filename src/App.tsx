@@ -16,6 +16,7 @@ import {
   LayoutDashboard,
   Menu,
   Moon,
+  NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
   PenTool,
@@ -36,6 +37,7 @@ import { KnowledgeHubView, type KnowledgeSubTab } from './components/KnowledgeHu
 import { MistakeBookView } from './components/MistakeBookView';
 import { MockExamView } from './components/MockExamView';
 import { AmbientBackground } from './components/MotionPrimitives';
+import { NotesWorkspaceView } from './components/NotesWorkspaceView';
 import { PersonalHubView } from './components/PersonalHubView';
 import { type IdeExternalPayload, PythonIdeView } from './components/PythonIdeView';
 import { QuickPythonDrawer } from './components/QuickPythonDrawer';
@@ -48,6 +50,7 @@ import { Cet6PaperRunnerView } from './components/cet6/Cet6PaperRunnerView';
 import { Cet6WritingHubView } from './components/cet6/Cet6WritingHubView';
 import { getTutorialsByEdition, type TutorialEdition } from './data/tutorials';
 import type { AppTab, ExamHistoryItem, OptionKey, SubjectId, UserProgress } from './types';
+import type { NoteClipPayload, NotesStoreState } from './types/notes';
 import type {
   Cet6ExamRecord,
   Cet6PaperAttemptState,
@@ -65,6 +68,7 @@ import {
   saveCetProgress,
 } from './utils/cet6Storage';
 import { soundEngine } from './utils/sound';
+import { applyClipToNotes, loadNotesState, saveNotesState } from './utils/notesStorage';
 import {
   createInitialProgress,
   loadProgress,
@@ -127,6 +131,8 @@ export default function App() {
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [cet4Progress, setCet4Progress] = useState<Cet6Progress>(() => loadCetProgress('cet4'));
   const [cet6Progress, setCet6Progress] = useState<Cet6Progress>(() => loadCetProgress('cet6'));
+  const [notesState, setNotesState] = useState<NotesStoreState>(() => loadNotesState());
+  const [clipToast, setClipToast] = useState<{ title: string; pageId: string } | null>(null);
 
   // CET-4 & CET-6 catalogs loaded from server
   const [cet4Papers, setCet4Papers] = useState<Cet6PaperSummary[]>([]);
@@ -162,6 +168,27 @@ export default function App() {
       // ignore quota
     }
   }, [tutorialEdition]);
+
+  useEffect(() => {
+    saveNotesState(notesState);
+  }, [notesState]);
+
+  function handleClipToNotes(clip: NoteClipPayload) {
+    setNotesState((prev) => {
+      const sameTitlePage = prev.pages.find((p) => p.title === clip.title);
+      const { nextState, targetPage } = applyClipToNotes(
+        prev,
+        clip,
+        sameTitlePage ? sameTitlePage.id : 'new',
+      );
+      setClipToast({ title: targetPage.title, pageId: targetPage.id });
+      window.setTimeout(() => {
+        setClipToast((cur) => (cur?.pageId === targetPage.id ? null : cur));
+      }, 4200);
+      return nextState;
+    });
+    soundEngine.click();
+  }
   const [idePayload, setIdePayload] = useState<IdeExternalPayload | null>(null);
   const [knowledgeJump, setKnowledgeJump] = useState<{
     chapter?: number | 'all' | 'exam';
@@ -425,6 +452,7 @@ export default function App() {
   // Breadcrumb label for compact top header
   const breadcrumb = useMemo(() => {
     if (subject === 'hub') return { group: '个人工作台', page: '全科总览' };
+    if (subject === 'notes') return { group: '知识整理', page: '我的笔记 · Notion 工作台' };
     if (subject === 'python') {
       const item = PYTHON_NAV_ITEMS.find((i) => i.id === activeTab);
       return { group: 'Python 课程', page: item?.label ?? '总览' };
@@ -448,9 +476,11 @@ export default function App() {
   const activeViewKey =
     subject === 'hub'
       ? 'hub'
-      : subject === 'python'
-        ? `py-${activeTab}`
-        : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
+      : subject === 'notes'
+        ? 'notes'
+        : subject === 'python'
+          ? `py-${activeTab}`
+          : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
 
   const renderCetSidebarGroup = (level: CetLevel, compact: boolean) => {
     const isCet4 = level === 'cet4';
@@ -623,8 +653,8 @@ export default function App() {
 
         {/* Scrollable Subject Tree */}
         <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-3.5">
-          {/* Home Hub Entry */}
-          <div>
+          {/* Home Hub & Personal Notes Entries */}
+          <div className="space-y-1">
             <button
               onClick={() => {
                 setSubject('hub');
@@ -642,6 +672,38 @@ export default function App() {
             >
               <Home className="w-4 h-4 shrink-0" />
               {!compact && <span className="truncate">个人工作台总览</span>}
+            </button>
+
+            <button
+              onClick={() => {
+                setSubject('notes');
+                setMobileMenuOpen(false);
+                soundEngine.click();
+              }}
+              title="我的笔记（Notion 风格知识库）"
+              className={`w-full flex items-center ${
+                compact ? 'justify-center px-0' : 'justify-between px-3'
+              } py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                subject === 'notes'
+                  ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/10'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <NotebookPen className="w-4 h-4 shrink-0 text-amber-500" />
+                {!compact && <span className="truncate">我的笔记</span>}
+              </span>
+              {!compact && (
+                <span
+                  className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
+                    subject === 'notes'
+                      ? 'bg-white/15 dark:bg-black/15'
+                      : 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                  }`}
+                >
+                  {notesState.pages.length}
+                </span>
+              )}
             </button>
           </div>
 
@@ -878,6 +940,7 @@ export default function App() {
               {(
                 [
                   ['hub', '总览'],
+                  ['notes', '笔记'],
                   ['cet4', 'CET-4 四级'],
                   ['cet6', 'CET-6 六级'],
                   ['python', 'Python'],
@@ -928,8 +991,8 @@ export default function App() {
           className={
             subject === 'python' && activeTab === 'ide'
               ? 'w-full max-w-[1640px] mx-auto px-0 sm:px-5 pt-0 sm:pt-4 pb-[env(safe-area-inset-bottom)] flex-1'
-              : subject === 'python' && activeTab === 'tutorials'
-                ? 'w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-8 flex-1'
+              : subject === 'notes' || (subject === 'python' && activeTab === 'tutorials')
+                ? 'w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-6 flex-1'
                 : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
           }
         >
@@ -954,6 +1017,18 @@ export default function App() {
                   onEnterPython={navigatePython}
                   onEnterCet={navigateCet}
                   onOpenCetPaper={openCetPaper}
+                />
+              )}
+
+              {/* 1.5 NOTION-STYLE NOTES WORKSPACE */}
+              {subject === 'notes' && (
+                <NotesWorkspaceView
+                  state={notesState}
+                  onStateChange={setNotesState}
+                  tutorials={tutorialList}
+                  onRunCode={(title, code, stdin) =>
+                    setSandboxState({ open: true, title, code, stdin })
+                  }
                 />
               )}
 
@@ -1008,6 +1083,7 @@ export default function App() {
                     setIdePayload({ nonce: Date.now(), title, filename: 'lesson_practice.py', code, stdin });
                     navigatePython('ide');
                   }}
+                  onClipToNotes={handleClipToNotes}
                 />
               )}
 
@@ -1072,6 +1148,7 @@ export default function App() {
                     setLabJumpId(labId);
                     navigatePython('labs');
                   }}
+                  onClipToNotes={handleClipToNotes}
                 />
               )}
 
@@ -1125,6 +1202,36 @@ export default function App() {
           navigatePython('tutorials');
         }}
       />
+
+      {/* Global Clip-to-Notes Toast */}
+      <AnimatePresence>
+        {clipToast && (
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            className="fixed bottom-5 right-5 z-50 rounded-2xl border border-amber-500/35 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-2xl px-4 py-3 flex items-center gap-3 max-w-md"
+          >
+            <NotebookPen className="w-4 h-4 text-amber-400 dark:text-amber-600 shrink-0" />
+            <div className="min-w-0 text-xs">
+              <div className="font-bold truncate">已摘录「{clipToast.title}」</div>
+              <div className="text-[11px] opacity-75">已自动排版为 Notion 笔记块</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setNotesState((prev) => ({ ...prev, activePageId: clipToast.pageId }));
+                setSubject('notes');
+                setClipToast(null);
+                soundEngine.click();
+              }}
+              className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold cursor-pointer"
+            >
+              去查看 ↗
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Quick Python Runner Drawer */}
       <QuickPythonDrawer
