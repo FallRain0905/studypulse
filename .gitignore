@@ -19,6 +19,9 @@ PyPulse-Python复习平台-单文件版.html
 cet4-data/
 cet6-data/
 
+# 本地课程资料（含课程 PDF 与平台机制备忘，不入公开仓库）
+资料/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

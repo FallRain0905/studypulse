@@ -928,7 +928,9 @@ export default function App() {
           className={
             subject === 'python' && activeTab === 'ide'
               ? 'w-full max-w-[1640px] mx-auto px-0 sm:px-5 pt-0 sm:pt-4 pb-[env(safe-area-inset-bottom)] flex-1'
-              : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
+              : subject === 'python' && activeTab === 'tutorials'
+                ? 'w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-8 flex-1'
+                : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
           }
         >
           <AnimatePresence mode="wait">
@@ -1002,6 +1004,10 @@ export default function App() {
                     navigatePython('quiz');
                   }}
                   onJumpFlashcards={() => navigatePython('flashcards')}
+                  onOpenInIde={(code, stdin, title) => {
+                    setIdePayload({ nonce: Date.now(), title, filename: 'lesson_practice.py', code, stdin });
+                    navigatePython('ide');
+                  }}
                 />
               )}
 
