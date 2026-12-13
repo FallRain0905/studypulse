@@ -5,6 +5,7 @@ import {
   Award,
   BookOpen,
   Code2,
+  Download,
   Flame,
   Layers,
   Play,
@@ -164,6 +165,15 @@ export function DashboardView({
                 <Code2 className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
                 Web Python IDE
               </button>
+              <a
+                href={`${import.meta.env.BASE_URL}downloads/python-cheatsheet.md`}
+                download="Python-核心语法-Pandas-Matplotlib-速查手册.md"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 dark:bg-emerald-400/[0.12] dark:hover:bg-emerald-400/[0.2] border border-emerald-500/25 dark:border-emerald-400/25 px-4 py-2.5 text-sm font-semibold text-emerald-800 dark:text-emerald-200 transition-all cursor-pointer"
+                title="下载 Python 核心语法 / Pandas / Matplotlib 速查手册（Markdown）"
+              >
+                <Download className="w-4 h-4" />
+                速查手册下载
+              </a>
             </div>
           </div>
 
