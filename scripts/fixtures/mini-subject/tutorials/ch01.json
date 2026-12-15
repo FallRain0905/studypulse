@@ -1,0 +1,56 @@
+{
+  "chapter": 1,
+  "title": "第 1 章 行列式",
+  "subtitle": "定义 · 性质 · 按行（列）展开",
+  "estimatedMinutes": 60,
+  "learningGoals": ["会算二阶与三阶行列式", "会用性质化简行列式"],
+  "intro": "行列式是把一个方阵映射成一个数的函数，它在判断可逆性、解线性方程组时都会用到。",
+  "sections": [
+    {
+      "id": "mini-ch1-s1",
+      "title": "二阶行列式的定义",
+      "concept": "二阶行列式由四个数按两行两列排成，结果是主对角线乘积减去副对角线乘积。",
+      "syntaxCard": {
+        "title": "二阶行列式",
+        "syntax": "$\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc$",
+        "breakdown": [
+          { "part": "$ad$", "meaning": "主对角线乘积" },
+          { "part": "$-bc$", "meaning": "副对角线乘积取负" }
+        ]
+      },
+      "keyRules": ["主对角线乘积减副对角线乘积。"],
+      "codeDemo": {
+        "title": "二阶行列式计算",
+        "code": "$$\\begin{vmatrix}2&3\\\\1&4\\end{vmatrix}=2\\times4-3\\times1=5$$",
+        "expectedOutput": "5",
+        "lineByLine": ["按定义展开：主对角线乘积减去副对角线乘积。"]
+      },
+      "cautionBox": {
+        "title": "符号容易写反",
+        "wrongCode": "$ad+bc$",
+        "rightCode": "$ad-bc$",
+        "why": "副对角线乘积前面是减号。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "mini-ch1-we1",
+      "title": "例题 1：计算三阶行列式",
+      "difficulty": "入门",
+      "source": "第 1 章 行列式 · 例题 1",
+      "problemStatement": "计算 $\\begin{vmatrix}1&2&3\\\\0&4&5\\\\0&0&6\\end{vmatrix}$。",
+      "thinkingSteps": ["观察发现是上三角行列式", "上三角行列式等于主对角线元素乘积"],
+      "code": "$$\\det=1\\times4\\times6=24$$",
+      "sampleOutput": "24",
+      "codeWalkthrough": [
+        { "lines": "整体思路", "explanation": "上三角行列式等于主对角线元素之积。" }
+      ],
+      "commonMistakes": ["误按第一行展开而算错符号。"],
+      "variationTip": "下三角行列式同样等于主对角线元素之积。"
+    }
+  ],
+  "summaryCheatsheet": [
+    { "label": "能说出上三角行列式的值", "snippet": "$a_{11}a_{22}\\cdots a_{nn}$", "note": "自查项" }
+  ]
+}

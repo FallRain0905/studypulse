@@ -15,10 +15,10 @@
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     --bg-base: #f6f6f3;
-    --bg-surface: rgba(255, 255, 254, 0.88);
-    --bg-surface-strong: rgba(255, 255, 254, 0.97);
+    --bg-surface: #ffffff;
+    --bg-surface-strong: rgba(255, 255, 254, 0.96);
     --bg-elevated: #ffffff;
-    --border-subtle: rgba(24, 24, 27, 0.08);
+    --border-subtle: rgba(24, 24, 27, 0.085);
     --border-strong: rgba(24, 24, 27, 0.14);
     --text-primary: #1c1c1f;
     --text-secondary: #52525b;
@@ -29,10 +29,10 @@
 
   .dark {
     --bg-base: #0c0c0e;
-    --bg-surface: rgba(21, 21, 24, 0.88);
-    --bg-surface-strong: rgba(26, 26, 30, 0.96);
+    --bg-surface: #141418;
+    --bg-surface-strong: rgba(22, 22, 26, 0.94);
     --bg-elevated: #1e1e23;
-    --border-subtle: rgba(255, 255, 255, 0.075);
+    --border-subtle: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.13);
     --text-primary: #ececef;
     --text-secondary: #a1a1aa;
@@ -55,6 +55,15 @@
 
   html {
     min-height: 100%;
+    scroll-padding-top: 4rem;
+  }
+
+  /* Prevent transition smearing during dark/light theme swap */
+  .theme-switching,
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
   }
 
   body {
@@ -143,12 +152,11 @@
   animation: subtle-drift-2 28s ease-in-out infinite;
 }
 
-/* Tactile Studio Surfaces */
+/* Tactile Studio Surfaces (solid surface on cards avoids backdrop-filter GPU tile drops) */
 .glass-panel {
   background: var(--bg-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .dark .glass-panel {
@@ -215,6 +223,14 @@
   );
   animation: shimmer-sweep 4.2s ease-in-out infinite;
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob-1,
+  .aurora-blob-2,
+  .btn-shimmer::after {
+    animation: none !important;
+  }
 }
 
 /* Custom Scrollbar */

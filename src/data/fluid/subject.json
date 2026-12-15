@@ -1,0 +1,20 @@
+{
+  "id": "fluid",
+  "name": "流体力学",
+  "shortName": "流体力学",
+  "accent": "sky",
+  "icon": "Droplets",
+  "idPrefix": "fluid-",
+  "formula": "latex",
+  "modules": {
+    "chapters": true,
+    "scope": true,
+    "tutorials": true,
+    "mcq": false,
+    "flashcards": false,
+    "papers": true,
+    "knowledge": false
+  },
+  "storageKey": "studypulse_fluid_progress_v1",
+  "source": "资料/流体力学"
+}

@@ -1,0 +1,155 @@
+{
+  "paperId": "textbook-ch05",
+  "title": "《流体力学》教材第 5 章 旋涡理论基础 · 习题",
+  "totalScore": 140,
+  "durationMinutes": 90,
+  "sections": [
+    {
+      "id": "subjective",
+      "no": "一",
+      "name": "简答、推导与计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 140,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch05-q1",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "试比较流线和涡线，流管和涡管的定义。",
+          "referenceAnswer": "**一、流线与涡线的比较**\n\n1. **流线（Streamline）**：\n   - **定义**：流场中某一瞬时的光滑曲线，曲线上每一点的切线方向都与该瞬时该空间点的**速度矢量 $\\boldsymbol{v}$** 方向一致。\n   - **微分方程**（时间 $t$ 固定）：$\\dfrac{\\mathrm{d}x}{v_x} = \\dfrac{\\mathrm{d}y}{v_y} = \\dfrac{\\mathrm{d}z}{v_z}$。\n   - **性质**：普通点处不相交（仅驻点 $\\boldsymbol{v}=\\mathbf{0}$ 或奇点 $\\boldsymbol{v}=\\infty$ 例外）；刻画速度场的瞬时空间流向。\n\n2. **涡线（Vortex line）**：\n   - **定义**：有旋流场中某一瞬时的光滑曲线，曲线上每一点的切线方向都与该瞬时该空间点的**旋转角速度矢量 $\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v}$**（或涡量 $\\boldsymbol{\\Omega} = \\nabla\\times\\boldsymbol{v}$）方向一致。\n   - **微分方程**（时间 $t$ 固定）：$\\dfrac{\\mathrm{d}x}{\\omega_x} = \\dfrac{\\mathrm{d}y}{\\omega_y} = \\dfrac{\\mathrm{d}z}{\\omega_z}$。\n   - **性质**：普通点处涡线互不相交（仅 $\\boldsymbol{\\omega}=\\mathbf{0}$ 或奇点例外）；刻画流体微团自转轴线的瞬时空间分布。一般流动中流线与涡线并不重合（仅当 $\\boldsymbol{\\omega} \\parallel \\boldsymbol{v}$ 即贝尔特拉米流时两者重合）。\n\n**二、流管与涡管的比较**\n\n1. **流管（Streamtube）**：\n   - **定义**：在流场中任取一条本身不是流线的封闭曲线，过该曲线上每一点作流线，这些流线共同围成的管状曲面称为流管。\n   - **核心特征**：流体只能沿着流管内部流动，而不能穿越流管侧壁；在不可压缩定常流中，沿同一流管各断面的体积流量 $Q = \\iint_A v_n\\,\\mathrm{d}A$ 保持守恒。\n\n2. **涡管（Vortex tube）**：\n   - **定义**：在有旋流场中任取一条本身不是涡线的封闭曲线，过该曲线上每一点作涡线，这些涡线共同围成的管状曲面称为涡管（内部充满旋转流体称为涡束，截面积趋于无穷小时称为涡丝）。\n   - **核心特征**：由于恒等式 $\\nabla\\cdot\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\cdot(\\nabla\\times\\boldsymbol{v}) \\equiv 0$，旋转角速度矢沿涡管侧壁无通量；因此**涡管既不能在流体内部中断或凭空起止，也不能穿过流体内部自行终结**（只能延伸至流体边界、无穷远或首尾相接形成闭合涡环），且同一瞬时沿同一涡管各横截面的旋涡强度 $J$ 与速度环量 $\\Gamma$ 处处相等（亥姆霍兹第一定理）。",
+          "explanation": "学习旋涡理论时，可将「速度 $\\boldsymbol{v}$ → 流线 → 流管 → 体积流量守恒（$\\nabla\\cdot\\boldsymbol{v}=0$ 时）」与「旋转角速度 $\\boldsymbol{\\omega}$ → 涡线 → 涡管 → 旋涡强度守恒（恒满足 $\\nabla\\cdot\\boldsymbol{\\omega}=0$）」作严格对偶记忆。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q2",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "叙述旋涡强度和速度环量的定义，并说明它们之间的关系。",
+          "referenceAnswer": "1. **速度环量（Velocity circulation）的定义**：\n   在流场中任取一条有向封闭曲线 $L$，流速矢量 $\\boldsymbol{v}$ 沿封闭曲线 $L$ 切线方向的线积分称为沿该封闭曲线的速度环量，记作 $\\Gamma$：\n$$\\Gamma = \\oint_L \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r} = \\oint_L (v_x\\,\\mathrm{d}x + v_y\\,\\mathrm{d}y + v_z\\,\\mathrm{d}z)$$\n   积分正方向通常取与曲面法向 $\\boldsymbol{n}$ 满足右手螺旋法则的绕向（平面内常取逆时针为正）。\n\n2. **旋涡强度（Vortex strength）的定义**：\n   设流体微团的旋转角速度矢量为 $\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v}$，穿过流场中任一曲面（或涡管横截面）$A$ 的旋转角速度矢量通量，按本教材约定定义为**旋涡强度 $J$**：\n$$J = \\iint_A \\boldsymbol{\\omega}\\cdot\\mathrm{d}\\boldsymbol{A} = \\iint_A \\omega_n\\,\\mathrm{d}A$$\n   对于微元涡管横截面 $\\mathrm{d}A$（法向与 $\\boldsymbol{\\omega}$ 同向），$J = \\omega\\,\\mathrm{d}A$。\n   （注：部分流体力学文献亦直接以涡量 $\\boldsymbol{\\Omega} = \\nabla\\times\\boldsymbol{v} = 2\\boldsymbol{\\omega}$ 的通量 $I = \\iint_A \\Omega_n\\,\\mathrm{d}A = 2J$ 称作旋涡强度或涡通量，答题与工程应用时需留意定义系数相差 2 倍的约定。）\n\n3. **两者的关系（斯托克斯定理 / Stokes' theorem）**：\n   当封闭曲线 $L$ 所张的光滑曲面 $A$ 完全位于连续可微的单连通流场内（不穿过速度奇点）时，由矢量微积分的斯托克斯定理：\n$$\\Gamma = \\oint_L \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r} = \\iint_A (\\nabla\\times\\boldsymbol{v})\\cdot\\mathrm{d}\\boldsymbol{A} = 2\\iint_A \\boldsymbol{\\omega}\\cdot\\mathrm{d}\\boldsymbol{A} = 2J$$\n   即按本教材定义：**沿封闭围线的速度环量等于穿过该围线所包围曲面面积的旋涡强度的两倍（$\\Gamma = 2J$）**。由此直接推知：\n   - 围绕同一涡管一周的任意封闭围线，其速度环量相等（均等于该涡管旋涡强度的 2 倍，沿涡管保持不变）；\n   - 在单连通无旋区域内（$\\boldsymbol{\\omega} \\equiv \\mathbf{0}$），沿任何封闭曲线的速度环量恒为零（$\\Gamma = 0$）。",
+          "explanation": "务必留意本教材第 5 章例 5-2 明确采用的规范表述：「沿封闭周线的速度环量等于穿过封闭周线所包围面积旋涡强度的两倍（$\\Gamma = 2J = 2\\iint_A \\omega_n\\,\\mathrm{d}A$）」。部分教材将 $\\Gamma$ 本身直接称为涡通量/旋涡强度，核心物理内容完全一致，区别仅在于是否把 $\\frac{1}{2}$ 放在 $\\boldsymbol{\\omega}$ 中。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-2（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q3",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知流线为同心圆族，速度分布为\n$$r \\leqslant 5\\text{ 时: } v_x = -\\frac{1}{5}y, \\quad v_y = \\frac{1}{5}x, \\quad v_z = 0$$\n$$r \\geqslant 5\\text{ 时: } v_x = -\\frac{5y}{x^2 + y^2}, \\quad v_y = \\frac{5x}{x^2 + y^2}, \\quad v_z = 0$$\n试求沿圆周 $x^2 + y^2 = R^2$ 的速度环量。其中圆的半径 $R$ 分别为：\n(1) $R = 3$；\n(2) $R = 5$；\n(3) $R = 10$。",
+          "referenceAnswer": "按标准右手坐标系取**逆时针方向**为封闭圆周 $L: x^2 + y^2 = R^2$ 的积分正方向（参数化：$x = R\\cos\\theta,\\ y = R\\sin\\theta,\\ \\mathrm{d}x = -R\\sin\\theta\\,\\mathrm{d}\\theta,\\ \\mathrm{d}y = R\\cos\\theta\\,\\mathrm{d}\\theta,\\ \\theta \\in [0, 2\\pi]$；切向流速 $v_\\theta = \\sqrt{v_x^2 + v_y^2}$）。\n\n同时先检验各区域旋度 $\\omega_z = \\dfrac{1}{2}\\left(\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y}\\right)$：\n- 在 $r < 5$ 内：$\\omega_z = \\dfrac{1}{2}\\left[\\dfrac{1}{5} - \\left(-\\dfrac{1}{5}\\right)\\right] = \\dfrac{1}{5}$（匀角速旋转有旋区）；\n- 在 $r > 5$ 内：$\\omega_z = \\dfrac{5}{2}\\left[\\dfrac{y^2 - x^2}{(x^2 + y^2)^2} - \\dfrac{y^2 - x^2}{(x^2 + y^2)^2}\\right] = 0$（无旋自由涡区）。\n\n**逐问计算速度环量（并作斯托克斯定理交叉验证）：**\n\n- **(1) 当 $R = 3$ 时（位于 $r \\leqslant 5$ 内）**：\n  圆周上 $v_x = -\\dfrac{3}{5}\\sin\\theta,\\ v_y = \\dfrac{3}{5}\\cos\\theta$，沿圆周直接积分：\n$$\\Gamma_1 = \\int_0^{2\\pi}\\left[\\left(-\\frac{3}{5}\\sin\\theta\\right)(-3\\sin\\theta) + \\left(\\frac{3}{5}\\cos\\theta\\right)(3\\cos\\theta)\\right]\\mathrm{d}\\theta = \\int_0^{2\\pi}\\frac{9}{5}\\,\\mathrm{d}\\theta = \\frac{18\\pi}{5} = 3.6\\pi \\approx 11.31$$\n  （斯托克斯定理校核：$\\Gamma_1 = 2\\omega_z A_1 = 2 \\times \\dfrac{1}{5} \\times \\pi \\times 3^2 = \\dfrac{18\\pi}{5}$。）\n\n- **(2) 当 $R = 5$ 时（位于内外区交界圆周上）**：\n  在 $r = 5$ 上，两段表达式给出的速度连续相等：$v_\\theta = \\dfrac{5}{5} = 1$：\n$$\\Gamma_2 = \\int_0^{2\\pi} v_\\theta R\\,\\mathrm{d}\\theta = 2\\pi \\times 5 \\times 1 = 10\\pi \\approx 31.42$$\n  （斯托克斯定理校核：$\\Gamma_2 = 2 \\times \\dfrac{1}{5} \\times \\pi \\times 5^2 = 10\\pi$。）\n\n- **(3) 当 $R = 10$ 时（位于 $r \\geqslant 5$ 外区）**：\n  圆周上 $v_\\theta = \\dfrac{5}{R} = \\dfrac{5}{10} = \\dfrac{1}{2}$：\n$$\\Gamma_3 = \\int_0^{2\\pi} v_\\theta R\\,\\mathrm{d}\\theta = 2\\pi \\times 10 \\times \\frac{1}{2} = 10\\pi \\approx 31.42$$\n  （斯托克斯定理校核：半径 $R = 10$ 的圆面积内仅在 $r \\leqslant 5$ 的涡核区存在非零旋涡，而环形区域 $5 < r \\leqslant 10$ 内 $\\omega_z \\equiv 0$，故总环量 $\\Gamma_3 = 2\\iint_{r\\le 5}\\omega_z\\,\\mathrm{d}A = 10\\pi = \\Gamma_2$。）\n\n（注：若按顺时针方向绕行圆周，上述环量值均取负号。）",
+          "explanation": "本题即兰金涡模型的定量环量计算：在有旋涡核内（$R \\le 5$），环量随包围面积 $R^2$ 线性增长（$\\Gamma \\propto R^2$）；越过涡核边界进入外围无旋区（$R \\ge 5$）后，速度环量不再增加，恒定等于整个涡核的总环量 $10\\pi$。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q4",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设在 $(1, 0)$ 点置有 $\\Gamma = \\Gamma_0$ 的旋涡，在 $(-1, 0)$ 点置有 $\\Gamma = -\\Gamma_0$ 的旋涡。试求沿下列路线的速度环量：\n(1) $x^2 + y^2 = 4$；\n(2) $(x - 1)^2 + y^2 = 1$；\n(3) $x = \\pm 2,\\ y = \\pm 2$ 的一个方形框；\n(4) $x = \\pm 0.5,\\ y = \\pm 0.5$ 的一个方形框。",
+          "referenceAnswer": "由题意，平面内仅在两个奇异点涡中心 $(1,0)$ 和 $(-1,0)$ 处集中存在点涡，强度（速度环量）分别为 $\\Gamma_{(1,0)} = +\\Gamma_0$ 和 $\\Gamma_{(-1,0)} = -\\Gamma_0$（按同一绕向，通常取逆时针正向），在除该两点外的其余平面区域内处处无旋（$\\boldsymbol{\\omega} = \\mathbf{0}$）。\n\n根据复连通区域上的斯托克斯定理（环量可加性），沿任意不经过奇点的简单封闭围线 $L$（取逆时针方向）的速度环量等于其**内部所包围全部点涡环量的代数和**：\n\n- **(1) 圆周 $x^2 + y^2 = 4$**：\n  圆心在 $(0,0)$、半径 $R = 2$。两涡心 $(1,0)$ 与 $(-1,0)$ 到圆心距离均为 $1 < 2$，均位于圆周内部，故：\n$$\\Gamma_1 = (+\\Gamma_0) + (-\\Gamma_0) = 0$$\n\n- **(2) 圆周 $(x - 1)^2 + y^2 = 1$**：\n  圆心在 $(1,0)$、半径 $R = 1$。点涡 $(1,0)$ 位于圆心（在圆内），而另一点涡 $(-1,0)$ 到圆心距离为 $2 > 1$（在圆外），仅包围了 $(1,0)$ 处的点涡，故：\n$$\\Gamma_2 = +\\Gamma_0$$\n\n- **(3) 方形框 $x = \\pm 2,\\ y = \\pm 2$**：\n  区域为 $[-2, 2] \\times [-2, 2]$。两点涡 $(1,0)$ 和 $(-1,0)$ 的坐标均严格满足 $|x| < 2,\\ |y| < 2$，两者全被包围在方形框内，故：\n$$\\Gamma_3 = (+\\Gamma_0) + (-\\Gamma_0) = 0$$\n\n- **(4) 方形框 $x = \\pm 0.5,\\ y = \\pm 0.5$**：\n  区域为 $[-0.5, 0.5] \\times [-0.5, 0.5]$。两点涡 $(1,0)$ 和 $(-1,0)$ 的 $|x| = 1 > 0.5$，均位于方形框外部；框内完全处于无旋单连通区域，故：\n$$\\Gamma_4 = 0$$",
+          "explanation": "点涡叠加场求环量的核心是先精确判断各点涡坐标与封闭路径的几何包含关系（内/外）。特别注意第 (1) 问和第 (3) 问虽同样包含两个旋涡并因正负抵消得 $\\Gamma = 0$，但框内并非无旋区；而第 (4) 问框内没有任何奇点，是真正的无旋区。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q5",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "求沿封闭围线的速度环量 $\\Gamma$：\n(1) 绕半径 $R = 0.5\\text{ m}$ 圆周切线方向的速度 $v_\\theta = 2\\text{ m/s}$；\n(2) 绕半径为 $R$ 的圆周切线方向的速度 $v_\\theta = 2V_\\infty \\sin\\theta$（$V_\\infty = \\text{常数}$）。",
+          "referenceAnswer": "在极坐标系中，沿半径为 $R$ 的圆周（取与切线基矢 $\\boldsymbol{e}_\\theta$ 同向的逆时针方向，弧微元 $\\mathrm{d}s = R\\,\\mathrm{d}\\theta$）的速度环量定义式为：\n$$\\Gamma = \\oint_L \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r} = \\int_0^{2\\pi} v_\\theta(\\theta)\\,R\\,\\mathrm{d}\\theta$$\n\n- **(1)** 代入 $R = 0.5\\text{ m}$、$v_\\theta = 2\\text{ m/s}$：\n$$\\Gamma_1 = \\int_0^{2\\pi} 2 \\times 0.5\\,\\mathrm{d}\\theta = \\int_0^{2\\pi} 1\\,\\mathrm{d}\\theta = 2\\pi \\approx 6.283\\text{ m}^2/\\text{s}$$\n  （注：若积分路径绕向与切向速度方向相反，则环量为 $-2\\pi\\text{ m}^2/\\text{s}$。）\n\n- **(2)** 代入 $v_\\theta = 2V_\\infty\\sin\\theta$：\n$$\\Gamma_2 = \\int_0^{2\\pi} (2V_\\infty\\sin\\theta)\\,R\\,\\mathrm{d}\\theta = 2 V_\\infty R \\int_0^{2\\pi} \\sin\\theta\\,\\mathrm{d}\\theta = 2 V_\\infty R \\left[-\\cos\\theta\\right]_0^{2\\pi} = 2 V_\\infty R(-1 + 1) = 0$$",
+          "explanation": "第 (2) 问的 $v_\\theta = 2V_\\infty\\sin\\theta$ 正对应均匀来流无环量绕圆柱势流表面上的切向速度分布（在 $\\theta \\in (0, \\pi)$ 上半圆周速度为正贡献、在 $\\theta \\in (\\pi, 2\\pi)$ 下半圆周速度为负贡献，正负恰好抵消），故环量严格为零（无升力状态）。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-5（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q6",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "给定流场为\n$$v_x = -\\frac{Cy}{x^2 + y^2}, \\quad v_y = \\frac{Cx}{x^2 + y^2}, \\quad v_z = 0$$\n其中 $C$ 为常数。\n作一个围绕 $Oz$ 轴的任意封闭围线，试用斯托克斯定理求此封闭围线的速度环量，并说明此环量值与所取封闭围线的形状无关。",
+          "referenceAnswer": "1. **检验除 $Oz$ 轴外全流场的旋度**：\n   在远离 $Oz$ 轴的区域（$r^2 = x^2 + y^2 > 0$），计算旋转角速度三分量：\n$$\\omega_x = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} - \\frac{\\partial v_y}{\\partial z}\\right) = 0,\\qquad \\omega_y = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} - \\frac{\\partial v_z}{\\partial x}\\right) = 0$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = \\frac{1}{2}\\left[\\frac{C(x^2 + y^2) - Cx(2x)}{(x^2 + y^2)^2} - \\frac{-C(x^2 + y^2) + Cy(2y)}{(x^2 + y^2)^2}\\right] = \\frac{C}{2}\\frac{(y^2 - x^2) - (y^2 - x^2)}{(x^2 + y^2)^2} = 0$$\n   可见，除奇异直线 $Oz$ 轴（$x = y = 0$，此处 $v \\to \\infty$）外，流体运动**处处无旋**（$\\boldsymbol{\\omega} \\equiv \\mathbf{0}$）。\n\n2. **在复连通区域应用斯托克斯定理求环量**：\n   由于 $Oz$ 轴为速度奇异线，围绕 $Oz$ 轴的任意封闭曲线 $L$ 所张曲面必穿过奇点，**不能**把单连通斯托克斯定理直接跨越原点套用（否则会误得出 $\\Gamma = 0$）。\n   为此，以 $Oz$ 轴为中心、取一个小半径 $r_0$ 的水平圆周 $l_0: x^2 + y^2 = r_0^2$（令 $L$ 与 $l_0$ 均按从 $+z$ 俯视的逆时针方向取正，并要求不与 $L$ 相交），在 $L$ 与 $l_0$ 之间作一张完全避开 $Oz$ 轴的光滑曲面 $\\Sigma$（可通过连接线割开成单连通区域）。在 $\\Sigma$ 上流场光滑无奇点且 $\\nabla\\times\\boldsymbol{v} = 2\\boldsymbol{\\omega} \\equiv \\mathbf{0}$，由斯托克斯定理：\n$$\\oint_L \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r} - \\oint_{l_0} \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r} = \\iint_\\Sigma (\\nabla\\times\\boldsymbol{v})\\cdot\\mathrm{d}\\boldsymbol{A} = 0 \\implies \\Gamma_L = \\oint_L \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r} = \\oint_{l_0} \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r}$$\n   沿水平圆周 $l_0$（$x = r_0\\cos\\theta,\\ y = r_0\\sin\\theta,\\ z = \\text{const},\\ \\theta\\in[0,2\\pi]$）直接积分：\n$$\\Gamma_L = \\int_0^{2\\pi}\\left[\\left(-\\frac{C\\sin\\theta}{r_0}\\right)(-r_0\\sin\\theta) + \\left(\\frac{C\\cos\\theta}{r_0}\\right)(r_0\\cos\\theta)\\right]\\mathrm{d}\\theta = \\int_0^{2\\pi} C(\\sin^2\\theta + \\cos^2\\theta)\\,\\mathrm{d}\\theta = 2\\pi C$$\n\n3. **说明环量值与所取封闭围线的形状无关**：\n   任取两条均绕 $Oz$ 轴一周的同向封闭曲线 $L_1$ 和 $L_2$（无论是否共面、形状多不规则），总可以在三维空间中张出连接 $L_1$ 与 $L_2$ 且不与 $Oz$ 轴相交的管状光滑曲面 $\\Sigma_{12}$。因为 $\\Sigma_{12}$ 上处处满足 $\\nabla\\times\\boldsymbol{v} \\equiv \\mathbf{0}$，由复连通区域斯托克斯定理立得 $\\Gamma_{L_1} - \\Gamma_{L_2} = \\iint_{\\Sigma_{12}}(\\nabla\\times\\boldsymbol{v})\\cdot\\mathrm{d}\\boldsymbol{A} = 0$，即 $\\Gamma_{L_1} = \\Gamma_{L_2} = 2\\pi C$。因此，只要封闭围线围绕 $Oz$ 轴一圈，其速度环量恒等于 $2\\pi C$，与围线的具体形状、大小及空间起伏完全无关。",
+          "explanation": "本题极易在第一步求偏导时算出 $\\omega_z = 0$ 后就直接按单连通斯托克斯定理错答 $\\Gamma = 0$！斯托克斯定理成立的必要前提是「积分曲面上速度场连续可微」。本题流场在 $Oz$ 轴上有奇点（即沿 $Oz$ 轴的线涡），必须通过抠去 $l_0$ 构造复连通区域再应用斯托克斯定理，才既严密又直接证明了形状无关性。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q7",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知流体的运动速度分量为\n$$v_x = -ky, \\quad v_y = kx, \\quad v_z = \\sqrt{\\Phi(z) - 2k^2(x^2 + y^2)}$$\n其中 $\\Phi(z)$ 为 $z$ 的函数，$k$ 为常数。试证明该运动中的旋转角速度向量 $\\boldsymbol{\\omega}$ 具有和速度相同的方向，并找出旋转角速度向量 $\\boldsymbol{\\omega}$ 与速度向量 $\\boldsymbol{v}$ 之间的数量关系。",
+          "referenceAnswer": "1. **计算速度各空间偏导数与旋转角速度分量 $\\omega_x, \\omega_y, \\omega_z$**：\n   在 $v_z = \\sqrt{\\Phi(z) - 2k^2(x^2 + y^2)} > 0$ 的区域内，计算偏导数：\n$$\\frac{\\partial v_x}{\\partial y} = -k, \\quad \\frac{\\partial v_x}{\\partial z} = 0; \\qquad \\frac{\\partial v_y}{\\partial x} = k, \\quad \\frac{\\partial v_y}{\\partial z} = 0$$\n$$\\frac{\\partial v_z}{\\partial x} = \\frac{-4k^2 x}{2\\sqrt{\\Phi(z) - 2k^2(x^2 + y^2)}} = -\\frac{2k^2 x}{v_z}, \\qquad \\frac{\\partial v_z}{\\partial y} = \\frac{-4k^2 y}{2\\sqrt{\\Phi(z) - 2k^2(x^2 + y^2)}} = -\\frac{2k^2 y}{v_z}$$\n   代入旋转角速度矢量 $\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v}$ 定义式：\n$$\\omega_x = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} - \\frac{\\partial v_y}{\\partial z}\\right) = \\frac{1}{2}\\left(-\\frac{2k^2 y}{v_z} - 0\\right) = -\\frac{k^2 y}{v_z} = \\frac{k}{v_z}(-ky) = \\frac{k}{v_z}v_x$$\n$$\\omega_y = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} - \\frac{\\partial v_z}{\\partial x}\\right) = \\frac{1}{2}\\left(0 - \\left(-\\frac{2k^2 x}{v_z}\\right)\\right) = \\frac{k^2 x}{v_z} = \\frac{k}{v_z}(kx) = \\frac{k}{v_z}v_y$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = \\frac{1}{2}\\left(k - (-k)\\right) = k = \\frac{k}{v_z}v_z$$\n\n2. **证明方向关系**：\n   由上述三分量合并得矢量关系式：\n$$\\boldsymbol{\\omega} = \\frac{k}{v_z}\\boldsymbol{v} = \\frac{k}{\\sqrt{\\Phi(z) - 2k^2(x^2 + y^2)}}\\boldsymbol{v}$$\n   （等价地：$\\dfrac{\\omega_x}{v_x} = \\dfrac{\\omega_y}{v_y} = \\dfrac{\\omega_z}{v_z} = \\dfrac{k}{v_z}$，即 $\\boldsymbol{v}\\times\\boldsymbol{\\omega} = \\mathbf{0}$。）\n   因算术平方根 $v_z > 0$，当 $k > 0$ 时比例系数 $\\dfrac{k}{v_z} > 0$，故**旋转角速度向量 $\\boldsymbol{\\omega}$ 与速度向量 $\\boldsymbol{v}$ 处处共线且方向完全相同**（若 $k < 0$ 则共线反向；该类流线与涡线重合的流动称为螺旋流 / 葛罗米柯-贝尔特拉米流）。\n\n3. **写出两者的数量（模长）关系**：\n   由于速度平方为 $v^2 = v_x^2 + v_y^2 + v_z^2 = k^2(x^2 + y^2) + \\Phi(z) - 2k^2(x^2 + y^2) = \\Phi(z) - k^2(x^2 + y^2)$，故旋转角速度大小 $|\\boldsymbol{\\omega}|$ 与速度大小 $v = |\\boldsymbol{v}|$ 之间的数量关系为：\n$$|\\boldsymbol{\\omega}| = \\frac{|k|}{v_z}|\\boldsymbol{v}| = \\frac{|k|}{|\\boldsymbol{v}|_{\\text{轴}}}\\,|\\boldsymbol{v}| = |k|\\sqrt{\\frac{\\Phi(z) - k^2(x^2 + y^2)}{\\Phi(z) - 2k^2(x^2 + y^2)}}$$",
+          "explanation": "这类 $\\boldsymbol{\\omega} \\parallel \\boldsymbol{v}$ 的流动称为贝尔特拉米流（Beltrami flow），流线与涡线完全重合，在欧拉方程中使得兰姆矢量 $\\boldsymbol{v}\\times\\boldsymbol{\\omega} = \\mathbf{0}$，从而具有与无旋流相似的全局伯努利形式！计算时注意根号求导的 $\\frac{1}{2}$ 因子与旋转角速度定义前的 $\\frac{1}{2}$ 因子恰好约去 $4k^2$ 为 $k^2$。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q8",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "流体沿着以 $z$ 轴为轴线，半径为 $a$ 的管中流动，速度场为\n$$v_x = 0, \\quad v_y = 0, \\quad v_z = a^2(x^2 - y^2)$$\n试求涡线方程和角变形速度。",
+          "referenceAnswer": "1. **求旋转角速度分量 $\\omega_x, \\omega_y, \\omega_z$**：\n   由 $v_x = 0,\\ v_y = 0,\\ v_z = a^2(x^2 - y^2)$ 计算：\n$$\\omega_x = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} - \\frac{\\partial v_y}{\\partial z}\\right) = \\frac{1}{2}(-2a^2 y - 0) = -a^2 y$$\n$$\\omega_y = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} - \\frac{\\partial v_z}{\\partial x}\\right) = \\frac{1}{2}(0 - 2a^2 x) = -a^2 x$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = 0$$\n\n2. **求涡线方程**：\n   代入涡线微分方程 $\\dfrac{\\mathrm{d}x}{\\omega_x} = \\dfrac{\\mathrm{d}y}{\\omega_y} = \\dfrac{\\mathrm{d}z}{\\omega_z}$：\n$$\\frac{\\mathrm{d}x}{-a^2 y} = \\frac{\\mathrm{d}y}{-a^2 x} = \\frac{\\mathrm{d}z}{0}$$\n   - 由 $\\dfrac{\\mathrm{d}z}{0}$ 得 $\\mathrm{d}z = 0 \\implies z = C_1$；\n   - 由 $\\dfrac{\\mathrm{d}x}{y} = \\dfrac{\\mathrm{d}y}{x}$ 分离变量得 $x\\,\\mathrm{d}x - y\\,\\mathrm{d}y = 0$，积分得 $x^2 - y^2 = C_2$。\n   因此，涡线方程为位于垂直 $z$ 轴各平面上的一族等轴双曲线（含 $C_2 = 0$ 时的渐近线 $y = \\pm x$）：\n$$\\begin{cases} x^2 - y^2 = C_2 \\\\ z = C_1 \\end{cases}$$\n\n3. **求角变形速度分量**：\n   按微团直角边夹角减半定义（张量剪切应变率 / 本课程第 3 章标准定义）：\n$$\\varepsilon_{xy} = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} + \\frac{\\partial v_x}{\\partial y}\\right) = 0$$\n$$\\varepsilon_{yz} = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} + \\frac{\\partial v_y}{\\partial z}\\right) = \\frac{1}{2}(-2a^2 y + 0) = -a^2 y$$\n$$\\varepsilon_{zx} = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} + \\frac{\\partial v_z}{\\partial x}\\right) = \\frac{1}{2}(0 + 2a^2 x) = a^2 x$$\n   （注：若部分资料按「两垂直边总夹角变化率」不带系数 $\\frac{1}{2}$ 定义，则相应为 $\\dot{\\gamma}_{xy} = 0,\\ \\dot{\\gamma}_{yz} = -2a^2 y,\\ \\dot{\\gamma}_{zx} = 2a^2 x$。）",
+          "explanation": "本题物理图景很清晰：流体全沿 $z$ 轴平行运动（流线是一束平行于 $z$ 轴的直线），但因 $v_z$ 呈双曲鞍面分布，涡线全部位于横向 $x\\text{-}y$ 平面内且为等轴双曲线 $x^2 - y^2 = C_2$（恰好就是 $v_z$ 的等速线），直观印证了「流线与涡线通常正交或相交、各自独立」。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q9",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设流体质点运动的速度分量为\n$$v_x = y + 2z, \\quad v_y = z + 2x, \\quad v_z = x + 2y$$\n试求涡线方程。若涡管断面 $\\mathrm{d}A = 0.0001\\text{ m}^2$，求旋涡强度 $J$。",
+          "referenceAnswer": "1. **求旋转角速度矢量 $\\boldsymbol{\\omega}$**：\n$$\\omega_x = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} - \\frac{\\partial v_y}{\\partial z}\\right) = \\frac{1}{2}(2 - 1) = \\frac{1}{2}\\text{ s}^{-1}$$\n$$\\omega_y = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} - \\frac{\\partial v_z}{\\partial x}\\right) = \\frac{1}{2}(2 - 1) = \\frac{1}{2}\\text{ s}^{-1}$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = \\frac{1}{2}(2 - 1) = \\frac{1}{2}\\text{ s}^{-1}$$\n   整个流场的旋转角速度矢量为均匀常矢量 $\\boldsymbol{\\omega} = \\left(\\dfrac{1}{2},\\ \\dfrac{1}{2},\\ \\dfrac{1}{2}\\right)\\text{ s}^{-1}$。\n\n2. **求涡线方程**：\n   代入涡线微分方程 $\\dfrac{\\mathrm{d}x}{\\omega_x} = \\dfrac{\\mathrm{d}y}{\\omega_y} = \\dfrac{\\mathrm{d}z}{\\omega_z}$：\n$$\\frac{\\mathrm{d}x}{1/2} = \\frac{\\mathrm{d}y}{1/2} = \\frac{\\mathrm{d}z}{1/2} \\implies \\mathrm{d}x = \\mathrm{d}y = \\mathrm{d}z$$\n   积分得涡线方程为一族平行于方向向量 $(1, 1, 1)$ 的空间直线：\n$$\\begin{cases} x - y = C_1 \\\\ y - z = C_2 \\end{cases}\\quad (\\text{或写为 } x - C_1 = y - C_2 = z)$$\n\n3. **求旋涡强度 $J$**：\n   计算旋转角速度的大小：\n$$\\omega = |\\boldsymbol{\\omega}| = \\sqrt{\\omega_x^2 + \\omega_y^2 + \\omega_z^2} = \\sqrt{\\left(\\frac{1}{2}\\right)^2 + \\left(\\frac{1}{2}\\right)^2 + \\left(\\frac{1}{2}\\right)^2} = \\frac{\\sqrt{3}}{2}\\text{ s}^{-1} \\approx 0.8660\\text{ s}^{-1}$$\n   取涡管横断面 $\\mathrm{d}A = 0.0001\\text{ m}^2$（正交于 $\\boldsymbol{\\omega}$），按本教材旋涡强度定义 $J = \\omega\\,\\mathrm{d}A$：\n$$J = \\omega\\,\\mathrm{d}A = \\frac{\\sqrt{3}}{2} \\times 0.0001 = 5\\sqrt{3}\\times 10^{-5} \\approx 8.660 \\times 10^{-5}\\text{ m}^2/\\text{s}$$\n   （注：若按速度环量 / 涡量通量 $\\Gamma = 2\\omega\\,\\mathrm{d}A$ 定义，则 $\\Gamma = 2J = \\sqrt{3}\\times 10^{-4} \\approx 1.732 \\times 10^{-4}\\text{ m}^2/\\text{s}$。）",
+          "explanation": "求解本题需要注意两点：(1) 涡线方程在三维空间中是一条曲线，必须由两个独立联立积分方程（如 $x - y = C_1$ 与 $y - z = C_2$）共同确定，不能只写一个方程；(2) 求旋转角速度大小时务必对三个分量求矢量模 $\\sqrt{\\omega_x^2 + \\omega_y^2 + \\omega_z^2} = \\frac{\\sqrt{3}}{2}$，切勿只用单个分量代替，并注意本教材将旋涡强度记作 $J = \\omega\\,\\mathrm{d}A$（与速度环量 $\\Gamma = 2J$ 相区别）。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q10",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "若流体质点运动轨迹是直线，试举例说明该流动是否必是无旋流动？若流体质点运动轨迹是曲线，请举例说明该流动是否必是有旋流动？",
+          "referenceAnswer": "两个命题**均不成立**。流动是否有旋取决于流体微团自身的旋转角速度 $\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v}$ 是否为零，而与质点宏观运动轨迹（或流线）是直线还是曲线没有必然因果关系。\n\n1. **质点运动轨迹是直线，未必是无旋流动（可以是有旋流动）**：\n   - **反例（平行剪切流 / 泊肃叶流或库埃特流）**：考虑二维平面剪切流，速度分布为\n$$v_x = cy, \\quad v_y = 0, \\quad v_z = 0\\quad (c \\neq 0\\text{ 为常数})$$\n   - **轨迹特征**：所有流体质点均平行于 $x$ 轴做直线运动（轨迹方程为 $y = \\text{常数},\\ z = \\text{常数}$）。\n   - **旋度检验**：$\\omega_z = \\dfrac{1}{2}\\left(\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y}\\right) = -\\dfrac{c}{2} \\neq 0$。物理上由于上层流速大于下层流速，流体微团在沿直线平动的同时围绕自身中心作顺时针自转（微元角平分线发生旋转），故为**有旋直线流动**。\n\n2. **质点运动轨迹是曲线，未必是有旋流动（可以是无旋流动）**：\n   - **反例（平面自由涡 / 点涡流动）**：考虑除去原点外的二维自由涡流动，极坐标下 $v_\\theta = \\dfrac{C}{r},\\ v_r = 0$（直角坐标下 $v_x = -\\dfrac{Cy}{x^2+y^2},\\ v_y = \\dfrac{Cx}{x^2+y^2},\\ v_z = 0$，$C \\neq 0$，$r = \\sqrt{x^2+y^2} > 0$）。\n   - **轨迹特征**：所有流体质点绕原点作同心圆曲线运动（轨迹方程为 $x^2 + y^2 = R^2$）。\n   - **旋度检验**：对 $r > 0$ 任意点，\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = \\frac{C}{2}\\left[\\frac{y^2 - x^2}{(x^2 + y^2)^2} - \\frac{y^2 - x^2}{(x^2 + y^2)^2}\\right] = 0$$\n     物理上尽管质点沿圆周公转，但由于内侧切向速度大而外侧切向速度小，微团两个相互垂直边反向等速转动，使得角平分线方向始终保持空间平动而不自转（如摩天轮座舱），故为**无旋曲线流动**。（另例：理想直角拐角势流 $v_x = ax,\\ v_y = -ay$ 轨迹为双曲线 $xy = \\text{常数}$，同样 $\\omega_z = 0$ 无旋。）",
+          "explanation": "这是流场运动学核心概念辨析题，切忌将「公转（曲线轨迹）」等同于「有旋（微团自转）」，或将「直线轨迹」等同于「无旋」。判断有旋无旋的唯一数学判据是 $\\boldsymbol{\\omega} = \\frac{1}{2}\\nabla\\times\\boldsymbol{v}$ 是否恒为零。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q11",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设流场的速度分布为 $v = \\omega r$，$\\omega$ 是绕垂直轴的旋转角速度，$r$ 为某点离垂直轴的距离，试求涡线方程。",
+          "referenceAnswer": "1. **写出直角坐标速度分量并求旋转角速度矢量**：\n   取垂直旋转轴为 $z$ 轴，令 $r = \\sqrt{x^2 + y^2}$，流场绕 $z$ 轴作刚体式纯旋转（取绕 $+z$ 逆时针为正）：\n$$v_x = -\\omega y, \\qquad v_y = \\omega x, \\qquad v_z = 0$$\n   （若绕 $-z$ 顺时针旋转，则 $v_x = \\omega y,\\ v_y = -\\omega x$，仅使 $\\omega_z$ 变号，涡线几何方程不变。）\n   计算流体微团的旋转角速度矢量 $\\boldsymbol{\\omega}_{\\text{流}} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v}$：\n$$\\omega_x = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} - \\frac{\\partial v_y}{\\partial z}\\right) = 0, \\qquad \\omega_y = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} - \\frac{\\partial v_z}{\\partial x}\\right) = 0$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = \\frac{1}{2}(\\omega - (-\\omega)) = \\omega \\neq 0$$\n   故旋转角速度矢处处铅直，即 $\\boldsymbol{\\omega}_{\\text{流}} = \\omega\\boldsymbol{k}$。\n\n2. **求涡线方程**：\n   代入涡线微分方程 $\\dfrac{\\mathrm{d}x}{\\omega_x} = \\dfrac{\\mathrm{d}y}{\\omega_y} = \\dfrac{\\mathrm{d}z}{\\omega_z}$：\n$$\\frac{\\mathrm{d}x}{0} = \\frac{\\mathrm{d}y}{0} = \\frac{\\mathrm{d}z}{\\omega}$$\n   由此得 $\\mathrm{d}x = 0,\\ \\mathrm{d}y = 0$（$z$ 任意），积分得涡线方程：\n$$\\begin{cases} x = C_1 \\\\ y = C_2 \\end{cases}\\quad (z \\in \\mathbb{R})$$\n   （或用柱坐标表示为 $r = C_1',\\ \\theta = C_2'$。）\n   即涡线是一族**平行于垂直旋转轴（$z$ 轴）的铅直直线**。",
+          "explanation": "在刚体式旋转（强迫涡）流场中，流线是一族位于水平面内的同心圆（$x^2+y^2=R^2,\\ z=C$），而涡线则是垂直穿过这些水平面的一族铅直直线（$x=C_1,\\ y=C_2$），流线与涡线相互正交。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q12",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "试证明平行匀速流场是一个无旋场。",
+          "referenceAnswer": "**证明：**\n\n在**平行匀速流场**中，流体速度矢量 $\\boldsymbol{v}$ 在流场各空间点上的大小和方向完全相同（即与空间坐标 $(x,y,z)$ 无关；亦可选取 $x$ 轴沿流动方向，使速度分量为 $v_x = v_0(t),\\ v_y = 0,\\ v_z = 0$，或一般常矢量 $\\boldsymbol{v} = (v_{x0}, v_{y0}, v_{z0})$）。\n\n因此，速度各分量对空间坐标 $x,\\ y,\\ z$ 的一阶偏导数恒为零：\n$$\\frac{\\partial v_i}{\\partial x_j} = 0\\qquad (i, j \\in \\{x, y, z\\})$$\n代入流体微团旋转角速度矢量 $\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v}$ 的分量公式：\n$$\\omega_x = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} - \\frac{\\partial v_y}{\\partial z}\\right) = 0$$\n$$\\omega_y = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} - \\frac{\\partial v_z}{\\partial x}\\right) = 0$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = 0$$\n由此得全流场处处满足 $\\boldsymbol{\\omega} \\equiv \\mathbf{0}$（即速度旋度 $\\nabla\\times\\boldsymbol{v} \\equiv \\mathbf{0}$）。因此，平行匀速流场是一个无旋场。得证。",
+          "explanation": "注意区分「平行匀速流场」与「平行非匀速流场（平行剪切流）」：「平行」只保证所有流线互为平行直线，还需要「匀速（空间均匀，流速不随横向坐标改变）」才能保证 $\\partial v_x/\\partial y = \\partial v_x/\\partial z = 0$，从而无旋。如果流速大小随时间一致改变（非定常均匀流 $v_x = v_0(t)$）而空间分布均匀，它仍然是无旋场。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q13",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "在流场内，坐标原点 $O$ 四周等距分布 $A$，$B$，$C$，$D$ 四点上有四个旋涡，如图所示，旋涡强度分别为 $\\Gamma_A = \\Gamma_B = +\\Gamma$，$\\Gamma_C = \\Gamma_D = -\\Gamma$，圆 $K$ 将 $A$，$B$，$C$，$D$ 包含在内。试求：\n(1) 沿圆周 $K$ 的速度环量；\n(2) 说明沿封闭周线速度环量为零，是否此封闭曲线所包围的区域内处处无旋？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_5_13_1.png",
+              "caption": "题 5-13 图"
+            }
+          ],
+          "referenceAnswer": "(1) **求沿圆周 $K$ 的速度环量 $\\Gamma_K$**：\n   如图所示，圆周 $l_A,\\ l_B,\\ l_C,\\ l_D$ 分别围绕四个点涡 $A,\\ B,\\ C,\\ D$（均按逆时针正向绕行），取大圆周 $K$ 也按相同方向（逆时针）绕行。\n   在由外边界 $K$ 与内边界 $l_A,\\ l_B,\\ l_C,\\ l_D$ 围成的复连通无旋区域 $D^*$ 内（该区域不含任何涡核奇点，处处有 $\\boldsymbol{\\omega} = \\mathbf{0}$），应用复连通区域斯托克斯定理（割开连通边界后各割线正反抵消）：\n$$\\Gamma_K - (\\Gamma_{l_A} + \\Gamma_{l_B} + \\Gamma_{l_C} + \\Gamma_{l_D}) = \\iint_{D^*} 2\\boldsymbol{\\omega}\\cdot\\mathrm{d}\\boldsymbol{A} = 0$$\n   故沿圆周 $K$ 的速度环量等于其内部所包含各旋涡环量的代数和：\n$$\\Gamma_K = \\Gamma_A + \\Gamma_B + \\Gamma_C + \\Gamma_D = (+\\Gamma) + (+\\Gamma) + (-\\Gamma) + (-\\Gamma) = 0$$\n\n(2) **沿封闭周线速度环量为零，是否说明内部区域处处无旋？**\n   **不能（并非处处无旋）。**\n   由斯托克斯定理 $\\Gamma = \\oint_K \\boldsymbol{v}\\cdot\\mathrm{d}\\boldsymbol{r} = \\iint_A 2\\omega_n\\,\\mathrm{d}A$ 可知，沿一条封闭曲线的速度环量 $\\Gamma$ 表征的是穿过该曲线所包围面积的**净涡通量（代数和）**。当区域内部同时存在方向相反或符号正负相反的旋涡时（如本题中既有 $+\\Gamma$ 的 $A, B$ 两涡，又有 $-\\Gamma$ 的 $C, D$ 两涡），其正负贡献在积分中相互抵消，也会得到 $\\Gamma_K = 0$，但圆 $K$ 内部在 $A, B, C, D$ 处显然存在旋涡运动（不是处处无旋）。\n   只有当流体在单连通区域内连续可微，且**沿区域内任意封闭曲线**的速度环量都为零时，才能断定该区域内处处无旋（$\\boldsymbol{\\omega} \\equiv \\mathbf{0}$）。",
+          "explanation": "本题直接检验对斯托克斯定理全局性与局部性差别的理解：单条大回路的环量 $\\Gamma = 0$ 只是一个积分平均值/净代数和条件，无法排除内部存在正负成对抵消的涡结构（四极子涡系数值积分沿大圆 $K$ 确为 $0$，而绕单个涡核的回路仍为 $\\pm\\Gamma$）。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch05-q14",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "对于不可压缩理想流体，质量力有势，试由欧拉运动微分方程出发证明旋度 $\\boldsymbol{\\omega}$ 满足方程式：\n$$\\frac{\\partial \\boldsymbol{\\omega}}{\\partial t} - \\boldsymbol{\\nabla} \\times (\\boldsymbol{v} \\times \\boldsymbol{\\omega}) = \\mathbf{0}$$\n其中 $\\boldsymbol{v}$ 为流速。",
+          "referenceAnswer": "**证明：**\n\n1. **写出理想不可压缩、质量力有势流体的欧拉运动微分方程**：\n   质量力有势即存在质量力势函数 $\\Pi$，使 $\\boldsymbol{f} = -\\nabla\\Pi$；不可压缩流体密度 $\\rho = \\text{常数}$，故压强梯度项可写成 $\\dfrac{1}{\\rho}\\nabla p = \\nabla\\left(\\dfrac{p}{\\rho}\\right)$。于是欧拉运动微分方程为：\n$$\\frac{\\partial\\boldsymbol{v}}{\\partial t} + (\\boldsymbol{v}\\cdot\\nabla)\\boldsymbol{v} = -\\nabla\\left(\\Pi + \\frac{p}{\\rho}\\right) \\qquad (1)$$\n\n2. **利用葛罗米柯-兰姆（Gromeka-Lamb）矢量恒等式改写迁移加速度**：\n   对任意可微矢量场 $\\boldsymbol{v}$，恒有矢量恒等式：\n$$(\\boldsymbol{v}\\cdot\\nabla)\\boldsymbol{v} = \\nabla\\left(\\frac{v^2}{2}\\right) - \\boldsymbol{v}\\times(\\nabla\\times\\boldsymbol{v})$$\n   将其代入 (1) 式并移项整理：\n$$\\frac{\\partial\\boldsymbol{v}}{\\partial t} + \\nabla\\left(\\frac{v^2}{2} + \\frac{p}{\\rho} + \\Pi\\right) - \\boldsymbol{v}\\times(\\nabla\\times\\boldsymbol{v}) = \\mathbf{0} \\qquad (2)$$\n\n3. **两边同时取旋度（$\\nabla\\times$）消去势梯度项**：\n   对 (2) 式两边作旋度运算。因标量势梯度的旋度恒为零（$\\nabla\\times\\nabla\\phi \\equiv \\mathbf{0}$，这里 $\\phi = \\dfrac{v^2}{2} + \\dfrac{p}{\\rho} + \\Pi$），且空间旋度算子与时间偏导可交换次序：\n$$\\frac{\\partial}{\\partial t}(\\nabla\\times\\boldsymbol{v}) - \\nabla\\times\\left[\\boldsymbol{v}\\times(\\nabla\\times\\boldsymbol{v})\\right] = \\mathbf{0} \\qquad (3)$$\n\n4. **代入 $\\boldsymbol{\\omega}$ 得到最终方程**：\n   - 若 $\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v}$ 为旋转角速度矢量，则 $\\nabla\\times\\boldsymbol{v} = 2\\boldsymbol{\\omega}$，代入 (3) 式并两边同除以常数 $2$；\n   - 若 $\\boldsymbol{\\omega} = \\nabla\\times\\boldsymbol{v}$ 直接记速度旋度，直接代换 (3) 式。\n   两种约定下因方程对 $\\boldsymbol{\\omega}$ 齐次线性，均直接得出：\n$$\\frac{\\partial \\boldsymbol{\\omega}}{\\partial t} - \\boldsymbol{\\nabla} \\times (\\boldsymbol{v} \\times \\boldsymbol{\\omega}) = \\mathbf{0}$$\n   得证。",
+          "explanation": "该式称为**亥姆霍兹涡量动力学方程**（亦称弗里德曼方程的特例）。证明核心在于先用葛罗米柯-兰姆恒等式把迁移加速度拆成动能梯度和叉乘项，再通过取旋度利用 $\\nabla\\times\\nabla(\\cdot) \\equiv \\mathbf{0}$ 一次性消去标量势 $\\Pi$、压能 $p/\\rho$ 和动能 $v^2/2$。进一步展开 $-\\nabla\\times(\\boldsymbol{v}\\times\\boldsymbol{\\omega})$ 并结合 $\\nabla\\cdot\\boldsymbol{v}=0,\\ \\nabla\\cdot\\boldsymbol{\\omega}=0$，还可得到 $\\dfrac{\\mathrm{d}\\boldsymbol{\\omega}}{\\mathrm{d}t} = (\\boldsymbol{\\omega}\\cdot\\nabla)\\boldsymbol{v}$，它是无旋流保持无旋（拉格朗日定理）以及涡管强度守恒的动力学基础。",
+          "source": "《工程流体力学（第 3 版）》第 5 章 旋涡理论基础 · 习题 5-14（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本题集完整收录《工程流体力学（第 3 版）》第 5 章「旋涡理论基础」全部 14 道习题（5-1 至 5-14），按本平台《流体力学》章节体系映射至「第 3 章 流体运动学」（有旋/无旋运动与微团运动分析模块）。",
+    "原教材习题未附参考答案；所有推导、解析与环量积分均由 AI 独立演算并以 SymPy / 数值环路积分核验。",
+    "按照教材第 5 章正文的符号约定，旋转角速度 $\\boldsymbol{\\omega} = \\frac{1}{2}\\nabla\\times\\boldsymbol{v}$，旋涡强度 $J = \\iint_A \\omega_n\\,\\mathrm{d}A$（满足 $\\Gamma = 2J$）；涉及其它文献的 $2$ 倍系数差异已在 5-2、5-9、5-14 解析中说明。"
+  ]
+}

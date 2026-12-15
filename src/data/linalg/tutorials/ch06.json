@@ -1,0 +1,282 @@
+{
+  "chapter": 6,
+  "title": "第 6 章 向量空间与正交",
+  "subtitle": "子空间判定 · 基与坐标 · 内积与范数 · 正交矩阵 · 施密特正交化",
+  "estimatedMinutes": 80,
+  "learningGoals": [
+    "会用三条判据判断子空间，识别常见的非子空间",
+    "掌握基与坐标的换算，知道新坐标要乘 $C^{-1}$",
+    "会用内积、范数、勾股定理处理正交问题",
+    "记住正交矩阵的四种等价说法，能完成施密特正交化"
+  ],
+  "intro": "这一章把前面所有「向量」的语言统一起来：向量空间给舞台，基与坐标给地址，内积给长度与角度，正交矩阵给最漂亮的坐标变换。考试里它主要以选择题和证明题出现，但第 5 章的二次型正交变换完全依赖这里的施密特正交化，所以这一章不是「了解」，而是必须会算。",
+  "sections": [
+    {
+      "id": "linalg-ch06-s1",
+      "title": "向量空间与子空间",
+      "concept": "向量空间是对加法与数乘封闭的非空集合，必须包含零向量。判断子空间看三条：含零向量、对加法封闭、对数乘封闭。常见的非子空间：不过原点的平面（如 $3x-2y+z=1$）、只有正坐标的集合（乘负数出界）、$k\\xi_1+\\xi_2$ 且 $\\xi_2\\ne0$ 的集合（不过原点）。齐次线性方程组的解集、矩阵的零空间、两个子空间的交都是子空间；两个子空间的并不一定是子空间。",
+      "keyRules": [
+        "子空间必须含零向量。",
+        "齐次线性方程组的解集是子空间；非齐次方程组的解集不是。",
+        "两个子空间的交是子空间，并不一定是。",
+        "$k\\xi_1+\\xi_2$（$k\\in R$，$\\xi_2\\ne0$）不过原点，不是子空间。",
+        "只有正坐标的集合对负数乘法不封闭。"
+      ],
+      "codeDemo": {
+        "title": "判断集合是否为子空间",
+        "code": "$V_1=\\{(x,y,z)\\in R^3\\mid 3x-2y+z=1\\}$：常数项为 1，原点 $(0,0,0)$ 不满足，不是子空间。\n$V_2=\\{(x,y,z)\\mid x>0\\}$：$(1,0,0)\\in V_2$，但 $-1\\cdot(1,0,0)=(-1,0,0)\\notin V_2$，对负数不封闭，不是子空间。\n$V_3=\\{x\\mid x_1+\\cdots+x_n=0\\}$：齐次方程的解空间，含零、对加法与数乘封闭，是子空间。",
+        "expectedOutput": "$V_1$ 不是（不过原点）；$V_2$ 不是（不封闭）；$V_3$ 是",
+        "lineByLine": [
+          "$V_1$：先代原点，$0\\ne1$，直接排除。",
+          "$V_2$：找一个向量乘负数，出界。",
+          "$V_3$：齐次线性条件，三条都满足。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "子空间判定",
+        "syntax": "非空、含 $0$、对加法与数乘封闭",
+        "breakdown": [
+          {
+            "part": "含零向量",
+            "meaning": "常数项非 0 的方程解集不过原点，不是子空间"
+          },
+          {
+            "part": "对加法封闭",
+            "meaning": "两个解相加仍是解"
+          },
+          {
+            "part": "对数乘封闭",
+            "meaning": "解乘任意数仍是解，包括负数"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "把非齐次解集当子空间",
+        "wrongCode": "$3x-2y+z=1$ 的解集是子空间",
+        "rightCode": "不过原点，不是子空间",
+        "why": "子空间必须含零向量，而 $(0,0,0)$ 不满足该方程。"
+      }
+    },
+    {
+      "id": "linalg-ch06-s2",
+      "title": "基与坐标、基变换",
+      "concept": "向量空间的一组基是线性无关且能张成整个空间的向量组，维数是基所含向量个数。向量 $\\alpha$ 在基 $\\xi_1,\\dots,\\xi_n$ 下的坐标是唯一的组合系数 $(x_1,\\dots,x_n)^T$。换基公式：新基 $=($旧基$)\\cdot C$，同一向量的新坐标 $y=C^{-1}x$。这个 $C^{-1}$ 是坐标换算的关键——很多人会误乘 $C$。若两组基都是规范正交基，过渡矩阵 $C$ 必须是正交矩阵。",
+      "keyRules": [
+        "基是线性无关且能张成空间的向量组。",
+        "坐标是唯一的组合系数。",
+        "新基 = 旧基乘 $C$，新坐标 = $C^{-1}$ 乘旧坐标。",
+        "两组规范正交基之间的过渡矩阵是正交矩阵。",
+        "坐标换算要解线性方程组或求逆，不能直接把 $C$ 乘上去。"
+      ],
+      "codeDemo": {
+        "title": "换基后的坐标",
+        "code": "设 $\\alpha$ 在基 $\\xi_1,\\xi_2,\\xi_3$ 下坐标为 $(x,y,z)^T$，新基为 $\\xi_1+\\xi_3,\\ \\xi_2,\\ \\xi_2+\\xi_3$。\n新基矩阵 $C=\\begin{pmatrix}1&0&0\\\\0&1&1\\\\1&0&1\\end{pmatrix}$，$|C|=1$。\n$$y=C^{-1}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}x\\\\x+y-z\\\\z-x\\end{pmatrix}$$",
+        "expectedOutput": "新坐标 $(x,\\ x+y-z,\\ z-x)^T$",
+        "lineByLine": [
+          "把新基按列写成 $C$。",
+          "解 $Cy=x$ 或求 $C^{-1}$。",
+          "得到三个新坐标分量。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "基变换",
+        "syntax": "$(\\eta_1,\\dots,\\eta_n)=(\\xi_1,\\dots,\\xi_n)C$；$y=C^{-1}x$",
+        "breakdown": [
+          {
+            "part": "$C$",
+            "meaning": "新基用旧基表示的系数矩阵，按列排"
+          },
+          {
+            "part": "$x$",
+            "meaning": "旧基下的坐标"
+          },
+          {
+            "part": "$y$",
+            "meaning": "新基下的坐标，等于 $C^{-1}x$"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "新坐标乘 $C$ 而不是 $C^{-1}$",
+        "wrongCode": "$y=Cx$",
+        "rightCode": "$y=C^{-1}x$",
+        "why": "新基 = 旧基乘 $C$，同一个向量 $\\alpha=(\\text{旧基})x=(\\text{新基})y=(\\text{旧基})Cy$，所以 $x=Cy$，$y=C^{-1}x$。"
+      }
+    },
+    {
+      "id": "linalg-ch06-s3",
+      "title": "内积、范数与正交",
+      "concept": "内积 $[\\alpha,\\beta]=\\alpha^T\\beta=\\sum a_ib_i$，范数 $\\\\|\\alpha\\\\|=\\sqrt{[\\alpha,\\alpha]}$。正交是内积为 0；勾股定理：$\\alpha\\perp\\beta\\Rightarrow\\\\|\\alpha+\\beta\\\\|^2=\\\\|\\alpha\\\\|^2+\\\\|\\beta\\\\|^2$。柯西不等式 $|[\\alpha,\\beta]|\\le\\\\|\\alpha\\\\|\\\\|\\beta\\\\|$。两两正交的非零向量组一定线性无关；反过来不成立。施密特正交化把一组线性无关向量变成正交组：$\\beta_k=\\alpha_k-\\sum_{j<k}\\frac{(\\alpha_k,\\beta_j)}{(\\beta_j,\\beta_j)}\\beta_j$。",
+      "keyRules": [
+        "$\\alpha\\perp\\beta\\iff[\\alpha,\\beta]=0$。",
+        "$\\alpha\\perp\\beta\\Rightarrow\\|\\alpha+\\beta\\|^2=\\|\\alpha\\|^2+\\|\\beta\\|^2$。",
+        "两两正交的非零向量组线性无关。",
+        "线性无关不一定两两正交，正交化要靠施密特。",
+        "施密特公式的系数是「当前向量在已有正交向量上的投影」。"
+      ],
+      "codeDemo": {
+        "title": "正交向量的范数",
+        "code": "设 $\\|\\alpha\\|=1$，$\\|\\beta\\|=2$，$\\alpha\\perp\\beta$。\n$$\\|\\alpha+\\beta\\|^2=\\|\\alpha\\|^2+\\|\\beta\\|^2=1+4=5$$\n$$\\|\\alpha+\\beta\\|=\\sqrt5$$",
+        "expectedOutput": "$\\sqrt5$",
+        "lineByLine": [
+          "正交时勾股定理成立。",
+          "平方和 $1+4=5$。",
+          "开方得 $\\sqrt5$。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "卡 6 · 内积与正交",
+        "syntax": "$[\\alpha,\\beta]=\\alpha^T\\beta$；$\\|\\alpha\\|=\\sqrt{[\\alpha,\\alpha]}$；$\\alpha\\perp\\beta\\iff[\\alpha,\\beta]=0$",
+        "breakdown": [
+          {
+            "part": "$[\\alpha,\\beta]$",
+            "meaning": "对应分量乘积之和，结果是数"
+          },
+          {
+            "part": "$\\|\\alpha\\|$",
+            "meaning": "向量的长度，非负"
+          },
+          {
+            "part": "正交",
+            "meaning": "内积为 0，零向量与任何向量正交"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "把正交当成无关的等价条件",
+        "wrongCode": "线性无关 $\\iff$ 两两正交",
+        "rightCode": "正交可以推出无关，但无关推不出正交",
+        "why": "$(1,0)$ 与 $(1,1)$ 线性无关但不正交。"
+      }
+    },
+    {
+      "id": "linalg-ch06-s4",
+      "title": "正交矩阵与施密特正交化",
+      "concept": "$n$ 阶矩阵 $Q$ 是正交矩阵有四种等价说法：$Q^TQ=E$；$Q^{-1}=Q^T$；$Q$ 的列向量是规范正交基；$Q$ 的行向量是规范正交基。正交矩阵的行列式只能是 $\\pm1$，但 $|Q|=\\pm1$ 只是必要条件，不能反过来判定。正交变换保持内积与长度不变。施密特正交化的完整流程是「正交化 + 单位化」，二次型题里必须写出过程。",
+      "keyRules": [
+        "$Q$ 正交 $\\iff Q^TQ=E\\iff Q^{-1}=Q^T\\iff$ 列向量是规范正交基。",
+        "$|Q|=\\pm1$ 只是必要条件，必须验证 $Q^TQ=E$。",
+        "正交矩阵的乘积仍是正交矩阵。",
+        "施密特正交化后还要单位化，才是规范正交基。",
+        "二次型题里同一特征值的向量必须做施密特，否则 $P$ 不是正交矩阵。"
+      ],
+      "codeDemo": {
+        "title": "施密特正交化与单位化",
+        "code": "$\\alpha_1=(1,1,0)^T$，$\\alpha_2=(1,0,1)^T$。\n$$\\beta_1=\\alpha_1=(1,1,0)^T$$\n$$\\beta_2=\\alpha_2-\\frac{[\\alpha_2,\\beta_1]}{[\\beta_1,\\beta_1]}\\beta_1=(1,0,1)^T-\\frac12(1,1,0)^T=\\left(\\frac12,-\\frac12,1\\right)^T$$\n单位化：$e_1=\\frac1{\\sqrt2}(1,1,0)^T$，$e_2=\\frac1{\\sqrt{6/4}}\\left(\\frac12,-\\frac12,1\\right)^T=\\frac1{\\sqrt6}(1,-1,2)^T$。",
+        "expectedOutput": "$e_1=\\frac1{\\sqrt2}(1,1,0)^T$，$e_2=\\frac1{\\sqrt6}(1,-1,2)^T$",
+        "lineByLine": [
+          "第一个向量直接作为 $\\beta_1$。",
+          "第二个减去在 $\\beta_1$ 上的投影，系数 $1/2$。",
+          "分别除以长度完成单位化。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "正交矩阵",
+        "syntax": "$Q^TQ=E\\iff Q^{-1}=Q^T\\iff$ 列（行）向量是规范正交基",
+        "breakdown": [
+          {
+            "part": "$Q^TQ=E$",
+            "meaning": "列向量两两正交且长度为 1"
+          },
+          {
+            "part": "$|Q|$",
+            "meaning": "只能是 $\\pm1$，但这不是充分条件"
+          },
+          {
+            "part": "正交变换",
+            "meaning": "保持内积、长度、夹角不变"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "只用 $|Q|=\\pm1$ 判正交",
+        "wrongCode": "$|Q|=\\pm1\\Rightarrow Q$ 是正交矩阵",
+        "rightCode": "必须验证 $Q^TQ=E$",
+        "why": "例如 $\\begin{pmatrix}2&0\\\\0&1/2\\end{pmatrix}$ 的行列式为 1，但不是正交矩阵。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "linalg-ch06-we1",
+      "title": "例题 1：正交条件下的线性无关（2020 七）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2020 七 · 10 分",
+      "problemStatement": "$A$ 是 $n$ 阶可逆矩阵，$\\alpha_1,\\alpha_2,\\dots,\\alpha_n$ 是 $A$ 的列向量组，非零向量 $\\beta$ 与 $\\alpha_1,\\alpha_2,\\dots,\\alpha_{n-1}$ 均正交，证明：向量组 $\\alpha_1,\\alpha_2,\\dots,\\alpha_{n-1},\\beta$ 线性无关。",
+      "thinkingSteps": [
+        "设组合为零：$k_1\\alpha_1+\\cdots+k_{n-1}\\alpha_{n-1}+k\\beta=0$。",
+        "用 $A^T\\beta$ 作内积，利用 $\\beta$ 与各 $\\alpha_i$ 正交消去前 $n-1$ 项。",
+        "得到 $k\\\\|A^T\\beta\\\\|^2=0$；$A$ 可逆且 $\\beta\\ne0$ 保证 $A^T\\beta\\ne0$，故 $k=0$。",
+        "再回代，由 $\\alpha_1,\\dots,\\alpha_{n-1}$ 线性无关得其余系数为 0。"
+      ],
+      "code": "设 $k_1\\alpha_1+\\cdots+k_{n-1}\\alpha_{n-1}+k\\beta=0$。两边与 $A^T\\beta$ 作内积：\n$$k_1(\\alpha_1,A^T\\beta)+\\cdots+k_{n-1}(\\alpha_{n-1},A^T\\beta)+k(\\beta,A^T\\beta)=0$$\n$(\\alpha_i,A^T\\beta)=\\alpha_i^TA^T\\beta=(A\\alpha_i)^T\\beta=\\alpha_i^T\\beta=0$，而 $(\\beta,A^T\\beta)=\\|A^T\\beta\\|^2$，故\n$$k\\|A^T\\beta\\|^2=0$$\n$A$ 可逆、$\\beta\\ne0$ 推出 $A^T\\beta\\ne0$，所以 $k=0$。代回得 $k_1\\alpha_1+\\cdots+k_{n-1}\\alpha_{n-1}=0$，由 $A$ 可逆知其列向量 $\\alpha_1,\\dots,\\alpha_{n-1}$ 线性无关，故 $k_1=\\cdots=k_{n-1}=0$。",
+      "sampleOutput": "$\\alpha_1,\\dots,\\alpha_{n-1},\\beta$ 线性无关",
+      "codeWalkthrough": [
+        {
+          "lines": "设组合为零",
+          "explanation": "证明无关的标准开头。"
+        },
+        {
+          "lines": "选内积向量",
+          "explanation": "用 $A^T\\beta$ 作内积，把 $\\alpha_i$ 的项变成 $\\beta^T\\alpha_i=0$。"
+        },
+        {
+          "lines": "得 $k=0$",
+          "explanation": "$\\|A^T\\beta\\|^2\\ne0$，因为 $A^T$ 可逆且 $\\beta\\ne0$。"
+        },
+        {
+          "lines": "回代",
+          "explanation": "剩下 $n-1$ 个列向量的组合为零，由可逆矩阵列无关得系数全零。"
+        }
+      ],
+      "commonMistakes": [
+        "直接与 $\\beta$ 作内积，得到的是 $k\\\\|\\beta\\\\|^2$ 之外还混着 $\\alpha_i$ 的项。",
+        "没有说明 $A^T\\beta\\ne0$。",
+        "把 $\\alpha_1,\\dots,\\alpha_{n-1}$ 的无关性当成显然，没有用 $A$ 可逆。"
+      ],
+      "variationTip": "若 $\\beta$ 只与 $\\alpha_1,\\dots,\\alpha_{n-2}$ 正交，结论不成立，因为还剩下一个方向可以组合。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "子空间",
+      "snippet": "含零、对加法与数乘封闭",
+      "note": "非齐次解集不是子空间"
+    },
+    {
+      "label": "基与维数",
+      "snippet": "线性无关且能张成",
+      "note": "基不唯一，维数唯一"
+    },
+    {
+      "label": "坐标换算",
+      "snippet": "$y=C^{-1}x$",
+      "note": "新基 = 旧基乘 $C$"
+    },
+    {
+      "label": "内积",
+      "snippet": "$[\\alpha,\\beta]=\\alpha^T\\beta$",
+      "note": "结果为数"
+    },
+    {
+      "label": "范数",
+      "snippet": "$\\|\\alpha\\|=\\sqrt{[\\alpha,\\alpha]}$",
+      "note": "非负"
+    },
+    {
+      "label": "正交勾股",
+      "snippet": "$\\alpha\\perp\\beta\\Rightarrow\\|\\alpha+\\beta\\|^2=\\|\\alpha\\|^2+\\|\\beta\\|^2$",
+      "note": "交叉项为 0"
+    },
+    {
+      "label": "正交矩阵",
+      "snippet": "$Q^TQ=E\\iff Q^{-1}=Q^T$",
+      "note": "列（行）是规范正交基"
+    },
+    {
+      "label": "施密特",
+      "snippet": "$\\beta_k=\\alpha_k-\\sum_{j<k}\\frac{(\\alpha_k,\\beta_j)}{(\\beta_j,\\beta_j)}\\beta_j$",
+      "note": "做完还要单位化"
+    }
+  ]
+}

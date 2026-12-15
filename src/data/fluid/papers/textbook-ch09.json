@@ -1,0 +1,544 @@
+{
+  "paperId": "textbook-ch09",
+  "title": "《流体力学》教材第 9 章 流体运动阻力与损失 · 习题",
+  "totalScore": 328,
+  "durationMinutes": 150,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "单项选择题",
+      "type": "mcq",
+      "each": 4,
+      "total": 28,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch09-q1",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "如图所示，水在垂直管内由上向下流动，相距 $l$ 的两断面间，测压管水头差 $h$，两断面间沿程水头损失 $h_{\\mathrm{f}}$ 是（　　）：",
+          "options": {
+            "A": "$h_{\\mathrm{f}} = h$",
+            "B": "$h_{\\mathrm{f}} = h + l$",
+            "C": "$h_{\\mathrm{f}} = l - h$"
+          },
+          "answer": "A",
+          "explanation": "A 正确：设上下两断面分别记为断面 1 和断面 2，管道为等直径垂直管，由连续性方程得 $v_1 = v_2$（且两断面动能修正系数相等），列粘性流体总流伯努利方程：$$z_1 + \\frac{p_1}{\\rho g} + \\frac{\\alpha v_1^2}{2g} = z_2 + \\frac{p_2}{\\rho g} + \\frac{\\alpha v_2^2}{2g} + h_{\\mathrm{f}}$$ 动能水头相互抵消，得 $h_{\\mathrm{f}} = \\left(z_1 + \\frac{p_1}{\\rho g}\\right) - \\left(z_2 + \\frac{p_2}{\\rho g}\\right)$。由「题 9-1 图」可见，两测压管液面高差 $h$ 正是两断面的总测压管水头差，因此 $h_{\\mathrm{f}} = h$。B、C 错误：两断面间的几何高差 $z_1 - z_2 = l$ 已经自动包含在测压管液面高度所代表的测压管水头 $z + \\frac{p}{\\rho g}$ 之中，不能再重复加减 $l$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-1（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_1_1.png",
+              "caption": "题 9-1 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q2",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "圆管流动过流断面上的切应力分布为（　　）：",
+          "options": {
+            "A": "在过流断面上是常数",
+            "B": "管轴处是零，且与半径成正比",
+            "C": "管壁处是零，向管轴线性增大",
+            "D": "按抛物线分布"
+          },
+          "answer": "B",
+          "explanation": "B 正确：在定常均匀圆管流（无论层流或紊流）中，取半径为 $r$、长度为 $L$ 的同轴流体圆柱微元进行受力平衡分析，轴向有效测压管压差推力 $\\Delta P^* \\pi r^2$ 与侧面粘性（或总）切向阻力 $\\tau \\cdot 2\\pi r L$ 平衡，解得 $\\tau(r) = \\frac{\\Delta P^*}{2L} r = \\frac{r}{R}\\tau_0$。可见切应力在管轴处（$r = 0$）为零，且随半径 $r$ 线性增大并在管壁处达到最大，对应「题 9-2 图」中的 (b)。A 为常数分布（图 (a)）、C 管轴最大壁面为零（图 (c)）均与受力平衡矛盾；D 按抛物线分布（图 (d)）是圆管层流的**流速**分布规律而非切应力分布。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-2（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_2_1.png",
+              "caption": "题 9-2 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q3",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "在圆管流动中，紊流的断面流速分布符合（　　）：",
+          "options": {
+            "A": "均匀规律",
+            "B": "直线变化规律",
+            "C": "抛物线规律",
+            "D": "对数曲线规律"
+          },
+          "answer": "D",
+          "explanation": "D 正确：在圆管紊流中，由于流体质点剧烈的横向脉动掺混动量交换，时均流速沿径向呈扁平饱满形态，依据普朗特混合长度理论与尼古拉兹（Nikuradse）实验，断面时均流速分布符合对数曲线规律（如光滑管 $\\frac{u}{u_*} = 5.75\\lg\\frac{u_* y}{\\nu} + 5.5$ 或流速亏损律 $\\frac{u_{\\max} - u}{u_*} = 5.75\\lg\\frac{r_0}{y}$）。A 均匀规律仅是理想近似或工程一维简化；B 直线变化规律见于平行平板纯剪切层流及圆管切应力分布；C 抛物线规律属于圆管层流流速分布。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q4",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "在圆管流动中，层流的断面流速分布符合（　　）：",
+          "options": {
+            "A": "均匀规律",
+            "B": "直线变化规律",
+            "C": "抛物线规律",
+            "D": "对数曲线规律"
+          },
+          "answer": "C",
+          "explanation": "C 正确：由哈根-泊肃叶（Hagen-Poiseuille）圆管层流理论，断面流速分布为 $u(r) = \\frac{\\Delta P^*}{4\\mu L}(R^2 - r^2) = 2v\\left(1 - \\frac{r^2}{R^2}\\right)$，沿管径方向呈现旋转抛物面（抛物线规律），管壁 $r = R$ 处流速为零、管轴 $r = 0$ 处流速最大（$u_{\\max} = 2v$）。A、B、D 分别对应理想均流假定、纯剪切层流与紊流时均流速分布，均不适用于圆管层流。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q5",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "半圆形明渠，半径 $r_0 = 4\\ \\mathrm{m}$，水力半径为（　　）：",
+          "options": {
+            "A": "$4\\ \\mathrm{m}$",
+            "B": "$3\\ \\mathrm{m}$",
+            "C": "$2\\ \\mathrm{m}$",
+            "D": "$1\\ \\mathrm{m}$"
+          },
+          "answer": "C",
+          "explanation": "C 正确：由「题 9-5 图」可见半圆形明渠水深刚好充满半径 $r_0 = 4\\ \\mathrm{m}$ 的半圆。过流断面积 $A = \\frac{1}{2}\\pi r_0^2$；湿周为流体与固体壁面接触的弧长（自由液面不计入湿周），即 $\\chi = \\pi r_0$。因此水力半径为 $$R = \\frac{A}{\\chi} = \\frac{\\frac{1}{2}\\pi r_0^2}{\\pi r_0} = \\frac{r_0}{2} = \\frac{4}{2} = 2\\ \\mathrm{m}$$ A（$4\\ \\mathrm{m}$）、B（$3\\ \\mathrm{m}$）、D（$1\\ \\mathrm{m}$）均与水力半径定义 $R = A/\\chi$ 不符。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-5（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_5_1.png",
+              "caption": "题 9-5 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q6",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "变直径管流，细断面直径 $d_1$，粗断面直径 $d_2 = 2d_1$，粗细断面雷诺数的关系是（　　）：",
+          "options": {
+            "A": "$Re_1 = 0.5 Re_2$",
+            "B": "$Re_1 = Re_2$",
+            "C": "$Re_1 = 1.5 Re_2$",
+            "D": "$Re_1 = 2 Re_2$"
+          },
+          "answer": "D",
+          "explanation": "D 正确：对同一不可压缩流体在变直径管中定常流动，体积流量 $q_v = A_1 v_1 = A_2 v_2$ 守恒，断面平均流速 $v = \\frac{4q_v}{\\pi d^2}$。代入雷诺数定义式得 $$Re = \\frac{v d}{\\nu} = \\frac{4 q_v}{\\pi \\nu d}$$ 可见在流量与运动粘度不变时，雷诺数与管径成反比。已知 $d_2 = 2 d_1$，故 $\\frac{Re_1}{Re_2} = \\frac{d_2}{d_1} = 2$，即 $Re_1 = 2 Re_2$。A（$0.5$ 倍）把反比关系错算成正比；B、C 违背连续性方程与雷诺数定义。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q7",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "圆管层流，实测管轴线上流速为 $4\\ \\mathrm{m/s}$，则断面平均流速为（　　）：",
+          "options": {
+            "A": "$4\\ \\mathrm{m/s}$",
+            "B": "$3.2\\ \\mathrm{m/s}$",
+            "C": "$2\\ \\mathrm{m/s}$"
+          },
+          "answer": "C",
+          "explanation": "C 正确：圆管层流过流断面流速呈抛物线分布 $u(r) = u_{\\max}\\left(1 - \\frac{r^2}{R^2}\\right)$，对全断面积分求平均流速得 $v = \\frac{1}{\\pi R^2}\\int_0^R u(r)\\cdot 2\\pi r\\,\\mathrm{d}r = \\frac{1}{2} u_{\\max}$。已知管轴线上最大流速 $u_{\\max} = 4\\ \\mathrm{m/s}$，故断面平均流速 $v = \\frac{1}{2} \\times 4 = 2\\ \\mathrm{m/s}$。A（$4\\ \\mathrm{m/s}$）误将中心最大流速当作均匀断面流速；B（$3.2\\ \\mathrm{m/s}$）接近高雷诺数紊流 $v \\approx 0.8 u_{\\max}$ 的经验比值，不适用于层流。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-7（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    },
+    {
+      "id": "calc",
+      "no": "二",
+      "name": "简答与计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 300,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch09-q8",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "试比较圆管中层流和紊流的特性，并根据相似理论的概念说明判别流态的标准。",
+          "referenceAnswer": "**一、圆管中层流与紊流的特性比较**\n1. **流体质点运动形态与掺混特性**：层流中流体质点分层平行做有序运动，各流层互不混杂、无横向脉动交换；紊流中流体质点除沿主流方向运动外，还存在剧烈的三维不规则脉动，伴随强烈的横向质量、动量与热量掺混。\n2. **断面流速分布与动能修正系数**：圆管层流断面流速呈旋转抛物面（抛物线）分布 $u(r) = 2v(1 - r^2/R^2)$，管轴最大流速 $u_{\\max} = 2v$，动能修正系数 $\\alpha = 2$；圆管紊流由于径向脉动动量交换，核心区时均流速分布呈饱满的对数律（或经验 $1/7$ 次方律），仅近壁极薄层内流速剧减至零，通常 $v \\approx (0.80\\sim 0.85)u_{\\max}$，动能修正系数 $\\alpha \\approx 1.05\\sim 1.10$（工程常近似取 $1$）。\n3. **切应力机理**：层流切应力纯由分子热运动粘性引起，遵循牛顿内摩擦定律 $\\tau = \\mu\\frac{\\mathrm{d}u}{\\mathrm{d}y}$；紊流时均切应力由粘性切应力与脉动引起的雷诺（涡粘）切应力两部分组成：$\\tau = \\mu\\frac{\\mathrm{d}\\bar{u}}{\\mathrm{d}y} - \\rho\\overline{u'v'}$。\n4. **阻力损失规律与粗糙度敏感性**：层流沿程水头损失与断面平均流速的 $1$ 次方成正比（$h_{\\mathrm{f}} \\propto v^1$），阻力因数 $\\lambda = \\frac{64}{Re}$，与管壁绝对粗糙度 $\\Delta$ 无关；紊流沿程损失与流速的 $1.75\\sim 2.0$ 次方成正比（$h_{\\mathrm{f}} \\propto v^{1.75\\sim 2.0}$），依次经历水力光滑区、混合摩擦区与完全粗糙区（阻力平方区），其中混合区与粗糙区受相对粗糙度 $\\Delta/d$ 显著影响。\n\n**二、根据相似理论说明判别流态的标准**\n1. 依据力学相似理论，两个几何相似流场的动力学特征由起主导作用的力之比（无量纲相似准数）决定。在粘性不可压缩管流中，促使流层失稳破碎为涡旋的主导驱动力是**惯性力**（量级 $F_{\\mathrm{i}} \\sim \\rho v^2 d^2$），而抑制扰动、维持分层有序流动的恢复力是**粘性力**（量级 $F_{\\mu} \\sim \\mu v d$）。\n2. 二者之比构成表征动力相似的核心无量纲准数——**雷诺数（Reynolds number）**：\n$$Re = \\frac{F_{\\mathrm{i}}}{F_{\\mu}} = \\frac{\\rho v d}{\\mu} = \\frac{v d}{\\nu}$$\n3. 雷诺数越大，惯性力相对粘性力越占优势，微小扰动越容易发展失稳。工程上以重复性稳定、不受入口初始扰动影响的**下临界雷诺数** $Re_{\\mathrm{c}} \\approx 2300$（教材亦常取 $2000\\sim 2320$，保守工程判据常取 $2000$）作为圆管流态判别标准：当 $Re < Re_{\\mathrm{c}}$ 时为层流，当 $Re > Re_{\\mathrm{c}}$ 时转捩为紊流（过渡区大致在 $2000\\sim 4000$ 之间）。",
+          "explanation": "本题综合考察圆管层流/紊流在流态特征、流速分布、切应力机理、损失指数及相似准数判据五个维度的对比。作答时务必从「惯性力与粘性力之比」出发引出雷诺数 $Re = vd/\\nu$，并明确指出工程中采用下临界雷诺数（约 $2000\\sim 2320$）而非受扰动影响极易变化的上临界雷诺数作为判别基准。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q9",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "能量损失主要有几种形式？产生各种能量损失的物理原因是什么？",
+          "referenceAnswer": "**一、能量损失的两种主要形式**\n粘性不可压缩流体总流流动中的机械能损失主要分为两类：\n1. **沿程损失（沿程水头损失 $h_{\\mathrm{f}}$ 或沿程压强损失 $\\Delta p_{\\mathrm{f}}$）**：发生在过流断面尺寸、形状与方位沿程不变（或缓慢变化）的均匀流（或缓变流）长直管段上，其大小与流程长度 $l$ 成正比，通常用达西（Darcy）公式 $h_{\\mathrm{f}} = \\lambda \\frac{l}{d}\\frac{v^2}{2g}$ 计算。\n2. **局部损失（局部水头损失 $h_j$ 或局部压强损失 $\\Delta p_j$）**：发生在管道进口、出口、弯头、阀门、突然扩大、突然缩小、三通等过流边界形状或尺寸急剧改变的局部区域（非均匀急变流区），通常用 $h_j = \\zeta \\frac{v^2}{2g}$ 计算。\n两类损失之和构成管路总能量损失：$h_w = \\sum h_{\\mathrm{f}} + \\sum h_j$。\n\n**二、产生各类能量损失的物理原因**\n1. **沿程损失的物理原因**：根本原因在于流体具有粘性以及壁面无滑移条件导致断面内存在速度梯度。层流中相邻流层发生相对滑移时，流体微团克服分子粘性内摩擦切应力做功，将有序机械能不可逆地转化为分子热能；紊流中除粘性底层内的粘性摩擦外，主流区的横向脉动涡团剧烈掺混与碰撞、以及壁面粗糙峰穿透粘性底层引发的尾流旋涡耗散，进一步消耗机械能。\n2. **局部损失的物理原因**：过流边界急剧变化迫使流线急剧弯曲或发散，流速的大小与方向迅速调整，引起流体微团相互撞击、边界层分离并在死水区形成大量漩涡（如突扩区环形回流涡、弯管内二次流与分离涡）。旋涡不断生成、脱离并在下游被粘性摩擦衰减耗散，从而集中消耗机械能。",
+          "explanation": "清晰区分沿程损失（均匀流段、与管长成正比、源于粘性内摩擦与紊动掺混）与局部损失（边界急变段、集中发生、源于流线急变撞击与边界层分离旋涡耗散），并指出总损失 $h_w = \\sum h_{\\mathrm{f}} + \\sum h_j$ 均是机械能不可逆转化为热能的过程。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q10",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "直径为 $15\\ \\mathrm{mm}$ 的圆管，流体以速度 $14\\ \\mathrm{m/s}$ 在管中流动，试决定流动状态。若要求保证为层流，则最大允许速度为多少？设流体为\n(1) 润滑油（$\\nu_1 = 1.0 \\times 10^{-4}\\ \\mathrm{m}^2/\\mathrm{s}$）\n(2) 汽油（$\\nu_2 = 0.884 \\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$）\n(3) 水（$\\nu_3 = 1 \\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$）\n(4) 空气（$\\nu_4 = 1.5 \\times 10^{-5}\\ \\mathrm{m}^2/\\mathrm{s}$）",
+          "referenceAnswer": "已知圆管直径 $d = 15\\ \\mathrm{mm} = 0.015\\ \\mathrm{m}$，流动速度 $v = 14\\ \\mathrm{m/s}$。按《工程流体力学》圆管下临界雷诺数取 $Re_{\\mathrm{c}} = 2300$（注：工程保守设计亦常取 $2000$，教材亦见 $2320$，以下主值按 $Re_{\\mathrm{c}} = 2300$ 计算并附注 $Re_{\\mathrm{c}} = 2000$ 对照）。\n雷诺数计算式 $Re = \\dfrac{v d}{\\nu}$，保证层流的最大允许速度 $v_{\\max} = \\dfrac{Re_{\\mathrm{c}}\\nu}{d}$：\n\n(1) **润滑油**（$\\nu_1 = 1.0\\times 10^{-4}\\ \\mathrm{m}^2/\\mathrm{s}$）：\n$$Re_1 = \\frac{14 \\times 0.015}{1.0\\times 10^{-4}} = 2100$$\n按 $Re_{\\mathrm{c}} = 2300$（或 $2320$），$Re_1 = 2100 < 2300$，流动状态为**层流**（若按保守下限 $Re_{\\mathrm{c}} = 2000$ 判别，则 $2100 \\in (2000, 2300)$ 处于层流向紊流转捩的临界过渡区）。\n最大允许流速：$v_{\\max,1} = \\dfrac{2300 \\times 1.0\\times 10^{-4}}{0.015} = 15.33\\ \\mathrm{m/s}$（按 $Re_{\\mathrm{c}}=2000$ 为 $13.33\\ \\mathrm{m/s}$）。\n\n(2) **汽油**（$\\nu_2 = 0.884\\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$）：\n$$Re_2 = \\frac{14 \\times 0.015}{0.884\\times 10^{-6}} \\approx 2.376\\times 10^{5} \\gg 2300$$\n流动状态为**紊流**；最大允许流速 $v_{\\max,2} = \\dfrac{2300 \\times 0.884\\times 10^{-6}}{0.015} \\approx 0.1355\\ \\mathrm{m/s}$（按 $2000$ 为 $0.1179\\ \\mathrm{m/s}$）。\n\n(3) **水**（$\\nu_3 = 1\\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$）：\n$$Re_3 = \\frac{14 \\times 0.015}{1\\times 10^{-6}} = 2.10\\times 10^{5} \\gg 2300$$\n流动状态为**紊流**；最大允许流速 $v_{\\max,3} = \\dfrac{2300 \\times 1\\times 10^{-6}}{0.015} \\approx 0.1533\\ \\mathrm{m/s}$（按 $2000$ 为 $0.1333\\ \\mathrm{m/s}$）。\n\n(4) **空气**（$\\nu_4 = 1.5\\times 10^{-5}\\ \\mathrm{m}^2/\\mathrm{s}$）：\n$$Re_4 = \\frac{14 \\times 0.015}{1.5\\times 10^{-5}} = 1.40\\times 10^{4} > 2300$$\n流动状态为**紊流**；最大允许流速 $v_{\\max,4} = \\dfrac{2300 \\times 1.5\\times 10^{-5}}{0.015} = 2.30\\ \\mathrm{m/s}$（按 $2000$ 为 $2.00\\ \\mathrm{m/s}$）。",
+          "explanation": "本题直接考察雷诺数 $Re = vd/\\nu$ 计算与临界雷诺数判据。特别注意第 (1) 问润滑油算得 $Re_1 = 2100$，恰好处于工程上常提到的 $2000\\sim 2320$ 临界区间：取陈卓如教材标准 $Re_{\\mathrm{c}} = 2300$（或 $2320$）时判为层流，若取严格保守工程标准 $Re_{\\mathrm{c}} = 2000$ 则已超过层流上限而进入过渡区。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q11",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "具有 $\\mu = 4.03 \\times 10^{-3}\\ \\mathrm{Pa\\cdot s}$，$\\rho = 740\\ \\mathrm{kg/m}^3$ 的油液流过直径为 $2.54\\ \\mathrm{cm}$ 的圆管，平均流速为 $0.3\\ \\mathrm{m/s}$。试计算 $30\\ \\mathrm{m}$ 长度管子上的压强降，并计算管内距内壁 $0.6\\ \\mathrm{cm}$ 处的流速。",
+          "referenceAnswer": "统一单位：$d = 2.54\\ \\mathrm{cm} = 0.0254\\ \\mathrm{m}$，半径 $R = \\dfrac{d}{2} = 0.0127\\ \\mathrm{m}$，$v = 0.3\\ \\mathrm{m/s}$，$l = 30\\ \\mathrm{m}$。\n\n1. **判别流态**：\n$$Re = \\frac{\\rho v d}{\\mu} = \\frac{740 \\times 0.3 \\times 0.0254}{4.03 \\times 10^{-3}} = 1399.2 < 2000$$\n故流动为**层流**。\n\n2. **计算 $30\\ \\mathrm{m}$ 管长上的压强降 $\\Delta p$**（按水平等径圆管计，测压管压降亦同）：\n由圆管层流泊肃叶公式（或达西公式配 $\\lambda = \\dfrac{64}{Re} = 0.04574$）：\n$$\\Delta p = \\frac{32\\mu l v}{d^2} = \\frac{32 \\times 4.03 \\times 10^{-3} \\times 30 \\times 0.3}{0.0254^2} = 1799.0\\ \\mathrm{Pa} \\approx 1.799\\ \\mathrm{kPa}$$\n\n3. **计算距管内壁 $y = 0.6\\ \\mathrm{cm}$ 处的流速 $u$**：\n该点到管轴线的径向距离 $r = R - y = 1.27 - 0.6 = 0.67\\ \\mathrm{cm} = 0.0067\\ \\mathrm{m}$。代入圆管层流抛物线流速分布 $u(r) = 2v\\left(1 - \\dfrac{r^2}{R^2}\\right)$：\n$$u = 2 \\times 0.3 \\times \\left[1 - \\left(\\frac{0.67}{1.27}\\right)^2\\right] = 0.6 \\times (1 - 0.2783) = 0.4330\\ \\mathrm{m/s}$$",
+          "explanation": "易错点有二：(1) 求径向点流速时，题干给出的是「距内壁 $0.6\\ \\mathrm{cm}$」，必须先转换为距管中心轴线半径 $r = R - 0.6\\ \\mathrm{cm} = 0.67\\ \\mathrm{cm}$，切勿直接把 $r = 0.6\\ \\mathrm{cm}$ 代入公式；(2) 用达西公式 $\\Delta p = \\lambda \\frac{l}{d}\\frac{\\rho v^2}{2}$ 校核同样得 $1799.0\\ \\mathrm{Pa}$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q12",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "某种具有 $\\rho = 780\\ \\mathrm{kg/m}^3$，$\\mu = 7.5 \\times 10^{-5}\\ \\mathrm{Pa\\cdot s}$ 的油，流过长为 $12.2\\ \\mathrm{m}$，直径为 $1.26\\ \\mathrm{cm}$ 的水平管子。试计算保持管子为层流的最大平均流速，并计算维持这一流动所需要的压强降。若油从这一管子流入直径为 $0.63\\ \\mathrm{cm}$，长也为 $12.2\\ \\mathrm{m}$ 的管子，问流过后一根管子时的压强降为多少？",
+          "referenceAnswer": "统一单位：$\\rho = 780\\ \\mathrm{kg/m^3}$，$\\mu = 7.5\\times 10^{-5}\\ \\mathrm{Pa\\cdot s}$，运动粘度 $\\nu = \\dfrac{\\mu}{\\rho} = \\dfrac{7.5\\times 10^{-5}}{780} = 9.6154\\times 10^{-8}\\ \\mathrm{m^2/s}$；前管 $l = 12.2\\ \\mathrm{m}$，$d_1 = 0.0126\\ \\mathrm{m}$；后管 $l_2 = 12.2\\ \\mathrm{m}$，$d_2 = 0.0063\\ \\mathrm{m}$。取圆管临界雷诺数 $Re_{\\mathrm{c}} = 2300$（注：若按保守 $Re_{\\mathrm{c}} = 2000$ 计算结果列于末尾供对照）。\n\n1. **前管保持层流的最大平均流速 $v_1$**：\n$$v_{1,\\max} = \\frac{Re_{\\mathrm{c}}\\mu}{\\rho d_1} = \\frac{2300 \\times 7.5\\times 10^{-5}}{780 \\times 0.0126} = 0.01755\\ \\mathrm{m/s} \\approx 1.755\\ \\mathrm{cm/s}$$\n\n2. **维持前管这一层流所需的压强降 $\\Delta p_1$**：\n$$\\Delta p_1 = \\frac{32\\mu l v_{1,\\max}}{d_1^2} = \\frac{32 \\times 7.5\\times 10^{-5} \\times 12.2 \\times 0.01755}{0.0126^2} = 3.237\\ \\mathrm{Pa}$$\n\n3. **流过后一根管子（$d_2 = 0.63\\ \\mathrm{cm}$）时的流态与压强降 $\\Delta p_2$**：\n由不可压缩定常流连续性方程 $v_1 d_1^2 = v_2 d_2^2$，因 $d_2 = \\dfrac{d_1}{2}$，故后管流速与雷诺数为：\n$$v_2 = \\left(\\frac{d_1}{d_2}\\right)^2 v_1 = 4 v_1 = 0.07021\\ \\mathrm{m/s}$$\n$$Re_2 = \\frac{v_2 d_2}{\\nu} = 2 Re_1 = 4600 > 2300$$\n可见管径减半后雷诺数加倍至 $4600$（$4000 < Re_2 < 10^5$），后管已转为**紊流**（题未给粗糙度，按水力光滑管采用布拉修斯公式 $\\lambda_2 = \\dfrac{0.3164}{Re_2^{0.25}}$）：\n$$\\lambda_2 = \\frac{0.3164}{4600^{0.25}} = 0.03842$$\n后管沿程压强降：\n$$\\Delta p_2 = \\lambda_2\\frac{l_2}{d_2}\\frac{\\rho v_2^2}{2} = 0.03842 \\times \\frac{12.2}{0.0063} \\times \\frac{780 \\times 0.07021^2}{2} = 143.02\\ \\mathrm{Pa}$$\n（附注：若同时计入两管连接处突然缩小的局部压损，$\\zeta_{\\mathrm{c}} = 0.5(1 - A_2/A_1) = 0.375$，对应 $\\Delta p_{\\mathrm{c}} = 0.375\\times\\frac{\\rho v_2^2}{2} = 0.72\\ \\mathrm{Pa}$，仅占沿程压降的 $0.5\\%$；若临界雷诺数取保守值 $Re_{\\mathrm{c}} = 2000$，则 $v_{1,\\max} = 0.01526\\ \\mathrm{m/s}$、$\\Delta p_1 = 2.815\\ \\mathrm{Pa}$、$Re_2 = 4000$、$\\lambda_2 = 0.03979$、$\\Delta p_2 = 111.99\\ \\mathrm{Pa}$。）",
+          "explanation": "本题核心陷阱在于：前管维持层流临界状态 $Re_1 = Re_{\\mathrm{c}}$ 后，流入直径减半的细管时 $Re_2 = 2 Re_1$ 必然翻倍越过临界雷诺数进入紊流区（$4000\\sim 4600$），绝不能继续按层流泊肃叶公式 $1/d^4$ 错算 $\\Delta p_2 = 16\\Delta p_1 \\approx 51.8\\ \\mathrm{Pa}$！实际由于转捩为紊流（并采用光滑管布拉修斯公式 $\\lambda = 0.3164/Re^{0.25}$），压降跃升至 $143.0\\ \\mathrm{Pa}$（约 $44$ 倍）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q13",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "$30^\\circ\\mathrm{C}$ 的水流过直径 $d = 7.62\\ \\mathrm{cm}$ 的钢管（$\\Delta = 0.08\\ \\mathrm{mm}$），每分钟流量为 $0.340\\ \\mathrm{m}^3$。求在 $915\\ \\mathrm{m}$ 长度上的压强降。当水温下降至 $5^\\circ\\mathrm{C}$ 时，情况又如何？已知 $30^\\circ\\mathrm{C}$ 时水的 $\\nu = 0.8 \\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$，$\\rho = 995.7\\ \\mathrm{kg/m}^3$，$5^\\circ\\mathrm{C}$ 时水的 $\\nu = 1.519 \\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$，$\\rho = 1000\\ \\mathrm{kg/m}^3$。",
+          "referenceAnswer": "统一单位：$d = 0.0762\\ \\mathrm{m}$，管长 $l = 915\\ \\mathrm{m}$，绝对粗糙度 $\\Delta = 0.08\\ \\mathrm{mm} = 8\\times 10^{-5}\\ \\mathrm{m}$，体积流量 $q_v = \\dfrac{0.340}{60} = 5.6667\\times 10^{-3}\\ \\mathrm{m^3/s}$。\n过流面积与断面平均流速：\n$$A = \\frac{\\pi d^2}{4} = \\frac{\\pi \\times 0.0762^2}{4} = 4.56037\\times 10^{-3}\\ \\mathrm{m^2},\\qquad v = \\frac{q_v}{A} = 1.2426\\ \\mathrm{m/s}$$\n相对粗糙度 $\\dfrac{\\Delta}{d} = \\dfrac{0.08}{76.2} = 0.001050$（$\\varepsilon^* = \\dfrac{2\\Delta}{d} = 0.002100$）。混合摩擦区界限：$Re_1 = \\dfrac{59.7}{(\\varepsilon^*)^{8/7}} \\approx 68605$，$Re_2 = \\dfrac{665 - 765\\lg\\varepsilon^*}{\\varepsilon^*} \\approx 1292325$。\n\n**1. 水温 $30^\\circ\\mathrm{C}$ 时**（$\\nu = 0.8\\times 10^{-6}\\ \\mathrm{m^2/s}$，$\\rho = 995.7\\ \\mathrm{kg/m^3}$）：\n$$Re = \\frac{v d}{\\nu} = \\frac{1.2426 \\times 0.0762}{0.8\\times 10^{-6}} = 118357$$\n处于**紊流混合摩擦区**（$Re_1 < Re < Re_2$）。\n- 采用**柯尔布鲁克（Colebrook-White）公式**（与莫迪图严格一致）$\\dfrac{1}{\\sqrt{\\lambda}} = -2\\lg\\left(\\dfrac{\\Delta}{3.7d} + \\dfrac{2.51}{Re\\sqrt{\\lambda}}\\right)$ 迭代求解，得 $\\lambda = 0.02201$：\n$$\\Delta p_{30} = \\lambda \\frac{l}{d} \\frac{\\rho v^2}{2} = 0.02201 \\times \\frac{915}{0.0762} \\times \\frac{995.7 \\times 1.2426^2}{2} = 203201\\ \\mathrm{Pa} \\approx 203.20\\ \\mathrm{kPa}$$\n- 若采用**阿里特苏里（Altschul）公式** $\\lambda = 0.11\\left(\\dfrac{\\Delta}{d} + \\dfrac{68}{Re}\\right)^{0.25}$，得 $\\lambda = 0.02208$，$\\Delta p_{30} \\approx 203.84\\ \\mathrm{kPa}$（两者偏差仅 $0.3\\%$）。\n\n**2. 水温下降至 $5^\\circ\\mathrm{C}$ 时**（$\\nu = 1.519\\times 10^{-6}\\ \\mathrm{m^2/s}$，$\\rho = 1000\\ \\mathrm{kg/m^3}$）：\n$$Re = \\frac{v d}{\\nu} = \\frac{1.2426 \\times 0.0762}{1.519\\times 10^{-6}} = 62334$$\n水温降低导致水的运动粘度几乎增大一倍、雷诺数近似减半（贴近水力光滑区与混合摩擦区交界处），故沿程阻力因数 $\\lambda$ 增大、压强降升高：\n- 采用**柯尔布鲁克（Colebrook-White）公式 / 莫迪图**，迭代得 $\\lambda = 0.02349$：\n$$\\Delta p_5 = 0.02349 \\times \\frac{915}{0.0762} \\times \\frac{1000 \\times 1.2426^2}{2} = 217747\\ \\mathrm{Pa} \\approx 217.75\\ \\mathrm{kPa}$$\n- 若采用**阿里特苏里公式**，得 $\\lambda = 0.02366$，$\\Delta p_5 \\approx 219.34\\ \\mathrm{kPa}$（若按 $Re < Re_1$ 近似套用布拉修斯光滑管公式 $\\lambda = 0.3164/Re^{0.25} = 0.02002$，则算得 $185.63\\ \\mathrm{kPa}$，忽略了该粗糙度在莫迪图上已略高于光滑线的影响）。\n可见水温从 $30^\\circ\\mathrm{C}$ 降至 $5^\\circ\\mathrm{C}$ 时，相同流量下的压强降增大约 $7.2\\%$（由 $203.2\\ \\mathrm{kPa}$ 升至 $217.7\\ \\mathrm{kPa}$）。",
+          "explanation": "本题物理意义在于比较温度通过改变流体粘度 $\\nu$（及微小密度变化）对紊流沿程压降的影响。注意流量单位是「每分钟 $0.340\\ \\mathrm{m^3}$」，务必除以 $60$ 化为 $\\mathrm{m^3/s}$；此外在 $5^\\circ\\mathrm{C}$ 工况下 $Re \\approx 6.23\\times 10^4$ 靠近分区边界，莫迪图 / Colebrook-White 与阿里特苏里公式均能反映 $\\Delta/d = 1.05\\times 10^{-3}$ 的粗糙度抬升效应，结果高度一致（$217.7\\sim 219.3\\ \\mathrm{kPa}$）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q14",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "油的 $\\rho = 780\\ \\mathrm{kg/m}^3$，$\\mu = 1.87 \\times 10^{-3}\\ \\mathrm{Pa\\cdot s}$，用泵输送通过直径 $d = 30\\ \\mathrm{cm}$，长为 $6.5\\ \\mathrm{km}$ 的油管，管子内表面的绝对粗糙度 $\\Delta = 0.75\\ \\mathrm{mm}$，流量 $q_V = 0.233\\ \\mathrm{m}^3/\\mathrm{s}$，试求压强降。又当泵的总效率为 $75\\%$ 时，问泵所需功率为多少？",
+          "referenceAnswer": "1. **计算管内流速与雷诺数**：\n已知 $d = 0.30\\ \\mathrm{m}$，$l = 6500\\ \\mathrm{m}$，$\\Delta = 0.75\\ \\mathrm{mm}$，相对粗糙度 $\\dfrac{\\Delta}{d} = \\dfrac{0.75}{300} = 0.00250$（$\\varepsilon^* = 0.00500$）。\n$$A = \\frac{\\pi d^2}{4} = \\frac{\\pi \\times 0.30^2}{4} = 0.07069\\ \\mathrm{m^2},\\qquad v = \\frac{q_V}{A} = \\frac{0.233}{0.07069} = 3.2963\\ \\mathrm{m/s}$$\n$$Re = \\frac{\\rho v d}{\\mu} = \\frac{780 \\times 3.2963 \\times 0.30}{1.87\\times 10^{-3}} = 412475 \\approx 4.125\\times 10^5$$\n\n2. **判别阻力区与求解沿程损失因数 $\\lambda$**：\n混合摩擦区边界：$Re_1 = \\dfrac{59.7}{0.005^{8/7}} \\approx 25452$，$Re_2 = \\dfrac{665 - 765\\lg(0.005)}{0.005} \\approx 485058$。因 $Re_1 < Re < Re_2$，处于**混合摩擦区（临近完全粗糙区）**。\n- 采用**柯尔布鲁克（Colebrook-White）公式** $\\dfrac{1}{\\sqrt{\\lambda}} = -2\\lg\\left(\\dfrac{0.0025}{3.7} + \\dfrac{2.51}{4.125\\times 10^5\\sqrt{\\lambda}}\\right)$ 迭代求解，得 $\\lambda = 0.02525$。\n（附：若用**阿里特苏里公式** $\\lambda = 0.11(\\Delta/d + 68/Re)^{0.25}$ 得 $\\lambda = 0.02499$；若按接近粗糙区极限用**尼古拉兹粗糙管公式** $\\lambda = [2\\lg(3.7d/\\Delta)]^{-2}$ 得 $\\lambda = 0.02487$。）\n\n3. **计算压强降 $\\Delta p$ 与泵所需功率 $P$**（按柯尔布鲁克结果为主）：\n$$\\Delta p = \\lambda\\frac{l}{d}\\frac{\\rho v^2}{2} = 0.02525 \\times \\frac{6500}{0.30} \\times \\frac{780 \\times 3.2963^2}{2} = 2318663\\ \\mathrm{Pa} \\approx 2.3187\\ \\mathrm{MPa}$$\n设管道两端高程及管径相同、泵仅提供克服该压强降的压能，总效率 $\\eta = 75\\% = 0.75$，则泵所需轴功率为：\n$$P = \\frac{\\Delta p \\cdot q_V}{\\eta} = \\frac{2318663 \\times 0.233}{0.75} = 720.33\\ \\mathrm{kW}$$\n（对照：按阿里特苏里公式得 $\\Delta p \\approx 2.2946\\ \\mathrm{MPa}$、$P \\approx 712.87\\ \\mathrm{kW}$；按尼古拉兹完全粗糙区公式得 $\\Delta p \\approx 2.2838\\ \\mathrm{MPa}$、$P \\approx 709.49\\ \\mathrm{kW}$，三者相差约 $1\\%$。）",
+          "explanation": "注意题中给出的是动力粘度 $\\mu = 1.87\\times 10^{-3}\\ \\mathrm{Pa\\cdot s}$，计算雷诺数时须用 $Re = \\rho v d / \\mu$（切勿漏乘 $\\rho = 780$）；长度 $l = 6.5\\ \\mathrm{km} = 6500\\ \\mathrm{m}$，绝对粗糙度 $\\Delta = 0.75\\ \\mathrm{mm}$。同时计算轴功率时效率 $\\eta$ 在分母上：$P = \\Delta p\\cdot q_V / \\eta$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q15",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水沿直径 $d = 25\\ \\mathrm{mm}$，长 $l = 10\\ \\mathrm{m}$ 的管子，从水箱 $A$ 流到贮水箱 $B$。若水箱中表压强 $p = 1.96 \\times 10^5\\ \\mathrm{Pa}$，$h_1 = 1\\ \\mathrm{m}$，$h_2 = 5\\ \\mathrm{m}$，管子的入口损失因数 $\\zeta_1 = 0.5$，阀门的损失因数 $\\zeta_2 = 4$，弯头 $\\zeta_3 = 0.2$，沿程损失因数 $\\lambda = 0.03$，试求水的流量。",
+          "referenceAnswer": "取水密度 $\\rho = 1000\\ \\mathrm{kg/m^3}$，重力加速度 $g = 9.81\\ \\mathrm{m/s^2}$，管径 $d = 0.025\\ \\mathrm{m}$，管长 $l = 10\\ \\mathrm{m}$。\n\n1. **观察「题 9-15 图」清点全部局部阻力件**：\n由图可见管路自水箱 $A$ 经管道淹没流入水箱 $B$，沿程共有：进口 $\\zeta_1 = 0.5$、阀门 $\\zeta_2 = 4$、**三个** $90^\\circ$ 弯头（图中各处均标有 $\\zeta_3 = 0.2$，共 $3\\zeta_3$）以及管路淹没进入贮水箱 $B$ 时的出口动能耗散损失 $\\zeta_{\\text{出口}} = 1.0$。\n\n2. **列水箱 $A$ 液面（断面 1）至水箱 $B$ 液面（断面 2）的总流伯努利方程**：\n以地面为基准面，$z_1 = h_1 = 1\\ \\mathrm{m}$，$p_1 = p = 1.96\\times 10^5\\ \\mathrm{Pa}$（表压），$v_1 \\approx 0$；$z_2 = h_2 = 5\\ \\mathrm{m}$，$p_2 = 0$（敞口表压），$v_2 \\approx 0$：\n$$h_1 + \\frac{p}{\\rho g} = h_2 + \\left(\\lambda\\frac{l}{d} + \\zeta_1 + \\zeta_2 + 3\\zeta_3 + \\zeta_{\\text{出口}}\\right)\\frac{v^2}{2g}$$\n有效驱动水头：$H = \\dfrac{p}{\\rho g} + h_1 - h_2 = \\dfrac{1.96\\times 10^5}{1000\\times 9.81} + 1 - 5 = 19.9796 - 4 = 15.9796\\ \\mathrm{m}$。\n总阻力系数：$K = 0.03\\times\\dfrac{10}{0.025} + 0.5 + 4 + 3\\times 0.2 + 1.0 = 12 + 6.1 = 18.10$。\n\n3. **求解管内流速 $v$ 与流量 $q_v$**：\n$$v = \\sqrt{\\frac{2g H}{K}} = \\sqrt{\\frac{2\\times 9.81\\times 15.9796}{18.10}} = 4.1619\\ \\mathrm{m/s}$$\n$$q_v = \\frac{\\pi d^2}{4} v = \\frac{\\pi\\times 0.025^2}{4} \\times 4.1619 = 2.04298\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 2.043\\ \\mathrm{L/s}$$\n（附注：若不计入淹没出口损失 $\\zeta_{\\text{出口}} = 1.0$，则 $K = 17.1$，算得 $q_v \\approx 2.102\\ \\mathrm{L/s}$；但在水箱自由液面之间列伯努利方程时，淹没出流的动能必然全部耗散于水箱 $B$ 中，工程力学上应计入 $\\zeta_{\\text{出口}} = 1.0$。）",
+          "explanation": "审图关键：(1) 题干只写了「弯头 $\\zeta_3 = 0.2$」，但「题 9-15 图」中明确标出了 **3 个** $\\zeta_3$ 弯头（下拐弯 1 个、上方水平段两端各 1 个），容易漏数；(2) 管路末端淹没入贮水箱 $B$，以两水箱自由液面为基准断面时必须计入淹没出口损失 $\\zeta_{\\text{出口}} = 1.0$（等价于将断面 2 取在管口内部并保留出口动能项 $v^2/(2g)$）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-15（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_15_1.png",
+              "caption": "题 9-15 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q16",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "石油（相对密度 $d = 0.9$，$\\nu = 1.3\\ \\mathrm{cm}^2/\\mathrm{s}$）沿长 $L = 3600\\ \\mathrm{m}$，直径 $D = 100\\ \\mathrm{mm}$ 的输油管由 $A$ 到 $B$，已知 $L_{AC} = L_{CB} = \\frac{L}{2} = 1800\\ \\mathrm{m}$，$h_1 = 90\\ \\mathrm{m}$，$h_2 = 22\\ \\mathrm{m}$，流量 $q_v = 1350\\ \\mathrm{m}^3/\\text{昼夜}$。试确定：（1）$A$ 点的压强；（2）$C$ 点的压强。不计弯管的损失。",
+          "referenceAnswer": "统一单位：石油密度 $\\rho = 0.9\\times 1000 = 900\\ \\mathrm{kg/m^3}$，$\\nu = 1.3\\ \\mathrm{cm^2/s} = 1.3\\times 10^{-4}\\ \\mathrm{m^2/s}$，$D = 0.100\\ \\mathrm{m}$，$L = 3600\\ \\mathrm{m}$，$L_{AC} = L_{CB} = 1800\\ \\mathrm{m}$，$q_v = \\dfrac{1350}{24\\times 3600} = 0.015625\\ \\mathrm{m^3/s}$。\n\n1. **流速、雷诺数与沿程水头损失**：\n$$A = \\frac{\\pi D^2}{4} = 7.853982\\times 10^{-3}\\ \\mathrm{m^2},\\qquad v = \\frac{q_v}{A} = 1.9894\\ \\mathrm{m/s}$$\n$$Re = \\frac{v D}{\\nu} = \\frac{1.9894 \\times 0.100}{1.3\\times 10^{-4}} = 1530.3 < 2000\\quad (\\text{层流})$$\n$$\\lambda = \\frac{64}{Re} = 0.04182,\\qquad h_{\\mathrm{f},AB} = \\lambda\\frac{L}{D}\\frac{v^2}{2g} = 0.04182\\times\\frac{3600}{0.100}\\times\\frac{1.9894^2}{2\\times 9.81} = 303.71\\ \\mathrm{m}\\,(\\text{油柱})$$\n（亦可用泊肃叶公式直接算得 $h_{\\mathrm{f},AB} = \\dfrac{128\\nu L q_v}{\\pi g D^4} = 303.71\\ \\mathrm{m}$。）$AC$ 段与 $CB$ 段等长同径，故 $h_{\\mathrm{f},AC} = h_{\\mathrm{f},CB} = 151.85\\ \\mathrm{m}$。\n\n2. **（1）求 $A$ 点的压强 $p_A$**：\n以 $A$ 中心线为基准面（$z_A = 0$），由「题 9-16 图」知 $C$ 高于 $A$ 处 $z_C = h_1 = 90\\ \\mathrm{m}$，$B$ 低于 $A$ 处 $z_B = -h_2 = -22\\ \\mathrm{m}$，$B$ 点排入大气（表压 $p_B = 0$）。对等径管 $A \\to B$ 列伯努利方程（$v_A = v_B$ 动能项抵消，不计弯管损失）：\n$$0 + \\frac{p_A}{\\rho g} = -h_2 + 0 + h_{\\mathrm{f},AB} \\implies \\frac{p_A}{\\rho g} = -22 + 303.71 = 281.71\\ \\mathrm{m}$$\n$$p_A = \\rho g\\cdot 281.71 = 900\\times 9.81\\times 281.71 = 2487204\\ \\mathrm{Pa} \\approx 2.487\\ \\mathrm{MPa}\\,(\\text{表压})$$\n（若计绝对压强 $p_{A,\\text{绝}} = p_A + 101.325\\ \\mathrm{kPa} \\approx 2.589\\ \\mathrm{MPa}$。）\n\n3. **（2）求 $C$ 点的压强 $p_C$**：\n列 $C \\to B$（或 $A \\to C$）伯努利方程（$v_C = v_B$ 动能项抵消）：\n$$h_1 + \\frac{p_C}{\\rho g} = -h_2 + h_{\\mathrm{f},CB} \\implies \\frac{p_C}{\\rho g} = 151.85 - 90 - 22 = 39.85\\ \\mathrm{m}$$\n$$p_C = 900\\times 9.81\\times 39.85 = 351873\\ \\mathrm{Pa} \\approx 351.87\\ \\mathrm{kPa}\\,(\\text{表压})$$\n（对应绝对压强约为 $453.20\\ \\mathrm{kPa}$，高点 $C$ 仍处于正压，不会产生汽蚀断流。）",
+          "explanation": "本题要点：(1) 单位换算 $1\\ \\mathrm{cm^2/s} = 10^{-4}\\ \\mathrm{m^2/s}$、$1\\ \\text{昼夜} = 86400\\ \\mathrm{s}$；(2) 由「题 9-16 图」明确高度基准：高点 $C$ 位于 $A$ 之上 $h_1 = 90\\ \\mathrm{m}$，出口 $B$ 位于 $A$ 之下 $h_2 = 22\\ \\mathrm{m}$，全线等径流过，因而动能修正系数与速度水头在 $A、C、B$ 三断面之间严格消去。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-16（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_16_1.png",
+              "caption": "题 9-16 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q17",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "齿轮泵从一个大容积的贮油池中吸取润滑油，其流量 $q_v = 1.2 \\times 10^{-3}\\ \\mathrm{m}^3/\\mathrm{s}$，运动粘度 $\\nu = 2.92 \\times 10^{-4}\\ \\mathrm{m}^2/\\mathrm{s}$，密度 $\\rho = 900\\ \\mathrm{kg/m}^3$。试确定：\n(1) 在贮油池中油面以上的泵位置的最大允许高度 $h$。设油中最轻分馏物的饱和蒸汽压为 $2.3\\ \\mathrm{m}$ 水柱，大气压为 $0.98 \\times 10^5\\ \\mathrm{Pa}$，吸油管长 $l = 10\\ \\mathrm{m}$，直径 $d = 40\\ \\mathrm{mm}$，仅考虑管中沿程损失。\n(2) 若将油泵的供油能力增加一倍时，极限吸出高度将如何变化？",
+          "referenceAnswer": "1. **（1）确定泵在油面以上的最大允许安装高度 $h$**：\n已知 $q_v = 1.2\\times 10^{-3}\\ \\mathrm{m^3/s}$，$\\nu = 2.92\\times 10^{-4}\\ \\mathrm{m^2/s}$，$\\rho = 900\\ \\mathrm{kg/m^3}$，$l = 10\\ \\mathrm{m}$，$d = 0.04\\ \\mathrm{m}$。\n计算吸油管内流速、雷诺数与沿程水头损失：\n$$A = \\frac{\\pi d^2}{4} = 1.25664\\times 10^{-3}\\ \\mathrm{m^2},\\qquad v = \\frac{q_v}{A} = 0.9549\\ \\mathrm{m/s}$$\n$$Re = \\frac{v d}{\\nu} = \\frac{0.9549 \\times 0.04}{2.92\\times 10^{-4}} = 130.81 < 2000\\quad (\\text{层流})$$\n$$\\lambda = \\frac{64}{Re} = 0.4893,\\qquad h_{\\mathrm{f}} = \\lambda\\frac{l}{d}\\frac{v^2}{2g} = 0.4893\\times\\frac{10}{0.04}\\times\\frac{0.9549^2}{2\\times 9.81} = 5.685\\ \\mathrm{m}\\,(\\text{油柱})$$\n将大气压与饱和蒸汽压统一换算为油柱高度：\n$$\\frac{p_{\\mathrm{a}}}{\\rho g} = \\frac{0.98\\times 10^5}{900\\times 9.81} = 11.100\\ \\mathrm{m},\\qquad \\frac{p_{\\mathrm{v}}}{\\rho g} = \\frac{2.3\\times 1000\\times 9.81}{900\\times 9.81} = \\frac{2.3}{0.9} = 2.556\\ \\mathrm{m}$$\n以贮油池油面（$z_1 = 0$，$p_1 = p_{\\mathrm{a}}$，$v_1 \\approx 0$）至泵入口（$z_2 = h$，$p_2 \\ge p_{\\mathrm{v}}$，$v_2 = v$）列粘性总流伯努利方程（层流取 $\\alpha = 2$）：\n$$\\frac{p_{\\mathrm{a}}}{\\rho g} = h + \\frac{p_{\\mathrm{v}}}{\\rho g} + \\frac{\\alpha v^2}{2g} + h_{\\mathrm{f}}$$\n其中 $\\dfrac{\\alpha v^2}{2g} = 2\\times 0.0465 = 0.0930\\ \\mathrm{m}$，解得最大允许高度：\n$$h_{\\max} = 11.100 - 2.556 - 0.0930 - 5.685 = 2.766\\ \\mathrm{m} \\approx 2.77\\ \\mathrm{m}$$\n（附注：若工程近似取 $\\alpha = 1$，则 $h_{\\max} \\approx 2.81\\ \\mathrm{m}$。）\n\n2. **（2）供油能力增加一倍（$q_v' = 2 q_v$）时极限吸出高度的变化**：\n流量加倍后 $v' = 2v = 1.9099\\ \\mathrm{m/s}$，$Re' = 2 Re = 261.6 < 2000$，仍保持**层流**。此时沿程水头损失翻倍为 $h_{\\mathrm{f}}' = 2 h_{\\mathrm{f}} = 11.370\\ \\mathrm{m}$，动能水头变为原来的 $4$ 倍（$\\dfrac{2 v'^2}{2g} = 0.372\\ \\mathrm{m}$）：\n$$h_{\\max}' = 11.100 - 2.556 - 0.372 - 11.370 = -3.20\\ \\mathrm{m} < 0$$\n极限吸出高度变为**负值**（$-3.20\\ \\mathrm{m}$），即油泵不仅不能安装在油面之上，反而必须倒灌安装在贮油池液面以下至少 $3.20\\ \\mathrm{m}$ 处，才能防止吸油管内发生汽化（汽蚀）。",
+          "explanation": "本题常见失误有二：(1) 题目给的饱和蒸汽压是「$2.3\\ \\mathrm{m}$ 水柱」，必须先除以油的相对密度 $0.9$ 换算为油柱高度 $2.556\\ \\mathrm{m}$（或在 Pa 下统一除以 $\\rho_{\\text{油}} g$）；(2) 第 (2) 问流量翻倍后 $Re = 261.6$ 仍是层流，$h_{\\mathrm{f}} \\propto q_v^1$（而非 $q_v^2$），但仅翻倍后的 $h_{\\mathrm{f}}' = 11.37\\ \\mathrm{m}$ 就已超过有效大气压余量 $8.54\\ \\mathrm{m}$，导致泵必须液下倒灌安装。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-17（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_17_1.png",
+              "caption": "题 9-17 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q18",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "一蒸汽冷凝器，内有平行的黄铜管 $250$ 根，通过冷却水总流量为 $80\\ \\mathrm{L/s}$，水温平均为 $10^\\circ\\mathrm{C}$，$\\nu = 1.31 \\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$，为保证在黄铜管内产生紊流，要求管中 $Re$ 数不得小于 $15000$，问黄铜管的内径不得超过多大？",
+          "referenceAnswer": "总冷却水流量 $Q = 80\\ \\mathrm{L/s} = 0.080\\ \\mathrm{m^3/s}$，平行分配给 $N = 250$ 根相同的黄铜管，故每根管内的体积流量为：\n$$q_1 = \\frac{Q}{N} = \\frac{0.080}{250} = 3.20\\times 10^{-4}\\ \\mathrm{m^3/s}$$\n由连续性关系 $v = \\dfrac{4 q_1}{\\pi d^2}$，代入圆管雷诺数表达式：\n$$Re = \\frac{v d}{\\nu} = \\frac{4 q_1}{\\pi \\nu d} \\ge 15000$$\n解得黄铜管内径不得超过：\n$$d \\le \\frac{4 q_1}{\\pi \\nu \\cdot 15000} = \\frac{4 \\times 3.2\\times 10^{-4}}{\\pi \\times 1.31\\times 10^{-6} \\times 15000} = 0.02073\\ \\mathrm{m} \\approx 20.73\\ \\mathrm{mm}$$",
+          "explanation": "冷凝器管束并联等流量分流，解题核心是记住圆管体积流量下的雷诺数写法 $Re = \\frac{4q_1}{\\pi\\nu d}$：当单管流量 $q_1$ 固定时，$Re$ 与管径 $d$ 成**反比**，管径越小流速越快、$Re$ 越大，因此要保证 $Re \\ge 15000$ 必须限制内径上限 $d \\le 20.73\\ \\mathrm{mm}$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-18（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_18_1.png",
+              "caption": "题 9-18 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q19",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "烟囱直径 $d = 1\\ \\mathrm{m}$，烟气质量流量 $q_m = 18000\\ \\mathrm{kg/h}$，烟气密度 $\\rho_1 = 0.7\\ \\mathrm{kg/m}^3$，外界大气密度 $\\rho_2 = 1.29\\ \\mathrm{kg/m}^3$，烟道 $\\lambda = 0.035$，为保证烟囱底部断面上有 $100\\ \\mathrm{Pa}$ 的负压，烟囱应有多高？",
+          "referenceAnswer": "已知烟囱直径 $d = 1\\ \\mathrm{m}$，烟气质量流量 $q_m = \\dfrac{18000}{3600} = 5.0\\ \\mathrm{kg/s}$，烟气密度 $\\rho_1 = 0.7\\ \\mathrm{kg/m^3}$，外界大气密度 $\\rho_2 = 1.29\\ \\mathrm{kg/m^3}$，$\\lambda = 0.035$，要求底部负压（相对于同高度外部大气）$\\Delta p_{\\text{负}} = p_{\\mathrm{a}1} - p_1 = 100\\ \\mathrm{Pa}$。\n\n1. **计算烟气体积流量与管内流速**：\n$$q_v = \\frac{q_m}{\\rho_1} = \\frac{5.0}{0.7} = 7.1429\\ \\mathrm{m^3/s},\\qquad v = \\frac{q_v}{\\frac{\\pi}{4}d^2} = \\frac{7.1429}{0.7854} = 9.0946\\ \\mathrm{m/s}$$\n动压：$\\dfrac{\\rho_1 v^2}{2} = \\dfrac{0.7\\times 9.0946^2}{2} = 28.95\\ \\mathrm{Pa}$。\n\n2. **列能量方程与静压差关系求烟囱高度 $h$**：\n设烟囱顶部大气压为 $p_{\\mathrm{a}2}$，则底部同高度外部静大气压 $p_{\\mathrm{a}1} = p_{\\mathrm{a}2} + \\rho_2 g h$。\n- **按「烟囱底部断面（流速为 $v$）至顶部出口断面（流速为 $v$）」列伯努利方程**：\n两断面管径相同、流速相等，动能项相互抵消：\n$$p_1 + \\frac{\\rho_1 v^2}{2} = p_{\\mathrm{a}2} + \\rho_1 g h + \\frac{\\rho_1 v^2}{2} + \\lambda\\frac{h}{d}\\frac{\\rho_1 v^2}{2}$$\n由 $p_{\\mathrm{a}1} - p_1 = \\Delta p_{\\text{负}}$ 消去 $p_{\\mathrm{a}2}$：\n$$\\Delta p_{\\text{负}} = (\\rho_2 - \\rho_1)g h - \\lambda\\frac{h}{d}\\frac{\\rho_1 v^2}{2}$$\n代入数值（$(\\rho_2 - \\rho_1)g = 0.59\\times 9.81 = 5.7879\\ \\mathrm{Pa/m}$，单位高度摩阻 $\\lambda\\dfrac{\\rho_1 v^2}{2d} = 1.0132\\ \\mathrm{Pa/m}$）：\n$$h = \\frac{100}{5.7879 - 1.0132} = \\frac{100}{4.7747} = 20.94\\ \\mathrm{m} \\approx 20.9\\ \\mathrm{m}$$\n- **附注（若将入口段视为炉膛静止室 $v_0 \\approx 0$、计入出口动能耗散 $\\frac{\\rho_1 v^2}{2}$）**：则能量方程为 $\\Delta p_{\\text{负}} = (\\rho_2 - \\rho_1)g h - \\left(1 + \\lambda\\frac{h}{d}\\right)\\frac{\\rho_1 v^2}{2}$，算得 $h = \\dfrac{100 + 28.95}{4.7747} = 27.01\\ \\mathrm{m} \\approx 27.0\\ \\mathrm{m}$。",
+          "explanation": "烟囱自然抽力来自烟气与外界冷空气的重度差 $(\\rho_2 - \\rho_1)gh$。本题题干明确指「烟囱底部断面上有 $100\\ \\mathrm{Pa}$ 的负压」，若取等径烟囱底部断面（速度已达 $v$）至顶部出口，两端动压互相抵消，得 $h \\approx 20.94\\ \\mathrm{m}$；而若从锅炉炉膛低速区（$v_0 \\approx 0$）列至出口（带走出口动压 $28.95\\ \\mathrm{Pa}$，同第 9-23 题锅炉自然通风口径），则需高度 $h \\approx 27.01\\ \\mathrm{m}$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-19（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q20",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水由具有固定水位的贮水池中沿直径 $d = 100\\ \\mathrm{mm}$ 的输水管流入大气。管路是由同样长度 $l = 50\\ \\mathrm{m}$ 的水平管段 $AB$ 和倾斜管段 $BC$ 组成，$h_1 = 2\\ \\mathrm{m}$，$h_2 = 25\\ \\mathrm{m}$，试问为了使输水管 $B$ 处的真空不超过 $7\\ \\mathrm{m}$ 水柱，阀门的损失因数 $\\zeta$ 应为多少？此时流量 $q_v$ 为多少？取 $\\lambda = 0.035$，不计弯曲处损失。",
+          "referenceAnswer": "已知 $d = 0.100\\ \\mathrm{m}$，$l = 50\\ \\mathrm{m}$，$h_1 = 2\\ \\mathrm{m}$，$h_2 = 25\\ \\mathrm{m}$，$\\lambda = 0.035$，不计弯管损失。高程基准面取在水平管 $AB$ 中心线处（$z_A = z_B = 0$），则水池液面 $z_0 = h_1 = 2\\ \\mathrm{m}$，管口 $C$ 处 $z_C = -h_2 = -25\\ \\mathrm{m}$。$B$ 处最大允许真空为 $7\\ \\mathrm{m}$ 水柱，即允许最小表压水头 $\\dfrac{p_B}{\\rho g} = -7\\ \\mathrm{m}$。\n\n1. **列水池液面至 $B$ 断面的伯努利方程求流速 $v$ 与流量 $q_v$**：\n水池齐平直角进口计入标准进口局部损失因数 $\\zeta_{\\text{进口}} = 0.5$（另附不计进口损失的结果供对照）：\n$$h_1 + 0 + 0 = 0 + \\frac{p_B}{\\rho g} + \\frac{v^2}{2g} + \\left(\\zeta_{\\text{进口}} + \\lambda\\frac{l}{d}\\right)\\frac{v^2}{2g}$$\n代入 $\\lambda\\dfrac{l}{d} = 0.035\\times\\dfrac{50}{0.100} = 17.5$ 及 $\\dfrac{p_B}{\\rho g} = -7\\ \\mathrm{m}$：\n$$2 - (-7) = (1 + 0.5 + 17.5)\\frac{v^2}{2g} \\implies 9 = 19.0\\,\\frac{v^2}{2g}$$\n$$v = \\sqrt{\\frac{2\\times 9.81\\times 9}{19.0}} = 3.0486\\ \\mathrm{m/s}$$\n$$q_v = \\frac{\\pi d^2}{4} v = \\frac{\\pi\\times 0.1^2}{4} \\times 3.0486 = 0.02394\\ \\mathrm{m^3/s} \\approx 23.94\\ \\mathrm{L/s}$$\n\n2. **列水池液面至出口 $C$ 断面的伯努利方程求阀门损失因数 $\\zeta$**：\n出口 $C$ 排入大气（表压 $p_C = 0$），全管总长 $2l = 100\\ \\mathrm{m}$：\n$$h_1 = -h_2 + \\left(1 + \\zeta_{\\text{进口}} + \\lambda\\frac{2l}{d} + \\zeta\\right)\\frac{v^2}{2g}$$\n代入 $h_1 + h_2 = 27\\ \\mathrm{m}$ 及 $\\dfrac{v^2}{2g} = \\dfrac{9}{19.0}$：\n$$27 = (1 + 0.5 + 35 + \\zeta)\\times\\frac{9}{19.0} \\implies 36.5 + \\zeta = 3\\times 19.0 = 57 \\implies \\zeta = 20.5$$\n（附注：若不计进口损失即取 $\\zeta_{\\text{进口}} = 0$，则 $9 = 18.5\\,\\dfrac{v^2}{2g}$，算得 $v = 3.0895\\ \\mathrm{m/s}$、$q_v = 24.26\\ \\mathrm{L/s}$、$\\zeta = 19.5$。）",
+          "explanation": "本题体现节流阀保护管路防汽蚀的工程作用：通过关小下游阀门提供足够局部阻力 $\\zeta$，限制过管流量 $q_v$，从而把拐点 $B$ 的真空度压在 $7\\ \\mathrm{m}$ 水柱以内。题干只声明「不计弯曲处损失」，水池直角进口通常计 $\\zeta_{\\text{进口}} = 0.5$（若忽略则 $\\zeta = 19.5$、$q_v = 24.26\\ \\mathrm{L/s}$）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-20（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_20_1.png",
+              "caption": "题 9-20 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q21",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "要求保证自流式虹吸管中液体流量 $q_v = 10^{-3}\\ \\mathrm{m}^3/\\mathrm{s}$，只计沿程损失，试确定：\n(1) 当 $h_1 = 2\\ \\mathrm{m}$，$l = 44\\ \\mathrm{m}$，$\\nu = 10^{-4}\\ \\mathrm{m}^2/\\mathrm{s}$，$\\rho = 900\\ \\mathrm{kg/m}^3$ 时，为保证层流，$d$ 应为多少？\n(2) 若在距进口 $l/2$ 处 $A$ 断面上的极限真空为 $p_{\\mathrm{v}} = 5.4\\ \\mathrm{m}$ 水柱，输油管在贮油池中油面以上的最大允许高度 $h_{\\max}$ 为多少？",
+          "referenceAnswer": "1. **（1）确定管径 $d$ 并校核层流条件**：\n已知 $q_v = 10^{-3}\\ \\mathrm{m^3/s}$，$h_1 = 2\\ \\mathrm{m}$，$l = 44\\ \\mathrm{m}$，$\\nu = 10^{-4}\\ \\mathrm{m^2/s}$，$\\rho = 900\\ \\mathrm{kg/m^3}$，只计沿程损失。列左水池液面至右水池液面总流伯努利方程（两无限大液面 $v_1 = v_2 \\approx 0$，均敞口表压为零），总水头差全部消耗在沿程损失上：$h_{\\mathrm{f}} = h_1 = 2\\ \\mathrm{m}$。\n按层流圆管泊肃叶公式 $h_{\\mathrm{f}} = \\dfrac{128\\nu l q_v}{\\pi g d^4}$ 解得：\n$$d = \\left(\\frac{128\\nu l q_v}{\\pi g h_1}\\right)^{\\frac{1}{4}} = \\left(\\frac{128 \\times 10^{-4} \\times 44 \\times 10^{-3}}{\\pi \\times 9.81 \\times 2}\\right)^{\\frac{1}{4}} = 0.05498\\ \\mathrm{m} \\approx 54.98\\ \\mathrm{mm}$$\n校核流态（与保证层流最小管径要求 $d \\ge \\dfrac{4 q_v}{\\pi \\nu Re_{\\mathrm{c}}} \\approx 5.54\\ \\mathrm{mm}$ 对比）：\n$$v = \\frac{4 q_v}{\\pi d^2} = 0.4212\\ \\mathrm{m/s},\\qquad Re = \\frac{v d}{\\nu} = \\frac{4 q_v}{\\pi \\nu d} = 231.6 \\ll 2000$$\n流动严格处于层流区，故取 $d = 54.98\\ \\mathrm{mm}$（约 $55\\ \\mathrm{mm}$）满足流态与流量要求。\n\n2. **（2）确定油面以上最大允许安装高度 $h_{\\max}$**：\n先将 $A$ 断面极限真空 $5.4\\ \\mathrm{m}$ 水柱换算为油柱高度：\n$$\\frac{p_{\\mathrm{v},\\text{油}}}{\\rho g} = 5.4\\times\\frac{1000}{900} = 6.00\\ \\mathrm{m}\\,(\\text{油柱})$$\n即 $A$ 处最低允许表压水头 $\\dfrac{p_A}{\\rho g} = -6.00\\ \\mathrm{m}$ 油柱。由「题 9-21 图」知从进口至 $A$ 管长为 $\\dfrac{l}{2}$，故该段沿程损失 $h_{\\mathrm{f},0-A} = \\dfrac{1}{2} h_1 = 1.00\\ \\mathrm{m}$。以左侧油面为基准面（$z_0 = 0$，$p_0 = 0$，$v_0 \\approx 0$）列至 $A$ 断面的粘性伯努利方程（层流 $\\alpha = 2$）：\n$$0 = h_{\\max} + \\left(-\\frac{p_{\\mathrm{v},\\text{油}}}{\\rho g}\\right) + \\frac{\\alpha v^2}{2g} + h_{\\mathrm{f},0-A}$$\n其中 $\\dfrac{\\alpha v^2}{2g} = 2\\times\\dfrac{0.4212^2}{2\\times 9.81} = 0.0181\\ \\mathrm{m}$，解得：\n$$h_{\\max} = 6.00 - 0.0181 - 1.00 = 4.982\\ \\mathrm{m} \\approx 4.98\\ \\mathrm{m}$$\n（若按 $\\alpha = 1$ 近似，则 $h_{\\max} = 4.991\\ \\mathrm{m} \\approx 4.99\\ \\mathrm{m}$。）",
+          "explanation": "本题易错点：(1) 第 (1) 问给定水头差 $h_1$、管长 $l$ 和流量 $q_v$，由泊肃叶定律唯一确定管径 $d \\approx 55.0\\ \\mathrm{mm}$，再用 $Re \\approx 232 < 2000$ 验证满足层流条件；(2) 第 (2) 问的极限真空度给定为「水柱 $5.4\\ \\mathrm{m}$」，必须除以油的相对密度 $0.9$ 化为 $6.0\\ \\mathrm{m}$ 油柱，再减去沿程损失的一半（$1.0\\ \\mathrm{m}$）和速度水头。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-21（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_21_1.png",
+              "caption": "题 9-21 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q22",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水从水箱沿着高 $l = 2\\ \\mathrm{m}$ 及直径 $d = 40\\ \\mathrm{mm}$ 的铅垂管路流入大气，不计管路的进口损失，取 $\\lambda = 0.04$，试求：\n(1) 管路起始断面 $A$ 的压强与箱内所维持的水位 $h$ 之间的关系式，并求当 $h$ 为多少时，此断面绝对压强等于 $1$ 个大气压。\n(2) 流量和管长 $l$ 的关系，并指出在怎样的水位 $h$ 时流量将不随 $l$ 而变化。",
+          "referenceAnswer": "已知铅垂圆管直径 $d = 40\\ \\mathrm{mm} = 0.04\\ \\mathrm{m}$，管长 $l = 2\\ \\mathrm{m}$，$\\lambda = 0.04$，不计管路进口损失（题图 $A$ 处为圆滑过渡进口）。\n\n1. **（1）求断面 $A$ 压强 $p_A$ 与水位 $h$ 的关系式及 $p_{A,\\text{绝}} = 1\\ \\mathrm{atm}$ 时的 $h$**：\n取出口断面（断面 2）为高程基准面 $z_2 = 0$，则水箱自由液面（断面 0）高程 $z_0 = l + h$，管起始断面 $A$（断面 1）高程 $z_A = l$。不计进口损失且湍流取 $\\alpha = 1$，先列水箱液面（$p_0 = 0$，$v_0 \\approx 0$）至管出口（$p_2 = 0$，流速 $v$）的伯努利方程：\n$$l + h = \\frac{v^2}{2g} + \\lambda\\frac{l}{d}\\frac{v^2}{2g} = \\left(1 + \\lambda\\frac{l}{d}\\right)\\frac{v^2}{2g} \\implies \\frac{v^2}{2g} = \\frac{l + h}{1 + \\lambda\\frac{l}{d}}$$\n再列水箱液面至起始断面 $A$（不计进口损失）的伯努利方程：\n$$l + h = l + \\frac{p_A}{\\rho g} + \\frac{v^2}{2g} \\implies \\frac{p_A}{\\rho g} = h - \\frac{v^2}{2g} = h - \\frac{l + h}{1 + \\lambda\\frac{l}{d}} = \\frac{l\\left(\\frac{\\lambda h}{d} - 1\\right)}{1 + \\lambda\\frac{l}{d}}$$\n即表压强关系式为：\n$$p_A = \\rho g\\frac{l\\left(\\frac{\\lambda h}{d} - 1\\right)}{1 + \\lambda\\frac{l}{d}}$$\n代入具体数值（$\\lambda\\dfrac{l}{d} = 0.04\\times\\dfrac{2}{0.04} = 2$）：$p_A = \\rho g\\dfrac{2(h - 1)}{3}$。\n当断面 $A$ 的绝对压强等于 $1$ 个大气压时，其表压强 $p_A = 0$，于是 $\\dfrac{\\lambda h}{d} - 1 = 0$，解得：\n$$h = \\frac{d}{\\lambda} = \\frac{0.04}{0.04} = 1.00\\ \\mathrm{m}$$\n\n2. **（2）求流量 $q_v$ 与管长 $l$ 的关系及流量不随 $l$ 变化的水位 $h$**：\n由 $v = \\sqrt{\\dfrac{2g(l + h)}{1 + \\lambda\\frac{l}{d}}}$，体积流量为：\n$$q_v = \\frac{\\pi d^2}{4}\\sqrt{\\frac{2g(l + h)}{1 + \\lambda\\frac{l}{d}}}$$\n对分子分母作比较：当 $h = \\dfrac{d}{\\lambda} = 1.00\\ \\mathrm{m}$ 时，分子 $l + \\dfrac{d}{\\lambda} = \\dfrac{d}{\\lambda}\\left(1 + \\lambda\\dfrac{l}{d}\\right)$，与分母因子 $1 + \\lambda\\dfrac{l}{d}$ 严格约去，得：\n$$v = \\sqrt{\\frac{2g d}{\\lambda}} = \\sqrt{2gh} = 4.429\\ \\mathrm{m/s},\\qquad q_v = \\frac{\\pi\\times 0.04^2}{4}\\times 4.429 = 0.00557\\ \\mathrm{m^3/s} \\approx 5.57\\ \\mathrm{L/s}$$\n即当水位 $h = 1.00\\ \\mathrm{m}$ 时，流量 $q_v$ 将与管长 $l$ 无关（物理上此时每米管长下降所释放的重力势能刚好等于该管段的沿程水头损失，全管维持表压处处为零）。",
+          "explanation": "本题是非常经典的铅垂出流物理辨析题：当 $h < d/\\lambda = 1\\ \\mathrm{m}$ 时，管内发生抽吸使 $A$ 处出现真空（$p_A < 0$），管长 $l$ 越长流量越大；当 $h > 1\\ \\mathrm{m}$ 时管内为正压，管长越长摩阻拖累越重导致流量反而减小；唯有在临界水位 $h = d/\\lambda = 1\\ \\mathrm{m}$ 时重力增压与沿程摩阻恰好逐点平衡，流量与管长无关。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-22（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_22_1.png",
+              "caption": "题 9-22 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q23",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "一自然通风锅炉，烟囱直径 $d = 1\\ \\mathrm{m}$，沿程损失因数 $\\lambda = 0.04$，烟囱高度 $h = 38\\ \\mathrm{m}$，当烟囱底部要求为 $20\\ \\mathrm{mm}$ 水柱负压时，烟气流量有多少？设空气 $\\rho_{\\mathrm{a}} = 1.22\\ \\mathrm{kg/m}^3$，烟气 $\\rho = 0.61\\ \\mathrm{kg/m}^3$。",
+          "referenceAnswer": "已知烟囱直径 $d = 1\\ \\mathrm{m}$，$\\lambda = 0.04$，烟囱高度 $h = 38\\ \\mathrm{m}$，空气密度 $\\rho_{\\mathrm{a}} = 1.22\\ \\mathrm{kg/m^3}$，烟气密度 $\\rho = 0.61\\ \\mathrm{kg/m^3}$。\n烟囱底部要求负压（相对同高度外界大气）：$\\Delta p_{\\text{负}} = 20\\ \\mathrm{mm}$ 水柱 $= 0.020\\times 1000\\times 9.81 = 196.20\\ \\mathrm{Pa}$。\n热烟气与冷空气密度差提供的总浮升抽力：$\\Delta p_{\\text{浮}} = (\\rho_{\\mathrm{a}} - \\rho)g h = (1.22 - 0.61)\\times 9.81\\times 38 = 227.40\\ \\mathrm{Pa}$。\n\n由「题 9-23 图」，气流自锅炉炉膛（流速 $v_0 \\approx 0$、具有负压抽力 $\\Delta p_{\\text{负}}$）流入垂直烟囱并从顶部排入大气（出口流速 $v$，动压 $\\dfrac{\\rho v^2}{2}$ 随排气带走）。列锅炉入口至烟囱顶端的能量方程并结合外界静压分布 $p_{\\mathrm{a}1} = p_{\\mathrm{a}2} + \\rho_{\\mathrm{a}} g h$：\n$$(\\rho_{\\mathrm{a}} - \\rho)g h - \\Delta p_{\\text{负}} = \\left(1 + \\lambda\\frac{h}{d}\\right)\\frac{\\rho v^2}{2}$$\n代入数值（$1 + \\lambda\\dfrac{h}{d} = 1 + 0.04\\times\\dfrac{38}{1} = 2.52$）：\n$$227.40 - 196.20 = 31.20 = 2.52\\times\\frac{0.61 v^2}{2} = 0.7686\\,v^2$$\n$$v = \\sqrt{\\frac{31.20}{0.7686}} = 6.371\\ \\mathrm{m/s}$$\n$$q_v = \\frac{\\pi d^2}{4} v = \\frac{\\pi\\times 1^2}{4} \\times 6.371 = 5.00\\ \\mathrm{m^3/s}$$\n（附注：若将底部控制断面选在等径直烟囱内部底部且假设底部已具备流速 $v$ 而消去两端动压，即方程右侧只保留沿程项 $\\lambda\\dfrac{h}{d}\\dfrac{\\rho v^2}{2} = 1.52\\times\\dfrac{\\rho v^2}{2}$，则算得 $v = 8.203\\ \\mathrm{m/s}$、$q_v = 6.44\\ \\mathrm{m^3/s}$。）",
+          "explanation": "本题物理模型同「题 9-23 图」所示自然通风锅炉：负压用于将外界空气吸入炉膛并克服烟囱摩擦及排气动能损失，注意将 $20\\ \\mathrm{mm}$ 水柱换算为 $196.2\\ \\mathrm{Pa}$。在计入排气动能损失 $(1 + \\lambda h/d)\\frac{\\rho v^2}{2}$ 时算得体积流量恰为 $5.00\\ \\mathrm{m^3/s}$（非常吻合原题设计整数）；同时在附注中说明了若两断面均取在烟囱内部消去动能项时的结果（$6.44\\ \\mathrm{m^3/s}$）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-23（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_23_1.png",
+              "caption": "题 9-23 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q24",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "依靠在下面密闭水箱内的相对压强 $p_M$，水沿铅垂管路（$d = 25\\ \\mathrm{mm}$，$l = 3\\ \\mathrm{m}$，$h = 0.5\\ \\mathrm{m}$）供到上面开敞水箱中，阀门全开时损失因数 $\\zeta = 9.3$，设管内粗糙度 $\\Delta = 0.2\\ \\mathrm{mm}$，试确定当流量 $q_v = 4\\ \\mathrm{L/s}$ 时的压强 $p_M$。（水温为 $20^\\circ\\mathrm{C}$，此时 $\\nu = 1.003 \\times 10^{-6}\\ \\mathrm{m}^2/\\mathrm{s}$。）",
+          "referenceAnswer": "1. **根据「题 9-24 图」确定管路总长与液面高差**：\n由图可见，铅垂管路从下密闭水箱进口至阀门长为 $l = 3\\ \\mathrm{m}$，从阀门至上开敞水箱底板长也为 $l = 3\\ \\mathrm{m}$，故管路总长 $L = 2l = 6\\ \\mathrm{m}$；同时上、下两水箱水深均为 $h = 0.5\\ \\mathrm{m}$（管口距底液面与上液面距箱底均标为 $h$），因此两水箱自由液面之间的几何高差为：\n$$\\Delta z = z_2 - z_1 = (2l + h) - h = 2l = 6.0\\ \\mathrm{m}$$\n\n2. **计算流速、雷诺数与判别流态**：\n已知 $d = 0.025\\ \\mathrm{m}$，$q_v = 4\\ \\mathrm{L/s} = 0.004\\ \\mathrm{m^3/s}$，$\\nu = 1.003\\times 10^{-6}\\ \\mathrm{m^2/s}$，$\\Delta = 0.2\\ \\mathrm{mm}$：\n$$A = \\frac{\\pi d^2}{4} = 4.90874\\times 10^{-4}\\ \\mathrm{m^2},\\qquad v = \\frac{q_v}{A} = 8.1487\\ \\mathrm{m/s},\\qquad \\frac{v^2}{2g} = 3.3844\\ \\mathrm{m}$$\n$$Re = \\frac{v d}{\\nu} = \\frac{8.1487\\times 0.025}{1.003\\times 10^{-6}} = 203109 \\approx 2.031\\times 10^5$$\n相对粗糙度 $\\dfrac{\\Delta}{d} = \\dfrac{0.2}{25} = 0.008$（$\\varepsilon^* = 0.016$），完全粗糙区界限 $Re_2 = \\dfrac{665 - 765\\lg(0.016)}{0.016} \\approx 127428$。\n因 $Re = 2.031\\times 10^5 > Re_2$，已进入**紊流完全粗糙区（阻力平方区）**。\n\n3. **求沿程损失因数 $\\lambda$ 与水头损失**：\n- 采用**尼古拉兹（Nikuradse）完全粗糙管公式**：\n$$\\lambda = \\frac{1}{\\left[2\\lg\\left(3.7\\frac{d}{\\Delta}\\right)\\right]^2} = \\frac{1}{\\left[2\\lg\\left(\\frac{3.7}{0.008}\\right)\\right]^2} = 0.03520$$\n（对照：柯尔布鲁克公式给出 $\\lambda = 0.03554$，阿里特苏里公式给出 $\\lambda = 0.03324$。）\n沿程水头损失：$h_{\\mathrm{f}} = \\lambda\\dfrac{L}{d}\\dfrac{v^2}{2g} = 0.03520\\times\\dfrac{6}{0.025}\\times 3.3844 = 28.59\\ \\mathrm{m}$。\n局部损失（计入阀门 $\\zeta = 9.3$、管道进口 $\\zeta_{\\text{进口}} = 0.5$ 与淹没出口 $\\zeta_{\\text{出口}} = 1.0$）：\n$$h_j = (9.3 + 0.5 + 1.0)\\times 3.3844 = 10.8\\times 3.3844 = 36.55\\ \\mathrm{m}$$\n\n4. **求下水箱密闭空间相对压强 $p_M$**：\n列下水箱水面（$p_1 = p_M$，$v_1 \\approx 0$）至上开敞水箱水面（$p_2 = 0$，$v_2 \\approx 0$）的总流伯努利方程：\n$$\\frac{p_M}{\\rho g} = \\Delta z + h_{\\mathrm{f}} + h_j = 6.0 + 28.59 + 36.55 = 71.14\\ \\mathrm{m}$$\n$$p_M = 1000\\times 9.81\\times 71.14 = 697.89\\ \\mathrm{kPa} \\approx 0.698\\ \\mathrm{MPa}$$\n（附注：若不计题图已示圆滑或隐含的进出口局部损失而仅计阀门 $\\zeta = 9.3$，则 $p_M \\approx 648.09\\ \\mathrm{kPa}$；若采用柯尔布鲁克公式或阿里特苏里公式并计全进出口损失，则分别得 $p_M \\approx 700.64\\ \\mathrm{kPa}$ 与 $682.27\\ \\mathrm{kPa}$。）",
+          "explanation": "审图关键是看清「题 9-24 图」上的尺寸标注：阀门上下各标有一段长度 $l$，因此总管长与总液位高差均为 $2l = 6\\ \\mathrm{m}$（而两端水深 $h = 0.5\\ \\mathrm{m}$ 在高度差中互相抵消，但保证进水口始终被液面淹没）。此外 $Re > Re_2$ 属阻力平方区，尼古拉兹公式给出的 $\\lambda = 0.0352$ 与柯尔布鲁克公式 $0.0355$ 极接近。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-24（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_24_1.png",
+              "caption": "题 9-24 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q25",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "润滑系统的齿轮泵在温度 $t = 20^\\circ\\mathrm{C}$ 时，供给 $q_v = 10^{-3}\\ \\mathrm{m}^3/\\mathrm{s}$ 的机械油（运动粘度 $\\nu = 2 \\times 10^{-4}\\ \\mathrm{m}^2/\\mathrm{s}$，相对密度为 $0.9$）。吸油钢管长 $l = 5\\ \\mathrm{m}$，直径 $d = 35\\ \\mathrm{mm}$，粗糙度 $\\Delta = 0.1\\ \\mathrm{mm}$。泵的进口 $A$ 在油箱自由液面以下 $h = 1\\ \\mathrm{m}$ 处，试确定 $A$ 处的压强。如果油的温度升高到 $t = 80^\\circ\\mathrm{C}$（$\\nu = 10^{-5}\\ \\mathrm{m}^2/\\mathrm{s}$，$d = 0.85$），试问此时 $A$ 处压强如何？设管路的局部损失为沿程损失的 $10\\%$。",
+          "referenceAnswer": "已知 $q_v = 10^{-3}\\ \\mathrm{m^3/s}$，$l = 5\\ \\mathrm{m}$，$d = 0.035\\ \\mathrm{m}$，$\\Delta = 0.1\\ \\mathrm{mm}$，泵入口 $A$ 在油箱自由液面以下 $h = 1\\ \\mathrm{m}$（即 $z_0 - z_A = +1\\ \\mathrm{m}$），局部损失为沿程损失的 $10\\%$（故总损失 $h_w = 1.1 h_{\\mathrm{f}}$）。\n管内流速与相对粗糙度：\n$$A = \\frac{\\pi d^2}{4} = 9.62113\\times 10^{-4}\\ \\mathrm{m^2},\\qquad v = \\frac{q_v}{A} = 1.0394\\ \\mathrm{m/s},\\qquad \\frac{v^2}{2g} = 0.0551\\ \\mathrm{m},\\qquad \\frac{\\Delta}{d} = \\frac{0.1}{35} = 0.00286$$\n\n**1. 当油温 $t = 20^\\circ\\mathrm{C}$ 时**（$\\nu = 2\\times 10^{-4}\\ \\mathrm{m^2/s}$，相对密度 $0.9 \\implies \\rho = 900\\ \\mathrm{kg/m^3}$）：\n$$Re = \\frac{v d}{\\nu} = \\frac{1.0394\\times 0.035}{2\\times 10^{-4}} = 181.89 < 2000\\quad (\\text{层流})$$\n$$\\lambda = \\frac{64}{Re} = 0.3519,\\qquad h_{\\mathrm{f}} = 0.3519\\times\\frac{5}{0.035}\\times 0.0551 = 2.768\\ \\mathrm{m},\\qquad h_w = 1.1 h_{\\mathrm{f}} = 3.044\\ \\mathrm{m}$$\n列油箱液面（$z_0 = h = 1\\ \\mathrm{m}$，$p_0 = 0$，$v_0 \\approx 0$）至泵入口 $A$（$z_A = 0$，层流 $\\alpha = 2$）的伯努利方程：\n$$h = \\frac{p_A}{\\rho g} + \\frac{2 v^2}{2g} + h_w \\implies \\frac{p_A}{\\rho g} = 1 - 0.110 - 3.044 = -2.155\\ \\mathrm{m}\\,(\\text{油柱})$$\n$$p_A = 900\\times 9.81\\times (-2.155) = -19023\\ \\mathrm{Pa} \\approx -19.02\\ \\mathrm{kPa}\\,(\\text{真空度 } 19.02\\ \\mathrm{kPa})$$\n（若近似取 $\\alpha = 1$，则 $p_A \\approx -18.54\\ \\mathrm{kPa}$。）\n\n**2. 当油温升高至 $t = 80^\\circ\\mathrm{C}$ 时**（$\\nu = 10^{-5}\\ \\mathrm{m^2/s}$，相对密度 $0.85 \\implies \\rho' = 850\\ \\mathrm{kg/m^3}$）：\n$$Re' = \\frac{1.0394\\times 0.035}{10^{-5}} = 3638 > 2300\\quad (\\text{紊流过渡/混合区，}\\alpha \\approx 1)$$\n- 采用**柯尔布鲁克（Colebrook-White）公式**迭代得 $\\lambda' = 0.04375$：\n$$h_{\\mathrm{f}}' = 0.04375\\times\\frac{5}{0.035}\\times 0.0551 = 0.344\\ \\mathrm{m},\\qquad h_w' = 1.1 h_{\\mathrm{f}}' = 0.379\\ \\mathrm{m}$$\n$$\\frac{p_A'}{\\rho' g} = 1 - 0.055 - 0.379 = 0.566\\ \\mathrm{m},\\qquad p_A' = 850\\times 9.81\\times 0.566 = 4723\\ \\mathrm{Pa} \\approx +4.72\\ \\mathrm{kPa}\\,(\\text{正表压})$$\n（对照：按阿里特苏里公式 $\\lambda' = 0.04215$ 得 $p_A' \\approx +4.84\\ \\mathrm{kPa}$；按布拉修斯公式 $\\lambda' = 0.04074$ 得 $p_A' \\approx +4.94\\ \\mathrm{kPa}$。）\n温度升高使油品粘度大幅下降，尽管流态由层流转捩为紊流，沿程阻力因数和损失反而急剧减小近 8 倍，泵入口 $A$ 处由真空状态（$-19.02\\ \\mathrm{kPa}$）变为正压状态（$+4.72\\ \\mathrm{kPa}$）。",
+          "explanation": "注意题干中「$t = 80^\\circ\\mathrm{C}$（$\\nu = 10^{-5}\\ \\mathrm{m^2/s}$，$d = 0.85$）」里的 $d = 0.85$ 是沿用第 9-16 题习惯表示**相对密度**（非管径，管径仍为 $35\\ \\mathrm{mm}$）。同时 $20^\\circ\\mathrm{C}$ 为低雷诺数层流（$\\alpha=2$），升温至 $80^\\circ\\mathrm{C}$ 后跨越临界雷诺数变为紊流（$Re \\approx 3638$）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-25（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_25_1.png",
+              "caption": "题 9-25 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q26",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "自鼓风机站供给高炉车间的空气量为 $q_v = 1.2 \\times 10^5\\ \\mathrm{m}^3/\\mathrm{h}$，空气温度 $t = 20^\\circ\\mathrm{C}$，运动粘度 $\\nu = 1.57 \\times 10^{-5}\\ \\mathrm{m}^2/\\mathrm{s}$，输气管总长 $l = 120\\ \\mathrm{m}$，其上共有九个圆滑 $90^\\circ$ 弯管，其中五个弯曲半径为 $R = 2.6\\ \\mathrm{m}$，另四个弯曲半径为 $R_2 = 1.3\\ \\mathrm{m}$，还有两个闸门，其局部损失因数均为 $\\zeta = 2.5$。管壁的绝对粗糙度 $\\Delta = 0.5\\ \\mathrm{mm}$。设输气管中空气的流速为 $V = 25\\ \\mathrm{m/s}$，热风炉进口处的表压强 $p_e = 156896\\ \\mathrm{Pa}$。试求输气管所需的管径 $d$ 和鼓风机出口处的压强 $p_i$。（不计高度差。）",
+          "referenceAnswer": "1. **求输气管所需管径 $d$**：\n体积流量 $q_v = \\dfrac{1.2\\times 10^5}{3600} = 33.333\\ \\mathrm{m^3/s}$，流速 $V = 25\\ \\mathrm{m/s}$：\n$$A = \\frac{q_v}{V} = \\frac{33.333}{25} = 1.3333\\ \\mathrm{m^2},\\qquad d = \\sqrt{\\frac{4A}{\\pi}} = 1.3029\\ \\mathrm{m} \\approx 1.30\\ \\mathrm{m}$$\n\n2. **计算雷诺数与沿程损失因数 $\\lambda$**：\n$$Re = \\frac{V d}{\\nu} = \\frac{25\\times 1.3029}{1.57\\times 10^{-5}} = 2.075\\times 10^{6},\\qquad \\frac{\\Delta}{d} = \\frac{0.5\\times 10^{-3}}{1.3029} = 0.000384$$\n判别界限 $\\varepsilon^* = 2\\Delta/d = 0.000767$，$Re_2 = \\dfrac{665 - 765\\lg\\varepsilon^*}{\\varepsilon^*} \\approx 3.97\\times 10^{6} > Re$，处于**混合摩擦区**。采用**柯尔布鲁克（Colebrook-White）公式**迭代求得 $\\lambda = 0.01606$（若用阿里特苏里公式则得 $\\lambda = 0.01571$）。\n\n3. **计算弯管与闸门局部损失因数总和 $\\sum\\zeta$**：\n按教材光滑 $90^\\circ$ 弯管维斯巴赫（Weisbach）经验公式 $\\zeta_{90^\\circ} = 0.131 + 1.847\\left(\\dfrac{d}{2R}\\right)^{3.5}$：\n- 五个 $R = 2.6\\ \\mathrm{m}$ 弯管（$R/d \\approx 2.0$）：$\\zeta_1 = 0.131 + 1.847\\left(\\dfrac{1.3029}{5.2}\\right)^{3.5} = 0.1455$；\n- 四个 $R_2 = 1.3\\ \\mathrm{m}$ 弯管（$R_2/d \\approx 1.0$）：$\\zeta_2 = 0.131 + 1.847\\left(\\dfrac{1.3029}{2.6}\\right)^{3.5} = 0.2955$；\n- 两个闸门（$\\zeta = 2.5$）：$2\\times 2.5 = 5.0$。\n$$\\sum\\zeta = 5\\times 0.1455 + 4\\times 0.2955 + 5.0 = 6.910$$\n\n4. **求鼓风机出口表压强 $p_i$**：\n空气在 $20^\\circ\\mathrm{C}$、标准大气压下密度 $\\rho = 1.205\\ \\mathrm{kg/m^3}$（与所给 $\\nu = 1.57\\times 10^{-5}\\ \\mathrm{m^2/s}$ 对应）。不计高度差且等径管动能项抵消，压降为：\n$$\\Delta p_w = \\left(\\lambda\\frac{l}{d} + \\sum\\zeta\\right)\\frac{\\rho V^2}{2} = \\left(0.01606\\times\\frac{120}{1.3029} + 6.910\\right)\\times\\frac{1.205\\times 25^2}{2} = 8.389\\times 376.56 = 3159\\ \\mathrm{Pa} \\approx 3.16\\ \\mathrm{kPa}$$\n$$p_i = p_e + \\Delta p_w = 156896 + 3159 = 160055\\ \\mathrm{Pa} \\approx 160.05\\ \\mathrm{kPa}\\,(\\text{表压})$$\n（附注：若计及管内高压压缩效应、按绝对压强 $p_{\\text{绝}} \\approx 101325 + 156896 = 258221\\ \\mathrm{Pa}$ 与 $20^\\circ\\mathrm{C}$ 算得压缩空气密度 $\\rho' \\approx 3.069\\ \\mathrm{kg/m^3}$，则压损 $\\Delta p_w' \\approx 8.04\\ \\mathrm{kPa}$，$p_i' \\approx 164.94\\ \\mathrm{kPa}$。）",
+          "explanation": "求解管径 $d = 1.303\\ \\mathrm{m}$ 后可立即发现弯管曲率半径 $2.6\\ \\mathrm{m} \\approx 2d$、$1.3\\ \\mathrm{m} \\approx d$，恰好是整倍数比；另外空气压力 $156896\\ \\mathrm{Pa}$ 相当于原题工程制 $1.6\\ \\mathrm{kgf/cm^2}$（$1.6\\times 98060 = 156896$）。注意教材在本章按不可压缩空气（常物性 $20^\\circ\\mathrm{C}$ 表 $\\rho = 1.205\\ \\mathrm{kg/m^3}$）处理，但实际工程鼓风机高压工况下密度会随绝对压强增大，作答时给出常密度主解并附注压缩密度校正最严谨。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-26（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q27",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "在图示三路管状空气预热器中，将流量 $q_m = 1.615\\ \\mathrm{kg/s}$ 的空气从 $t_1 = 20^\\circ\\mathrm{C}$ 加热到 $t_2 = 160^\\circ\\mathrm{C}$。预热器高 $h = 4\\ \\mathrm{m}$，预热器管系的损失因数 $\\zeta = 6$（对管内平均流速而言），管系的截面积 $A_1 = 0.4\\ \\mathrm{m}^2$，连接箱的截面积 $A_2 = 0.8\\ \\mathrm{m}^2$，拐弯处曲率半径和管径的比值 $R/d = 1$。设沿程损失不计，试按空气的平均温度计算流经空气预热器的损失。",
+          "referenceAnswer": "1. **按空气平均温度求物性密度与断面流速**：\n空气平均温度 $t_{\\mathrm{m}} = \\dfrac{t_1 + t_2}{2} = \\dfrac{20 + 160}{2} = 90^\\circ\\mathrm{C}$。\n在标准大气压下，$90^\\circ\\mathrm{C}$ 空气密度 $\\rho = \\dfrac{101325}{287.05\\times(273.15 + 90)} = 0.972\\ \\mathrm{kg/m^3}$（查工程气体物性表同为 $0.972\\ \\mathrm{kg/m^3}$）。\n管系内平均流速：$v_1 = \\dfrac{q_m}{\\rho A_1} = \\dfrac{1.615}{0.972\\times 0.4} = 4.1538\\ \\mathrm{m/s}$，动压 $\\dfrac{\\rho v_1^2}{2} = 8.385\\ \\mathrm{Pa}$。\n连接箱内平均流速：$v_2 = \\dfrac{q_m}{\\rho A_2} = \\dfrac{1.615}{0.972\\times 0.8} = 2.0769\\ \\mathrm{m/s}$，动压 $\\dfrac{\\rho v_2^2}{2} = 2.096\\ \\mathrm{Pa}$。\n\n2. **分项计算预热器局部阻力损失**（依题意不计沿程损失）：\n- **预热器管系局部损失**：$\\Delta p_{\\text{管系}} = \\zeta\\dfrac{\\rho v_1^2}{2} = 6\\times 8.385 = 50.31\\ \\mathrm{Pa}$。\n- **连接箱与进出口弯道局部损失**（由「题 9-27 图」知共含 2 个 $90^\\circ$ 弯转与 2 个 $180^\\circ$ 弯箱，$R/d = 1$）：\n  按光滑圆弯损失公式 $\\zeta_{90^\\circ} = 0.131 + 1.847\\left(\\dfrac{1}{2}\\right)^{3.5} = 0.2943$，$180^\\circ$ 弯箱近似取 $\\zeta_{180^\\circ} \\approx 2\\zeta_{90^\\circ} = 0.5885$（工程图表亦常取 $0.41\\sim 0.59$）：\n  $$\\Delta p_{\\text{弯}} = (2\\zeta_{90^\\circ} + 2\\zeta_{180^\\circ})\\frac{\\rho v_2^2}{2} = (2\\times 0.2943 + 2\\times 0.5885)\\times 2.096 = 3.70\\ \\mathrm{Pa}$$\n\n3. **总阻力损失**：\n$$\\Delta p_w = \\Delta p_{\\text{管系}} + \\Delta p_{\\text{弯}} = 50.31 + 3.70 = 54.01\\ \\mathrm{Pa}$$\n换算为平均温度空气柱水头损失：$h_w = \\dfrac{\\Delta p_w}{\\rho g} = \\dfrac{54.01}{0.972\\times 9.81} = 5.66\\ \\mathrm{m}$（约合 $5.51\\ \\mathrm{mm}$ 水柱）。\n（附注：若认为管系 $\\zeta=6$ 未包含三次进出连接箱的突缩突扩损失，则需再计 3 组 $A_2\\to A_1$ 突缩 $\\zeta_{\\mathrm{c}} = 0.5(1-0.5)=0.25$ 与 $A_1\\to A_2$ 突扩 $\\zeta_{\\mathrm{e}} = (1-0.5)^2=0.25$ 合计 $\\Delta p_{\\text{变径}} = 3\\times 0.50\\times 8.385 = 12.58\\ \\mathrm{Pa}$，总压强损失约为 $66.59\\ \\mathrm{Pa}$；题中高度 $h = 4\\ \\mathrm{m}$ 仅标示设备高程几何尺寸，在不计沿程损失时只影响进出静压差而不直接计入机械能损失 $\\Delta p_w$。）",
+          "explanation": "本题关键是按平均温度 $90^\\circ\\mathrm{C}$ 计算空气密度（$\\rho = 0.972\\ \\mathrm{kg/m^3}$），并注意不同部件的损失因数必须乘以各自参考截面的动压：管系 $\\zeta = 6$ 对应 $v_1$（面积 $A_1 = 0.4\\ \\mathrm{m^2}$），而连接箱及进出口弯道对应 $v_2$（面积 $A_2 = 0.8\\ \\mathrm{m^2}$）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-27（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_27_1.png",
+              "caption": "题 9-27 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q28",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "当通过相同的流量时，试比较在相同长度和相等断面积的圆管和方管的摩擦损失水头。假设流动为（1）层流；（2）紊流（阻力平方区）。设管壁粗糙度相同。\n提示：（1）方管层流时可用 $\\lambda = \\frac{56.9}{Re}$，$Re = \\frac{Dv}{\\nu}$，其中 $D$ 为水力直径；（2）在紊流阻力平方区，圆管和方管均可近似用 $\\lambda = 0.11\\left(\\frac{\\Delta}{D}\\right)^{0.25}$。",
+          "referenceAnswer": "设圆管直径为 $d$，方管边长为 $a$，两管长度 $l$ 相同、过流断面积 $A$ 相等且流量 $q_v$ 相同，因此两管内断面平均流速 $v = \\dfrac{q_v}{A}$ 也相等。\n由截面积相等条件：$\\dfrac{\\pi}{4}d^2 = a^2 \\implies a = \\dfrac{\\sqrt{\\pi}}{2}d$。\n分别求两管的水力直径 $D = \\dfrac{4A}{\\chi}$：\n- 圆管：$D_{\\text{圆}} = d$；\n- 方管：$D_{\\text{方}} = \\dfrac{4a^2}{4a} = a = \\dfrac{\\sqrt{\\pi}}{2}d \\approx 0.8862\\,d$。\n\n**（1）层流时的摩擦水头损失之比**：\n由达西公式 $h_{\\mathrm{f}} = \\lambda \\dfrac{l}{D}\\dfrac{v^2}{2g}$，因 $l$、$v$ 相等，有 $\\dfrac{h_{\\mathrm{f,方}}}{h_{\\mathrm{f,圆}}} = \\dfrac{\\lambda_{\\text{方}}}{\\lambda_{\\text{圆}}}\\cdot\\dfrac{D_{\\text{圆}}}{D_{\\text{方}}}$。\n代入层流公式 $\\lambda_{\\text{圆}} = \\dfrac{64}{Re_{\\text{圆}}}$、$\\lambda_{\\text{方}} = \\dfrac{56.9}{Re_{\\text{方}}}$，且 $\\dfrac{Re_{\\text{圆}}}{Re_{\\text{方}}} = \\dfrac{v D_{\\text{圆}}/\\nu}{v D_{\\text{方}}/\\nu} = \\dfrac{D_{\\text{圆}}}{D_{\\text{方}}}$：\n$$\\frac{h_{\\mathrm{f,方}}}{h_{\\mathrm{f,圆}}} = \\frac{56.9}{64}\\left(\\frac{D_{\\text{圆}}}{D_{\\text{方}}}\\right)^2 = \\frac{56.9}{64}\\times\\frac{4}{\\pi} = 1.132$$\n即层流时相同截面积的方管摩擦损失比圆管大 **$13.2\\%$**。\n\n**（2）紊流（阻力平方区）时的摩擦水头损失之比**：\n由 $\\lambda = 0.11\\left(\\dfrac{\\Delta}{D}\\right)^{0.25}$ 与 $\\Delta_{\\text{方}} = \\Delta_{\\text{圆}}$，得 $h_{\\mathrm{f}} \\propto \\lambda\\cdot D^{-1} \\propto D^{-1.25}$，故：\n$$\\frac{h_{\\mathrm{f,方}}}{h_{\\mathrm{f,圆}}} = \\left(\\frac{D_{\\text{圆}}}{D_{\\text{方}}}\\right)^{1.25} = \\left(\\frac{2}{\\sqrt{\\pi}}\\right)^{1.25} = 1.163$$\n即紊流阻力平方区方管摩擦损失比圆管大 **$16.3\\%$**。",
+          "explanation": "等断面积下圆管的湿周最小（$\\chi_{\\text{圆}} = \\sqrt{4\\pi A} \\approx 3.545\\sqrt{A}$，方管 $\\chi_{\\text{方}} = 4\\sqrt{A}$），因此圆管水力直径大于方管（$D_{\\text{圆}} / D_{\\text{方}} = 2/\\sqrt{\\pi} \\approx 1.128$），无论是层流还是紊流阻力平方区，圆管的摩擦损失都明显小于方管。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-28（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_28_1.png",
+              "caption": "题 9-28 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q29",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "用长为 $l$ 的圆钢管输送液体，试确定：\n设沿程损失因数 $\\lambda$ 为常数。\n(1) 当管子两端压差保持不变时，管径减少 $1\\%$ 会引起流量减少百分之几？\n(2) 当流量保持不变时，管径减小 $1\\%$ 会引起两端压差增加百分之几？",
+          "referenceAnswer": "设管道长度 $l$、流体密度 $\\rho$ 及沿程损失因数 $\\lambda$ 均为常数。由达西公式，压差与流量关系为：\n$$\\Delta p = \\lambda\\frac{l}{d}\\frac{\\rho v^2}{2} = \\lambda\\frac{l}{d}\\frac{\\rho}{2}\\left(\\frac{4 q_v}{\\pi d^2}\\right)^2 = \\frac{8\\lambda \\rho l}{\\pi^2}\\frac{q_v^2}{d^5}$$\n\n**（1）两端压差 $\\Delta p$ 不变，管径减少 $1\\%$ 时流量的变化**：\n由上式得 $q_v \\propto d^{5/2} = d^{2.5}$。\n- **微分近似法**：$\\dfrac{\\mathrm{d}q_v}{q_v} = 2.5\\,\\dfrac{\\mathrm{d}d}{d} = 2.5\\times(-1\\%) = -2.5\\%$，流量约减少 **$2.5\\%$**。\n- **精确有限改变量**：$\\dfrac{q_v' - q_v}{q_v} = (1 - 0.01)^{2.5} - 1 = 0.99^{2.5} - 1 = -2.481\\%$（流量减少 **$2.48\\%$**）。\n\n**（2）流量 $q_v$ 不变，管径减少 $1\\%$ 时两端压差的变化**：\n由上式得 $\\Delta p \\propto d^{-5}$。\n- **微分近似法**：$\\dfrac{\\mathrm{d}(\\Delta p)}{\\Delta p} = -5\\,\\dfrac{\\mathrm{d}d}{d} = -5\\times(-1\\%) = +5.0\\%$，压差约增加 **$5.0\\%$**。\n- **精确有限改变量**：$\\dfrac{\\Delta p' - \\Delta p}{\\Delta p} = (1 - 0.01)^{-5} - 1 = 0.99^{-5} - 1 = +5.154\\%$（压差增加 **$5.15\\%$**）。",
+          "explanation": "本题揭示了管路水力计算中著名的「五次方敏感律」：定流量下沿程压差反比于管径的 $5$ 次方（$d$ 减小 $1\\%$ 导致压差剧增约 $5\\%$），定压差下流量正比于管径的 $2.5$ 次方（$d$ 减小 $1\\%$ 使流量下降约 $2.5\\%$）。作答时同时给出教材常见的微分线性近似值（$-2.5\\%$ 与 $+5.0\\%$）和精确幂次计算值（$-2.48\\%$ 与 $+5.15\\%$）最完整。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-29（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch09-q30",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "油泵从开口油池中将油送到表压强为 $p = 0.981 \\times 10^5\\ \\mathrm{Pa}$ 的油箱中。已知：油泵流量 $q_v = 3.14\\ \\mathrm{L/s}$，油泵总效率 $\\eta = 0.8$，油的密度 $\\rho = 800\\ \\mathrm{kg/m}^3$，运动粘度 $\\nu = 1.25\\ \\mathrm{cm}^2/\\mathrm{s}$，油管直径 $d = 2\\ \\mathrm{cm}$，长度 $l = 2\\ \\mathrm{m}$，总局部损失因数 $\\sum\\zeta = 2$，油面高度差 $h = 3\\ \\mathrm{m}$。试确定油泵的功率 $P$。",
+          "referenceAnswer": "1. **统一单位并计算管内流速与雷诺数**：\n已知 $p = 0.981\\times 10^5\\ \\mathrm{Pa}$，$q_v = 3.14\\ \\mathrm{L/s} = 3.14\\times 10^{-3}\\ \\mathrm{m^3/s}$，$\\eta = 0.8$，$\\rho = 800\\ \\mathrm{kg/m^3}$，$\\nu = 1.25\\ \\mathrm{cm^2/s} = 1.25\\times 10^{-4}\\ \\mathrm{m^2/s}$，$d = 0.02\\ \\mathrm{m}$，$l = 2\\ \\mathrm{m}$，$\\sum\\zeta = 2$，$h = 3\\ \\mathrm{m}$。\n$$A = \\frac{\\pi d^2}{4} = \\frac{\\pi\\times 0.02^2}{4} = 3.14159\\times 10^{-4}\\ \\mathrm{m^2},\\qquad v = \\frac{q_v}{A} = 9.9949\\ \\mathrm{m/s},\\qquad \\frac{v^2}{2g} = 5.0917\\ \\mathrm{m}$$\n$$Re = \\frac{v d}{\\nu} = \\frac{9.9949\\times 0.02}{1.25\\times 10^{-4}} = 1599.2 < 2000\\quad (\\text{层流})$$\n\n2. **计算沿程与局部水头损失**：\n$$\\lambda = \\frac{64}{Re} = \\frac{64}{1599.2} = 0.04002$$\n$$h_{\\mathrm{f}} = \\lambda\\frac{l}{d}\\frac{v^2}{2g} = 0.04002\\times\\frac{2}{0.02}\\times 5.0917 = 20.38\\ \\mathrm{m}$$\n$$h_j = \\sum\\zeta\\frac{v^2}{2g} = 2\\times 5.0917 = 10.18\\ \\mathrm{m}$$\n\n3. **列开口油池液面（1）至压力油箱液面（2）的带泵总流伯努利方程求泵扬程 $H_{\\mathrm{p}}$ 与轴功率 $P$**：\n两液面流速均近似为零（$v_1 = v_2 \\approx 0$），$p_1 = 0$（表压），$z_2 - z_1 = h = 3\\ \\mathrm{m}$：\n$$H_{\\mathrm{p}} = h + \\frac{p}{\\rho g} + h_{\\mathrm{f}} + h_j = 3 + \\frac{0.981\\times 10^5}{800\\times 9.81} + 20.38 + 10.18 = 3 + 12.50 + 20.38 + 10.18 = 46.06\\ \\mathrm{m}$$\n$$P = \\frac{\\rho g q_v H_{\\mathrm{p}}}{\\eta} = \\frac{800\\times 9.81\\times 3.14\\times 10^{-3}\\times 46.06}{0.8} = 1418.8\\ \\mathrm{W} \\approx 1.419\\ \\mathrm{kW}$$",
+          "explanation": "本题数字设计十分规整：$q_v = 3.14\\ \\mathrm{L/s}$ 配 $d = 2\\ \\mathrm{cm}$ 得流速接近 $10\\ \\mathrm{m/s}$、$Re \\approx 1600$（层流），$\\lambda \\approx 0.04$，且 $p/(\\rho g) = 0.981\\times 10^5 / (800\\times 9.81) = 12.50\\ \\mathrm{m}$ 恰好消尽。计算泵功率时须将油面势能差 $h$、压力能差 $p/(\\rho g)$ 及管路全部损失 $h_{\\mathrm{f}} + h_j$ 统统加进泵扬程 $H_{\\mathrm{p}}$ 中，再除以总效率 $\\eta = 0.8$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-30（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_30_1.png",
+              "caption": "题 9-30 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q31",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "用突然扩大使管道的平均流速从 $V_1$ 减到 $V_2$。\n(1) 如图 a 所示，如果 $d_1$ 及 $V_1$ 一定，试求使测压管液柱差 $h$ 成为最大值时的 $V_2$ 及 $d_2$ 为多少？并求 $h_{\\max}$ 是多少？\n(2) 如图 b 所示，如果用两个突然扩大，使 $V_1$ 先减到 $V$ 再减到 $V_2$。试求使 $1-1$，$2-2$ 断面间的局部水头损失 $h_\\zeta$ 成为最小值时的 $V$ 及 $d$ 为多少？并求 $h_{\\zeta\\min}$ 是多少？",
+          "referenceAnswer": "**（1）单级突然扩大（图 a）：求使测压管液柱差 $h$ 最大时的 $V_2$、$d_2$ 及 $h_{\\max}$**\n设管道水平放置（$z_1 = z_2$），由突然扩大局部水头损失公式（波尔达公式）$h_\\zeta = \\dfrac{(V_1 - V_2)^2}{2g}$，列扩大前（1）至扩大后（2）断面的能量方程：\n$$\\frac{p_1}{\\rho g} + \\frac{V_1^2}{2g} = \\frac{p_2}{\\rho g} + \\frac{V_2^2}{2g} + \\frac{(V_1 - V_2)^2}{2g}$$\n整理得测压管液柱高度差 $h$（下游高于上游）：\n$$h = \\frac{p_2 - p_1}{\\rho g} = \\frac{V_1^2 - V_2^2 - (V_1^2 - 2V_1 V_2 + V_2^2)}{2g} = \\frac{V_2(V_1 - V_2)}{g}$$\n已知 $V_1$、$d_1$ 一定，对 $V_2$ 求导并令其为零：\n$$\\frac{\\mathrm{d}h}{\\mathrm{d}V_2} = \\frac{V_1 - 2V_2}{g} = 0 \\implies V_2 = \\frac{V_1}{2}$$\n（二阶导数 $-\\dfrac{2}{g} < 0$，确为极大值。）由连续性方程 $d_1^2 V_1 = d_2^2 V_2$ 得最佳扩径：\n$$d_2 = d_1\\sqrt{\\frac{V_1}{V_2}} = \\sqrt{2}\\,d_1$$\n代回求得最大测压管液柱差：\n$$h_{\\max} = \\frac{(V_1/2)(V_1 - V_1/2)}{g} = \\frac{V_1^2}{4g} = \\frac{1}{2}\\left(\\frac{V_1^2}{2g}\\right)$$\n\n**（2）两级突然扩大（图 b）：求使总局部损失 $h_\\zeta$ 最小时的 $V$、$d$ 及 $h_{\\zeta\\min}$**\n两级突然扩大的总局部水头损失为两级损失之和：\n$$h_\\zeta = \\frac{(V_1 - V)^2}{2g} + \\frac{(V - V_2)^2}{2g}$$\n已知 $V_1$、$V_2$ 一定，对中间流速 $V$ 求导并令其为零：\n$$\\frac{\\mathrm{d}h_\\zeta}{\\mathrm{d}V} = \\frac{-2(V_1 - V) + 2(V - V_2)}{2g} = \\frac{2V - (V_1 + V_2)}{g} = 0 \\implies V = \\frac{V_1 + V_2}{2}$$\n（二阶导数 $\\dfrac{2}{g} > 0$，确为极小值。）由连续性方程 $d^2 V = d_1^2 V_1 = d_2^2 V_2$ 得中间管径：\n$$d = d_1\\sqrt{\\frac{2V_1}{V_1 + V_2}} = \\sqrt{\\frac{2}{\\dfrac{1}{d_1^2} + \\dfrac{1}{d_2^2}}} = \\frac{\\sqrt{2}\\,d_1 d_2}{\\sqrt{d_1^2 + d_2^2}}$$\n代回求得最小局部水头损失：\n$$h_{\\zeta\\min} = \\frac{\\left(\\dfrac{V_1 - V_2}{2}\\right)^2}{2g} + \\frac{\\left(\\dfrac{V_1 - V_2}{2}\\right)^2}{2g} = \\frac{(V_1 - V_2)^2}{4g} = \\frac{1}{2}\\cdot\\frac{(V_1 - V_2)^2}{2g}$$",
+          "explanation": "本题揭示了扩压管设计的两条核心结论：(1) 单级突扩最多只能将上游一半的速度水头转化为静压恢复（在 $d_2 = \\sqrt{2}d_1$、面积翻倍时达到极限 $h_{\\max} = V_1^2/(4g)$）；(2) 用两级突扩且使中间流速取算术平均值 $V = (V_1 + V_2)/2$ 时，可将突扩总损失精确减半。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-31（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_31_1.png",
+              "caption": "题 9-31 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q32",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "如图所示，水从水槽壁上 $d = 4\\ \\mathrm{cm}$ 的圆孔流出，水面在孔中心线以上 $h = 2.5\\ \\mathrm{m}$ 处，试求水流在收缩断面 $c-c$ 处的流速和流束直径。在 $h_1 = 2.5\\ \\mathrm{m}$ 处，流速和流束直径为多少？",
+          "referenceAnswer": "1. **确定薄壁小孔口特征因数**：\n由「题 9-32 图」知，水自锐缘薄壁圆孔口（$d = 4\\ \\mathrm{cm} = 0.04\\ \\mathrm{m}$）在作用水头 $h = 2.5\\ \\mathrm{m}$ 下自由射入大气。\n依据陈卓如《工程流体力学》第 9 章圆孔口实验标准经验值，取流速因数 $C_v = 0.97$、收缩因数 $\\varepsilon = 0.64$（对应流量因数 $C_0 = C_v\\varepsilon \\approx 0.62$；注：工程上亦常取 $\\varepsilon = 0.62\\sim 0.64$，下附 $\\varepsilon = 0.62$ 对照值）。\n\n2. **求收缩断面 $c-c$ 处的流速 $v_c$ 与流束直径 $d_c$**：\n$$v_c = C_v\\sqrt{2gh} = 0.97\\times\\sqrt{2\\times 9.81\\times 2.5} = 0.97\\times 7.0036 = 6.793\\ \\mathrm{m/s}$$\n由收缩系数定义 $\\varepsilon = \\dfrac{A_c}{A_0} = \\left(\\dfrac{d_c}{d}\\right)^2$：\n$$d_c = \\sqrt{\\varepsilon}\\,d = \\sqrt{0.64}\\times 4 = 0.80\\times 4 = 3.20\\ \\mathrm{cm} = 32.00\\ \\mathrm{mm}$$\n\n3. **求孔中心线以下 $h_1 = 2.5\\ \\mathrm{m}$ 处的流速 $v_1$ 与流束直径 $d_1$**：\n忽略空气阻力，射流在自由空气中仅受重力加速（由 $c-c$ 至下方 $h_1$ 处列理想流束伯努利方程，或按平抛运动速度合成）：\n$$\\frac{v_c^2}{2g} + h_1 = \\frac{v_1^2}{2g} \\implies v_1 = \\sqrt{v_c^2 + 2gh_1} = \\sqrt{6.793^2 + 2\\times 9.81\\times 2.5} = 9.757\\ \\mathrm{m/s}$$\n再由自由射流连续性方程 $\\dfrac{\\pi d_1^2}{4}v_1 = \\dfrac{\\pi d_c^2}{4}v_c$：\n$$d_1 = d_c\\sqrt{\\frac{v_c}{v_1}} = 3.20\\times\\sqrt{\\frac{6.793}{9.757}} = 2.670\\ \\mathrm{cm} \\approx 26.70\\ \\mathrm{mm}$$\n（附注：若取收缩因数 $\\varepsilon = 0.62$，则 $d_c = 31.50\\ \\mathrm{mm}$，$d_1 = 26.28\\ \\mathrm{mm}$，$v_c$ 与 $v_1$ 不变。）",
+          "explanation": "求解薄壁小孔口自由出流需把握两步：(1) 收缩断面 $c-c$ 处压强才完全恢复为大气压，利用经验系数 $C_v = 0.97$、$\\varepsilon = 0.62\\sim 0.64$ 算出 $v_c$ 与 $d_c$；(2) 出流离开 $c-c$ 后作自由抛体运动，由能量守恒得下游 $h_1$ 处总速度增大为 $\\sqrt{v_c^2 + 2gh_1}$，由流量守恒导致水柱横截面随下落进一步变细（$d_1 = d_c\\sqrt{v_c/v_1}$）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-32（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_32_1.png",
+              "caption": "题 9-32 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q33",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "用射流轨迹法测量孔口因数的装置如图。圆孔直径 $d = 10\\ \\mathrm{mm}$，自由液面在孔上 $h = 2\\ \\mathrm{m}$ 处。测得流量 $q_v = 0.294\\ \\mathrm{L/s}$，流束某一断面中心坐标 $x = 3\\ \\mathrm{m}$，$y = 1.2\\ \\mathrm{m}$，试确定此圆孔的流量因数 $C_0$，流速因数 $C_v$，收缩因数 $\\varepsilon$ 和损失因数 $\\zeta_0$。",
+          "referenceAnswer": "已知圆孔直径 $d = 10\\ \\mathrm{mm} = 0.010\\ \\mathrm{m}$，作用水头 $h = 2\\ \\mathrm{m}$，体积流量 $q_v = 0.294\\ \\mathrm{L/s} = 2.94\\times 10^{-4}\\ \\mathrm{m^3/s}$，流束中心轨迹坐标 $x = 3\\ \\mathrm{m}$、$y = 1.2\\ \\mathrm{m}$。\n\n1. **流量因数 $C_0$**：\n孔口几何面积 $A_0 = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times 0.010^2}{4} = 7.85398\\times 10^{-5}\\ \\mathrm{m^2}$：\n$$C_0 = \\frac{q_v}{A_0\\sqrt{2gh}} = \\frac{2.94\\times 10^{-4}}{7.85398\\times 10^{-5}\\times\\sqrt{2\\times 9.81\\times 2}} = 0.5976 \\approx 0.60$$\n\n2. **流速因数 $C_v$**：\n由「题 9-33 图」，收缩断面处射流水平初速度为 $v_c = C_v\\sqrt{2gh}$，不计空气阻力时做平抛运动：$x = v_c t$，$y = \\dfrac{1}{2}g t^2$，消去时间 $t$ 得 $v_c = x\\sqrt{\\dfrac{g}{2y}}$，故：\n$$C_v = \\frac{v_c}{\\sqrt{2gh}} = \\frac{x}{2\\sqrt{h y}} = \\frac{3}{2\\sqrt{2\\times 1.2}} = 0.9682 \\approx 0.97$$\n\n3. **收缩因数 $\\varepsilon$**：\n$$\\varepsilon = \\frac{C_0}{C_v} = \\frac{0.5976}{0.9682} = 0.6172 \\approx 0.62$$\n\n4. **孔口局部损失因数 $\\zeta_0$**（以收缩断面流速 $v_c$ 为基准）：\n$$\\zeta_0 = \\frac{1}{C_v^2} - 1 = \\frac{4 h y}{x^2} - 1 = \\frac{4\\times 2\\times 1.2}{3^2} - 1 = \\frac{9.6}{9} - 1 = \\frac{1}{15} \\approx 0.0667$$",
+          "explanation": "射流轨迹法测定孔口因数的关键公式为 $C_v = \\frac{x}{2\\sqrt{hy}}$（恰好与重力加速度 $g$ 无关）与 $\\zeta_0 = \\frac{1}{C_v^2} - 1$。算得 $C_0 \\approx 0.60$、$C_v \\approx 0.97$、$\\varepsilon \\approx 0.62$、$\\zeta_0 = 0.0667$，与教科书薄壁锐缘圆孔口的标准实验数据完全吻合。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-33（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_33_1.png",
+              "caption": "题 9-33 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q34",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "一水箱由带有一小孔口的隔板隔开，水箱左右两侧各有一小孔口，由外部供给水箱左侧固定流量 $q_v$。设隔板上及水箱两侧的小孔均在同一水平面上，且面积和流量因数分别均为 $A$ 和 $C_0$。求恒定时隔板两侧水面之高度 $h_1$ 和 $h_2$。",
+          "referenceAnswer": "由「题 9-34 图」，设恒定流动时隔板左侧水面高度为 $h_1$，右侧水面高度为 $h_2$（$h_1 > h_2$）。三个小孔处于同一水平面上，面积均为 $A$，流量因数均为 $C_0$，各小孔流量分别为：\n- 左侧壁孔口自由出流：$q_{v1} = C_0 A\\sqrt{2g h_1}$；\n- 隔板孔口淹没出流（两侧液位差为 $h_1 - h_2$）：$q_{v2} = C_0 A\\sqrt{2g(h_1 - h_2)}$；\n- 右侧壁孔口自由出流：$q_{v3} = C_0 A\\sqrt{2g h_2}$。\n\n1. **对右侧水室列恒定质量守恒方程**：\n$$q_{v2} = q_{v3} \\implies C_0 A\\sqrt{2g(h_1 - h_2)} = C_0 A\\sqrt{2g h_2} \\implies h_1 - h_2 = h_2 \\implies h_1 = 2 h_2$$\n\n2. **对左侧水室列恒定质量守恒方程并求解 $h_2$、$h_1$**：\n$$q_v = q_{v1} + q_{v2} = C_0 A\\sqrt{2g h_1} + C_0 A\\sqrt{2g(h_1 - h_2)}$$\n代入 $h_1 = 2 h_2$ 与 $h_1 - h_2 = h_2$：\n$$q_v = C_0 A\\sqrt{2g h_2}\\left(\\sqrt{2} + 1\\right)$$\n两边平方解出 $h_2$ 与 $h_1$：\n$$h_2 = \\frac{1}{2g(\\sqrt{2} + 1)^2}\\left(\\frac{q_v}{C_0 A}\\right)^2 = \\frac{3 - 2\\sqrt{2}}{2g}\\left(\\frac{q_v}{C_0 A}\\right)^2 \\approx \\frac{0.1716}{2g}\\left(\\frac{q_v}{C_0 A}\\right)^2$$\n$$h_1 = 2 h_2 = \\frac{3 - 2\\sqrt{2}}{g}\\left(\\frac{q_v}{C_0 A}\\right)^2 = \\frac{6 - 4\\sqrt{2}}{2g}\\left(\\frac{q_v}{C_0 A}\\right)^2 \\approx \\frac{0.3431}{2g}\\left(\\frac{q_v}{C_0 A}\\right)^2$$",
+          "explanation": "隔板小孔口属于典型的「淹没出流」，其有效作用水头等于上下游液面高差 $h_1 - h_2$（与孔口绝对淹没深度无关）。先由右水室流量平衡 $q_{v2} = q_{v3}$ 立即得出 $h_1 = 2h_2$ 的简洁比例，再代入左水室总流量平衡即可解析解出 $h_1$ 与 $h_2$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-34（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_34_1.png",
+              "caption": "题 9-34 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q35",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "有一水箱，用板将其分为两部分，该板上开有直径 $d_1 = 4\\ \\mathrm{cm}$ 的薄壁孔口，其流量因数 $C_{01} = 0.62$。在右侧底部有一管嘴，长 $l_2 = 10\\ \\mathrm{cm}$，直径 $d_2 = 3\\ \\mathrm{cm}$，$C_{\\mathrm{n}2} = 0.82$，已知 $h = 3\\ \\mathrm{m}$，$h_3 = 0.5\\ \\mathrm{m}$，若系统保持恒定流动，试求 $h_1$，$h_2$ 及流量 $q_v$ 各为多少？",
+          "referenceAnswer": "1. **分析几何关系与流动方程**：\n由「题 9-35 图」知，左室水深 $h = 3\\ \\mathrm{m}$，隔板孔口中心距箱底 $h_3 = 0.5\\ \\mathrm{m}$，右室液面距左室液面落差为 $h_1$、距孔口中心高度为 $h_2$，故几何恒等式为：\n$$h_1 + h_2 + h_3 = h \\implies h_2 + h_3 = h - h_1 = 3.0 - h_1$$\n- 隔板薄壁孔口 $d_1 = 0.04\\ \\mathrm{m}$（$A_1 = \\dfrac{\\pi\\times 0.04^2}{4} = 1.25664\\times 10^{-3}\\ \\mathrm{m^2}$，$C_{01} = 0.62$）为淹没出流，有效水头即左右液面差 $h_1$：\n$$q_v = C_{01} A_1\\sqrt{2g h_1}$$\n- 右侧底部外伸圆柱管嘴 $d_2 = 0.03\\ \\mathrm{m}$（$A_2 = \\dfrac{\\pi\\times 0.03^2}{4} = 7.06858\\times 10^{-4}\\ \\mathrm{m^2}$，$l_2 = 0.10\\ \\mathrm{m}$ 满足 $l_2/d_2 = 3.33 \\in [3, 4]$，$C_{\\mathrm{n}2} = 0.82$）竖直向下排入大气，由「题 9-35 图」知管嘴出口断面位于箱底以下 $l_2 = 0.10\\ \\mathrm{m}$，故管嘴作用水头为 $H_2 = h_2 + h_3 + l_2 = 3.0 - h_1 + 0.10 = 3.10 - h_1$：\n$$q_v = C_{\\mathrm{n}2} A_2\\sqrt{2g(3.10 - h_1)}$$\n\n2. **联立恒定流动连续性方程求解 $h_1$、$h_2$、$q_v$**：\n令两式流量相等并平方消去 $2g$，记比值平方 $k = \\left(\\dfrac{C_{\\mathrm{n}2} A_2}{C_{01} A_1}\\right)^2 = \\left(\\dfrac{0.82}{0.62}\\times\\dfrac{3^2}{4^2}\\right)^2 = 0.55346$：\n$$h_1 = k(3.10 - h_1) \\implies h_1 = \\frac{k\\times 3.10}{1 + k} = \\frac{0.55346\\times 3.10}{1.55346} = 1.104\\ \\mathrm{m}$$\n$$h_2 = h - h_3 - h_1 = 3.0 - 0.5 - 1.104 = 1.396\\ \\mathrm{m}$$\n$$q_v = 0.62\\times 1.25664\\times 10^{-3}\\times\\sqrt{2\\times 9.81\\times 1.104} = 3.62682\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 3.627\\ \\mathrm{L/s}$$\n（附注：若按管嘴长度极短近似忽略出流端下降 $l_2 = 0.10\\ \\mathrm{m}$，即取 $H_2 \\approx h_2 + h_3 = 3.0 - h_1$，则得 $h_1 = 1.069\\ \\mathrm{m}$、$h_2 = 1.431\\ \\mathrm{m}$、$q_v = 3.568\\ \\mathrm{L/s}$。）",
+          "explanation": "读懂「题 9-35 图」中两个关键几何细节即可一次做对：(1) $h_1 + h_2 + h_3 = h$；(2) 右侧底部管嘴是向下伸出箱底的（长度 $l_2 = 0.10\\ \\mathrm{m}$），其排入大气的出口断面比箱底还低 $l_2$，因此管嘴有效水头应为 $h_2 + h_3 + l_2$（不可漏加 $l_2$，同时在附注中对比了忽略 $l_2$ 的近似值）。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-35（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_35_1.png",
+              "caption": "题 9-35 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q36",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水从封闭水箱的上部经直径 $d_1 = 30\\ \\mathrm{mm}$ 的孔口流入下部，然后经 $d_2 = 20\\ \\mathrm{mm}$ 的圆柱形管嘴流入大气。当处于恒定状态时压强计读数 $p_M = 4.9 \\times 10^4\\ \\mathrm{Pa}$，玻璃测管内的水位 $h_1 = 2\\ \\mathrm{m}$，$h_2 = 3\\ \\mathrm{m}$，孔口和管嘴的流量因数分别为 $C_{01} = 0.62$，$C_{\\mathrm{n}2} = 0.82$，试求下部水箱水面上的压强 $p_x$ 及流量 $q_v$。",
+          "referenceAnswer": "1. **根据「题 9-36 图」分析上下室流动方式**：\n- 上部封闭水箱气体表压 $p_M = 4.9\\times 10^4\\ \\mathrm{Pa}$，水深 $h_1 = 2\\ \\mathrm{m}$，水经孔口 $d_1 = 30\\ \\mathrm{mm} = 0.030\\ \\mathrm{m}$（$C_{01} = 0.62$）自由射入下部水箱上方的气体空间（压强为表压 $p_x$），故孔口有效作用水头为：\n$$H_1 = \\frac{p_M - p_x}{\\rho g} + h_1$$\n- 下部水箱水面距底部管嘴出口垂直距离为 $h_2 = 3\\ \\mathrm{m}$（见「题 9-36 图」尺寸界线直接量至管嘴底端出口），管嘴 $d_2 = 20\\ \\mathrm{mm} = 0.020\\ \\mathrm{m}$（$C_{\\mathrm{n}2} = 0.82$）直接排入大气，故管嘴有效作用水头为：\n$$H_2 = \\frac{p_x}{\\rho g} + h_2$$\n\n2. **联立恒定流连续性方程求解 $p_x$ 与 $q_v$**：\n计算过流面积与压力水头：$A_1 = \\dfrac{\\pi\\times 0.030^2}{4} = 7.06858\\times 10^{-4}\\ \\mathrm{m^2}$，$A_2 = \\dfrac{\\pi\\times 0.020^2}{4} = 3.14159\\times 10^{-4}\\ \\mathrm{m^2}$，$\\dfrac{p_M}{\\rho g} = \\dfrac{4.9\\times 10^4}{1000\\times 9.81} = 4.9949\\ \\mathrm{m}$。\n由恒定流量相等 $q_v = C_{01} A_1\\sqrt{2g H_1} = C_{\\mathrm{n}2} A_2\\sqrt{2g H_2}$，记 $R = \\left(\\dfrac{C_{\\mathrm{n}2} A_2}{C_{01} A_1}\\right)^2 = \\left(\\dfrac{0.82}{0.62}\\times\\dfrac{20^2}{30^2}\\right)^2 = 0.34552$，令 $H_x = \\dfrac{p_x}{\\rho g}$：\n$$\\left(4.9949 - H_x + 2\\right) = R\\,(H_x + 3) \\implies (1 + R) H_x = 6.9949 - 3R$$\n$$H_x = \\frac{6.9949 - 3\\times 0.34552}{1 + 0.34552} = 4.4283\\ \\mathrm{m}$$\n$$p_x = \\rho g H_x = 1000\\times 9.81\\times 4.4283 = 43441\\ \\mathrm{Pa} \\approx 43.44\\ \\mathrm{kPa}\\,(\\text{表压})$$\n代回求稳定体积流量：\n$$q_v = 0.82\\times 3.14159\\times 10^{-4}\\times\\sqrt{2\\times 9.81\\times(4.4283 + 3)} = 3.10997\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 3.110\\ \\mathrm{L/s}$$",
+          "explanation": "本题与第 9-35 题形成绝佳对比：由「题 9-36 图」清晰可见，上水箱孔口射流经过气体空间 $p_x$ 后才落入下水箱水面，因此上孔口是**自由出流**（背压为 $p_x$，有效水头 $(p_M - p_x)/(\\rho g) + h_1$），而非直接淹没入下液面；同时下水箱的 $h_2$ 尺寸线已标至底端管嘴出口，不要再额外叠加未知长度。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-36（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_36_1.png",
+              "caption": "题 9-36 图"
+            }
+          ]
+        },
+        {
+          "id": "fluid-textbook-ch09-q37",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "孔板流量计是将一直径 $d = 100\\ \\mathrm{mm}$ 的孔口置于直径为 $D$ 的管道中组成的，设 $D \\gg d$，孔口流量因数 $C_0 = 0.65$，两侧压差由水银压差计测出（相对密度 $d_{\\mathrm{Hg}} = 13.6$）。设管中油的相对密度 $d = 0.9$，且测压管中水银之上部分均被油所充满，当 $h = 760\\ \\mathrm{mm}$ 时，流量 $q_v$ 为多少？",
+          "referenceAnswer": "1. **由水银 U 形压差计求孔板两侧有效压差水头（以油柱高度表示）**：\n由「题 9-37 图」可见，油的密度 $\\rho_{\\text{油}} = 0.9\\rho_{\\text{水}} = 900\\ \\mathrm{kg/m^3}$，水银密度 $\\rho_{\\mathrm{Hg}} = 13.6\\rho_{\\text{水}} = 13600\\ \\mathrm{kg/m^3}$，水银柱读数 $h = 760\\ \\mathrm{mm} = 0.760\\ \\mathrm{m}$。\n过左支较高水银面与右支较低水银面做等压面分析（测压管水银以上充满油），得孔板上下游两测压孔的压差（或等效油柱水头差 $\\Delta H$）：\n$$\\Delta p = p_1 - p_2 = (\\rho_{\\mathrm{Hg}} - \\rho_{\\text{油}})g h$$\n$$\\Delta H = \\frac{\\Delta p}{\\rho_{\\text{油}} g} = h\\left(\\frac{\\rho_{\\mathrm{Hg}}}{\\rho_{\\text{油}}} - 1\\right) = 0.760\\times\\left(\\frac{13.6}{0.9} - 1\\right) = 10.7244\\ \\mathrm{m}\\,(\\text{油柱})$$\n\n2. **计算管道输油体积流量 $q_v$**：\n因 $D \\gg d$，上游行近流速水头可忽略不计，直接应用孔板流量计公式（$d = 0.100\\ \\mathrm{m}$，$C_0 = 0.65$）：\n$$A_0 = \\frac{\\pi d^2}{4} = \\frac{\\pi\\times 0.100^2}{4} = 7.85398\\times 10^{-3}\\ \\mathrm{m^2}$$\n$$q_v = C_0 A_0\\sqrt{2g\\Delta H} = 0.65\\times 7.85398\\times 10^{-3}\\times\\sqrt{2\\times 9.81\\times 10.7244} = 0.07405\\ \\mathrm{m^3/s} \\approx 74.05\\ \\mathrm{L/s}$$",
+          "explanation": "孔板压差计换算极易出错的地方是忘记减去油柱本身的平衡贡献（误把 $\\Delta H$ 写成 $h\\cdot\\rho_{\\mathrm{Hg}}/\\rho_{\\text{油}}$ 而漏减 $1$）：由于测压管内水银面以上全部充满密度为 $0.9\\rho_{\\text{水}}$ 的油，必须按 $(\\rho_{\\mathrm{Hg}}/\\rho_{\\text{油}} - 1)h$ 计算；此外题干明确 $D \\gg d$，故无需再乘行近流速修正因子 $[1 - (d/D)^4]^{-1/2}$。",
+          "source": "《工程流体力学（第 3 版）》第 9 章 流体运动阻力与损失 · 习题 9-37（AI 独立演算，原教材未附答案，仅供参考）",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_9_37_1.png",
+              "caption": "题 9-37 图"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本题集收录陈卓如《工程流体力学（第 3 版）》第 9 章「流体运动阻力与损失」全部 37 道课后习题（含 7 道单选与 30 道简答/计算题），对应 StudyPulse 第 7 章知识点。",
+    "原教材未附习题标准答案，所有答案、图表读取与演算推导均由 AI 配合 Python 独立验算完成（默认 g = 9.81 m/s²、水密度 1000 kg/m³、汞密度 13600 kg/m³），仅供复习参考。",
+    "其中第 9-1 与 9-7 题保留原教材 A/B/C 三个选项；涉及莫迪图/混合摩擦区与局部损失经验系数的题目均已在解答中注明所选公式（柯尔布鲁克、阿里特苏里、尼古拉兹、布拉修斯或维斯巴赫公式）。"
+  ]
+}

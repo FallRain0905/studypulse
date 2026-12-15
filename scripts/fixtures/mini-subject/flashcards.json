@@ -1,0 +1,18 @@
+[
+  {
+    "id": "mini-fc-001",
+    "chapter": 1,
+    "tag": "行列式乘法",
+    "front": "$\\det(AB)$ 与 $\\det(A)\\det(B)$ 是什么关系？",
+    "back": "$\\det(AB)=\\det(A)\\det(B)$，对同阶方阵成立。",
+    "tip": "推论：$\\det(A^{-1})=1/\\det(A)$。"
+  },
+  {
+    "id": "mini-fc-002",
+    "chapter": 3,
+    "tag": "秩与解",
+    "front": "非齐次方程组 $Ax=b$ 有解的判定条件？",
+    "back": "有解 $\\Leftrightarrow r(A)=r(A\\mid b)$；再比较这个秩与未知数个数判断唯一解还是无穷多解。",
+    "tip": "秩不相等时无解。"
+  }
+]

@@ -1,0 +1,109 @@
+.yc {
+  --yc-ink: #88460b;
+  --yc-tint: #b9710710;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.dark .yc { --yc-ink: #f6cb81; --yc-tint: #f6ad2710; }
+.yc[data-accent='rose'] { --yc-ink: #9f1239; --yc-tint: #e11d4812; }
+.dark .yc[data-accent='rose'] { --yc-ink: #fda4af; --yc-tint: #fb718512; }
+.yc[data-accent='indigo'] { --yc-ink: #3730a3; --yc-tint: #4f46e512; }
+.dark .yc[data-accent='indigo'] { --yc-ink: #a5b4fc; --yc-tint: #818cf812; }
+.yc[data-accent='emerald'] { --yc-ink: #047857; --yc-tint: #10b98112; }
+.dark .yc[data-accent='emerald'] { --yc-ink: #6ee7b7; --yc-tint: #34d39912; }
+.yc[data-accent='cyan'] { --yc-ink: #0369a1; --yc-tint: #0ea5e912; }
+.dark .yc[data-accent='cyan'] { --yc-ink: #7dd3fc; --yc-tint: #38bdf812; }
+.yc[data-accent='violet'] { --yc-ink: #5b21b6; --yc-tint: #8b5cf612; }
+.dark .yc[data-accent='violet'] { --yc-ink: #c4b5fd; --yc-tint: #a78bfa12; }
+.yc[data-accent='teal'] { --yc-ink: #0f766e; --yc-tint: #14b8a612; }
+.dark .yc[data-accent='teal'] { --yc-ink: #5eead4; --yc-tint: #2dd4bf12; }
+.yc[data-accent='sky'] { --yc-ink: #0369a1; --yc-tint: #0ea5e912; }
+.dark .yc[data-accent='sky'] { --yc-ink: #7dd3fc; --yc-tint: #38bdf812; }
+.yc :is(button, summary, select) { cursor: pointer; }
+.yc :is(button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--yc-ink);
+  outline-offset: 2px;
+}
+.yc-hero, .yc-panel {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.yc-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 42px);
+  background: linear-gradient(110deg, var(--bg-elevated), var(--yc-tint));
+}
+.yc-hero svg[aria-hidden='true']:first-child { color: var(--yc-ink); }
+.yc dialog { background: var(--bg-elevated); }
+.yc-meta { font-size: 12px; font-weight: 400; line-height: 1.75; color: var(--text-secondary); }
+.yc-tab, .yc-btn, .yc-number {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  transition: background-color .15s;
+}
+.yc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-strong);
+}
+.yc :is(.yc-tab, .yc-btn, .yc-number):hover { background-color: #88888820; }
+.yc .yc-btn.primary { background: var(--text-primary); color: var(--bg-elevated); }
+.yc .yc-btn.primary:hover { opacity: .88; }
+.yc .yc-btn:disabled { cursor: not-allowed; opacity: .42; }
+.yc-tag, .yc-number.pending, .yc-tab[aria-current], .yc-btn[aria-pressed='true'] {
+  color: var(--yc-ink);
+  background-color: color-mix(in srgb, var(--yc-ink) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yc-ink) 22%, transparent);
+}
+.yc-tag { padding: 2px 9px; font-size: 12px; border-radius: 7px; font-weight: 600; }
+.yc-number { padding: 7px 0; font-variant-numeric: tabular-nums; background: #88888814; }
+.yc-number.done { background: #10b98122; color: #047857; }
+.dark .yc-number.done { color: #6ee7b7; }
+.yc :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  line-height: 1.55;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.yc textarea { resize: vertical; }
+.yc-box {
+  padding: 14px 16px;
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background-color: #88888809;
+}
+.yc-box.emphasis { background-color: var(--yc-tint); border-color: color-mix(in srgb, var(--yc-ink) 28%, transparent); }
+.yc details[open] > summary { margin-bottom: 10px; }
+.yc-text { white-space: pre-wrap; font-size: 15px; line-height: 1.95; }
+.yc-text code { font-size: .91em; color: var(--yc-ink); user-select: all; }
+.yc-math, .yc-formula { white-space: normal; }
+.yc-math .katex { font-size: 1.03em; }
+.yc-formula { display: block; padding: 6px 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.yc-formula .katex-display { margin: 0.35em 0; text-align: left; }
+.yc-text table { width: 100%; font-size: 14px; text-align: left; font-variant-numeric: tabular-nums; }
+.yc-text :is(th, td) { border: 1px solid var(--border-strong); padding: 6px 10px; min-width: 5em; overflow-wrap: normal; }
+.yc-text th { background: #88888812; white-space: nowrap; }
+@media (max-width: 639px) {
+  .yc-tab { padding-inline: 9px; }
+  .yc-box { padding: 12px; }
+  .yc-btn, .yc-tab, .yc-number { min-height: 40px; }
+}

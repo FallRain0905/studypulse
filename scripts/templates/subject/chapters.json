@@ -1,0 +1,11 @@
+[
+  {
+    "chapter": 1,
+    "title": "示例章节标题",
+    "shortTitle": "第 1 章 示例",
+    "subtitle": "示例副标题：这一章覆盖的知识点",
+    "accent": "__ACCENT__",
+    "icon": "__ICON__",
+    "summary": "【示例-待替换】用一两句话写清这一章在考试中的地位与要点。"
+  }
+]

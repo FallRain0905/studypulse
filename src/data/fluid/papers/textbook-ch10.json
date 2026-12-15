@@ -1,0 +1,266 @@
+{
+  "paperId": "textbook-ch10",
+  "title": "《流体力学》教材第 10 章 管路的水力计算 · 习题",
+  "totalScore": 170,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "subjective",
+      "no": "一",
+      "name": "思考、推导与计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 170,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch10-q1",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "何为“短管”？何为“长管”？区分它们的意义何在？",
+          "referenceAnswer": "1. **定义**：\n   - **短管**：指沿程水头损失与局部水头损失、流速水头（出口动能头）处于同一数量级的管路（通常长径比 $l/d$ 较小，管件较多，工程上常以 $\\sum h_j + \\dfrac{\\alpha v^2}{2g} \\ge (5\\% \\sim 10\\%) h_f$ 为界）。短管水力计算必须同时计入沿程水头损失 $h_f$、局部水头损失 $h_j$ 和出流流速水头 $\\dfrac{\\alpha v^2}{2g}$。\n   - **长管**：指沿程水头损失远大于局部水头损失与流速水头之和的管路（通常 $l/d$ 很大，局部水头损失与流速水头之和小于沿程损失的 $5\\% \\sim 10\\%$）。长管水力计算可忽略局部水头损失和流速水头（或将少量局部损失折算为当量长度），总水头损失近似全部按沿程水头损失 $h_f = S q_V^2$ 计，测压管水头线与总水头线近似重合。\n2. **区分意义**：\n   - 对长距离输水、供油干管及枝状/环状管网按**长管**处理，可合理略去次要局部项与动能项，使多分支、多环管网方程组大幅简化且仍满足工程精度；\n   - 对泵吸入/排出管、虹吸管、涵管、短油路等按**短管**处理，则可避免因忽略局部阻力或流速水头而低估能量损失、算错管径或误判局部真空与空化风险。",
+          "explanation": "区分长管与短管并非单纯看物理长度米数（如 $100\\ \\mathrm{m}$ 对 $d=10\\ \\mathrm{mm}$ 的细管已是 $l/d = 10\\,000$ 的长管，而对 $d=2\\ \\mathrm{m}$ 含多弯头阀门的大管道则是 $l/d = 50$ 的短管），核心判据是**局部损失与动能头在总水头中所占相对比重**。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q2",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "有一油路如图。已知流量 $q_V = 1.2 \\times 10^{-3}\\ \\mathrm{m^3/s}$，管中油液运动粘度 $\\nu = 1.2 \\times 10^{-6}\\ \\mathrm{m^2/s}$，密度 $\\rho = 860\\ \\mathrm{kg/m^3}$，管子长 $l = 3\\ \\mathrm{m}$，直径 $d = 40\\ \\mathrm{mm}$，管子入口损失因数 $\\zeta_1 = 0.5$，弯管 $\\zeta_2 = 3.3$，阀门 $\\zeta_3 = 2.5$，滤油器损失压降 $\\Delta p_{\\mathrm{f}} = 6.86 \\times 10^3\\ \\mathrm{Pa}$，油箱液面高 $h = 1.7\\ \\mathrm{m}$，求油液流入泵前的绝对压强。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_2_1.png",
+              "caption": "题 10-2 图"
+            }
+          ],
+          "referenceAnswer": "1. **求管内平均流速与雷诺数，确定沿程损失因数 $\\lambda$**：\n   已知 $d = 0.04\\ \\mathrm{m}$，过流断面积与平均流速为\n$$A = \\frac{\\pi d^2}{4} = \\frac{\\pi \\times 0.04^2}{4} = 1.2566 \\times 10^{-3}\\ \\mathrm{m^2},\\qquad v = \\frac{q_V}{A} = \\frac{1.2 \\times 10^{-3}}{1.2566 \\times 10^{-3}} = 0.9549\\ \\mathrm{m/s}$$\n   雷诺数为\n$$\\mathrm{Re} = \\frac{v d}{\\nu} = \\frac{0.9549 \\times 0.04}{1.2 \\times 10^{-6}} = 31\\,831 > 2\\,320$$\n   流动处于湍流状态（$4\\times 10^3 < \\mathrm{Re} < 10^5$）。题干未给管壁粗糙度，按水力光滑管勃拉修斯公式计算 $\\lambda$：\n$$\\lambda = \\frac{0.3164}{\\mathrm{Re}^{0.25}} = \\frac{0.3164}{31\\,831^{0.25}} = 0.023\\,69$$\n2. **列油箱自由液面（断面 1）至泵前管道断面（断面 2）的伯努利方程**：\n   以水平泵轴中心线为基准面（$z_1 = h = 1.7\\ \\mathrm{m},\\ z_2 = 0$；油箱截面大，$v_1 \\approx 0$；液面为大气压 $p_0$；湍流取 $\\alpha \\approx 1$）：\n$$\\frac{p_0}{\\rho g} + h = \\frac{p_2}{\\rho g} + \\frac{v^2}{2g} + \\left(\\lambda\\frac{l}{d} + \\zeta_1 + \\zeta_2 + \\zeta_3\\right)\\frac{v^2}{2g} + \\frac{\\Delta p_{\\mathrm{f}}}{\\rho g}$$\n   改写为压强形式：\n$$p_2 - p_0 = \\rho g h - \\frac{1}{2}\\rho v^2\\left(1 + \\lambda\\frac{l}{d} + \\zeta_1 + \\zeta_2 + \\zeta_3\\right) - \\Delta p_{\\mathrm{f}}$$\n3. **代入数值计算（取 $g = 9.81\\ \\mathrm{m/s^2}$）**：\n   - 静位压增量：$\\rho g h = 860 \\times 9.81 \\times 1.7 = 14\\,342.22\\ \\mathrm{Pa}$；\n   - 阻力系数与动能系数和：$1 + 0.023\\,69\\times\\dfrac{3}{0.04} + 0.5 + 3.3 + 2.5 = 1 + 1.7766 + 6.3 = 9.0766$；\n   - 动压与管路阻力压降：$\\dfrac{1}{2}\\rho v^2 \\times 9.0766 = 0.5 \\times 860 \\times 0.9549^2 \\times 9.0766 = 3\\,559.05\\ \\mathrm{Pa}$；\n   - 滤油器压降：$\\Delta p_{\\mathrm{f}} = 6\\,860\\ \\mathrm{Pa}$。\n   因此泵前相对表压为\n$$p_{2,\\text{表}} = 14\\,342.22 - 3\\,559.05 - 6\\,860 = +3\\,923.17\\ \\mathrm{Pa} \\approx 3.92\\ \\mathrm{kPa}$$\n   取标准大气压 $p_0 = 101.325\\ \\mathrm{kPa}$（$101\\,325\\ \\mathrm{Pa}$），得油液流入泵前的绝对压强：\n$$p_2 = 101\\,325 + 3\\,923.17 = 105\\,248\\ \\mathrm{Pa} \\approx 105.25\\ \\mathrm{kPa}$$",
+          "explanation": "1. 本题为典型短管吸油计算，必须计入泵前流速动能项 $\\dfrac{1}{2}\\rho v^2$、管口/弯管/阀门三项局部损失以及滤油器固定压降 $\\Delta p_{\\mathrm{f}}$。\n2. 由 $\\mathrm{Re} = 31\\,831$ 确认不是层流，切不可错套层流式 $\\lambda = 64/\\mathrm{Re}$；若按光滑管柯尔布鲁克方程算得 $\\lambda = 0.023\\,16$，绝对压强为 $105.26\\ \\mathrm{kPa}$，结果几乎一致。\n3. 若工程计算取 $1\\ \\mathrm{at} = 98.07\\ \\mathrm{kPa}$ 作为 $p_0$，则 $p_2 \\approx 101.99\\ \\mathrm{kPa}$。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-2（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q3",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水由水池 $A$ 沿 $L_1 = 25\\ \\mathrm{m}$，$d_1 = 75\\ \\mathrm{mm}$ 的输水管流入开口水箱 $B$，并从 $B$ 经过 $L_2 = 150\\ \\mathrm{m}$，$d_2 = 50\\ \\mathrm{mm}$ 的输水管流入大气。设 $AB$ 段沿程损失因数 $\\lambda_1 = 0.035$，总局部损失因数 $\\zeta_1 = 3.5$；$BC$ 段 $\\lambda_2 = 0.04$，$\\zeta_2 = 4$，水头 $h = 10\\ \\mathrm{m}$。试求管路系统中的流量 $q_v$ 及水池 $A$ 与水箱 $B$ 的水位差 $h_1$。若平行于 $L_1$，$d_1$ 再并联一根与之相同的水管时，流量如何变化？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_3_1.png",
+              "caption": "题 10-3 图"
+            }
+          ],
+          "referenceAnswer": "1. **计算两管段的阻力阻抗 $S_1, S_2$**（$g = 9.81\\ \\mathrm{m/s^2}$）：\n   因水箱 $B$ 为开口水箱，液面处流速近似为零且直接通大气；$AB$ 段含总局部损失因数 $\\zeta_1 = 3.5$（含淹没入池局部损失），$BC$ 段在出口 $C$ 自由射向大气（出口保留流速水头 $\\dfrac{v_2^2}{2g}$）。两段阻力特征系数分别为\n$$S_1 = \\frac{8}{\\pi^2 g d_1^4}\\left(\\lambda_1\\frac{L_1}{d_1} + \\zeta_1\\right) = \\frac{8}{\\pi^2 \\times 9.81 \\times 0.075^4}\\left(0.035\\times\\frac{25}{0.075} + 3.5\\right) = 2\\,611.61\\times 15.1667 = 3.9609\\times 10^4\\ \\mathrm{s^2/m^5}$$\n$$S_2 = \\frac{8}{\\pi^2 g d_2^4}\\left(1 + \\lambda_2\\frac{L_2}{d_2} + \\zeta_2\\right) = \\frac{8}{\\pi^2 \\times 9.81 \\times 0.050^4}\\left(1 + 0.04\\times\\frac{150}{0.050} + 4\\right) = 1.3221\\times 10^4\\times 125 = 1.6527\\times 10^6\\ \\mathrm{s^2/m^5}$$\n2. **求系统流量 $q_v$ 与水位差 $h_1$**：\n   由 $A$ 液面到 $B$ 液面：$h_1 = S_1 q_v^2$；由 $B$ 液面到出口 $C$：$h - h_1 = S_2 q_v^2$。两式相加得 $h = (S_1 + S_2)q_v^2$，故\n$$q_v = \\sqrt{\\frac{h}{S_1 + S_2}} = \\sqrt{\\frac{10}{3.9609\\times 10^4 + 1.6527\\times 10^6}} = 2.4310\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 2.431\\ \\mathrm{L/s}$$\n   水位差 $h_1$ 为\n$$h_1 = S_1 q_v^2 = 3.9609\\times 10^4 \\times (2.4310\\times 10^{-3})^2 = 0.2341\\ \\mathrm{m} \\approx 0.234\\ \\mathrm{m}$$\n3. **平行于 $L_1, d_1$ 再并联一根相同水管后的流量变化**：\n   $AB$ 段变为两根相同管路并联，每根各通过 $q_v'/2$，等效阻抗降为 $S_1' = \\dfrac{S_1}{4} = 9.9023\\times 10^3\\ \\mathrm{s^2/m^5}$。新总流量为\n$$q_v' = \\sqrt{\\frac{h}{S_1/4 + S_2}} = \\sqrt{\\frac{10}{9.9023\\times 10^3 + 1.6527\\times 10^6}} = 2.4526\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 2.453\\ \\mathrm{L/s}$$\n   流量增加 $\\Delta q_v = q_v' - q_v = 0.0216\\ \\mathrm{L/s}$，相对增幅仅 $\\dfrac{q_v' - q_v}{q_v} = +0.89\\%$（几乎不变）。",
+          "explanation": "1. 本题核心结论非常具有工程启发：$BC$ 段细而长（$d_2=50\\ \\mathrm{mm}, L_2=150\\ \\mathrm{m}$），其阻抗 $S_2$ 是 $AB$ 段阻抗 $S_1$ 的 $41.7$ 倍，全系统阻力超过 $97\\%$ 集中在 $BC$ 段，所以并联改造粗短管 $AB$ 几乎不能提升总流量。\n2. 若按长管忽略 $C$ 处出口动能项（即 $S_2$ 中取 $124$ 而非 $125$），则 $q_v = 2.441\\ \\mathrm{L/s}$、$h_1 = 0.236\\ \\mathrm{m}$、$q_v' = 2.462\\ \\mathrm{L/s}$（增幅 $0.90\\%$），误差不足 $0.4\\%$。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q4",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水从具有固定水位 $h = 15\\ \\mathrm{m}$ 的水箱经过长度 $L = 150\\ \\mathrm{m}$ 及直径 $d = 50\\ \\mathrm{mm}$ 的输水管流入大气中。为了使流量增加 $20\\%$，需要并联同样直径 $d$ 的管子长度 $x$ 为多少？仅考虑 $\\lambda = 0.025$ 的沿程损失。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_4_1.png",
+              "caption": "题 10-4 图"
+            }
+          ],
+          "referenceAnswer": "1. **建立原管路与局部并联改造后的阻抗关系**：\n   由题图可知，拟在原总长 $L$ 管路上截取长度为 $x$ 的一段，并入一根相同直径 $d$、相同长度 $x$ 的并联支管。记单位管长的阻抗因子为 $k = \\dfrac{8\\lambda}{\\pi^2 g d^5}$：\n   - 改造前单管总水头损失：$h = k L q_V^2$；\n   - 改造后管路可分为两段串联：未并联单管段（总长 $L - x$，通过全部流量 $q_V'$）与并联双管段（长 $x$，两条相同支管各通过 $q_V'/2$）。因此改造后总水头损失为\n$$h = k(L - x)q_V'^2 + k x\\left(\\frac{q_V'}{2}\\right)^2 = k\\left(L - \\frac{3}{4}x\\right)q_V'^2$$\n2. **代入流量增加条件求解 $x$**：\n   因固定水位 $h$ 不变且目标流量 $q_V' = 1.2\\,q_V$，联立前后两式消去 $h$ 与 $k q_V^2$：\n$$L = \\left(L - \\frac{3}{4}x\\right)(1.2)^2 = 1.44\\left(L - \\frac{3}{4}x\\right)$$\n$$L - \\frac{3}{4}x = \\frac{L}{1.44} = \\frac{25}{36}L \\implies \\frac{3}{4}x = \\frac{11}{36}L \\implies x = \\frac{11}{27}L$$\n   代入 $L = 150\\ \\mathrm{m}$：\n$$x = \\frac{11}{27}\\times 150 = \\frac{550}{9} \\approx 61.11\\ \\mathrm{m}$$\n   （附：改造前原流量 $q_V = \\sqrt{\\dfrac{h}{k L}} = 3.8895\\ \\mathrm{L/s}$，改造后增至 $q_V' = 4.6674\\ \\mathrm{L/s}$。）",
+          "explanation": "看懂附图至关重要：新并入的管段长度为 $x$，仅与原管路中同样长度 $x$ 的那一段形成并联，其余 $L - x$ 仍为单管串联。两条相同管道并联使该段阻抗降为原来的 $1/4$（即等效长度从 $x$ 降为 $x/4$），从而总等效管长缩短 $\\frac{3}{4}x$；若流量要翻倍（$q_V' = 2q_V$），则至少需全管并联（$x = L$）。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q5",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "试求 $q_v = 25 \\times 10^{-3}\\ \\mathrm{m^3/s}$ 在两根并联管路中是如何分配的？并联管路中水头损失又为多少？其中一根管长 $L_1 = 30\\ \\mathrm{m}$，直径 $d_1 = 50\\ \\mathrm{mm}$，另一根管（有 $\\zeta = 3$ 的阀门）$L_2 = 50\\ \\mathrm{m}$，$d_2 = 100\\ \\mathrm{mm}$，假设沿程损失因数 $\\lambda_1 = 0.04$ 及 $\\lambda_2 = 0.03$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_5_1.png",
+              "caption": "题 10-5 图"
+            }
+          ],
+          "referenceAnswer": "1. **计算两并联支路的阻抗 $S_1, S_2$**（$g = 9.81\\ \\mathrm{m/s^2}$）：\n   - 支路 1（$L_1 = 30\\ \\mathrm{m},\\ d_1 = 0.05\\ \\mathrm{m},\\ \\lambda_1 = 0.04$，无阀门）：\n$$S_1 = \\frac{8}{\\pi^2 g d_1^4}\\left(\\lambda_1\\frac{L_1}{d_1}\\right) = \\frac{8}{\\pi^2\\times 9.81\\times 0.05^4}\\left(0.04\\times\\frac{30}{0.05}\\right) = 1.3221\\times 10^4\\times 24 = 3.1731\\times 10^5\\ \\mathrm{s^2/m^5}$$\n   - 支路 2（$L_2 = 50\\ \\mathrm{m},\\ d_2 = 0.10\\ \\mathrm{m},\\ \\lambda_2 = 0.03,\\ \\zeta = 3$）：\n$$S_2 = \\frac{8}{\\pi^2 g d_2^4}\\left(\\lambda_2\\frac{L_2}{d_2} + \\zeta\\right) = \\frac{8}{\\pi^2\\times 9.81\\times 0.10^4}\\left(0.03\\times\\frac{50}{0.10} + 3\\right) = 826.32\\times 18 = 1.4874\\times 10^4\\ \\mathrm{s^2/m^5}$$\n2. **由并联水头损失相等与节点连续性求流量分配**：\n   由 $h_w = S_1 q_{v1}^2 = S_2 q_{v2}^2$ 得两支路流量比\n$$\\frac{q_{v1}}{q_{v2}} = \\sqrt{\\frac{S_2}{S_1}} = \\sqrt{\\frac{1.4874\\times 10^4}{3.1731\\times 10^5}} = \\frac{1}{4.6188} = 0.216\\,51$$\n   结合 $q_{v1} + q_{v2} = q_v = 25\\times 10^{-3}\\ \\mathrm{m^3/s}$：\n$$q_{v2} = \\frac{25\\times 10^{-3}}{1 + 0.216\\,51} = 20.551\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 20.55\\ \\mathrm{L/s}$$\n$$q_{v1} = 25\\times 10^{-3} - 20.551\\times 10^{-3} = 4.449\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 4.45\\ \\mathrm{L/s}$$\n3. **求并联管路的水头损失 $h_w$**：\n$$h_w = S_1 q_{v1}^2 = 3.1731\\times 10^5\\times (4.4493\\times 10^{-3})^2 = 6.281\\ \\mathrm{m}$$\n   校核支路 2：$S_2 q_{v2}^2 = 1.4874\\times 10^4\\times (20.5507\\times 10^{-3})^2 = 6.281\\ \\mathrm{m}$，两条支路水头损失严格相等。",
+          "explanation": "并联管路的基本特征是「各支路水头损失相等、总流量等于各支路流量之和」。支路 2 虽管长更长且带有局部阻力因数 $\\zeta = 3$ 的阀门，但因其直径为支路 1 的两倍（$d^4$ 因子增大 $16$ 倍），总阻抗 $S_2$ 远小于 $S_1$，从而分担了超过 $82\\%$ 的总流量。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-5（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q6",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水沿两根同样长度 $L_1 = L_2 = 40\\ \\mathrm{m}$，直径各为 $d_1 = 40\\ \\mathrm{mm}$，$d_2 = 80\\ \\mathrm{mm}$ 的串联管路由水箱 $A$ 自由地流入水池 $B$ 中。\n设 $\\lambda_1 = 0.04$，$\\lambda_2 = 0.035$，$h = 20\\ \\mathrm{m}$，试确定：\n(1) 流量 $q_v$ 为若干？\n(2) 对 $L_1$，$d_1$ 管并联同样长度及直径的支管时，总流量 $q_v$ 为若干？\n(3) 给 $L_2$，$d_2$ 管并联同样长度及直径的支管时，总流量 $q_v$ 为若干？比较 $(2)(3)$ 的结果。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_6_1.png",
+              "caption": "题 10-6 图"
+            }
+          ],
+          "referenceAnswer": "按长管水力计算（题未给局部损失因数，忽略局部损失与自由液面流速水头，$g = 9.81\\ \\mathrm{m/s^2}$），先求两管段沿程阻抗：\n$$S_1 = \\frac{8\\lambda_1 L_1}{\\pi^2 g d_1^5} = \\frac{8\\times 0.04\\times 40}{\\pi^2\\times 9.81\\times 0.04^5} = 1.291\\,0\\times 10^6\\ \\mathrm{s^2/m^5}$$\n$$S_2 = \\frac{8\\lambda_2 L_2}{\\pi^2 g d_2^5} = \\frac{8\\times 0.035\\times 40}{\\pi^2\\times 9.81\\times 0.08^5} = 3.530\\,2\\times 10^4\\ \\mathrm{s^2/m^5}$$\n(1) **原串联管路流量 $q_v$**：\n$$q_v = \\sqrt{\\frac{h}{S_1 + S_2}} = \\sqrt{\\frac{20}{1.2910\\times 10^6 + 3.5302\\times 10^4}} = 3.8832\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 3.883\\ \\mathrm{L/s}$$\n(2) **对细管（$L_1, d_1$）并联相同支管后的总流量 $q_v'$**：\n   $L_1, d_1$ 段等效阻抗降为 $S_1/4 = 3.2276\\times 10^5\\ \\mathrm{s^2/m^5}$，总流量增至\n$$q_v' = \\sqrt{\\frac{h}{S_1/4 + S_2}} = \\sqrt{\\frac{20}{3.2276\\times 10^5 + 3.5302\\times 10^4}} = 7.4737\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 7.474\\ \\mathrm{L/s}$$\n(3) **对粗管（$L_2, d_2$）并联相同支管后的总流量 $q_v''$ 及对比**：\n   $L_2, d_2$ 段等效阻抗降为 $S_2/4 = 8.8254\\times 10^3\\ \\mathrm{s^2/m^5}$，总流量为\n$$q_v'' = \\sqrt{\\frac{h}{S_1 + S_2/4}} = \\sqrt{\\frac{20}{1.2910\\times 10^6 + 8.8254\\times 10^3}} = 3.9225\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 3.923\\ \\mathrm{L/s}$$\n   **比较**：管路阻力主要集中在较细的管段 1（$S_1 \\approx 36.6 S_2$，占总水头损失的 $97.3\\%$）。因此对细管段 1 并联复线可使总流量大幅增加 $92.5\\%$（几乎翻倍），而对原本已经很宽敞的粗管段 2 并联复线，总流量仅增加 $1.0\\%$，说明管网增容改造必须优先消除瓶颈细管段的阻力。",
+          "explanation": "沿程阻抗与管径的五次方成反比（$S \\propto d^{-5}$），因此管径相差 $2$ 倍的两段等长管路阻抗相差约 $2^5 = 32$ 倍（计及 $\\lambda$ 差异为 $36.6$ 倍）。题干及附图中水箱 $B$ 为淹没入池，自由液面动能为零；即使按短管计入入口、弯头、突扩与出口局部损失，瓶颈效应的定量结论仍高度一致。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q7",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "试确定图示系统的总流量 $q_v$。设 $(1)$ 阀门全闭；$(2)$ 阀门打开，且 $\\zeta = 30$。已知 $L_1 = L_2 = L_3 = L_4 = 100\\ \\mathrm{m}$，$d_1 = d_2 = d_4 = 100\\ \\mathrm{mm}$，$d_3 = 200\\ \\mathrm{mm}$，$\\lambda_1 = \\lambda_2 = \\lambda_4 = 0.025$，$\\lambda_3 = 0.02$，$h = 24\\ \\mathrm{m}$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_7_1.png",
+              "caption": "题 10-7 图"
+            }
+          ],
+          "referenceAnswer": "先求各管段阻抗（$g = 9.81\\ \\mathrm{m/s^2}$）：\n- 管段 1、2、4 参数相同（$L = 100\\ \\mathrm{m},\\ d = 0.10\\ \\mathrm{m},\\ \\lambda = 0.025$）：\n$$S_1 = S_2 = S_4 = \\frac{8\\lambda_1 L_1}{\\pi^2 g d_1^5} = \\frac{8\\times 0.025\\times 100}{\\pi^2\\times 9.81\\times 0.10^5} = 2.0656\\times 10^4\\ \\mathrm{s^2/m^5}$$\n- 管段 3（$L_3 = 100\\ \\mathrm{m},\\ d_3 = 0.20\\ \\mathrm{m},\\ \\lambda_3 = 0.02$，含阀门 $\\zeta = 30$）：\n$$S_3 = \\frac{8}{\\pi^2 g d_3^4}\\left(\\lambda_3\\frac{L_3}{d_3} + \\zeta\\right) = \\frac{8}{\\pi^2\\times 9.81\\times 0.20^4}\\left(0.02\\times\\frac{100}{0.20} + 30\\right) = 51.640\\times 40 = 2.0656\\times 10^3\\ \\mathrm{s^2/m^5}$$\n\n(1) **阀门全闭时**：\n   支路 3 断流，水流仅串联通过管段 1、2、4，总阻抗 $S_{\\text{闭}} = S_1 + S_2 + S_4 = 3 S_1 = 6.1968\\times 10^4\\ \\mathrm{s^2/m^5}$，总流量为\n$$q_{v,\\text{闭}} = \\sqrt{\\frac{h}{S_{\\text{闭}}}} = \\sqrt{\\frac{24}{6.1968\\times 10^4}} = 1.9680\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 19.68\\ \\mathrm{L/s}$$\n\n(2) **阀门打开（$\\zeta = 30$）时**：\n   管段 2 与 3 并联后的等效阻抗 $S_{23}$ 满足 $\\dfrac{1}{\\sqrt{S_{23}}} = \\dfrac{1}{\\sqrt{S_2}} + \\dfrac{1}{\\sqrt{S_3}}$：\n$$S_{23} = \\left(\\frac{1}{\\sqrt{2.0656\\times 10^4}} + \\frac{1}{\\sqrt{2.0656\\times 10^3}}\\right)^{-2} = \\frac{S_2}{(1 + \\sqrt{10})^2} = 1.1924\\times 10^3\\ \\mathrm{s^2/m^5}$$\n   全管路总阻抗 $S_{\\text{开}} = S_1 + S_{23} + S_4 = 4.2505\\times 10^4\\ \\mathrm{s^2/m^5}$，总流量为\n$$q_{v,\\text{开}} = \\sqrt{\\frac{h}{S_{\\text{开}}}} = \\sqrt{\\frac{24}{4.2505\\times 10^4}} = 2.3762\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 23.76\\ \\mathrm{L/s}$$\n   （其中并联段分流：$q_{v2} = 5.71\\ \\mathrm{L/s}$，$q_{v3} = 18.05\\ \\mathrm{L/s}$。）",
+          "explanation": "本题巧妙之处在于 $S_2 = 10 S_3$（因 $\\lambda_3 L_3/d_3 + \\zeta = 10 + 30 = 40$，相比之下支路 3 的阀门阻力占该支路总阻力的 $75\\%$，绝不可忽略）。由于上下游串联的细管段 1 与 4 仍提供大部分阻力，阀门打开后并联段阻抗虽降低约 $94\\%$，总流量只提高了 $20.7\\%$。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q8",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水由水位相同的两个蓄水池 $A$ 和 $B$，沿 $L_1 = 200\\ \\mathrm{m}$，$d_1 = 200\\ \\mathrm{mm}$ 及 $L_2 = 100\\ \\mathrm{m}$，$d_2 = 100\\ \\mathrm{mm}$ 的两根管子，流入长 $L_3 = 720\\ \\mathrm{m}$，直径 $d_3 = 200\\ \\mathrm{mm}$ 的主管，并流入水池 $C$ 中。设 $h = 15\\ \\mathrm{m}$，$\\lambda_1 = \\lambda_3 = 0.02$，$\\lambda_2 = 0.025$，求：\n(1) 排入 $C$ 中的流量 $q_v$；\n(2) 若要 $q_v$ 减少 $\\frac{1}{2}$，阀门损失因数 $\\zeta$ 应为何值？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_8_1.png",
+              "caption": "题 10-8 图"
+            }
+          ],
+          "referenceAnswer": "(1) **求排入水池 $C$ 的流量 $q_v$**：\n   以水池 $C$ 水面为基准面，则 $A$、$B$ 水面高程均为 $H_A = H_B = h = 15\\ \\mathrm{m}$。设管 1、2 汇合节点处的测压管水头为 $H_J$，则 $h_{f1} = H_A - H_J = H_B - H_J = h_{f2}$，因此管 1 与管 2 在水力上处于**并联**状态，后再与主管 3 串联至 $C$。\n   计算各管阻抗（$g = 9.81\\ \\mathrm{m/s^2}$）：\n$$S_1 = \\frac{8\\lambda_1 L_1}{\\pi^2 g d_1^5} = \\frac{8\\times 0.02\\times 200}{\\pi^2\\times 9.81\\times 0.2^5} = 1\\,032.80\\ \\mathrm{s^2/m^5}$$\n$$S_2 = \\frac{8\\lambda_2 L_2}{\\pi^2 g d_2^5} = \\frac{8\\times 0.025\\times 100}{\\pi^2\\times 9.81\\times 0.1^5} = 2.0656\\times 10^4\\ \\mathrm{s^2/m^5}$$\n$$S_3 = \\frac{8\\lambda_3 L_3}{\\pi^2 g d_3^5} = \\frac{8\\times 0.02\\times 720}{\\pi^2\\times 9.81\\times 0.2^5} = 3\\,718.09\\ \\mathrm{s^2/m^5}$$\n   并联等效阻抗 $S_{12}$ 与全系统总阻抗 $S_{\\text{总}}$ 为\n$$S_{12} = \\left(\\frac{1}{\\sqrt{S_1}} + \\frac{1}{\\sqrt{S_2}}\\right)^{-2} = \\left(\\frac{1}{\\sqrt{1032.80}} + \\frac{1}{\\sqrt{20656}}\\right)^{-2} = 689.84\\ \\mathrm{s^2/m^5}$$\n$$S_{\\text{总}} = S_{12} + S_3 = 689.84 + 3\\,718.09 = 4\\,407.93\\ \\mathrm{s^2/m^5}$$\n   因此排入 $C$ 的总流量为\n$$q_v = \\sqrt{\\frac{h}{S_{\\text{总}}}} = \\sqrt{\\frac{15}{4\\,407.93}} = 5.8334\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 58.33\\ \\mathrm{L/s}$$\n   （其中 $A$ 池来流 $q_{v1} = 47.67\\ \\mathrm{L/s}$，$B$ 池来流 $q_{v2} = 10.66\\ \\mathrm{L/s}$。）\n\n(2) **求使 $q_v$ 减少 $\\dfrac{1}{2}$ 所需的阀门局部损失因数 $\\zeta$**：\n   $q_v$ 减少 $\\dfrac{1}{2}$ 即新流量 $q_v' = \\dfrac{1}{2}q_v$。因总水头 $h$ 不变，有\n$$h = S_{\\text{总}} q_v^2 = (S_{\\text{总}} + S_{\\text{阀}})\\left(\\frac{q_v}{2}\\right)^2 \\implies S_{\\text{阀}} = 3\\,S_{\\text{总}} = 1.3224\\times 10^4\\ \\mathrm{s^2/m^5}$$\n   阀门安装在主管 3（$d_3 = 0.2\\ \\mathrm{m}$）上，$S_{\\text{阀}} = \\dfrac{8\\zeta}{\\pi^2 g d_3^4}$，解得\n$$\\zeta = \\frac{\\pi^2 g d_3^4}{8}\\,S_{\\text{阀}} = \\frac{\\pi^2\\times 9.81\\times 0.2^4}{8}\\times 1.3224\\times 10^4 = 256.07 \\approx 256.1$$",
+          "explanation": "1. 两水池 $A, B$ 水位相同，是把「三水池节点问题」简化为「$1 \\parallel 2$ 再与 $3$ 串联」的关键条件；管线在高于池面的水平段虽呈微虹吸状，但只要节点处真空度不超极限，仍按统一测压管水头差计算。\n2. 在第 (2) 问中，因 $S_{\\text{阀}}$ 与 $S_{\\text{总}}$ 均含公因子 $\\dfrac{8}{\\pi^2 g}$，故求解出的 $\\zeta = 256.07$ 实际上与重力加速度 $g$ 的取值无关。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q9",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "如图所示系统，两容器水位相同，管路尺寸为：$L_1 = 400\\ \\mathrm{m}$，$d_1 = 100\\ \\mathrm{mm}$；$L_2 = 180\\ \\mathrm{m}$，$d_2 = 100\\ \\mathrm{mm}$；$L_3 = 50\\ \\mathrm{m}$，$d_3 = 100\\ \\mathrm{mm}$；$L_4 = 400\\ \\mathrm{m}$，$d_4 = 200\\ \\mathrm{mm}$。问当容器 $A$ 水面上的压强 $p$ 为多大时，管 $4$ 的流量为 $q_{V_4} = 40 \\times 10^{-3}\\ \\mathrm{m^3/s}$？取 $\\lambda_1 = \\lambda_2 = \\lambda_3 = 0.025$，$\\lambda_4 = 0.02$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_9_1.png",
+              "caption": "题 10-9 图"
+            }
+          ],
+          "referenceAnswer": "1. **识图分析串并联结构与计算各管阻抗**（$g = 9.81\\ \\mathrm{m/s^2}$）：\n   由题图可见：密闭容器 $A$（液面装有压力表显示相对表压 $p$）经主管 1 接至三通/四通节点，再分为**互相并联的三根支管 2、3、4** 共同流入敞口容器 $B$（$A、B$ 两容器液面高度相等）。各管段沿程阻抗分别为：\n$$S_1 = \\frac{8\\times 0.025\\times 400}{\\pi^2\\times 9.81\\times 0.1^5} = 8.2624\\times 10^4\\ \\mathrm{s^2/m^5},\\qquad S_2 = \\frac{8\\times 0.025\\times 180}{\\pi^2\\times 9.81\\times 0.1^5} = 3.7181\\times 10^4\\ \\mathrm{s^2/m^5}$$\n$$S_3 = \\frac{8\\times 0.025\\times 50}{\\pi^2\\times 9.81\\times 0.1^5} = 1.0328\\times 10^4\\ \\mathrm{s^2/m^5},\\qquad S_4 = \\frac{8\\times 0.02\\times 400}{\\pi^2\\times 9.81\\times 0.2^5} = 2.0656\\times 10^3\\ \\mathrm{s^2/m^5}$$\n2. **由已知 $q_{V_4}$ 推算并联段水头损失及各支路流量**：\n   因管 2、3、4 并联，三支路水头损失相等：\n$$h_{f\\text{并}} = h_{f4} = S_4 q_{V_4}^2 = 2.0656\\times 10^3\\times (0.04)^2 = 3.3050\\ \\mathrm{m}$$\n   由此求得支路 2、3 流量及主管 1 总流量：\n$$q_{V_2} = \\sqrt{\\frac{h_{f\\text{并}}}{S_2}} = \\sqrt{\\frac{3.3050}{3.7181\\times 10^4}} = 9.428\\times 10^{-3}\\ \\mathrm{m^3/s}$$\n$$q_{V_3} = \\sqrt{\\frac{h_{f\\text{并}}}{S_3}} = \\sqrt{\\frac{3.3050}{1.0328\\times 10^4}} = 17.889\\times 10^{-3}\\ \\mathrm{m^3/s}$$\n$$q_{V_1} = q_{V_2} + q_{V_3} + q_{V_4} = (9.428 + 17.889 + 40)\\times 10^{-3} = 67.317\\times 10^{-3}\\ \\mathrm{m^3/s}$$\n3. **求主管 1 水头损失及容器 $A$ 水面压强 $p$**：\n$$h_{f1} = S_1 q_{V_1}^2 = 8.2624\\times 10^4\\times (6.7317\\times 10^{-2})^2 = 374.43\\ \\mathrm{m}$$\n   因两容器液位相等，驱动水流所需的压头全部由容器 $A$ 液面的相对表压 $p$ 提供：\n$$\\frac{p}{\\rho g} = h_{f1} + h_{f\\text{并}} = 374.43 + 3.31 = 377.73\\ \\mathrm{m}$$\n$$p = \\rho g\\,(h_{f1} + h_{f\\text{并}}) = 1000\\times 9.81\\times 377.73 = 3.7055\\times 10^6\\ \\mathrm{Pa} \\approx 3.71\\ \\mathrm{MPa}\\quad (\\text{表压})$$\n   （若计为绝对压强且取 $p_a = 101.325\\ \\mathrm{kPa}$，则 $p_{\\text{abs}} \\approx 3.81\\ \\mathrm{MPa}$。）",
+          "explanation": "本题与图 10-9 的关键是分辨管 2、3、4 并联且管 1 串联在它们上游。注意主管 1 管径仅 $100\\ \\mathrm{mm}$ 而长达 $400\\ \\mathrm{m}$，需通过全部 $67.32\\ \\mathrm{L/s}$ 的总流量（管内流速达 $8.57\\ \\mathrm{m/s}$），故产生高达 $374.4\\ \\mathrm{m}$ 的水头损失，导致所需气垫表压高达 $3.71\\ \\mathrm{MPa}$。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q10",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水由三个相同且水位不变（$h = 10\\ \\mathrm{m}$）的贮水箱，沿着三根长均为 $L = 50\\ \\mathrm{m}$，直径 $d = 100\\ \\mathrm{mm}$，沿程损失因数 $\\lambda = 0.025$ 的输水管，流入由每段长 $L_1 = 80\\ \\mathrm{m}$，直径 $d_1 = 200\\ \\mathrm{mm}$，损失因数 $\\lambda_1 = 0.021$ 的三段同样管段所组成的干管。试确定：\n(1) 由干管流入大气的流量 $q_v$；\n(2) 为保持三个贮水箱中水位不变，$q_{v_1}$，$q_{v_2}$，$q_{v_3}$ 各应是多少？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_10_1.png",
+              "caption": "题 10-10 图"
+            }
+          ],
+          "referenceAnswer": "按长管水力计算（$g = 9.81\\ \\mathrm{m/s^2}$），先分别求每根支管阻抗 $S_b$ 与每段干管阻抗 $S_m$：\n$$S_b = \\frac{8\\lambda L}{\\pi^2 g d^5} = \\frac{8\\times 0.025\\times 50}{\\pi^2\\times 9.81\\times 0.1^5} = 1.0328\\times 10^4\\ \\mathrm{s^2/m^5}$$\n$$S_m = \\frac{8\\lambda_1 L_1}{\\pi^2 g d_1^5} = \\frac{8\\times 0.021\\times 80}{\\pi^2\\times 9.81\\times 0.2^5} = 433.78\\ \\mathrm{s^2/m^5},\\qquad r = \\frac{S_m}{S_b} = 0.042\\,00$$\n设自左向右三个水箱对应干管节点 1、2、3 的测压管水头分别为 $H_1, H_2, H_3$（以干管中心线为基准面，最左端排入大气处水头为 $0$）。由能量关系：\n- 从右至左干管流量依次为 $q_{v_3}$、$q_{v_2}+q_{v_3}$、$q_v = q_{v_1}+q_{v_2}+q_{v_3}$；\n- 节点 3：$h - H_3 = S_b q_{v_3}^2$，且 $H_3 - H_2 = S_m q_{v_3}^2$，故 $h - H_2 = (S_b + S_m)q_{v_3}^2$；\n- 节点 2：$h - H_2 = S_b q_{v_2}^2$，消去 $h - H_2$ 得\n$$q_{v_2} = \\sqrt{1 + r}\\,q_{v_3} = \\sqrt{1.042}\\,q_{v_3} = 1.020\\,78\\,q_{v_3}$$\n- 节点 1：$H_2 - H_1 = S_m(q_{v_2} + q_{v_3})^2$，故 $h - H_1 = S_b q_{v_1}^2 = S_b q_{v_2}^2 + S_m(q_{v_2} + q_{v_3})^2$，得\n$$q_{v_1} = \\sqrt{1 + r + r(1 + \\sqrt{1+r})^2}\\,q_{v_3} = \\sqrt{1 + 0.042 + 0.042\\times 2.020\\,78^2}\\,q_{v_3} = 1.101\\,59\\,q_{v_3}$$\n- 总出流段：$H_1 = S_m(q_{v_1} + q_{v_2} + q_{v_3})^2$，结合 $h = S_b q_{v_1}^2 + H_1$，代入上式比率（记 $C = 1.101\\,59 + 1.020\\,78 + 1 = 3.122\\,37$）：\n$$10 = \\left(1.0328\\times 10^4\\times 1.101\\,59^2 + 433.78\\times 3.122\\,37^2\\right)q_{v_3}^2 = 1.6762\\times 10^4\\,q_{v_3}^2$$\n解得各支路与总流量：\n- (2) 为保持水位不变，各水箱补充流量分别为：\n$$q_{v_3} = 2.4425\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 24.42\\ \\mathrm{L/s}$$\n$$q_{v_2} = 1.020\\,78\\,q_{v_3} = 2.4932\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 24.93\\ \\mathrm{L/s}$$\n$$q_{v_1} = 1.101\\,59\\,q_{v_3} = 2.6906\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 26.91\\ \\mathrm{L/s}$$\n- (1) 由干管流入大气的总流量为：\n$$q_v = q_{v_1} + q_{v_2} + q_{v_3} = 7.6263\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 76.26\\ \\mathrm{L/s}$$",
+          "explanation": "1. 利用干管自右向左逐段递推比例关系（把 $q_{v_2}, q_{v_1}$ 线性表示为 $q_{v_3}$ 的倍数），无需反复试算即可直接求得精确闭式解。\n2. 物理规律校核：越靠近大气出口的水箱（水箱 1），对应干管节点的测压管水头越低（$H_1 = 2.52\\ \\mathrm{m} < H_2 = 3.58\\ \\mathrm{m} < H_3 = 3.84\\ \\mathrm{m}$），可供支管驱动的水头差 $h - H_i$ 越大，因此必然满足 $q_{v_1} > q_{v_2} > q_{v_3}$。\n3. 若计入干管出口流速水头 $\\dfrac{v_{\\text{出}}^2}{2g}$，总流量约为 $75.14\\ \\mathrm{L/s}$（偏差约 $1.5\\%$）。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q11",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "如图所示的管路系统，设各水箱水位为 $h_1 = 5\\ \\mathrm{m}$，$h_2 = 10\\ \\mathrm{m}$；各管路尺寸：$L = 400\\ \\mathrm{m}$，$L_1 = L_2 = 100\\ \\mathrm{m}$，$L_3 = 200\\ \\mathrm{m}$，$d_1 = d = 100\\ \\mathrm{mm}$，$d_2 = d_3 = 150\\ \\mathrm{mm}$；取 $\\lambda_1 = \\lambda = 0.025$，$\\lambda_2 = \\lambda_3 = 0.023$。试求：\n(1) 流量 $q_{v_1}$，$q_{v_2}$，$q_{v_3}$；\n(2) 当 $h_3 = 5\\ \\mathrm{m}$ 时，$A$ 点的压强 $p_A$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_11_1.png",
+              "caption": "题 10-11 图"
+            }
+          ],
+          "referenceAnswer": "1. **计算各管段阻抗与确定高程基准**（长管模型，$g = 9.81\\ \\mathrm{m/s^2}$）：\n   以出口干管 3 中心线为高程基准面（$z = 0$），则左下水箱液面高程 $H_{\\text{低}} = h_1 = 5\\ \\mathrm{m}$，上方两水箱液面高程 $H_{\\text{高}} = h_1 + h_2 = 15\\ \\mathrm{m}$。各管阻抗为：\n$$S = \\frac{8\\times 0.025\\times 400}{\\pi^2\\times 9.81\\times 0.1^5} = 8.2624\\times 10^4\\ \\mathrm{s^2/m^5},\\qquad S_1 = \\frac{8\\times 0.025\\times 100}{\\pi^2\\times 9.81\\times 0.1^5} = 2.0656\\times 10^4\\ \\mathrm{s^2/m^5}$$\n$$S_2 = \\frac{8\\times 0.023\\times 100}{\\pi^2\\times 9.81\\times 0.15^5} = 2\\,502.30\\ \\mathrm{s^2/m^5},\\qquad S_3 = \\frac{8\\times 0.023\\times 200}{\\pi^2\\times 9.81\\times 0.15^5} = 5\\,004.60\\ \\mathrm{s^2/m^5}$$\n   上方两等高水箱分别经相同 $(L,d)$ 支管并联汇合于 $A$，等效阻抗为 $S/4$，故从上方水箱至下汇合节点 $B$ 的总阻抗为\n$$S_{\\text{上}} = \\frac{S}{4} + S_1 = 2.0656\\times 10^4 + 2.0656\\times 10^4 = 4.1312\\times 10^4\\ \\mathrm{s^2/m^5}$$\n\n(1) **联立节点 $B$ 平衡方程求 $q_{v_1}, q_{v_2}, q_{v_3}$**：\n   设节点 $B$ 的测压管水头为 $H_B$。先试判 $H_B < 5\\ \\mathrm{m}$（即左下水箱向 $B$ 供水），列节点流量平衡方程 $q_{v_1} + q_{v_2} = q_{v_3}$：\n$$\\sqrt{\\frac{15 - H_B}{4.1312\\times 10^4}} + \\sqrt{\\frac{5 - H_B}{2\\,502.30}} = \\sqrt{\\frac{H_B}{5\\,004.60}}$$\n   数值迭代求解得 $H_B = 4.5051\\ \\mathrm{m} < 5\\ \\mathrm{m}$（流向假设成立），进而得各管流量：\n$$q_{v_1} = \\sqrt{\\frac{15 - 4.5051}{4.1312\\times 10^4}} = 1.5938\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 15.94\\ \\mathrm{L/s}$$\n$$q_{v_2} = \\sqrt{\\frac{5 - 4.5051}{2\\,502.30}} = 1.4063\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 14.06\\ \\mathrm{L/s}$$\n$$q_{v_3} = \\sqrt{\\frac{4.5051}{5\\,004.60}} = 3.0001\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 30.00\\ \\mathrm{L/s}$$\n   校核：$q_{v_1} + q_{v_2} = 15.938 + 14.063 = 30.001\\ \\mathrm{L/s} = q_{v_3}$，严格闭合。\n\n(2) **求 $h_3 = 5\\ \\mathrm{m}$ 时节点 $A$ 处的压强 $p_A$**：\n   从上方水箱液面到节点 $A$ 竖直下降 $h_3 = 5\\ \\mathrm{m}$，支路沿程损失 $h_{f,\\text{支}} = \\dfrac{S}{4} q_{v_1}^2 = 2.0656\\times 10^4\\times (1.5938\\times 10^{-2})^2 = 5.2475\\ \\mathrm{m}$。\n   按长管忽略流速水头，节点 $A$ 测压管水头与相对表压为：\n$$\\frac{p_A}{\\rho g} = h_3 - h_{f,\\text{支}} = 5.0 - 5.2475 = -0.2475\\ \\mathrm{m}$$\n$$p_A = 1000\\times 9.81\\times (-0.2475) = -2\\,428\\ \\mathrm{Pa} \\approx -2.43\\ \\mathrm{kPa}\\quad (\\text{表压，即真空度 } 2.43\\ \\mathrm{kPa})$$",
+          "explanation": "1. 上方两水箱完全相同且液位齐平，可合并为等效阻抗 $S/4$（每侧支管各流过 $q_{v_1}/2 \\approx 7.97\\ \\mathrm{L/s}$），将四水箱网络转化为标准三水池（一高、一低、一自由出流端）节点问题。\n2. 因上方两支管水头损失 $5.25\\ \\mathrm{m}$ 略大于几何落差 $h_3 = 5\\ \\mathrm{m}$，$A$ 点呈现微弱负压（若计入节点 $A$ 处流速水头 $\\sim 0.05\\sim 0.21\\ \\mathrm{m}$，真空度略增至 $2.9\\sim 4.5\\ \\mathrm{kPa}$，仍远高于汽化真空度，可正常满流）。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q12",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "某三层楼的自来水管路如图。已知 $L = 4\\ \\mathrm{m}$，$d = 60\\ \\mathrm{mm}$，$h = 3.5\\ \\mathrm{m}$，采用 $\\lambda = 0.03$，龙头全开时损失因数 $\\zeta = 3.0$，不计其他部分的局部损失，试求当龙头全开时供给每一住宅的流量不小于 $3 \\times 10^{-3}\\ \\mathrm{m^3/s}$ 时，供水压强 $p_M$ 应为多少？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_12_1.png",
+              "caption": "题 10-12 图"
+            }
+          ],
+          "referenceAnswer": "1. **识图与建立各管段阻抗**：\n   由题图可见：总进水管处测得表压 $p_M$（设该水平进水管中心线为基准面 $z = 0$）；立管自下而上依次经三段长度均为 $L = 4\\ \\mathrm{m}$、管径均为 $d = 0.06\\ \\mathrm{m}$ 的竖直管段，在一、二、三层分别引出长 $L = 4\\ \\mathrm{m}$、管径 $d = 0.06\\ \\mathrm{m}$ 的水平支管连接水龙头（各层龙头高程依次为 $h, 2h, 3h$，且第 3 层转弯由立管顶端直连水平支管，两段总长 $2L$）。\n   单位系数 $k_0 = \\dfrac{8}{\\pi^2 g d^4} = \\dfrac{8}{\\pi^2\\times 9.81\\times 0.06^4} = 6\\,373.06\\ \\mathrm{s^2/m^5}$，单段管路沿程阻力特征数为 $\\lambda\\dfrac{L}{d} = 0.03\\times\\dfrac{4}{0.06} = 2.0$，故：\n   - 每一段长 $L$ 干管/支管的沿程阻抗：$S_{\\text{段}} = 2.0\\,k_0 = 1.2746\\times 10^4\\ \\mathrm{s^2/m^5}$；\n   - 支管出口为自由射入大气（短管计算，含支管沿程 $2.0$、龙头局部 $\\zeta = 3.0$ 与出口动能 $1.0$），支管总阻抗：$S_{\\text{支}} = (2.0 + 3.0 + 1.0)\\,k_0 = 3.8238\\times 10^4\\ \\mathrm{s^2/m^5}$。\n\n2. **由最不利顶层（第 3 层）临界流量 $q_3 = 3 \\times 10^{-3}\\ \\mathrm{m^3/s}$ 自上而下逐层联立求解**：\n   三层龙头同时全开时，顶层位置最高、管线最长，最不利，故令顶层流量取下限 $q_3 = 3\\times 10^{-3}\\ \\mathrm{m^3/s}$：\n   - **第 2 层三通节点总水头 $H_2$**：自第 2 层三通至第 3 层龙头出口（高程 $3h = 10.5\\ \\mathrm{m}$）串联经过 1 段立管（$S_{\\text{段}}$）与第 3 层支管（$S_{\\text{支}}$）：\n$$H_2 = 3h + (S_{\\text{段}} + S_{\\text{支}})q_3^2 = 10.5 + 5.0984\\times 10^4\\times (3\\times 10^{-3})^2 = 10.5 + 0.4589 = 10.9589\\ \\mathrm{m}$$\n   - **第 2 层支管同时出流流量 $q_2$**（出口高程 $2h = 7.0\\ \\mathrm{m}$）：\n$$q_2 = \\sqrt{\\frac{H_2 - 2h}{S_{\\text{支}}}} = \\sqrt{\\frac{10.9589 - 7.0}{3.8238\\times 10^4}} = 1.0175\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 10.17\\ \\mathrm{L/s}$$\n   - **第 1 层三通节点总水头 $H_1$**（第 1–2 层立管流量 $q_{12} = q_2 + q_3 = 1.3175\\times 10^{-2}\\ \\mathrm{m^3/s}$）：\n$$H_1 = H_2 + S_{\\text{段}} q_{12}^2 = 10.9589 + 1.2746\\times 10^4\\times (1.3175\\times 10^{-2})^2 = 10.9589 + 2.2125 = 13.1714\\ \\mathrm{m}$$\n   - **第 1 层支管同时出流流量 $q_1$**（出口高程 $h = 3.5\\ \\mathrm{m}$）：\n$$q_1 = \\sqrt{\\frac{H_1 - h}{S_{\\text{支}}}} = \\sqrt{\\frac{13.1714 - 3.5}{3.8238\\times 10^4}} = 1.5903\\times 10^{-2}\\ \\mathrm{m^3/s} \\approx 15.90\\ \\mathrm{L/s}$$\n   - **进水管总流量与测压处总水头 $H_M$**：\n$$q_{\\text{总}} = q_1 + q_2 + q_3 = (15.903 + 10.175 + 3.000)\\times 10^{-3} = 2.9078\\times 10^{-2}\\ \\mathrm{m^3/s}$$\n$$H_M = H_1 + S_{\\text{段}} q_{\\text{总}}^2 = 13.1714 + 1.2746\\times 10^4\\times (2.9078\\times 10^{-2})^2 = 13.1714 + 10.7774 = 23.949\\ \\mathrm{m}$$\n\n3. **求供水表压 $p_M$**：\n   测压点处进水管截面面积 $A = \\dfrac{\\pi\\times 0.06^2}{4} = 2.8274\\times 10^{-3}\\ \\mathrm{m^2}$，流速 $v_M = \\dfrac{q_{\\text{总}}}{A} = 10.284\\ \\mathrm{m/s}$，流速水头 $\\dfrac{v_M^2}{2g} = 5.3908\\ \\mathrm{m}$。由 $H_M = \\dfrac{p_M}{\\rho g} + \\dfrac{v_M^2}{2g}$ 得：\n$$\\frac{p_M}{\\rho g} = 23.949 - 5.391 = 18.558\\ \\mathrm{m}$$\n$$p_M = 1000\\times 9.81\\times 18.558 = 1.8205\\times 10^5\\ \\mathrm{Pa} \\approx 182.1\\ \\mathrm{kPa}\\quad (\\text{表压})$$",
+          "explanation": "1. **避免常见误算**：当一、二、三层龙头「全开」时，低层住宅因几何高程更低且路径更短，实际流量远大于顶层的 $3\\ \\mathrm{L/s}$（$q_1 = 15.90\\ \\mathrm{L/s},\\ q_2 = 10.17\\ \\mathrm{L/s}$），从而使立管下段流量激增、阻力增大；若错误地按三层均流 $q_1 = q_2 = q_3 = 3\\ \\mathrm{L/s}$ 估算，会算出 $p_M \\approx 121.6\\ \\mathrm{kPa}$，实际上无法保证顶层达到 $3\\ \\mathrm{L/s}$。\n2. 本题属于短管（$\\lambda L/d = 2.0,\\ \\zeta = 3.0$，与动能系数 $1.0$ 同量级），因此严格保留了支管出口动能及进水管截面 $M$ 的动能项（若完全忽略两端动能项近似计算，则 $H_M \\approx 26.24\\ \\mathrm{m}$，对应静压 $p_M \\approx 257.4\\ \\mathrm{kPa}$）。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q13",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "如图所示的环状管网，水在 $A$ 处流入，流量 $q_{VA} = 0.4\\ \\mathrm{m^3/s}$，在 $B$，$C$，$D$ 处流出，流量分别为 $q_{VB} = 0.15\\ \\mathrm{m^3/s}$，$q_{VC} = 0.1\\ \\mathrm{m^3/s}$，$q_{VD} = 0.15\\ \\mathrm{m^3/s}$。管子的长度为 $AB = CD = 150\\ \\mathrm{m}$，$BC = 300\\ \\mathrm{m}$，$DA = 240\\ \\mathrm{m}$。所有管子的直径 $d = 60\\ \\mathrm{cm}$，管中的沿程损失因数均为 $\\lambda = 0.007\\,8$。若 $A$ 处的压强为 $p_A = 105\\ \\mathrm{kN\\cdot m^{-2}}$，试求通过每条管中的流量和 $B$，$C$，$D$ 处的压强。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_13_1.png",
+              "caption": "题 10-13 图"
+            }
+          ],
+          "referenceAnswer": "1. **计算管段阻抗**（$d = 0.6\\ \\mathrm{m},\\ \\lambda = 0.0078,\\ g = 9.81\\ \\mathrm{m/s^2}$）：\n   公有因子 $k_0 = \\dfrac{8\\lambda}{\\pi^2 g d^5} = \\dfrac{8\\times 0.0078}{\\pi^2\\times 9.81\\times 0.6^5} = 8.2882\\times 10^{-3}\\ \\mathrm{s^2/m^6}$，故各管阻抗 $S_i = k_0 L_i$ 为：\n$$S_{AB} = S_{CD} = 1.2432\\ \\mathrm{s^2/m^5},\\qquad S_{BC} = 2.4865\\ \\mathrm{s^2/m^5},\\qquad S_{DA} = 1.9892\\ \\mathrm{s^2/m^5}$$\n\n2. **哈迪-克劳斯（Hardy-Cross）法环流量平差**：\n   取顺时针绕行方向 $A \\to B \\to C \\to D \\to A$ 为环内流量正方向，分配满足节点连续性的初始流量：$q_{AB}^{(0)} = +0.25$，$q_{BC}^{(0)} = +0.10$，$q_{CD}^{(0)} = 0$，$q_{DA}^{(0)} = -0.15\\ \\mathrm{m^3/s}$（校核：$A$ 点 $0.25 + 0.15 = 0.40$；$B$ 点 $0.25 - 0.10 = 0.15$；$C$ 点 $0.10 - 0 = 0.10$；$D$ 点 $0 - (-0.15) = 0.15$）。\n   修正公式 $\\Delta q = -\\dfrac{\\sum L_i q_i |q_i|}{2\\sum L_i |q_i|}$：\n   - **第 1 次迭代**：\n$$\\sum L_i q_i |q_i| = 150(0.25)^2 + 300(0.10)^2 + 150(0)^2 - 240(0.15)^2 = 9.375 + 3.000 + 0 - 5.400 = +6.975$$\n$$2\\sum L_i |q_i| = 2(150\\times 0.25 + 300\\times 0.10 + 150\\times 0 + 240\\times 0.15) = 2(37.5 + 30 + 0 + 36) = 207.0$$\n$$\\Delta q^{(1)} = -\\frac{6.975}{207.0} = -0.033\\,696\\ \\mathrm{m^3/s}$$\n     更新流量：$q_{AB}^{(1)} = 0.216\\,30$，$q_{BC}^{(1)} = 0.066\\,30$，$q_{CD}^{(1)} = -0.033\\,70$，$q_{DA}^{(1)} = -0.183\\,70\\ \\mathrm{m^3/s}$。\n   - **第 2 次迭代**：\n$$\\sum L_i q_i |q_i| = +0.068\\,12,\\qquad 2\\sum L_i |q_i| = 202.826,\\qquad \\Delta q^{(2)} = -0.000\\,336\\ \\mathrm{m^3/s}$$\n     更新流量（第 3 次迭代 $|\\Delta q^{(3)}| < 10^{-7}$ 已收敛）：\n     - 管 $AB$：$0.2160\\ \\mathrm{m^3/s}$（$A \\to B$）\n     - 管 $BC$：$0.0660\\ \\mathrm{m^3/s}$（$B \\to C$）\n     - 管 $CD$：$0.0340\\ \\mathrm{m^3/s}$（$D \\to C$）\n     - 管 $DA$：$0.1840\\ \\mathrm{m^3/s}$（$A \\to D$）\n\n3. **求各节点压强**：\n   水平管网中沿程压降 $\\Delta p_i = \\rho g S_i q_i |q_i|$：\n   - $h_{f,AB} = 1.2432\\times 0.21597^2 = 0.057\\,99\\ \\mathrm{m} \\implies \\Delta p_{AB} = 1000\\times 9.81\\times 0.057\\,99 = 0.5689\\ \\mathrm{kPa}$；\n   - $h_{f,BC} = 2.4865\\times 0.06597^2 = 0.010\\,82\\ \\mathrm{m} \\implies \\Delta p_{BC} = 0.1061\\ \\mathrm{kPa}$；\n   - $h_{f,AD} = 1.9892\\times 0.18403^2 = 0.067\\,37\\ \\mathrm{m} \\implies \\Delta p_{AD} = 0.6609\\ \\mathrm{kPa}$。\n   已知 $p_A = 105.00\\ \\mathrm{kPa}$，故：\n$$p_B = 105.00 - 0.5689 = 104.431\\ \\mathrm{kPa},\\qquad p_C = 104.431 - 0.1061 = 104.325\\ \\mathrm{kPa},\\qquad p_D = 105.00 - 0.6609 = 104.339\\ \\mathrm{kPa}$$",
+          "explanation": "校核闭合差：$h_{f,DC} = 1.2432\\times 0.03403^2 = 0.001\\,44\\ \\mathrm{m} \\implies \\Delta p_{DC} = 0.0141\\ \\mathrm{kPa}$，则 $p_D - \\Delta p_{DC} = 104.339 - 0.014 = 104.325\\ \\mathrm{kPa} = p_C$，环内闭合差严格为零。注意因所有管段 $d, \\lambda$ 相同，计算环校正流量 $\\Delta q$ 时可将公因子 $k_0$ 约去，直接用管长 $L_i$ 替代阻抗 $S_i$，算完流场后再乘回 $k_0$ 求水头损失与压强。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q14",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "如图所示的管网中，$BC = AB = 150\\ \\mathrm{m}$，$CD = AF = 250\\ \\mathrm{m}$，$BD = DE = EF = FB = 300\\ \\mathrm{m}$。所有管的直径为 $d = 0.6\\ \\mathrm{m}$，管中沿程损失因数 $\\lambda = 0.007\\,8$。若在 $E$ 处的压强为 $p_E = 50\\ \\mathrm{kN\\cdot m^{-2}}$，且各节点处的流量分别为 $q_{VA} = 0.2\\ \\mathrm{m^3/s}$，$q_{VB} = 0.4\\ \\mathrm{m^3/s}$，$q_{VC} = 0.2\\ \\mathrm{m^3/s}$，$q_{VD} = 0.3\\ \\mathrm{m^3/s}$，$q_{VE} = 0.2\\ \\mathrm{m^3/s}$，$q_{VF} = 0.3\\ \\mathrm{m^3/s}$，试求 $p_A$，$p_B$，$p_C$ 和所有管中的流量。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_14_1.png",
+              "caption": "题 10-14 图"
+            }
+          ],
+          "referenceAnswer": "1. **识图分析与对称性简化**：\n   由题图箭头方向确认：流入节点为 $A(0.2),\\ B(0.4),\\ C(0.2)$，总入流 $0.8\\ \\mathrm{m^3/s}$；流出节点为 $D(0.3),\\ E(0.2),\\ F(0.3)$，总出流 $0.8\\ \\mathrm{m^3/s}$。全管网上下（以 $B\\text{-}E$ 为对称轴）几何与边界流量完全对称。公有因子 $k_0 = \\dfrac{8\\lambda}{\\pi^2 g d^5} = 8.2882\\times 10^{-3}\\ \\mathrm{s^2/m^6}$（$g = 9.81\\ \\mathrm{m/s^2}$），各管阻抗 $S_i = k_0 L_i$：\n$$S_{150} = 1.2432\\ \\mathrm{s^2/m^5},\\qquad S_{250} = 2.0721\\ \\mathrm{s^2/m^5},\\qquad S_{300} = 2.4865\\ \\mathrm{s^2/m^5}$$\n\n2. **三环哈迪-克劳斯法平差求解各管流量**：\n   取 3 个独立环（均顺时针为正）：环 I 为 $C\\text{-}D\\text{-}B\\text{-}C$，环 II 为 $B\\text{-}F\\text{-}A\\text{-}B$，环 III 为 $D\\text{-}E\\text{-}F\\text{-}B\\text{-}D$。\n   设满足节点连续性的初始流量：$q_{CD}=0.20,\\ q_{AF}=0.20,\\ q_{BC}=q_{BA}=0,\\ q_{BD}=q_{BF}=0.20,\\ q_{DE}=q_{FE}=0.10\\ \\mathrm{m^3/s}$。\n   因上下对称，有 $q_{DE} = q_{FE} = 0.10\\ \\mathrm{m^3/s}$ 恒成立（环 III 中 $D\\to E$ 与 $F\\to E$、$B\\to D$ 与 $B\\to F$ 水头损失自动对称抵消，$\\Delta q_{\\mathrm{III}} \\equiv 0$）。对环 I 与环 II 进行迭代（用管长 $L_i$ 算 $\\Delta q = -\\dfrac{\\sum L_i q_i |q_i|}{2\\sum L_i |q_i|}$）：\n   - **第 1 次迭代**（环 I）：\n     $\\sum L_i q_i|q_i| = 250(0.20)^2 - 300(0.20)^2 + 150(0)^2 = -2.0$，$2\\sum L_i |q_i| = 2(250\\times 0.2 + 300\\times 0.2) = 220$，$\\Delta q_{\\mathrm{I}}^{(1)} = +\\dfrac{2.0}{220} = +0.009\\,091\\ \\mathrm{m^3/s}$；对称得环 II $\\Delta q_{\\mathrm{II}}^{(1)} = -0.009\\,091\\ \\mathrm{m^3/s}$。\n   - **第 2 次迭代**：\n     得 $\\Delta q_{\\mathrm{I}}^{(2)} = -0.000\\,037\\ \\mathrm{m^3/s}$（第 3 次 $|\\Delta q| < 10^{-9}$ 已完全收敛）。\n   最终各管精确流量（均按流动正方向标注）：\n   - $q_{C\\to D} = q_{A\\to F} = 0.2091\\ \\mathrm{m^3/s}$；\n   - $q_{B\\to D} = q_{B\\to F} = 0.1909\\ \\mathrm{m^3/s}$；\n   - $q_{B\\to C} = q_{B\\to A} = 0.0091\\ \\mathrm{m^3/s}$（由 $B$ 微弱流向 $C$ 和 $A$）；\n   - $q_{D\\to E} = q_{F\\to E} = 0.1000\\ \\mathrm{m^3/s}$。\n\n3. **求节点压强 $p_A, p_B, p_C$**（已知 $p_E = 50.000\\ \\mathrm{kPa}$）：\n   - $D\\to E$ 压降：$\\Delta p_{DE} = \\rho g S_{300}\\,q_{DE}^2 = 1000\\times 9.81\\times 2.4865\\times 0.1^2 = 0.2439\\ \\mathrm{kPa}$，故 $p_D = p_F = 50.244\\ \\mathrm{kPa}$；\n   - $B\\to D$ 压降：$\\Delta p_{BD} = \\rho g S_{300}\\,q_{BD}^2 = 1000\\times 9.81\\times 2.4865\\times 0.190946^2 = 0.8894\\ \\mathrm{kPa}$，故\n$$p_B = p_D + \\Delta p_{BD} = 50.2439 + 0.8894 = 51.1333\\ \\mathrm{kPa} \\approx 51.133\\ \\mathrm{kPa}$$\n   - $B\\to C$（与 $B\\to A$）压降：$\\Delta p_{BC} = \\rho g S_{150}\\,q_{BC}^2 = 1000\\times 9.81\\times 1.2432\\times 0.009054^2 = 0.0010\\ \\mathrm{kPa}$，故\n$$p_A = p_C = p_B - \\Delta p_{BC} = 51.1333 - 0.0010 = 51.1323\\ \\mathrm{kPa} \\approx 51.132\\ \\mathrm{kPa}$$",
+          "explanation": "1. 利用全网上下对称性立刻锁定 $q_{DE} = q_{FE} = 0.10\\ \\mathrm{m^3/s}$ 与 $\\Delta q_{\\mathrm{III}} = 0$，把三环手算量大幅压缩（仅用两步哈迪-克劳斯迭代即达 $10^{-5}$ 精度），同时已用 5 未知数节点水头牛顿法独立核验一致。\n2. 由 $C\\to D$ 与 $B\\to D$ 校核 $p_C$：$p_D + \\Delta p_{CD} = 50.2439 + 1000\\times 9.81\\times 2.0721\\times 0.209054^2 = 50.2439 + 0.8884 = 51.1323\\ \\mathrm{kPa}$，两条路径完全一致。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q15",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "如图所示的管网，各管的直径均为 $d = 0.5\\ \\mathrm{m}$，管中沿程损失因数 $\\lambda = 0.005$，管子长度为 $L_1 = 100\\ \\mathrm{m}$，$L_2 = 200\\ \\mathrm{m}$，$L_3 = 100\\ \\mathrm{m}$，$L_4 = 200\\ \\mathrm{m}$，$L_5 = 300\\ \\mathrm{m}$，节点处的流量 $q_{VA} = 0.3\\ \\mathrm{m^3/s}$，$q_{VC} = 0.2\\ \\mathrm{m^3/s}$，$q_{VD} = 0.1\\ \\mathrm{m^3/s}$，试用哈迪-克劳斯（Hardy-Cross）法计算每条管中的流量。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_15_1.png",
+              "caption": "题 10-15 图"
+            }
+          ],
+          "referenceAnswer": "1. **划分双环与分配初始流量**：\n   由题图知：$A$ 点流入 $0.3\\ \\mathrm{m^3/s}$，$B$ 点无外部流（$q_{VB}=0$），$C$ 点流出 $0.2\\ \\mathrm{m^3/s}$，$D$ 点流出 $0.1\\ \\mathrm{m^3/s}$。所有管径与 $\\lambda$ 相同，阻抗 $S_i \\propto L_i$。\n   取两个顺时针基本环：环 I 为 $A \\to B \\to C \\to A$（含 $L_1(+),\\ L_2(+),\\ L_5(-)$）；环 II 为 $A \\to C \\to D \\to A$（含 $L_5(+),\\ L_3(+),\\ L_4(-)$）。\n   分配满足节点平衡的初始流量：$q_1^{(0)} = 0.10,\\ q_2^{(0)} = 0.10,\\ q_3^{(0)} = 0,\\ q_4^{(0)} = 0.10,\\ q_5^{(0)} = 0.10\\ \\mathrm{m^3/s}$（均按 $A\\to B, B\\to C, C\\to D, A\\to D, A\\to C$ 方向为正）。\n\n2. **哈迪-克劳斯逐次平差迭代**（公用管段 $L_5$ 及时更新）：\n   - **第 1 次迭代**：\n     - 环 I：$L_1 q_1^2 + L_2 q_2^2 - L_5 q_5^2 = 100(0.1)^2 + 200(0.1)^2 - 300(0.1)^2 = 0 \\implies \\Delta q_{\\mathrm{I}}^{(1)} = 0$；\n     - 环 II：$300(0.1)^2 + 100(0)^2 - 200(0.1)^2 = +1.0$，$2(300\\times 0.1 + 0 + 200\\times 0.1) = 100 \\implies \\Delta q_{\\mathrm{II}}^{(1)} = -0.010\\,00\\ \\mathrm{m^3/s}$。\n       更新：$q_5 = 0.0900,\\ q_3 = -0.0100,\\ q_4 = 0.1100\\ \\mathrm{m^3/s}$。\n   - **第 2 次迭代**：\n     - 环 I：$100(0.1)^2 + 200(0.1)^2 - 300(0.09)^2 = +0.57$，$2(100\\times 0.1 + 200\\times 0.1 + 300\\times 0.09) = 114 \\implies \\Delta q_{\\mathrm{I}}^{(2)} = -0.005\\,00\\ \\mathrm{m^3/s}$；更新 $q_1 = q_2 = 0.0950,\\ q_5 = 0.0950$；\n     - 环 II：$300(0.095)^2 - 100(0.01)^2 - 200(0.11)^2 = +0.2775$，$2(300\\times 0.095 + 100\\times 0.01 + 200\\times 0.11) = 103 \\implies \\Delta q_{\\mathrm{II}}^{(2)} = -0.002\\,69\\ \\mathrm{m^3/s}$；更新 $q_5 = 0.09231,\\ q_3 = -0.01269,\\ q_4 = 0.11269$。\n   - **第 3～6 次迭代连续收敛**：\n     - 第 3 次：$\\Delta q_{\\mathrm{I}}^{(3)} = -0.001\\,35$，$\\Delta q_{\\mathrm{II}}^{(3)} = -0.000\\,72 \\implies q_1 = q_2 = 0.09365,\\ q_3 = -0.01342,\\ q_4 = 0.11342,\\ q_5 = 0.09293$；\n     - 第 4 次：$\\Delta q_{\\mathrm{I}}^{(4)} = -0.000\\,36$，$\\Delta q_{\\mathrm{II}}^{(4)} = -0.000\\,19 \\implies q_1 = q_2 = 0.09329,\\ q_3 = -0.01361,\\ q_4 = 0.11361,\\ q_5 = 0.09310$；\n     - 第 5 次：$\\Delta q_{\\mathrm{I}}^{(5)} = -0.000\\,10$，$\\Delta q_{\\mathrm{II}}^{(5)} = -0.000\\,05 \\implies q_1 = q_2 = 0.09319,\\ q_3 = -0.01366,\\ q_4 = 0.11366,\\ q_5 = 0.09314$；\n     - 第 6 次：$\\Delta q_{\\mathrm{I}}^{(6)} = -0.000\\,03$，$\\Delta q_{\\mathrm{II}}^{(6)} = -0.000\\,01$，稳定收敛至精确解。\n\n3. **最终各管流量结果**：\n   - 管 $L_1$（$A \\to B$）：$q_1 = 0.0932\\ \\mathrm{m^3/s}$；\n   - 管 $L_2$（$B \\to C$）：$q_2 = 0.0932\\ \\mathrm{m^3/s}$；\n   - 管 $L_3$（$D \\to C$，与初始设向相反）：$q_3 = 0.0137\\ \\mathrm{m^3/s}$；\n   - 管 $L_4$（$A \\to D$）：$q_4 = 0.1137\\ \\mathrm{m^3/s}$；\n   - 管 $L_5$（$A \\to C$）：$q_5 = 0.0932\\ \\mathrm{m^3/s}$。",
+          "explanation": "1. 本题存在解析验算技巧：因 $B$ 点无外界分流（$q_1 = q_2$）且 $L_1 + L_2 = 100 + 200 = 300\\ \\mathrm{m} = L_5$，环 I 的水头平衡 $100 q_1^2 + 200 q_1^2 = 300 q_5^2$ 严格推出 $q_1 = q_2 = q_5 = q$！于是节点方程给出 $q_4 = 0.3 - 2q$、$q_{D\\to C} = 0.2 - 2q$，代入环 II $300 q^2 = 200(0.3 - 2q)^2 + 100(0.2 - 2q)^2$ 化为二次方程 $9q^2 - 3.2q + 0.22 = 0$，精确根 $q = \\dfrac{3.2 - \\sqrt{2.32}}{18} = 0.093\\,158\\ \\mathrm{m^3/s}$，与 6 轮哈迪-克劳斯迭代完全一致。\n2. 负号含义：$q_3$ 最终为负，说明真实流向是从节点 $D$ 流向节点 $C$。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-15（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q16",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "水沿着长 $L = 1\\,000\\ \\mathrm{m}$ 及直径 $D = 200\\ \\mathrm{mm}$ 的干管流过，水的流量 $q_{VT} = 40 \\times 10^{-3}\\ \\mathrm{m^3/s}$，并沿干管全长布置彼此距离 $l = 50\\ \\mathrm{m}$ 的出流点，各点流出均匀的流量 $q = 2 \\times 10^{-3}\\ \\mathrm{m^3/s}$。试确定：\n(1) 仅考虑沿程损失，采用 $\\lambda = 0.025$，求沿程损失 $h$；\n(2) 若流经其起始断面的全部流量 $q_v = 80 \\times 10^{-3}\\ \\mathrm{m^3/s}$，则在下列情况时管路损失 $h_{\\mathrm{f}}$ 如何变化：\n(a) 全部流量均通过干管，沿干管全长无出流；\n(b) 沿管长沿途流量 $q_{V_i} = 4 \\times 10^{-3}\\ \\mathrm{m^3/s}$，而 $q_{VT} = 0$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_10_16_1.png",
+              "caption": "题 10-16 图"
+            }
+          ],
+          "referenceAnswer": "先求干管全长阻抗 $S_L$ 与单段（$l = 50\\ \\mathrm{m}$）阻抗 $S_l$（$g = 9.81\\ \\mathrm{m/s^2}$）：\n$$S_L = \\frac{8\\lambda L}{\\pi^2 g D^5} = \\frac{8\\times 0.025\\times 1000}{\\pi^2\\times 9.81\\times 0.2^5} = 6\\,455.22\\ \\mathrm{s^2/m^5},\\qquad S_l = \\frac{S_L}{20} = 322.76\\ \\mathrm{s^2/m^5}$$\n出流点总数 $n = L/l = 1000/50 = 20$（第 (2)(b) 问总沿途流量 $20\\times 4\\times 10^{-3} = 80\\times 10^{-3}\\ \\mathrm{m^3/s}$ 与起始流量一致）。\n\n(1) **沿程损失 $h$**（终端转输流量 $q_{VT} = 40\\times 10^{-3}\\ \\mathrm{m^3/s}$，沿途总泄流量 $Q_{\\text{途}} = 20\\times 2\\times 10^{-3} = 40\\times 10^{-3}\\ \\mathrm{m^3/s}$，首段流量 $80\\times 10^{-3}\\ \\mathrm{m^3/s}$）：\n   - **按工程水力学连续均匀泄流折算公式**：\n$$h = S_L\\left(q_{VT}^2 + q_{VT} Q_{\\text{途}} + \\frac{1}{3}Q_{\\text{途}}^2\\right) = 6\\,455.22\\times\\left(0.04^2 + 0.04\\times 0.04 + \\frac{1}{3}\\times 0.04^2\\right) = 24.100\\ \\mathrm{m} \\approx 24.10\\ \\mathrm{m}$$\n   - **按 20 个 $l = 50\\ \\mathrm{m}$ 分段逐段累加**（首段流量 $80\\ \\mathrm{L/s}$ 至第 20 段 $42\\ \\mathrm{L/s}$）：\n$$h_{\\text{离散}} = \\sum_{k=1}^{20} S_l\\left[q_{VT} + (21 - k)q\\right]^2 = 24.878\\ \\mathrm{m} \\approx 24.88\\ \\mathrm{m}$$\n\n(2) **当起始断面流量为 $q_v = 80\\times 10^{-3}\\ \\mathrm{m^3/s}$ 时两种工况对比**：\n   - **(a) 全长无出流（全部流量直通干管）**：\n$$h_{\\mathrm{f},(a)} = S_L q_v^2 = 6\\,455.22\\times (0.08)^2 = 41.313\\ \\mathrm{m} \\approx 41.31\\ \\mathrm{m}$$\n     （相比第 (1) 问，沿程损失增至约 $1.71$ 倍或 $1.66$ 倍。）\n   - **(b) 沿途各点出流 $q_{V_i} = 4\\times 10^{-3}\\ \\mathrm{m^3/s}$ 且末端流量 $q_{VT} = 0$**：\n     - 按连续均匀泄流公式（$Q_{\\text{途}} = q_v,\\ q_{VT} = 0$）：\n$$h_{\\mathrm{f},(b)} = S_L\\cdot\\frac{1}{3}q_v^2 = \\frac{1}{3}h_{\\mathrm{f},(a)} = 13.771\\ \\mathrm{m} \\approx 13.77\\ \\mathrm{m}$$\n       即沿程损失严格降为无出流直通工况的 **$\\dfrac{1}{3}$**（约 $33.3\\%$）；\n     - 按 20 段离散求和（各段流量从 $80\\ \\mathrm{L/s}$ 逐段减至 $4\\ \\mathrm{L/s}$）：\n$$h_{\\mathrm{f},(b)\\text{离散}} = \\sum_{k=1}^{20} S_l (k\\cdot 4\\times 10^{-3})^2 = \\frac{20\\times 21\\times 41}{6\\times 20^3}\\,h_{\\mathrm{f},(a)} = 0.358\\,75\\,h_{\\mathrm{f},(a)} = 14.821\\ \\mathrm{m} \\approx 14.82\\ \\mathrm{m}$$",
+          "explanation": "1. 均匀泄流干管是管网水力计算的重要模型：当终端流量为 $q_{VT}$、沿程总泄流量为 $Q_{\\text{途}}$ 时，折算平方流量的精确积分为 $\\int_0^1 (q_{VT} + Q_{\\text{途}} u)^2\\,\\mathrm{d}u = q_{VT}^2 + q_{VT} Q_{\\text{途}} + \\frac{1}{3}Q_{\\text{途}}^2$（教材常用近似折算流量法 $Q_{\\text{折}} = q_{VT} + 0.55 Q_{\\text{途}}$ 在 $q_{VT}=Q_{\\text{途}}$ 时给出 $0.062^2 \\approx 0.00384$ vs 精确值 $0.003733$，二者极接近）。\n2. 有限 $n = 20$ 段逐段求和比连续积分略高约 $3\\%$（在 (2b) 中体现为 $\\frac{n(n+1)(2n+1)}{6n^3} = \\frac{1}{3} + \\frac{1}{2n} + \\frac{1}{6n^2} = 0.358\\,75$ 趋近于 $\\frac{1}{3}$）。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-16（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch10-q17",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "有直径 $d = 205\\ \\mathrm{mm}$，管壁厚度 $\\delta = 10.5\\ \\mathrm{mm}$ 的管道，管中有水以 $V = 2\\ \\mathrm{m/s}$ 的速度流动，此时闸门处压强 $p_0 = 1.5 \\times 10^6\\ \\mathrm{Pa}$。已知水的体积模量 $K = 2.1 \\times 10^9\\ \\mathrm{Pa}$，管壁材料弹性模量 $E = 10^{11}\\ \\mathrm{Pa}$。如阀门突然关闭，求管壁材料内产生的应力 $\\sigma$，并与正常工作时管壁内的应力 $\\sigma_0$ 比较。",
+          "referenceAnswer": "1. **计算水击波传播速度 $c$**（$\\rho = 1000\\ \\mathrm{kg/m^3},\\ d = 0.205\\ \\mathrm{m},\\ \\delta = 0.0105\\ \\mathrm{m}$）：\n   计及管壁弹性变形的水击波速（库尔特维格-儒可夫斯基公式）为\n$$c = \\frac{\\sqrt{K/\\rho}}{\\sqrt{1 + \\dfrac{K d}{E\\delta}}} = \\frac{\\sqrt{2.1\\times 10^9 / 1000}}{\\sqrt{1 + \\dfrac{2.1\\times 10^9\\times 0.205}{10^{11}\\times 0.0105}}} = \\frac{1\\,449.14}{\\sqrt{1 + 0.4100}} = \\frac{1\\,449.14}{1.1874} = 1\\,220.39\\ \\mathrm{m/s}$$\n2. **计算阀门突然关闭（直接水击）产生的压升 $\\Delta p$ 与最大管内压强 $p_{\\max}$**：\n$$\\Delta p = \\rho c V = 1000\\times 1\\,220.39\\times 2 = 2.4408\\times 10^6\\ \\mathrm{Pa} \\approx 2.441\\ \\mathrm{MPa}$$\n$$p_{\\max} = p_0 + \\Delta p = 1.5\\times 10^6 + 2.4408\\times 10^6 = 3.9408\\times 10^6\\ \\mathrm{Pa} \\approx 3.941\\ \\mathrm{MPa}$$\n3. **求管壁环向应力 $\\sigma$ 与正常工作应力 $\\sigma_0$ 并对比**（薄壁圆管公式 $\\sigma = \\dfrac{p d}{2\\delta}$，$\\dfrac{d}{2\\delta} = \\dfrac{205}{21} = 9.7619$）：\n   - 正常工作时管壁环向应力：\n$$\\sigma_0 = \\frac{p_0 d}{2\\delta} = 1.5\\times 10^6\\times\\frac{0.205}{2\\times 0.0105} = 1.4643\\times 10^7\\ \\mathrm{Pa} \\approx 14.64\\ \\mathrm{MPa}$$\n   - 阀门突然关闭时管壁环向应力：\n$$\\sigma = \\frac{p_{\\max} d}{2\\delta} = 3.9408\\times 10^6\\times\\frac{0.205}{2\\times 0.0105} = 3.8470\\times 10^7\\ \\mathrm{Pa} \\approx 38.47\\ \\mathrm{MPa}$$\n   - **比较**：水击附加应力为 $23.83\\ \\mathrm{MPa}$，突闭时总应力达到正常应力的 $\\dfrac{\\sigma}{\\sigma_0} = \\dfrac{38.47}{14.64} = 2.627$ 倍（增大了 $162.7\\%$）。",
+          "explanation": "1. 计算水击波速时必须同时考虑水的可压缩性（$K$）和管壁弹性变形（$E, d/\\delta$），不可直接套用纯水中声速 $1449\\ \\mathrm{m/s}$（否则会高估 $\\Delta p$ 约 $18.7\\%$）。\n2. 阀门瞬间关闭会产生高达 $2.44\\ \\mathrm{MPa}$ 的直接水击超压，使管壁环向应力暴增至稳态时的 $2.63$ 倍，因此工程上高压输水管道必须缓慢关闭阀门或配置调压塔/安全泄压阀。",
+          "source": "《工程流体力学（第 3 版）》第 10 章 管路的水力计算 · 习题 10-17（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本卷整理自《工程流体力学（第 3 版）》第 10 章「管路的水力计算」全部 17 道教材习题（10-1 ~ 10-17），映射到 StudyPulse 第 7 章「流体流动阻力及损失」，满分 170 分（每题 10 分）。",
+    "除题目另有说明外，水密度取 $\\rho = 1000\\ \\mathrm{kg/m^3}$，重力加速度取 $g = 9.81\\ \\mathrm{m/s^2}$，标准大气压取 $p_0 = 101.325\\ \\mathrm{kPa}$。",
+    "全部数值算例（含长/短管、串并联与分支水池、三层供水管网、哈迪-克劳斯多环管网平差、沿程均匀泄流干管及水击应力）均已通过 Python 独立演算与高精度方程组核验。"
+  ]
+}

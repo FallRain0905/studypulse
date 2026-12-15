@@ -1,0 +1,234 @@
+{
+  "paperId": "test-4",
+  "title": "线性代数试题 4（原卷无年份标注）",
+  "totalScore": 100,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "单项选择题",
+      "type": "mcq",
+      "each": 3,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-test-4-q1",
+          "chapter": 4,
+          "type": "mcq",
+          "stem": "两个矩阵的特征多项式相同是这两个矩阵相似的（　）。",
+          "options": {
+            "A": "充分不必要条件",
+            "B": "必要不充分条件",
+            "C": "充要条件",
+            "D": "不充分也不必要条件"
+          },
+          "answer": "B",
+          "explanation": "相似 $\\Rightarrow$ 特征多项式相同，所以是必要条件；但特征多项式相同不一定相似（如 $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 与单位阵），所以不是充分条件。",
+          "source": "线性代数试题 4（原卷无年份标注） · 单项选择题 1（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q2",
+          "chapter": 4,
+          "type": "mcq",
+          "stem": "设 $n$ 阶方阵 $A,B$ 的特征值分别为 $\\lambda,\\mu$，则下面结论正确的是（　）。",
+          "options": {
+            "A": "$\\lambda\\mu$ 是 $\\mu A$ 的特征值",
+            "B": "$\\lambda\\mu$ 是 $\\mu B$ 的特征值",
+            "C": "$\\lambda\\mu$ 是 $AB$ 的特征值",
+            "D": "$\\lambda\\mu$ 是 $BA$ 的特征值"
+          },
+          "answer": "A",
+          "explanation": "$A\\alpha=\\lambda\\alpha$，则 $(\\mu A)\\alpha=(\\mu\\lambda)\\alpha$，所以 $\\mu\\lambda$ 是 $\\mu A$ 的特征值。$\\mu B$ 的特征值是 $\\mu^2$ 乘 $B$ 的特征值，一般不是 $\\mu\\lambda$；$AB$ 与 $BA$ 的特征值也没有 $\\lambda\\mu$ 这个一般结论。",
+          "source": "线性代数试题 4（原卷无年份标注） · 单项选择题 2（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q3",
+          "chapter": 2,
+          "type": "mcq",
+          "stem": "设 $A,B,C$ 都是 $n$ 阶方阵，则下列结论正确的是（　）。",
+          "options": {
+            "A": "由 $A\\ne O$ 且 $AB=CA$，则 $B=C$",
+            "B": "由 $|A|\\ne0$ 且 $AB=CA$，则 $B=C$",
+            "C": "由 $A\\ne O$ 且 $AB=AC$，则 $B=C$",
+            "D": "由 $|A|\\ne0$ 且 $AB=AC$，则 $B=C$"
+          },
+          "answer": "D",
+          "explanation": "A 错：$A\\ne O$ 不能消去。B 错：$AB=CA$ 中 $A$ 在 $B$ 的左侧、$C$ 的右侧，即使 $|A|\\ne0$ 也只能得到 $B=A^{-1}CA$，不是 $B=C$。C 错：$A\\ne O$ 不能消去。D 对：$AB=AC$ 即 $A(B-C)=O$，$|A|\\ne0$ 时左乘 $A^{-1}$ 得 $B=C$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 单项选择题 3（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q4",
+          "chapter": 2,
+          "type": "mcq",
+          "stem": "设 $A,B$ 均为可逆方阵，则 $\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}$ 的逆为（　）。",
+          "options": {
+            "A": "$\\begin{pmatrix}0&A^{-1}\\\\B^{-1}&0\\end{pmatrix}$",
+            "B": "$\\begin{pmatrix}A^{-1}&0\\\\0&B^{-1}\\end{pmatrix}$",
+            "C": "$\\begin{pmatrix}0&B^{-1}\\\\A^{-1}&0\\end{pmatrix}$",
+            "D": "$\\begin{pmatrix}B^{-1}&0\\\\0&A^{-1}\\end{pmatrix}$"
+          },
+          "answer": "C",
+          "explanation": "设逆为 $\\begin{pmatrix}X&Y\\\\Z&W\\end{pmatrix}$，相乘得 $AZ=A$、$AY=0$、$BX=0$、$BZ=E$ 等，解得 $X=0$、$Y=B^{-1}$、$Z=A^{-1}$、$W=0$，即 $\\begin{pmatrix}0&B^{-1}\\\\A^{-1}&0\\end{pmatrix}$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 单项选择题 4（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q5",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "已知 $\\beta_1,\\beta_2$ 是非齐次线性方程组 $AX=b$ 的两个不同的解，$\\eta_1,\\eta_2$ 是对应的齐次线性方程组 $AX=0$ 的基础解系，$k_1,k_2$ 为任意常数，则 $AX=b$ 的通解必为（　）。",
+          "options": {
+            "A": "$k_1\\eta_1+k_2(\\eta_1+\\eta_2)+\\frac{\\beta_1-\\beta_2}2$",
+            "B": "$k_1\\eta_1+k_2(\\eta_1-\\eta_2)+\\frac{\\beta_1+\\beta_2}2$",
+            "C": "$k_1\\eta_1+k_2(\\beta_1+\\beta_2)+\\frac{\\beta_1-\\beta_2}2$",
+            "D": "$k_1\\eta_1+k_2(\\beta_1-\\beta_2)+\\frac{\\beta_1+\\beta_2}2$"
+          },
+          "answer": "B",
+          "explanation": "通解 = 一个特解 + 齐次通解。$(\\beta_1+\\beta_2)/2$ 是特解，$k_1\\eta_1+k_2(\\eta_1-\\eta_2)$ 仍是齐次方程的通解（$\\eta_1$ 与 $\\eta_1-\\eta_2$ 线性无关）。A 把 $\\beta_1-\\beta_2$ 当特解；C、D 把 $\\beta_1\\pm\\beta_2$ 当齐次解的系数。",
+          "source": "线性代数试题 4（原卷无年份标注） · 单项选择题 5（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "no": "二",
+      "name": "填空题",
+      "type": "fill-blank",
+      "each": 3,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-test-4-q6",
+          "chapter": 1,
+          "type": "fill-blank",
+          "stem": "设 4 阶方阵 $A$ 的行列式为 $3$，则 $|5A^{-1}|=$ ______。",
+          "blanks": [
+            "$\\frac{625}3$"
+          ],
+          "explanation": "$|5A^{-1}|=5^4|A^{-1}|=5^4\\cdot\\frac13=\\frac{625}3$。注意数乘提出的是 $5^4$，不是 $5$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 填空题 6（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q7",
+          "chapter": 1,
+          "type": "fill-blank",
+          "stem": "设行列式 $D=\\begin{vmatrix}5&1&3&1\\\\2&0&4&8\\\\3&0&0&3\\\\5&3&3&1\\end{vmatrix}$，$M_{ij}$ 是元素 $a_{ij}$ 的余子式，则 $-2M_{21}-4M_{22}+3M_{24}=$ ______。",
+          "blanks": [
+            "18"
+          ],
+          "explanation": "$M_{21}=\\begin{vmatrix}1&3&1\\\\0&0&3\\\\3&3&1\\end{vmatrix}=18$；$M_{22}=\\begin{vmatrix}5&3&1\\\\3&0&3\\\\5&3&1\\end{vmatrix}=0$；$M_{24}=\\begin{vmatrix}5&1&3\\\\3&0&0\\\\5&3&3\\end{vmatrix}=18$。原式 $=-36-0+54=18$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 填空题 7（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q8",
+          "chapter": 5,
+          "type": "fill-blank",
+          "stem": "设二次型 $f(x_1,x_2,x_3)=2x_1^2+4x_2^2+5x_3^2+2cx_1x_2-4x_1x_3$ 是正定的，则 $c$ 的取值范围为 ______。",
+          "blanks": [
+            "$-\\frac{2\\sqrt{30}}5<c<\\frac{2\\sqrt{30}}5$"
+          ],
+          "explanation": "矩阵为 $\\begin{pmatrix}2&c&-2\\\\c&4&0\\\\-2&0&5\\end{pmatrix}$。顺序主子式：$2>0$；$8-c^2>0$；$|A|=24-5c^2>0$。取交集 $c^2<24/5$，即 $-\\frac{2\\sqrt{30}}5<c<\\frac{2\\sqrt{30}}5$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 填空题 8（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q9",
+          "chapter": 6,
+          "type": "fill-blank",
+          "stem": "设 $\\xi_1,\\xi_2,\\xi_3$ 是向量空间 $V$ 中的一组基，$\\alpha\\in V$ 在基 $\\xi_1,\\xi_2,\\xi_3$ 下的坐标为 $(1,2,3)^T$，则 $\\alpha$ 在基 $\\xi_3+2\\xi_2,\\ \\xi_3+\\xi_1,\\ \\xi_3+\\xi_2-\\xi_1$ 下的坐标为 ______。",
+          "blanks": [
+            "$\\left(\\frac23,\\frac53,\\frac23\\right)^T$"
+          ],
+          "explanation": "设新坐标为 $(a,b,c)$，则 $\\alpha=a(\\xi_3+2\\xi_2)+b(\\xi_3+\\xi_1)+c(\\xi_3+\\xi_2-\\xi_1)=(b-c)\\xi_1+(2a+c)\\xi_2+(a+b+c)\\xi_3$。与 $(1,2,3)$ 比较，解得 $a=2/3$，$b=5/3$，$c=2/3$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 填空题 9（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q10",
+          "chapter": 5,
+          "type": "fill-blank",
+          "stem": "二次型 $f(x_1,x_2,x_3)=X^T\\begin{pmatrix}1&1&1\\\\3&3&3\\\\5&5&5\\end{pmatrix}X$ 的秩为 ______。",
+          "blanks": [
+            "2"
+          ],
+          "explanation": "二次型的矩阵取对称部分 $S=\\frac12(M+M^T)=\\begin{pmatrix}1&2&3\\\\2&3&4\\\\3&4&5\\end{pmatrix}$。第 3 行等于 $2$ 倍第 2 行减第 1 行，秩为 2。",
+          "source": "线性代数试题 4（原卷无年份标注） · 填空题 10（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "no": "三",
+      "name": "计算证明题",
+      "type": "subjective",
+      "each": 10,
+      "total": 70,
+      "questions": [
+        {
+          "id": "linalg-test-4-q11",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "$A=\\begin{pmatrix}0&3&3\\\\1&1&0\\\\1&2&3\\end{pmatrix}$，3 阶方阵 $X$ 满足 $AXA^*=3AX-9A$，其中 $A^*$ 为 $A$ 的伴随矩阵，求 $X$。",
+          "score": 10,
+          "referenceAnswer": "$X=\\begin{pmatrix}-9/2&9/2&9/2\\\\5/2&-1/2&-3/2\\\\1/2&1/2&3/2\\end{pmatrix}$。",
+          "explanation": "$|A|=-6$，$A^*=|A|A^{-1}=-6A^{-1}$。方程两边左乘 $A^{-1}$：$XA^*-3X=-9E$，即 $X(-6A^{-1}-3E)=-9E$，所以 $X(-2A^{-1}-E)=-3E$，$X=3(2A^{-1}+E)^{-1}$。代入 $A^{-1}$ 计算得结果。",
+          "source": "线性代数试题 4（原卷无年份标注） · 计算证明题 11（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q12",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "求向量组 $\\alpha_1=(2,3,4,5)^T$，$\\alpha_2=(2,4,6,8)^T$，$\\alpha_3=(1,3,5,7)^T$，$\\alpha_4=(3,6,2,4)^T$，$\\alpha_5=(3,5,0,1)^T$ 所生成的向量空间的基，并求该向量组的每个向量在这组基下的坐标。",
+          "score": 10,
+          "referenceAnswer": "基 $\\alpha_1,\\alpha_2,\\alpha_4$；坐标：$\\alpha_1=(1,0,0)^T$，$\\alpha_2=(0,1,0)^T$，$\\alpha_3=(-1,3/2,0)^T$，$\\alpha_4=(0,0,1)^T$，$\\alpha_5=(1,-1,1)^T$。",
+          "explanation": "按列拼矩阵化行最简形得 $\\begin{pmatrix}1&0&-1&0&1\\\\0&1&3/2&0&-1\\\\0&0&0&1&1\\\\0&0&0&0&0\\end{pmatrix}$，主元在第 1、2、4 列，基取 $\\alpha_1,\\alpha_2,\\alpha_4$。坐标依次为 $(1,0,0)$、$(0,1,0)$、$(-1,3/2,0)$、$(0,0,1)$、$(1,-1,1)$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 计算证明题 12（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q13",
+          "chapter": 1,
+          "type": "subjective",
+          "stem": "$n$ 阶行列式 $D\\ne0$ 且代数余子式 $A_{in}\\ne0$，令 $c=D/A_{in}$。如果从元素 $a_{in}$ 中减去 $c$，并保持其他元素不变，得到的行列式记为 $D_1$，证明行列式 $D_1=0$。",
+          "score": 10,
+          "referenceAnswer": "$D_1=\\sum_j a_{ij}A_{ij}-cA_{in}=D-\\frac{D}{A_{in}}A_{in}=0$。",
+          "explanation": "把 $D_1$ 按第 $i$ 行展开，只有 $a_{in}$ 变成 $a_{in}-c$，其余元素不变，而代数余子式 $A_{in}$ 不变：$D_1=D-cA_{in}=D-\\frac{D}{A_{in}}A_{in}=0$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 计算证明题 13（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q14",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设有向量组 $A$：$\\alpha_1=(2\\lambda-3,\\lambda,2\\lambda-1)^T$，$\\alpha_2=(-3\\lambda,\\lambda+5,\\lambda+7)^T$，$\\alpha_3=(1,2,3)^T$，及向量 $b=(9,-1,0)^T$。问 $\\lambda$ 为何值时：（1）$b$ 能由 $A$ 线性表示且表示式唯一；（2）$b$ 能由 $A$ 线性表示但表示式不唯一，并求一般表示式；（3）$b$ 不能由 $A$ 线性表示。",
+          "score": 15,
+          "referenceAnswer": "（1）$\\lambda\\ne2,-\\frac12$；（2）$\\lambda=2$，$b=(3-k)\\alpha_1-\\alpha_2+k\\alpha_3$，$k\\in R$；（3）$\\lambda=-\\frac12$。",
+          "explanation": "系数行列式 $|A|=-(2\\lambda+1)(\\lambda-2)$。$\\lambda\\ne2,-\\frac12$ 时 $R(A)=3$，表示式唯一。$\\lambda=2$ 时 $R(A)=R(A\\mid b)=2$，表示式不唯一，$x=(3,-1,0)^T+k(-1,0,1)^T$。$\\lambda=-\\frac12$ 时 $R(A)=2<R(A\\mid b)=3$，不能表示。",
+          "source": "线性代数试题 4（原卷无年份标注） · 计算证明题 14（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q15",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "二次型 $f(x_1,x_2,x_3)=4x_1^2+ax_2^2+4x_3^2+2x_1x_2+2x_1x_3+2x_2x_3$ 经正交变换 $x=Py$ 化成标准形 $f(y_1,y_2,y_3)=6y_1^2+3y_2^2+by_3^2$。求参数 $a,b$，并写出正交矩阵 $P$ 及对应的标准形。",
+          "score": 15,
+          "referenceAnswer": "$a=4$，$b=3$；$P=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\end{pmatrix}$；$f=6y_1^2+3y_2^2+3y_3^2$。",
+          "explanation": "矩阵 $A=\\begin{pmatrix}4&1&1\\\\1&a&1\\\\1&1&4\\end{pmatrix}$，$\\operatorname{tr}(A)=a+8=6+3+b$，$|A|=15a-6=6\\cdot3\\cdot b$。解得 $a=4,b=3$，特征值 $6,3,3$。$\\lambda=6$ 对应 $(1,1,1)^T$；$\\lambda=3$ 对应 $(1,-1,0)^T$ 与 $(1/2,1/2,-1)^T$。单位化后排成 $P$。",
+          "source": "线性代数试题 4（原卷无年份标注） · 计算证明题 15（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-4-q16",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "如果 $V_1,V_2$ 是两个向量空间，且均为 $R^n$ 的子集，此时称 $V_1,V_2$ 是 $R^n$ 的子空间。（1）证明 $V_1\\cap V_2$ 也是 $R^n$ 的子空间；（2）并举例说明 $V_1\\cup V_2$ 不一定是 $R^n$ 的子空间。",
+          "score": 10,
+          "referenceAnswer": "（1）按子空间三条判据逐条验证交集的封闭性。（2）$V_1$ 为 $x$ 轴、$V_2$ 为 $y$ 轴，$(1,0)+(0,1)=(1,1)\\notin V_1\\cup V_2$。",
+          "explanation": "（1）$0\\in V_1\\cap V_2$；任取 $x,y\\in V_1\\cap V_2$，则 $x,y$ 同时属于 $V_1$ 与 $V_2$，由两个子空间的封闭性得 $x+y$ 与 $kx$ 也在两者中，故属于交集。（2）取 $V_1=\\{(x,0)\\mid x\\in R\\}$（$x$ 轴），$V_2=\\{(0,y)\\mid y\\in R\\}$（$y$ 轴），则 $(1,0),(0,1)\\in V_1\\cup V_2$，但 $(1,1)\\notin V_1\\cup V_2$，对加法不封闭。",
+          "source": "线性代数试题 4（原卷无年份标注） · 计算证明题 16（AI 作答，非原卷答案）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "原卷只有标题「试题 4」，没有年份、学校、考试时长等信息；总分 100 由各题分值相加得到。",
+    "原卷未印考试时长，120 分钟为按同课程结构推定。",
+    "原卷没有答案，本卷答案为 AI 作答，非原卷答案。",
+    "填空题 10 的矩阵不是对称矩阵，二次型的矩阵取它的对称部分，秩仍为 2。"
+  ]
+}

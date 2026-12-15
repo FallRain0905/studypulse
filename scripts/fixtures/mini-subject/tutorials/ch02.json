@@ -1,0 +1,43 @@
+{
+  "chapter": 2,
+  "title": "第 2 章 矩阵及其运算",
+  "subtitle": "乘法 · 转置 · 逆矩阵",
+  "estimatedMinutes": 75,
+  "learningGoals": ["会做矩阵乘法", "会判断矩阵是否可逆并求逆"],
+  "intro": "矩阵是线性代数的基本工具，矩阵乘法不满足交换律，这是与数的乘法最大的区别。",
+  "sections": [
+    {
+      "id": "mini-ch2-s1",
+      "title": "矩阵乘法",
+      "concept": "两个矩阵相乘，要求左矩阵的列数等于右矩阵的行数；乘积的第 $i$ 行第 $j$ 列是左矩阵第 $i$ 行与右矩阵第 $j$ 列的内积。",
+      "keyRules": ["矩阵乘法一般不满足交换律。", "乘积的行数取左矩阵，列数取右矩阵。"],
+      "codeDemo": {
+        "title": "二阶矩阵相乘",
+        "code": "$$\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$$",
+        "expectedOutput": "$\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$",
+        "lineByLine": ["按行乘列逐项计算：左上角 $1\\times0+2\\times1=2$。"]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "mini-ch2-we1",
+      "title": "例题 1：判断是否可逆并求逆",
+      "difficulty": "常考",
+      "source": "第 2 章 矩阵及其运算 · 例题 1",
+      "problemStatement": "求 $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ 的逆矩阵。",
+      "thinkingSteps": ["先算行列式判断可逆", "再用伴随矩阵公式求逆"],
+      "code": "$$\\det(A)=1\\times4-2\\times3=-2\\neq0,\\quad A^{-1}=-\\frac12\\begin{pmatrix}4&-2\\\\-3&1\\end{pmatrix}$$",
+      "sampleOutput": "$A^{-1}=-\\frac12\\begin{pmatrix}4&-2\\\\-3&1\\end{pmatrix}$",
+      "codeWalkthrough": [
+        { "lines": "第一步", "explanation": "$\\det(A)=-2\\neq0$，所以 $A$ 可逆。" },
+        { "lines": "第二步", "explanation": "二阶矩阵的伴随矩阵是交换主对角线、变副对角线符号。" }
+      ],
+      "commonMistakes": ["伴随矩阵的副对角线符号写反。"],
+      "variationTip": "三阶矩阵可用初等行变换求逆。"
+    }
+  ],
+  "summaryCheatsheet": [
+    { "label": "能判断方阵是否可逆", "snippet": "$\\det(A)\\neq0$", "note": "自查项" }
+  ]
+}

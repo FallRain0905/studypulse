@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
   AlertTriangle,
   Award,
@@ -8,6 +8,7 @@ import {
   Cloud,
   Code2,
   FileText,
+  FolderOpen,
   GraduationCap,
   HardDrive,
   Headphones,
@@ -22,7 +23,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PenTool,
-  Plus,
   Search,
   Shield,
   Sun,
@@ -31,7 +31,10 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentType, type LazyExoticComponent, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type SubjectPage } from './utils/subjectStorage';
+import { COURSE_SUBJECTS, isCourseSubject } from './subjects/registry';
+import type { WorkspaceProps } from './components/subject/SubjectWorkspace';
 import { AdminDashboardView } from './components/AdminDashboardView';
 import { AuthModal } from './components/AuthModal';
 import { CloudDriveView } from './components/CloudDriveView';
@@ -39,13 +42,15 @@ import { CodingLabView } from './components/CodingLabView';
 import { DashboardView } from './components/DashboardView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
+import { HomeworkPackView } from './components/HomeworkPackView';
 import { KnowledgeHubView, type KnowledgeSubTab } from './components/KnowledgeHubView';
 import { MistakeBookView } from './components/MistakeBookView';
 import { MockExamView } from './components/MockExamView';
-import { AmbientBackground } from './components/MotionPrimitives';
+import { ACCENT_STYLES, AmbientBackground } from './components/MotionPrimitives';
 import { NotesWorkspaceView } from './components/NotesWorkspaceView';
 import { PersonalHubView } from './components/PersonalHubView';
 import { type IdeExternalPayload, PythonIdeView } from './components/PythonIdeView';
+import { SubjectErrorBoundary } from './components/subject/SubjectErrorBoundary';
 import { QuickPythonDrawer } from './components/QuickPythonDrawer';
 import { type QuizFilterPreset, QuizView } from './components/QuizView';
 import { TutorialReaderView } from './components/TutorialReaderView';
@@ -55,7 +60,7 @@ import { Cet6PaperLibraryView } from './components/cet6/Cet6PaperLibraryView';
 import { Cet6PaperRunnerView } from './components/cet6/Cet6PaperRunnerView';
 import { Cet6WritingHubView } from './components/cet6/Cet6WritingHubView';
 import { getTutorialsByEdition, type TutorialEdition } from './data/tutorials';
-import type { AppTab, ExamHistoryItem, OptionKey, SubjectId, UserProgress } from './types';
+import type { AppTab, CourseSubjectId, ExamHistoryItem, OptionKey, SubjectId, UserProgress } from './types';
 import type { AuthUser, CloudSyncStatus, DriveQuota } from './types/cloud';
 import type { NoteClipPayload, NotesStoreState } from './types/notes';
 import type {
@@ -107,6 +112,7 @@ print("反转字符串:", "Python"[::-1])
 const PYTHON_NAV_ITEMS: Array<{ id: AppTab; label: string; icon: typeof LayoutDashboard }> = [
   { id: 'dashboard', label: 'Python 总览', icon: LayoutDashboard },
   { id: 'tutorials', label: '详细教案', icon: GraduationCap },
+  { id: 'homework', label: '作业总包', icon: FolderOpen },
   { id: 'quiz', label: '智能刷题', icon: HelpCircle },
   { id: 'exam', label: '模拟考场', icon: Award },
   { id: 'labs', label: '编程实验', icon: Code2 },
@@ -116,7 +122,35 @@ const PYTHON_NAV_ITEMS: Array<{ id: AppTab; label: string; icon: typeof LayoutDa
   { id: 'ide', label: 'Python IDE', icon: Terminal },
 ];
 
+const SUBJECT_VIEWS: Record<CourseSubjectId, LazyExoticComponent<ComponentType<WorkspaceProps>>> = {
+  youceng: lazy(() => import('./components/subject/entries/YoucengEntry')),
+  linalg: lazy(() => import('./components/subject/entries/LinalgEntry')),
+  regong: lazy(() => import('./components/subject/entries/RegongEntry')),
+  dahua: lazy(() => import('./components/subject/entries/DahuaEntry')),
+  fluid: lazy(() => import('./components/subject/entries/FluidEntry')),
+};
+
+type SidebarSubjectId = 'cet4' | 'cet6' | 'python' | CourseSubjectId;
+
+const COURSE_TAB_ITEMS: ReadonlyArray<{
+  id: SubjectPage['tab'];
+  label: string;
+  icon: typeof LayoutDashboard;
+  requiresPapers?: boolean;
+}> = [
+  { id: 'overview', label: '科目总览', icon: LayoutDashboard },
+  { id: 'tutorials', label: '详细教案', icon: GraduationCap },
+  { id: 'papers', label: '试卷与题集', icon: FileText, requiresPapers: true },
+];
+
 export default function App() {
+  const [subjectPages, setSubjectPages] = useState<Record<CourseSubjectId, SubjectPage>>({
+    youceng: { tab: 'overview' },
+    linalg: { tab: 'overview' },
+    regong: { tab: 'overview' },
+    dahua: { tab: 'overview' },
+    fluid: { tab: 'overview' },
+  });
   // Multi-subject navigation state
   const [subject, setSubject] = useState<SubjectId>('hub');
   const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
@@ -131,14 +165,13 @@ export default function App() {
     cet6: null,
   });
 
-  // Sidebar layout state
+  // Sidebar layout state (single-open accordion so all 7 subjects fit cleanly above the fold)
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     return localStorage.getItem('studypulse_sidebar_collapsed') === '1';
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [cet4GroupOpen, setCet4GroupOpen] = useState(true);
-  const [cet6GroupOpen, setCet6GroupOpen] = useState(true);
-  const [pythonGroupOpen, setPythonGroupOpen] = useState(true);
+  const [expandedSubject, setExpandedSubject] = useState<SidebarSubjectId | null>(null);
+  const themeInitRef = useRef(false);
 
   // Theme & audio
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -389,8 +422,24 @@ export default function App() {
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode);
+    const root = document.documentElement;
+    if (themeInitRef.current) {
+      root.classList.add('theme-switching');
+    } else {
+      themeInitRef.current = true;
+    }
+    root.classList.toggle('dark', darkMode);
     localStorage.setItem('pypulse_theme', darkMode ? 'dark' : 'light');
+    if (root.classList.contains('theme-switching')) {
+      void root.offsetHeight;
+      const raf = window.requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+      return () => {
+        window.cancelAnimationFrame(raf);
+        root.classList.remove('theme-switching');
+      };
+    }
   }, [darkMode]);
 
   useEffect(() => {
@@ -460,10 +509,25 @@ export default function App() {
   );
 
   // Navigation helpers
+  function navigateWorkspace(target: 'hub' | 'notes' | 'drive' | 'admin') {
+    setSubject(target);
+    if (target === 'hub') setExpandedSubject(null);
+    setMobileMenuOpen(false);
+    soundEngine.click();
+  }
+
+  function navigateSubject(id: CourseSubjectId, page: SubjectPage) {
+    setSubject(id);
+    setSubjectPages(prev => ({ ...prev, [id]: page }));
+    setExpandedSubject(id);
+    setMobileMenuOpen(false);
+    soundEngine.click();
+  }
+
   function navigatePython(tab: AppTab = 'dashboard') {
     setSubject('python');
     setActiveTab(tab);
-    setPythonGroupOpen(true);
+    setExpandedSubject('python');
     setMobileMenuOpen(false);
     soundEngine.click();
   }
@@ -479,8 +543,7 @@ export default function App() {
   function navigateCet(level: CetLevel, tab: Cet6Tab = 'overview') {
     setSubject(level);
     setCetTabs((prev) => ({ ...prev, [level]: tab }));
-    if (level === 'cet4') setCet4GroupOpen(true);
-    else setCet6GroupOpen(true);
+    setExpandedSubject(level);
     setMobileMenuOpen(false);
     soundEngine.click();
   }
@@ -489,11 +552,10 @@ export default function App() {
     setSubject(level);
     setActiveCetPapers((prev) => ({ ...prev, [level]: { id: paperId, mode } }));
     setCetTabs((prev) => ({ ...prev, [level]: 'runner' }));
+    setExpandedSubject(level);
     if (level === 'cet4') {
-      setCet4GroupOpen(true);
       setCet4Progress((prev) => ({ ...prev, lastOpenedPaperId: paperId }));
     } else {
-      setCet6GroupOpen(true);
       setCet6Progress((prev) => ({ ...prev, lastOpenedPaperId: paperId }));
     }
     setMobileMenuOpen(false);
@@ -647,6 +709,14 @@ export default function App() {
       const item = PYTHON_NAV_ITEMS.find((i) => i.id === activeTab);
       return { group: 'Python 课程', page: item?.label ?? '总览' };
     }
+    if (isCourseSubject(subject)) {
+      const meta = COURSE_SUBJECTS.find(s => s.id === subject)!;
+      const page = subjectPages[subject];
+      const label = page.tab === 'papers'
+        ? (page.paperId ? (page.reviewId ? '交卷复盘' : '试卷作答') : '试卷与题集')
+        : page.tab === 'tutorials' ? '详细教案' : '科目总览';
+      return { group: meta.name, page: label };
+    }
     const lv = subject;
     const grp = lv === 'cet4' ? 'CET-4 四级' : 'CET-6 六级';
     const cn = lv === 'cet4' ? '四级' : '六级';
@@ -661,7 +731,7 @@ export default function App() {
     if (curTab === 'writing') return { group: grp, page: '写作与翻译专栏' };
     if (curTab === 'history') return { group: grp, page: '710分成绩单' };
     return { group: grp, page: `${cn}总览` };
-  }, [subject, activeTab, cetTabs, activeCetPapers, cet4Papers, cet6Papers]);
+  }, [subject, activeTab, subjectPages, cetTabs, activeCetPapers, cet4Papers, cet6Papers]);
 
   const activeViewKey =
     subject === 'hub'
@@ -672,17 +742,19 @@ export default function App() {
           ? 'drive'
           : subject === 'admin'
             ? 'admin'
-            : subject === 'python'
-              ? `py-${activeTab}`
-              : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
+              : subject === 'python'
+                ? `py-${activeTab}`
+                : isCourseSubject(subject)
+                  ? `subj-${subject}`
+                  : `${subject}-${cetTabs[subject]}-${activeCetPapers[subject]?.id ?? ''}`;
 
   const activeViewKeyRef = useRef(activeViewKey);
   activeViewKeyRef.current = activeViewKey;
 
   const renderCetSidebarGroup = (level: CetLevel, compact: boolean) => {
     const isCet4 = level === 'cet4';
-    const groupOpen = isCet4 ? cet4GroupOpen : cet6GroupOpen;
-    const setGroupOpen = isCet4 ? setCet4GroupOpen : setCet6GroupOpen;
+    const isCurrent = subject === level;
+    const groupOpen = expandedSubject === level;
     const papers = isCet4 ? cet4Papers : cet6Papers;
     const activePaper = activeCetPapers[level];
     const curTab = cetTabs[level];
@@ -690,63 +762,103 @@ export default function App() {
     const cn = isCet4 ? '四级' : '六级';
     const code = isCet4 ? 'CET-4' : 'CET-6';
 
+    if (compact) {
+      return (
+        <button
+          type="button"
+          onClick={() => navigateCet(level, curTab === 'runner' && !activePaper ? 'overview' : curTab)}
+          title={`${code} ${cn}（${count} 套真题）`}
+          aria-label={`${code} ${cn}`}
+          aria-current={isCurrent ? 'page' : undefined}
+          className={`w-10 h-10 mx-auto rounded-xl flex items-center justify-center transition-[background-color,box-shadow] cursor-pointer ${
+            isCurrent
+              ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+              : isCet4
+                ? 'text-sky-600 dark:text-sky-400 hover:bg-sky-500/12'
+                : 'text-amber-600 dark:text-amber-400 hover:bg-amber-500/12'
+          }`}
+        >
+          <span className="font-mono text-xs font-extrabold tracking-tighter">
+            {isCet4 ? 'C4' : 'C6'}
+          </span>
+        </button>
+      );
+    }
+
     const items: Array<{ id: Cet6Tab; label: string; icon: typeof LayoutDashboard }> = [
       { id: 'overview', label: `${cn}总览`, icon: LayoutDashboard },
       { id: 'papers', label: `${count} 份真题库`, icon: Headphones },
-      { id: 'writing', label: '写作与翻译专栏', icon: PenTool },
+      { id: 'writing', label: '写作与翻译', icon: PenTool },
       { id: 'history', label: '710分成绩单', icon: Award },
     ];
 
     return (
-      <div className="space-y-1">
-        {!compact ? (
+      <div className="space-y-0.5">
+        <div
+          className={`flex items-center rounded-xl transition-[background-color] ${
+            isCurrent
+              ? 'bg-zinc-900/[0.07] dark:bg-white/[0.08] text-zinc-950 dark:text-white'
+              : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-500/10'
+          }`}
+        >
           <button
-            onClick={() => setGroupOpen((v) => !v)}
-            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+            type="button"
+            onClick={() =>
+              navigateCet(level, curTab === 'runner' && !activePaper ? 'overview' : curTab)
+            }
+            aria-current={isCurrent ? 'true' : undefined}
+            className="flex-1 min-w-0 flex items-center justify-between gap-2 pl-2.5 pr-1.5 py-2 text-xs font-semibold cursor-pointer text-left"
           >
-            <span className="inline-flex items-center gap-1.5">
-              <Languages className={`w-3.5 h-3.5 ${isCet4 ? 'text-sky-500' : 'text-amber-500'}`} />
-              {code} {cn}真题
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <Languages
+                aria-hidden="true"
+                className={`w-4 h-4 shrink-0 ${isCet4 ? 'text-sky-500' : 'text-amber-500'}`}
+              />
+              <span className="truncate">{code} {cn}</span>
             </span>
-            <span className="flex items-center gap-1">
-              <span
-                className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
-                  isCet4
-                    ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
-                    : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                }`}
-              >
-                {count}
-              </span>
-              {groupOpen ? (
-                <ChevronDown className="w-3.5 h-3.5" />
-              ) : (
-                <ChevronRight className="w-3.5 h-3.5" />
-              )}
+            <span
+              className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                isCet4
+                  ? 'bg-sky-500/12 text-sky-700 dark:text-sky-300'
+                  : 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
+              }`}
+            >
+              {count}
             </span>
           </button>
-        ) : (
-          <div className="h-px bg-zinc-500/15 my-2 mx-2" />
-        )}
+          <button
+            type="button"
+            onClick={() => setExpandedSubject((cur) => (cur === level ? null : level))}
+            aria-expanded={groupOpen}
+            aria-label={groupOpen ? `收起${code} ${cn}菜单` : `展开${code} ${cn}菜单`}
+            className="p-2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
+          >
+            {groupOpen ? (
+              <ChevronDown aria-hidden="true" className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronRight aria-hidden="true" className="w-3.5 h-3.5" />
+            )}
+          </button>
+        </div>
 
-        {(groupOpen || compact) && (
-          <div className="space-y-0.5">
+        {groupOpen && (
+          <div className="ml-4 pl-2.5 border-l border-zinc-200/80 dark:border-white/[0.08] space-y-0.5 py-1">
             {items.map((item) => {
-              const active = subject === level && curTab === item.id;
+              const active = isCurrent && curTab === item.id;
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => navigateCet(level, item.id)}
-                  title={`${code} · ${item.label}`}
-                  className={`w-full flex items-center ${
-                    compact ? 'justify-center px-0' : 'gap-2.5 px-3'
-                  } py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-[background-color] cursor-pointer ${
                     active
-                      ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                      ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold shadow-sm'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-500/10'
                   }`}
                 >
                   <item.icon
+                    aria-hidden="true"
                     className={`w-3.5 h-3.5 shrink-0 ${
                       active
                         ? ''
@@ -755,19 +867,19 @@ export default function App() {
                           : 'text-amber-600/80 dark:text-amber-400/80'
                     }`}
                   />
-                  {!compact && <span className="truncate">{item.label}</span>}
+                  <span className="truncate">{item.label}</span>
                 </button>
               );
             })}
 
             {activePaper && (
               <button
+                type="button"
                 onClick={() => navigateCet(level, 'runner')}
+                aria-current={isCurrent && curTab === 'runner' ? 'page' : undefined}
                 title={`返回正在作答的${cn}试卷`}
-                className={`w-full flex items-center ${
-                  compact ? 'justify-center px-0' : 'gap-2.5 px-3'
-                } py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  subject === level && curTab === 'runner'
+                className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-[background-color] cursor-pointer ${
+                  isCurrent && curTab === 'runner'
                     ? isCet4
                       ? 'bg-sky-500 text-zinc-950 shadow-sm'
                       : 'bg-amber-500 text-zinc-950 shadow-sm'
@@ -776,10 +888,8 @@ export default function App() {
                       : 'bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/18'
                 }`}
               >
-                <FileText className="w-3.5 h-3.5 shrink-0" />
-                {!compact && (
-                  <span className="truncate">正在作答：{activePaper.id.split('/')[1]}</span>
-                )}
+                <FileText aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">正在作答：{activePaper.id.split('/')[1]}</span>
               </button>
             )}
           </div>
@@ -790,6 +900,9 @@ export default function App() {
 
   const renderSidebarContent = (isMobile = false) => {
     const compact = !isMobile && sidebarCollapsed;
+    const pythonOpen = expandedSubject === 'python';
+    const pythonActive = subject === 'python';
+
     return (
       <div className="flex flex-col h-full">
         {/* Sidebar Brand */}
@@ -800,23 +913,22 @@ export default function App() {
         >
           {compact ? (
             <button
+              type="button"
               onClick={() => setSidebarCollapsed(false)}
-              className="w-9 h-9 rounded-xl hover:bg-zinc-500/15 text-zinc-600 dark:text-zinc-300 flex items-center justify-center cursor-pointer transition-colors"
+              className="w-9 h-9 rounded-xl hover:bg-zinc-500/15 text-zinc-600 dark:text-zinc-300 flex items-center justify-center cursor-pointer transition-[background-color]"
               title="展开学科侧边栏"
+              aria-label="展开学科侧边栏"
             >
-              <PanelLeftOpen className="w-4 h-4" />
+              <PanelLeftOpen aria-hidden="true" className="w-4 h-4" />
             </button>
           ) : (
             <>
               <button
-                onClick={() => {
-                  setSubject('hub');
-                  setMobileMenuOpen(false);
-                  soundEngine.click();
-                }}
+                type="button"
+                onClick={() => navigateWorkspace('hub')}
                 className="flex items-center gap-2.5 min-w-0 cursor-pointer group"
               >
-                <div className="relative w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-white dark:text-zinc-950 font-mono font-black text-xs shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                <div className="relative w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-white dark:text-zinc-950 font-mono font-black text-xs shadow-sm shrink-0">
                   SP
                   <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-white dark:ring-[#121216]" />
                 </div>
@@ -830,69 +942,84 @@ export default function App() {
 
               {isMobile ? (
                 <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
+                  aria-label="关闭导航菜单"
+                  title="关闭导航菜单"
                   className="p-1.5 rounded-lg hover:bg-zinc-500/15 text-zinc-500 cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X aria-hidden="true" className="w-4 h-4" />
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={() => setSidebarCollapsed(true)}
                   className="p-1.5 rounded-lg hover:bg-zinc-500/15 text-zinc-500 dark:text-zinc-400 cursor-pointer"
                   title="折叠学科侧边栏"
+                  aria-label="折叠学科侧边栏"
                 >
-                  <PanelLeftClose className="w-4 h-4" />
+                  <PanelLeftClose aria-hidden="true" className="w-4 h-4" />
                 </button>
               )}
             </>
           )}
         </div>
 
-        {/* Scrollable Subject Tree */}
-        <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-3.5">
-          {/* Home Hub & Personal Notes Entries */}
+        {/* Scrollable Subject Navigation */}
+        <nav
+          aria-label="全局学科与工作区导航"
+          className="flex-1 overflow-y-auto overscroll-contain px-2.5 py-3 space-y-4"
+        >
+          {/* Zone 1: Personal Workspace */}
           <div className="space-y-1">
+            {!compact && (
+              <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500">
+                工作区
+              </div>
+            )}
             <button
-              onClick={() => {
-                setSubject('hub');
-                setMobileMenuOpen(false);
-                soundEngine.click();
-              }}
+              type="button"
+              onClick={() => navigateWorkspace('hub')}
               title="个人工作台总览"
-              className={`w-full flex items-center ${
-                compact ? 'justify-center px-0' : 'gap-2.5 px-3'
-              } py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              aria-label="个人工作台总览"
+              aria-current={subject === 'hub' ? 'page' : undefined}
+              className={`flex items-center transition-[background-color,box-shadow] cursor-pointer ${
+                compact
+                  ? 'w-10 h-10 mx-auto justify-center rounded-xl'
+                  : 'w-full gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold'
+              } ${
                 subject === 'hub'
                   ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/10'
               }`}
             >
-              <Home className="w-4 h-4 shrink-0" />
-              {!compact && <span className="truncate">个人工作台总览</span>}
+              <Home aria-hidden="true" className="w-4 h-4 shrink-0" />
+              {!compact && <span className="truncate">全科总览</span>}
             </button>
 
             <button
-              onClick={() => {
-                setSubject('notes');
-                setMobileMenuOpen(false);
-                soundEngine.click();
-              }}
-              title="我的笔记（Notion 风格知识库）"
-              className={`w-full flex items-center ${
-                compact ? 'justify-center px-0' : 'justify-between px-3'
-              } py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              type="button"
+              onClick={() => navigateWorkspace('notes')}
+              title="我的笔记"
+              aria-label="我的笔记"
+              aria-current={subject === 'notes' ? 'page' : undefined}
+              className={`flex items-center transition-[background-color,box-shadow] cursor-pointer ${
+                compact
+                  ? 'w-10 h-10 mx-auto justify-center rounded-xl'
+                  : 'w-full justify-between px-2.5 py-2 rounded-xl text-xs font-bold'
+              } ${
                 subject === 'notes'
                   ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/10'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <NotebookPen className="w-4 h-4 shrink-0 text-amber-500" />
+                <NotebookPen aria-hidden="true" className="w-4 h-4 shrink-0 text-amber-500" />
                 {!compact && <span className="truncate">我的笔记</span>}
               </span>
               {!compact && (
                 <span
-                  className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
+                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
                     subject === 'notes'
                       ? 'bg-white/15 dark:bg-black/15'
                       : 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
@@ -904,27 +1031,28 @@ export default function App() {
             </button>
 
             <button
-              onClick={() => {
-                setSubject('drive');
-                setMobileMenuOpen(false);
-                soundEngine.click();
-              }}
-              title="学习资料云盘（150 MB 免费云空间）"
-              className={`w-full flex items-center ${
-                compact ? 'justify-center px-0' : 'justify-between px-3'
-              } py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              type="button"
+              onClick={() => navigateWorkspace('drive')}
+              title="学习资料云盘"
+              aria-label="学习资料云盘"
+              aria-current={subject === 'drive' ? 'page' : undefined}
+              className={`flex items-center transition-[background-color,box-shadow] cursor-pointer ${
+                compact
+                  ? 'w-10 h-10 mx-auto justify-center rounded-xl'
+                  : 'w-full justify-between px-2.5 py-2 rounded-xl text-xs font-bold'
+              } ${
                 subject === 'drive'
                   ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-500/10'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <HardDrive className="w-4 h-4 shrink-0 text-sky-500" />
-                {!compact && <span className="truncate">学习资料云盘</span>}
+                <HardDrive aria-hidden="true" className="w-4 h-4 shrink-0 text-sky-500" />
+                {!compact && <span className="truncate">资料云盘</span>}
               </span>
               {!compact && (
                 <span
-                  className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
+                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
                     subject === 'drive'
                       ? 'bg-white/15 dark:bg-black/15'
                       : 'bg-sky-500/12 text-sky-700 dark:text-sky-300'
@@ -937,27 +1065,28 @@ export default function App() {
 
             {authUser?.isAdmin && (
               <button
-                onClick={() => {
-                  setSubject('admin');
-                  setMobileMenuOpen(false);
-                  soundEngine.click();
-                }}
-                title="管理员控制台（服务器监控与账户管理）"
-                className={`w-full flex items-center ${
-                  compact ? 'justify-center px-0' : 'justify-between px-3'
-                } py-2 rounded-xl text-xs font-bold transition-[background-color,box-shadow] cursor-pointer ${
+                type="button"
+                onClick={() => navigateWorkspace('admin')}
+                title="管理员控制台"
+                aria-label="管理员控制台"
+                aria-current={subject === 'admin' ? 'page' : undefined}
+                className={`flex items-center transition-[background-color,box-shadow] cursor-pointer ${
+                  compact
+                    ? 'w-10 h-10 mx-auto justify-center rounded-xl'
+                    : 'w-full justify-between px-2.5 py-2 rounded-xl text-xs font-bold'
+                } ${
                   subject === 'admin'
                     ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
                     : 'text-amber-700 dark:text-amber-300 bg-amber-500/[0.07] hover:bg-amber-500/15'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Shield className="w-4 h-4 shrink-0 text-amber-500" />
+                  <Shield aria-hidden="true" className="w-4 h-4 shrink-0 text-amber-500" />
                   {!compact && <span className="truncate">管理员面板</span>}
                 </span>
                 {!compact && (
                   <span
-                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
+                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
                       subject === 'admin'
                         ? 'bg-white/15 dark:bg-black/15'
                         : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
@@ -970,75 +1099,221 @@ export default function App() {
             )}
           </div>
 
-          {/* Subject Group 1: CET-4 */}
-          {renderCetSidebarGroup('cet4', compact)}
+          {compact && <div className="h-px bg-zinc-200/80 dark:bg-white/[0.08] mx-2" />}
 
-          {/* Subject Group 2: CET-6 */}
-          {renderCetSidebarGroup('cet6', compact)}
-
-          {/* Subject Group 3: Python */}
+          {/* Zone 2: Exams & Programming (CET-4, CET-6, Python) */}
           <div className="space-y-1">
-            {!compact ? (
+            {!compact && (
+              <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500">
+                考证与编程
+              </div>
+            )}
+
+            {renderCetSidebarGroup('cet4', compact)}
+            {renderCetSidebarGroup('cet6', compact)}
+
+            {/* Python */}
+            {compact ? (
               <button
-                onClick={() => setPythonGroupOpen((v) => !v)}
-                className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                type="button"
+                onClick={() => navigatePython(activeTab)}
+                title="Python 课程"
+                aria-label="Python 课程"
+                aria-current={pythonActive ? 'page' : undefined}
+                className={`relative w-10 h-10 mx-auto rounded-xl flex items-center justify-center transition-[background-color,box-shadow] cursor-pointer ${
+                  pythonActive
+                    ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                    : 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/12'
+                }`}
               >
-                <span className="inline-flex items-center gap-1.5">
-                  <Code2 className="w-3.5 h-3.5 text-emerald-500" />
-                  Python 课程
-                </span>
-                {pythonGroupOpen ? (
-                  <ChevronDown className="w-3.5 h-3.5" />
-                ) : (
-                  <ChevronRight className="w-3.5 h-3.5" />
+                <Code2 aria-hidden="true" className="w-4 h-4" />
+                {mistakeCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-rose-500" />
                 )}
               </button>
             ) : (
-              <div className="h-px bg-zinc-500/15 my-2 mx-2" />
-            )}
-
-            {(pythonGroupOpen || compact) && (
               <div className="space-y-0.5">
-                {PYTHON_NAV_ITEMS.map((item) => {
-                  const active = subject === 'python' && activeTab === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => navigatePython(item.id)}
-                      title={`Python · ${item.label}`}
-                      className={`w-full flex items-center ${
-                        compact ? 'justify-center px-0' : 'justify-between px-3'
-                      } py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                        active
-                          ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
-                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-500/10'
-                      }`}
-                    >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <item.icon className="w-3.5 h-3.5 shrink-0" />
-                        {!compact && <span className="truncate">{item.label}</span>}
+                <div
+                  className={`flex items-center rounded-xl transition-[background-color] ${
+                    pythonActive
+                      ? 'bg-zinc-900/[0.07] dark:bg-white/[0.08] text-zinc-950 dark:text-white'
+                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-500/10'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => navigatePython(activeTab)}
+                    aria-current={pythonActive ? 'true' : undefined}
+                    className="flex-1 min-w-0 flex items-center justify-between gap-2 pl-2.5 pr-1.5 py-2 text-xs font-semibold cursor-pointer text-left"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <Code2 aria-hidden="true" className="w-4 h-4 shrink-0 text-emerald-500" />
+                      <span className="truncate">Python 课程</span>
+                    </span>
+                    {mistakeCount > 0 && (
+                      <span
+                        title={`${mistakeCount} 道待复盘错题`}
+                        className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 shrink-0"
+                      >
+                        {mistakeCount}
                       </span>
-                      {!compact && item.id === 'mistakes' && mistakeCount > 0 && (
-                        <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold bg-rose-500 text-white">
-                          {mistakeCount}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setExpandedSubject((cur) => (cur === 'python' ? null : 'python'))}
+                    aria-expanded={pythonOpen}
+                    aria-label={pythonOpen ? '收起 Python 课程菜单' : '展开 Python 课程菜单'}
+                    className="p-2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
+                  >
+                    {pythonOpen ? (
+                      <ChevronDown aria-hidden="true" className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronRight aria-hidden="true" className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {pythonOpen && (
+                  <div className="ml-4 pl-2.5 border-l border-zinc-200/80 dark:border-white/[0.08] space-y-0.5 py-1">
+                    {PYTHON_NAV_ITEMS.map((item) => {
+                      const active = pythonActive && activeTab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => navigatePython(item.id)}
+                          aria-current={active ? 'page' : undefined}
+                          className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-[background-color] cursor-pointer ${
+                            active
+                              ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold shadow-sm'
+                              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-500/10'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2 min-w-0">
+                            <item.icon aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                            <span className="truncate">{item.label}</span>
+                          </span>
+                          {item.id === 'mistakes' && mistakeCount > 0 && (
+                            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold bg-rose-500 text-white">
+                              {mistakeCount}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </div>
 
-          {!compact && (
-            <div className="pt-1 px-2">
-              <div className="rounded-xl border border-dashed border-zinc-300 dark:border-white/[0.1] p-2.5 text-[11px] text-zinc-500 flex items-center gap-2">
-                <Plus className="w-3.5 h-3.5 shrink-0" />
-                <span>支持持续扩展更多复习学科</span>
+          {compact && <div className="h-px bg-zinc-200/80 dark:bg-white/[0.08] mx-2" />}
+
+          {/* Zone 3: Specialized Course Subjects */}
+          <div className="space-y-1">
+            {!compact && (
+              <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500">
+                专业课程 · {COURSE_SUBJECTS.length}
               </div>
-            </div>
-          )}
-        </div>
+            )}
+
+            {COURSE_SUBJECTS.map((meta) => {
+              const open = expandedSubject === meta.id;
+              const isCurrent = subject === meta.id;
+              const GroupIcon = meta.icon;
+              const accent = ACCENT_STYLES[meta.accent] ?? ACCENT_STYLES.amber;
+              const subItems = COURSE_TAB_ITEMS.filter((it) => !it.requiresPapers || meta.hasPapers);
+
+              if (compact) {
+                return (
+                  <button
+                    key={meta.id}
+                    type="button"
+                    onClick={() => navigateSubject(meta.id, subjectPages[meta.id])}
+                    title={`${meta.name}（${meta.chapterCount} 章）`}
+                    aria-label={meta.name}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={`w-10 h-10 mx-auto rounded-xl flex items-center justify-center transition-[background-color,box-shadow] cursor-pointer ${
+                      isCurrent
+                        ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                        : `${accent.text} hover:bg-zinc-500/12`
+                    }`}
+                  >
+                    <GroupIcon aria-hidden="true" className="w-4 h-4" />
+                  </button>
+                );
+              }
+
+              return (
+                <div className="space-y-0.5" key={meta.id}>
+                  <div
+                    className={`flex items-center rounded-xl transition-[background-color] ${
+                      isCurrent
+                        ? 'bg-zinc-900/[0.07] dark:bg-white/[0.08] text-zinc-950 dark:text-white'
+                        : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-500/10'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => navigateSubject(meta.id, subjectPages[meta.id])}
+                      aria-current={isCurrent ? 'true' : undefined}
+                      className="flex-1 min-w-0 flex items-center justify-between gap-2 pl-2.5 pr-1.5 py-2 text-xs font-semibold cursor-pointer text-left"
+                    >
+                      <span className="inline-flex items-center gap-2 min-w-0">
+                        <GroupIcon aria-hidden="true" className={`w-4 h-4 shrink-0 ${accent.text}`} />
+                        <span className="truncate">{meta.name}</span>
+                      </span>
+                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-zinc-500/10 text-zinc-500 dark:text-zinc-400 shrink-0">
+                        {meta.chapterCount}章
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedSubject((cur) => (cur === meta.id ? null : meta.id))}
+                      aria-expanded={open}
+                      aria-label={open ? `收起${meta.name}菜单` : `展开${meta.name}菜单`}
+                      className="p-2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
+                    >
+                      {open ? (
+                        <ChevronDown aria-hidden="true" className="w-3.5 h-3.5" />
+                      ) : (
+                        <ChevronRight aria-hidden="true" className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  </div>
+
+                  {open && (
+                    <div className="ml-4 pl-2.5 border-l border-zinc-200/80 dark:border-white/[0.08] space-y-0.5 py-1">
+                      {subItems.map(({ id, label, icon: SubIcon }) => {
+                        const subActive = isCurrent && subjectPages[meta.id].tab === id;
+                        return (
+                          <button
+                            key={id}
+                            type="button"
+                            onClick={() => navigateSubject(meta.id, { tab: id })}
+                            aria-current={subActive ? 'page' : undefined}
+                            className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-[background-color] cursor-pointer ${
+                              subActive
+                                ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold shadow-sm'
+                                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-500/10'
+                            }`}
+                          >
+                            <SubIcon
+                              aria-hidden="true"
+                              className={`w-3.5 h-3.5 shrink-0 ${subActive ? '' : accent.text}`}
+                            />
+                            <span className="truncate">{label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </nav>
 
         {/* Sidebar Footer Controls */}
         <div
@@ -1053,18 +1328,30 @@ export default function App() {
           )}
           <div className={`flex ${compact ? 'flex-col' : 'flex-row'} items-center gap-1`}>
             <button
+              type="button"
               onClick={() => setSoundOn((v) => !v)}
               className="p-2 rounded-lg hover:bg-zinc-500/15 text-zinc-500 dark:text-zinc-400 cursor-pointer"
               title={soundOn ? '关闭交互音效' : '开启交互音效'}
+              aria-label={soundOn ? '关闭交互音效' : '开启交互音效'}
             >
-              {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              {soundOn ? (
+                <Volume2 aria-hidden="true" className="w-3.5 h-3.5" />
+              ) : (
+                <VolumeX aria-hidden="true" className="w-3.5 h-3.5" />
+              )}
             </button>
             <button
+              type="button"
               onClick={() => setDarkMode((v) => !v)}
               className="p-2 rounded-lg hover:bg-zinc-500/15 text-amber-600 dark:text-amber-300 cursor-pointer"
               title={darkMode ? '切换浅色陶瓷主题' : '切换炭黑石墨主题'}
+              aria-label={darkMode ? '切换浅色陶瓷主题' : '切换炭黑石墨主题'}
             >
-              {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              {darkMode ? (
+                <Sun aria-hidden="true" className="w-3.5 h-3.5" />
+              ) : (
+                <Moon aria-hidden="true" className="w-3.5 h-3.5" />
+              )}
             </button>
           </div>
         </div>
@@ -1134,12 +1421,13 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen relative">
       <AmbientBackground />
 
       {/* Desktop Viewport-Fixed Left Global Subject Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-30 border-r border-zinc-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#111114]/94 backdrop-blur-xl transition-[width] duration-200 ${
+        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-30 border-r border-zinc-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#111114]/96 transition-[width] duration-200 ${
           sidebarCollapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
@@ -1176,66 +1464,52 @@ export default function App() {
           sidebarCollapsed ? 'lg:pl-[68px]' : 'lg:pl-60'
         }`}
       >
-        {/* Compact Top Workspace Header */}
+        {/* Clean Top Workspace Header */}
         <header className="sticky top-0 z-20 h-14 border-b border-zinc-200/80 dark:border-white/[0.08] glass-panel-strong px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(true)}
               className="lg:hidden p-2 rounded-lg bg-zinc-500/10 hover:bg-zinc-500/18 cursor-pointer"
               title="打开学科侧边栏"
+              aria-label="打开学科侧边栏"
             >
-              <Menu className="w-4 h-4" />
+              <Menu aria-hidden="true" className="w-4 h-4" />
             </button>
-            <div className="flex items-center gap-2 text-xs min-w-0">
+            <nav aria-label="当前位置" className="flex items-center gap-1.5 text-xs min-w-0">
+              {subject !== 'hub' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => navigateWorkspace('hub')}
+                    className="hidden sm:inline font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 shrink-0 cursor-pointer"
+                  >
+                    总览
+                  </button>
+                  <ChevronRight aria-hidden="true" className="hidden sm:block w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                </>
+              )}
               <span className="hidden sm:inline font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">
                 {breadcrumb.group}
               </span>
-              <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-zinc-400 shrink-0" />
+              <ChevronRight aria-hidden="true" className="hidden sm:block w-3.5 h-3.5 text-zinc-400 shrink-0" />
               <span className="font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
                 {breadcrumb.page}
               </span>
-            </div>
+            </nav>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {/* Quick Subject Switcher Pills */}
-            <div className="hidden md:flex items-center gap-1 p-0.5 rounded-lg bg-zinc-900/[0.05] dark:bg-white/[0.05] border border-zinc-900/[0.07] dark:border-white/[0.07]">
-              {(
-                [
-                  ['hub', '总览'],
-                  ['notes', '笔记'],
-                  ['drive', '云盘'],
-                  ...(authUser?.isAdmin ? ([['admin', '管理']] as const) : []),
-                  ['cet4', 'CET-4 四级'],
-                  ['cet6', 'CET-6 六级'],
-                  ['python', 'Python'],
-                ] as ReadonlyArray<readonly [SubjectId, string]>
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  onClick={() => {
-                    setSubject(id);
-                    soundEngine.click();
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-[background-color] cursor-pointer ${
-                    subject === id
-                      ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900/[0.04] hover:bg-zinc-900/[0.08] dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-zinc-900/[0.08] dark:border-white/[0.08] text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer"
-              title="搜索 Python 知识点与题库 (Ctrl+K)"
+              title="搜索知识点与题库 (Ctrl+K)"
+              aria-label="搜索知识点与题库"
             >
-              <Search className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+              <Search aria-hidden="true" className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
               <span className="hidden sm:inline">搜索</span>
-              <kbd className="hidden xl:inline px-1.5 py-0.5 rounded bg-zinc-900/[0.07] dark:bg-white/[0.08] font-mono text-[10px] text-zinc-500">
+              <kbd className="hidden md:inline px-1.5 py-0.5 rounded bg-zinc-900/[0.07] dark:bg-white/[0.08] font-mono text-[10px] text-zinc-500">
                 Ctrl K
               </kbd>
             </button>
@@ -1260,6 +1534,7 @@ export default function App() {
               {authUser ? (
                 <>
                   <span
+                    aria-hidden="true"
                     className={`w-2 h-2 rounded-full ${
                       syncStatus === 'syncing' || syncStatus === 'loading'
                         ? 'bg-amber-400 animate-pulse'
@@ -1268,24 +1543,29 @@ export default function App() {
                           : 'bg-emerald-500'
                     }`}
                   />
-                  <span className="max-w-[84px] truncate">{authUser.displayName}</span>
+                  <span className="max-w-[96px] truncate">{authUser.displayName}</span>
                 </>
               ) : (
                 <>
-                  <Cloud className="w-3.5 h-3.5" />
+                  <Cloud aria-hidden="true" className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">登录同步</span>
                 </>
               )}
             </button>
 
-            <motion.button
-              whileTap={{ rotate: 180, scale: 0.9 }}
+            <button
+              type="button"
               onClick={() => setDarkMode((v) => !v)}
               className="p-2 rounded-lg bg-zinc-900/[0.04] hover:bg-zinc-900/[0.08] dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-amber-600 dark:text-amber-300 cursor-pointer"
               title={darkMode ? '切换浅色陶瓷主题' : '切换炭黑石墨主题'}
+              aria-label={darkMode ? '切换浅色陶瓷主题' : '切换炭黑石墨主题'}
             >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </motion.button>
+              {darkMode ? (
+                <Sun aria-hidden="true" className="w-4 h-4" />
+              ) : (
+                <Moon aria-hidden="true" className="w-4 h-4" />
+              )}
+            </button>
           </div>
         </header>
 
@@ -1297,25 +1577,28 @@ export default function App() {
               : subject === 'admin'
                 ? 'w-full max-w-[1520px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
                 : subject === 'notes' || subject === 'drive' || (subject === 'python' && activeTab === 'tutorials')
+                  || (isCourseSubject(subject) && subjectPages[subject].tab === 'tutorials')
                   ? 'w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-6 flex-1'
                   : 'w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:pb-10 flex-1'
           }
         >
-          <AnimatePresence
-            mode="wait"
-            onExitComplete={() => {
-              if (activeViewKeyRef.current !== 'py-tutorials') {
-                window.scrollTo({ top: 0, behavior: 'auto' });
-              }
-            }}
-          >
-            <motion.div
-              key={activeViewKey}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          {/* 悬停边界放在 AnimatePresence 外层：科目懒加载挂起时显示回退，避免 mode="wait" 与内部 Suspense 组合的死锁 */}
+          <Suspense fallback={<p className="p-6 text-sm" role="status">正在加载{isCourseSubject(subject) ? COURSE_SUBJECTS.find(s => s.id === subject)?.name : ''}内容…</p>}>
+            <AnimatePresence
+              mode="wait"
+              onExitComplete={() => {
+                if (activeViewKeyRef.current !== 'py-tutorials') {
+                  window.scrollTo({ top: 0, behavior: 'auto' });
+                }
+              }}
             >
+              <motion.div
+                key={activeViewKey}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              >
               {/* 1. UNIFIED PERSONAL HUB */}
               {subject === 'hub' && (
                 <PersonalHubView
@@ -1326,6 +1609,7 @@ export default function App() {
                   cet6Progress={cet6Progress}
                   cet6Papers={cet6Papers}
                   cet6Ready={!cet6Loading && !cet6Error && cet6Papers.length > 0}
+                  onEnterSubject={navigateSubject}
                   onEnterPython={navigatePython}
                   onEnterCet={navigateCet}
                   onOpenCetPaper={openCetPaper}
@@ -1370,6 +1654,16 @@ export default function App() {
 
               {/* 3. CET-6 MODULE */}
               {subject === 'cet6' && renderCetWorkspace('cet6')}
+
+              {isCourseSubject(subject) && (() => {
+                const SubjectView = SUBJECT_VIEWS[subject];
+                const name = COURSE_SUBJECTS.find(s => s.id === subject)?.name;
+                return (
+                  <SubjectErrorBoundary name={name ?? '科目'}>
+                    <SubjectView page={subjectPages[subject]} navigate={page => navigateSubject(subject, page)} notes={notesState} onNotesChange={setNotesState} />
+                  </SubjectErrorBoundary>
+                );
+              })()}
 
               {/* 4. PYTHON COURSE MODULE */}
               {subject === 'python' && activeTab === 'dashboard' && (
@@ -1417,6 +1711,18 @@ export default function App() {
                     navigatePython('ide');
                   }}
                   onClipToNotes={handleClipToNotes}
+                />
+              )}
+
+              {subject === 'python' && activeTab === 'homework' && (
+                <HomeworkPackView
+                  onRunCode={(title, code, stdin) =>
+                    setSandboxState({ open: true, title, code, stdin })
+                  }
+                  onOpenInIde={(code, stdin, title) => {
+                    setIdePayload({ nonce: Date.now(), title, filename: 'homework.py', code, stdin });
+                    navigatePython('ide');
+                  }}
                 />
               )}
 
@@ -1507,7 +1813,8 @@ export default function App() {
                 />
               )}
             </motion.div>
-          </AnimatePresence>
+            </AnimatePresence>
+          </Suspense>
         </main>
       </div>
 
@@ -1595,5 +1902,6 @@ export default function App() {
         }}
       />
     </div>
+    </MotionConfig>
   );
 }

@@ -1,0 +1,260 @@
+{
+  "paperId": "textbook-ch08",
+  "title": "《流体力学》教材第 8 章 流动相似原理基础 · 习题",
+  "totalScore": 170,
+  "durationMinutes": 90,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "单项选择题",
+      "type": "mcq",
+      "each": 4,
+      "total": 20,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch08-q1",
+          "chapter": 6,
+          "type": "mcq",
+          "stem": "速度 $v$，长度 $l$，重力加速度 $g$ 的无量纲集合是（  ）：",
+          "options": {
+            "A": "$\\frac{lv}{g}$",
+            "B": "$\\frac{v}{gl}$",
+            "C": "$\\frac{l}{gv}$",
+            "D": "$\\frac{v^2}{gl}$"
+          },
+          "answer": "D",
+          "explanation": "用基本量纲 $\\mathrm{M},\\mathrm{L},\\mathrm{T}$ 检验各选项：已知 $[v]=\\mathrm{L T^{-1}}$、$[l]=\\mathrm{L}$、$[g]=\\mathrm{L T^{-2}}$。\n- **D 正确**：$\\left[\\dfrac{v^2}{gl}\\right] = \\dfrac{(\\mathrm{L T^{-1}})^2}{(\\mathrm{L T^{-2}})\\cdot\\mathrm{L}} = \\dfrac{\\mathrm{L^2 T^{-2}}}{\\mathrm{L^2 T^{-2}}} = 1$（无量纲），即为弗劳德数平方 $\\mathrm{Fr}^2$。\n- **A 错**：$\\left[\\dfrac{lv}{g}\\right] = \\dfrac{\\mathrm{L}\\cdot\\mathrm{L T^{-1}}}{\\mathrm{L T^{-2}}} = \\mathrm{L T}$，有量纲。\n- **B 错**：$\\left[\\dfrac{v}{gl}\\right] = \\dfrac{\\mathrm{L T^{-1}}}{\\mathrm{L T^{-2}}\\cdot\\mathrm{L}} = \\mathrm{L^{-1} T}$，有量纲。\n- **C 错**：$\\left[\\dfrac{l}{gv}\\right] = \\dfrac{\\mathrm{L}}{\\mathrm{L T^{-2}}\\cdot\\mathrm{L T^{-1}}} = \\mathrm{L^{-1} T^3}$，有量纲。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q2",
+          "chapter": 6,
+          "type": "mcq",
+          "stem": "速度 $v$，密度 $\\rho$，压强 $p$ 的无量纲集合是（  ）：",
+          "options": {
+            "A": "$\\frac{\\rho p}{v}$",
+            "B": "$\\frac{\\rho v}{p}$",
+            "C": "$\\frac{p v^2}{\\rho}$",
+            "D": "$\\frac{p}{\\rho v^2}$"
+          },
+          "answer": "D",
+          "explanation": "已知 $[v]=\\mathrm{L T^{-1}}$、$[\\rho]=\\mathrm{M L^{-3}}$、$[p]=\\mathrm{M L^{-1} T^{-2}}$，动压 $[\\rho v^2]=\\mathrm{M L^{-3}}\\cdot\\mathrm{L^2 T^{-2}}=\\mathrm{M L^{-1} T^{-2}}=[p]$。\n- **D 正确**：$\\left[\\dfrac{p}{\\rho v^2}\\right] = 1$（无量纲），即为欧拉数 $\\mathrm{Eu}$。\n- **A 错**：$\\left[\\dfrac{\\rho p}{v}\\right] = \\mathrm{M^2 L^{-5} T^{-1}}$，有量纲。\n- **B 错**：$\\left[\\dfrac{\\rho v}{p}\\right] = \\dfrac{\\mathrm{M L^{-2} T^{-1}}}{\\mathrm{M L^{-1} T^{-2}}} = \\mathrm{L^{-1} T}$，有量纲。\n- **C 错**：$\\left[\\dfrac{p v^2}{\\rho}\\right] = \\mathrm{L^4 T^{-4}}$，有量纲。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-2（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q3",
+          "chapter": 6,
+          "type": "mcq",
+          "stem": "速度 $v$，长度 $l$，时间 $t$ 的无量纲集合是（  ）：",
+          "options": {
+            "A": "$\\frac{v}{lt}$",
+            "B": "$\\frac{t}{vl}$",
+            "C": "$\\frac{l}{vt^2}$",
+            "D": "$\\frac{l}{vt}$"
+          },
+          "answer": "D",
+          "explanation": "已知 $[v]=\\mathrm{L T^{-1}}$、$[l]=\\mathrm{L}$、$[t]=\\mathrm{T}$，特征位移 $[vt]=\\mathrm{L}$。\n- **D 正确**：$\\left[\\dfrac{l}{vt}\\right] = \\dfrac{\\mathrm{L}}{\\mathrm{L T^{-1}}\\cdot\\mathrm{T}} = 1$（无量纲），即为斯特劳哈尔数 $\\mathrm{Sr}$（或非定常时间相似准数）。\n- **A 错**：$\\left[\\dfrac{v}{lt}\\right] = \\mathrm{T^{-2}}$，有量纲。\n- **B 错**：$\\left[\\dfrac{t}{vl}\\right] = \\mathrm{L^{-2} T^2}$，有量纲。\n- **C 错**：$\\left[\\dfrac{l}{vt^2}\\right] = \\mathrm{T^{-1}}$，有量纲。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q4",
+          "chapter": 6,
+          "type": "mcq",
+          "stem": "压强差 $\\Delta p$，密度 $\\rho$，长度 $l$，流量 $q$ 的无量纲集合是（  ）：",
+          "options": {
+            "A": "$\\frac{\\rho q}{\\Delta p l^2}$",
+            "B": "$\\frac{\\rho l}{\\Delta p q^2}$",
+            "C": "$\\frac{\\Delta p l q}{\\rho}$",
+            "D": "$\\sqrt{\\frac{\\rho}{\\Delta p}} \\frac{q}{l^2}$"
+          },
+          "answer": "D",
+          "explanation": "已知 $[\\Delta p]=\\mathrm{M L^{-1} T^{-2}}$、$[\\rho]=\\mathrm{M L^{-3}}$、$[l]=\\mathrm{L}$、体积流量 $[q]=\\mathrm{L^3 T^{-1}}$。\n- **D 正确**：$\\left[\\sqrt{\\dfrac{\\rho}{\\Delta p}}\\right]=\\left(\\dfrac{\\mathrm{M L^{-3}}}{\\mathrm{M L^{-1} T^{-2}}}\\right)^{1/2}=\\mathrm{L^{-1} T}$，而 $\\left[\\dfrac{q}{l^2}\\right]=\\mathrm{L T^{-1}}$，二者相乘得 $(\\mathrm{L^{-1} T})(\\mathrm{L T^{-1}})=1$（无量纲），物理上对应孔口/阀门的无量纲流量系数（等价于 $1/\\sqrt{\\mathrm{Eu}}$）。\n- **A 错**：$\\left[\\dfrac{\\rho q}{\\Delta p\\,l^2}\\right] = \\mathrm{L^{-1} T}$，有量纲。\n- **B 错**：$\\left[\\dfrac{\\rho l}{\\Delta p\\,q^2}\\right] = \\mathrm{L^{-7} T^4}$，有量纲。\n- **C 错**：$\\left[\\dfrac{\\Delta p\\,l q}{\\rho}\\right] = \\mathrm{L^6 T^{-3}}$，有量纲。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q5",
+          "chapter": 6,
+          "type": "mcq",
+          "stem": "雷诺数的物理意义指（  ）：",
+          "options": {
+            "A": "粘性力与重力之比",
+            "B": "重力与惯性力之比",
+            "C": "惯性力与粘性力之比",
+            "D": "压力与粘性力之比"
+          },
+          "answer": "C",
+          "explanation": "由流动微分方程量级分析，流体微团惯性力量级 $F_I \\sim \\rho l^2 v^2$，粘性力量级 $F_\\mu \\sim \\mu\\dfrac{v}{l} l^2 = \\mu v l$，二者之比为：\n$$\\frac{F_I}{F_\\mu} \\sim \\frac{\\rho l^2 v^2}{\\mu v l} = \\frac{\\rho v l}{\\mu} = \\mathrm{Re}$$\n- **C 正确**：雷诺数 $\\mathrm{Re}$ 的物理意义是**惯性力与粘性力之比**。\n- **A 错**：粘性力与重力之比可写为 $\\mathrm{Fr}^2/\\mathrm{Re} = \\mu v/(\\rho g l^2)$，不是雷诺数。\n- **B 错**：重力与惯性力之比为 $1/\\mathrm{Fr}^2 = gl/v^2$。\n- **D 错**：压力与粘性力之比为 $\\mathrm{Eu}\\cdot\\mathrm{Re} = \\Delta p\\,l/(\\mu v)$。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-5（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    },
+    {
+      "id": "subjective",
+      "no": "二",
+      "name": "简答、证明与计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 150,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch08-q6",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "试阐述几何相似、运动相似、动力相似的定义，并举例说明之。",
+          "referenceAnswer": "1. **几何相似**：\n   模型与原型在几何形状上完全相似，即两者所有对应线性尺寸（如管径、翼弦长、粗糙度高度等）之比均为同一常数（称为长度比例尺或几何比例尺 $\\lambda_l = \\dfrac{l_{\\mathrm{p}}}{l_{\\mathrm{m}}}$），且所有对应角相等。\n   - **举例**：原型离心泵叶轮直径 $D_{\\mathrm{p}} = 500\\,\\text{mm}$、叶片安装角为 $\\beta$，按 $1:5$ 缩尺制造的模型叶轮直径 $D_{\\mathrm{m}} = 100\\,\\text{mm}$、叶片安装角仍为 $\\beta$ 且流道各处尺寸比均为 $5$，即满足几何相似。\n\n2. **运动相似**：\n   在几何相似的前提下，模型与原型流场中所有对应点、对应时刻的流速矢量方向相同，且速度大小（以及加速度、时间、体积流量等运动学物理量）之比均为常数（速度比例尺 $\\lambda_v = \\dfrac{v_{\\mathrm{p}}}{v_{\\mathrm{m}}}$），因而对应流线几何相似。\n   - **举例**：水洞中圆柱绕流实验与实际空气圆柱绕流，若模型与原型流场对应点的速度方向一致、流线图谱相似，且对应点速度大小均满足 $v_{\\mathrm{p}}/v_{\\mathrm{m}} = 2$，则两者实现运动相似。\n\n3. **动力相似**：\n   在几何相似和运动相似的基础上，模型与原型流场中所有对应点处作用在流体微团上的同名力（惯性力、粘性力、重力、压力、弹性力等）方向相同，且大小之比均为同一常数（力比例尺 $\\lambda_F = \\dfrac{F_{\\mathrm{p}}}{F_{\\mathrm{m}}}$），即对应点力多边形相似。这等价于主导流动的相似准则数（如 $\\mathrm{Re}$、$\\mathrm{Fr}$、$\\mathrm{Eu}$、$\\mathrm{Ma}$ 等）在模型与原型中对应相等。\n   - **举例**：有压圆管定常粘性流动以惯性力与粘性力为主导，在几何相似的管路中只要保证雷诺数相等（$\\mathrm{Re}_{\\mathrm{m}} = \\mathrm{Re}_{\\mathrm{p}}$），则对应点的惯性力与粘性力之比相等，流速分布与阻力系数相似，流动即达到动力相似。",
+          "explanation": "三种相似存在严格的递进因果逻辑：**几何相似是前提，动力相似是保证（核心），运动相似是动力相似的外在表现**。作答时要同时说清「方向相同」和「大小成同一比例」，并注意举例需紧扣对应定义的物理量。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q7",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "何为量纲分析法？它对于进行模型实验有何作用？",
+          "referenceAnswer": "1. **量纲分析法的定义**：\n   量纲分析法（因次分析法）是依据物理规律的**量纲一致性原理（量纲齐次性原则）**——即任何正确反映物理规律的方程，其各项量纲必须相同——将影响某流动现象的 $n$ 个有量纲物理量，利用 $k$ 个独立的基本量纲（通常为质量 $\\mathrm{M}$、长度 $\\mathrm{L}$、时间 $\\mathrm{T}$），组合成数量更少的 $n - k$ 个相互独立的无量纲数群（$\\Pi$ 数，常用白金汉 $\\Pi$ 定理或瑞利法），从而在不具体求解复杂微分方程的情况下建立各物理量之间的无量纲函数关系式。\n\n2. **对模型实验的作用**：\n   - **大幅减少实验变量与工作量**：将 $n$ 个有量纲参数缩减为 $n - k$ 个无量纲准则数，实验时只需改变无量纲组合数（例如只调节 $\\mathrm{Re}$），而不必逐个孤立地改变管径、流速、密度和粘度，极大减少实验组次和图表维度。\n   - **确定相似准则并指导实验设计**：推导出的 $\\Pi$ 数直接对应流动的相似准数（如 $\\mathrm{Re}$、$\\mathrm{Fr}$、$\\mathrm{Eu}$、$\\mathrm{Ma}$），为模型缩比、实验介质选择（如用水模代气或气模代水）及工况流速设定提供依据。\n   - **实现实验数据的普适整理与模化换算**：以无量纲形式整理得到的实验关联式与特性曲线不受单位制限制，可将模型试验测得的阻力、压降、流量等数据可靠地换算到大型原型工程中。\n   - **检验公式的正确性**：通过检查公式两端的量纲是否一致，可迅速排查理论推导或经验公式中的漏项与错误。",
+          "explanation": "量纲分析是连接理论分析与模型试验的桥梁。需注意：量纲分析能确定无量纲数群的形式并减少变量个数，但函数 $f(\\Pi_2,\\dots)$ 的具体形式及常数系数仍需通过模型实验测定。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q8",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "在研究流体力学的一般问题中，要考虑哪几个相似准数？为什么？并分别说明每个准数的物理意义。",
+          "referenceAnswer": "在流体力学动力相似分析中，作用在流体微团上的主要作用力包括**惯性力 $F_I$、粘性力 $F_\\mu$、重力 $F_g$、压力（压差力）$F_p$、弹性力（压缩力）$F_K$（以及有界面效应时的表面张力 $F_\\sigma$）**。动力学方程要求原型与模型对应点的力多边形相似，即惯性力（所有运动流体普遍具有）与其他各主要作用力的比值在模型与原型中必须分别相等。由此导出研究流体力学一般问题所需考虑的几个核心相似准数：\n\n1. **雷诺数 $\\mathrm{Re} = \\dfrac{\\rho v l}{\\mu} = \\dfrac{v l}{\\nu}$**：\n   - **物理意义**：流体的**惯性力与粘性力之比**。\n   - **考虑原因**：一切实际流体均具有粘性，在管流摩阻、边界层及物体绕流粘性阻力问题中，粘性力是重要主导力，必须考虑 $\\mathrm{Re}$。\n\n2. **弗劳德数 $\\mathrm{Fr} = \\dfrac{v}{\\sqrt{g l}}$**（或 $\\mathrm{Fr}^2 = \\dfrac{v^2}{g l}$）：\n   - **物理意义**：流体的**惯性力与重力之比的平方根**（$\\mathrm{Fr}^2 = \\dfrac{\\rho l^2 v^2}{\\rho g l^3} = \\dfrac{\\text{惯性力}}{\\text{重力}}$）。\n   - **考虑原因**：在有自由表面的流动（如明渠水流、溢流坝、孔口自由出流、船舶兴波阻力）中，重力对流动形态和波浪起主导作用，必须考虑 $\\mathrm{Fr}$。\n\n3. **欧拉数 $\\mathrm{Eu} = \\dfrac{\\Delta p}{\\rho v^2}$**（或 $\\dfrac{p}{\\rho v^2}$）：\n   - **物理意义**：流体的**压力（压差力）与惯性力之比**。\n   - **考虑原因**：在大多数不可压缩内流（如阀门、孔板、泵与管路）中，压差是流动的驱动力或响应结果，需要用 $\\mathrm{Eu}$ 将模型测得的压强降换算为原型压强降（阻力系数本质上也是 $\\mathrm{Eu}$ 的形式）。\n\n4. **马赫数 $\\mathrm{Ma} = \\dfrac{v}{c}$**（或柯西数 $\\mathrm{Ca} = \\dfrac{\\rho v^2}{K} = \\mathrm{Ma}^2$，其中 $c = \\sqrt{K/\\rho}$ 为声速）：\n   - **物理意义**：流体的**惯性力与弹性力（压缩性作用力）之比的平方根**（宏观流速与当地声速之比）。\n   - **考虑原因**：当高速气流或水击等瞬态压力波问题中流体可压缩性不可忽略时，弹性力起重要作用，必须考虑 $\\mathrm{Ma}$。\n\n5. **斯特劳哈尔数 $\\mathrm{Sr} = \\dfrac{l}{v t}$**（或 $\\dfrac{f l}{v}$）：\n   - **物理意义**：非定常流动中**当地惯性力与迁移惯性力之比**（或流动特征时间与特征迁移时间之比）。\n   - **考虑原因**：当流动为非定常（如周期性旋涡脱落、脉动流、振荡启动）时，必须考虑时间相似准则 $\\mathrm{Sr}$。\n\n（注：在涉及毛细现象、液滴雾化、薄水膜等表面张力显著的问题中，还需考虑**韦伯数 $\\mathrm{We} = \\dfrac{\\rho v^2 l}{\\sigma}$**，表征惯性力与表面张力之比。）",
+          "explanation": "实际工程模型实验中通常很难同时使 $\\mathrm{Re}$、$\\mathrm{Fr}$、$\\mathrm{Ma}$ 全部相等，因此必须根据流动的主导作用力选取主要相似准则（如封闭有压管流或绕流选 $\\mathrm{Re}$，明渠或兴波选 $\\mathrm{Fr}$，高速可压缩流选 $\\mathrm{Ma}$），而将 $\\mathrm{Eu}$ 作为待求的因变量准则数。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q9",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "一个圆球放在流速为 $1.6\\,\\text{m/s}$ 的水中，受到的阻力为 $4.4\\,\\text{N}$。另一个直径为其两倍的圆球置于一风洞中，求在动力相似条件下风速的大小及球所受的阻力。已知风洞中空气的粘度与水的粘度之比 $\\nu_{\\mathrm{a}}/\\nu_{\\mathrm{w}} = 13$，空气的密度 $\\rho_{\\mathrm{a}} = 1.28\\,\\text{kg/m}^3$。",
+          "referenceAnswer": "圆球在无界流体中绕流，不存在自由表面且速度远小于声速，主导作用力为**惯性力与粘性力**，因此动力相似条件为**雷诺数相等**（$\\mathrm{Re}_{\\mathrm{a}} = \\mathrm{Re}_{\\mathrm{w}}$），其中下标 $\\mathrm{w}$ 表示水、$\\mathrm{a}$ 表示风洞中的空气。\n\n1. **求动力相似条件下的风速 $v_{\\mathrm{a}}$**：\n   已知 $v_{\\mathrm{w}} = 1.6\\,\\text{m/s}$，$F_{\\mathrm{w}} = 4.4\\,\\text{N}$，$d_{\\mathrm{a}}/d_{\\mathrm{w}} = 2$，$\\nu_{\\mathrm{a}}/\\nu_{\\mathrm{w}} = 13$。\n   由 $\\mathrm{Re}_{\\mathrm{a}} = \\mathrm{Re}_{\\mathrm{w}}$：\n$$\\frac{v_{\\mathrm{a}} d_{\\mathrm{a}}}{\\nu_{\\mathrm{a}}} = \\frac{v_{\\mathrm{w}} d_{\\mathrm{w}}}{\\nu_{\\mathrm{w}}} \\implies v_{\\mathrm{a}} = v_{\\mathrm{w}}\\cdot\\frac{d_{\\mathrm{w}}}{d_{\\mathrm{a}}}\\cdot\\frac{\\nu_{\\mathrm{a}}}{\\nu_{\\mathrm{w}}} = 1.6 \\times \\frac{1}{2} \\times 13 = 10.4\\,\\text{m/s}$$\n\n2. **求圆球在风洞中所受的阻力 $F_{\\mathrm{a}}$**：\n   取水的标准密度 $\\rho_{\\mathrm{w}} = 1000\\,\\text{kg/m}^3$，已知空气密度 $\\rho_{\\mathrm{a}} = 1.28\\,\\text{kg/m}^3$。\n   在动力相似（雷诺数相等）条件下，空气与水中对应绕流的无量纲阻力系数（即广义欧拉数 $\\dfrac{F}{\\rho v^2 d^2}$）相等：\n$$\\frac{F_{\\mathrm{a}}}{\\rho_{\\mathrm{a}} v_{\\mathrm{a}}^2 d_{\\mathrm{a}}^2} = \\frac{F_{\\mathrm{w}}}{\\rho_{\\mathrm{w}} v_{\\mathrm{w}}^2 d_{\\mathrm{w}}^2}$$\n   故：\n$$F_{\\mathrm{a}} = F_{\\mathrm{w}}\\cdot\\frac{\\rho_{\\mathrm{a}}}{\\rho_{\\mathrm{w}}}\\left(\\frac{v_{\\mathrm{a}}}{v_{\\mathrm{w}}}\\right)^2\\left(\\frac{d_{\\mathrm{a}}}{d_{\\mathrm{w}}}\\right)^2 = 4.4 \\times \\frac{1.28}{1000} \\times \\left(\\frac{10.4}{1.6}\\right)^2 \\times 2^2$$\n   计算得：\n$$F_{\\mathrm{a}} = 4.4 \\times 1.28 \\times 10^{-3} \\times 42.25 \\times 4 = 4.4 \\times 1.28 \\times 10^{-3} \\times 169 \\approx 0.9518\\,\\text{N} \\approx 0.952\\,\\text{N}$$\n\n综上，风速应为 $10.4\\,\\text{m/s}$，球所受阻力为 $0.952\\,\\text{N}$。",
+          "explanation": "1. **技巧核验**：由 $\\mathrm{Re}_{\\mathrm{a}}=\\mathrm{Re}_{\\mathrm{w}}$ 可直接推出 $\\dfrac{v_{\\mathrm{a}}d_{\\mathrm{a}}}{v_{\\mathrm{w}}d_{\\mathrm{w}}}=\\dfrac{\\nu_{\\mathrm{a}}}{\\nu_{\\mathrm{w}}}=13$，因此力比例尺亦可直接写作 $\\dfrac{F_{\\mathrm{a}}}{F_{\\mathrm{w}}}=\\dfrac{\\rho_{\\mathrm{a}}}{\\rho_{\\mathrm{w}}}\\left(\\dfrac{\\nu_{\\mathrm{a}}}{\\nu_{\\mathrm{w}}}\\right)^2=\\dfrac{1.28}{1000}\\times 169$，不必担心中间速度算错且可与先算风速的方法互相校验。\n2. **易错点**：切勿把密度比写反，或漏掉直径比的平方项 $(d_{\\mathrm{a}}/d_{\\mathrm{w}})^2$。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q10",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "需测定飞行器上所用流线形杆子的阻力，杆子厚度为 $30\\,\\text{mm}$，飞行器速度为 $150\\,\\text{km/h}$。当用杆子模型在水槽中测定其粘性阻力时，已知水流流速为 $2\\,\\text{m/s}$。问模型厚度应为多少？（空气与水的粘度之比 $\\nu_{\\mathrm{a}}/\\nu_{\\mathrm{w}} = 13$。）",
+          "referenceAnswer": "测定流线形杆子的粘性阻力属于以**惯性力和粘性力**为主导的绕流问题，模型（水中，下标 $\\mathrm{m}$）与原型（空气中，下标 $\\mathrm{p}$）应满足**雷诺数相等**：\n$$\\mathrm{Re}_{\\mathrm{m}} = \\mathrm{Re}_{\\mathrm{p}} \\implies \\frac{v_{\\mathrm{m}} t_{\\mathrm{m}}}{\\nu_{\\mathrm{w}}} = \\frac{v_{\\mathrm{p}} t_{\\mathrm{p}}}{\\nu_{\\mathrm{a}}}$$\n\n1. **统一已知量单位**：\n   - 原型杆子厚度：$t_{\\mathrm{p}} = 30\\,\\text{mm} = 0.030\\,\\text{m}$；\n   - 原型飞行速度：$v_{\\mathrm{p}} = 150\\,\\text{km/h} = \\dfrac{150}{3.6}\\,\\text{m/s} \\approx 41.667\\,\\text{m/s}$；\n   - 水槽实验流速：$v_{\\mathrm{m}} = 2\\,\\text{m/s}$；\n   - 运动粘度比：$\\dfrac{\\nu_{\\mathrm{a}}}{\\nu_{\\mathrm{w}}} = 13$。\n\n2. **求模型杆子厚度 $t_{\\mathrm{m}}$**：\n$$t_{\\mathrm{m}} = t_{\\mathrm{p}}\\cdot\\frac{v_{\\mathrm{p}}}{v_{\\mathrm{m}}}\\cdot\\frac{\\nu_{\\mathrm{w}}}{\\nu_{\\mathrm{a}}} = 30\\,\\text{mm} \\times \\frac{150/3.6}{2} \\times \\frac{1}{13} = \\frac{625}{13}\\,\\text{mm} \\approx 48.08\\,\\text{mm}$$\n\n故模型杆子的厚度应为 $48.1\\,\\text{mm}$（即 $0.0481\\,\\text{m}$）。",
+          "explanation": "1. **单位换算陷阱**：飞行器速度 $150\\,\\text{km/h}$ 必须先除以 $3.6$ 化为 $\\text{m/s}$（若直接用 $150$ 代入而不化单位，结果会放大 $3.6$ 倍）。\n2. **物理直观**：模型不是总比原型小！因为水的运动粘度只有空气的 $1/13$，而水槽流速 $2\\,\\text{m/s}$ 远低于飞行速度 $41.67\\,\\text{m/s}$，两相权衡下速度比大于粘度比，因而需要把模型杆子适度放大至原型厚度的 $1.60$ 倍才能保持雷诺数相等。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q11",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "为了得到水管中蝶阀的特性曲线，利用空气来进行模型实验。模型蝶阀直径 $D_{\\mathrm{m}} = 250\\,\\text{mm}$，当 $\\alpha = 30^\\circ$，空气（$\\rho = 1.25\\,\\text{kg/m}^3$）流量 $q_{V_{\\mathrm{m}}} = 1.6\\,\\text{m}^3/\\text{s}$ 时，实验测得如下数据：模型中压强降 $\\Delta p_{\\mathrm{m}} = 275\\,\\text{mm}$ 水柱；气流作用在阀门上的力是 $F_{\\mathrm{m}} = 137\\,\\text{N}$；绕阀门旋转轴气流的作用力矩是 $M_{\\mathrm{m}} = 2.94\\,\\text{N}\\cdot\\text{m}$。设实验在自模化区进行，且实际蝶阀 $D_{\\mathrm{t}} = 2.5\\,\\text{m}$，水流量 $q_{V_{\\mathrm{t}}} = 8\\,\\text{m}^3/\\text{s}$，$\\alpha$ 角相同。试确定实物中的压强降、作用力及作用力矩。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_8_11_1.png",
+              "caption": "题 8-11 图"
+            }
+          ],
+          "referenceAnswer": "模型（空气，下标 $\\mathrm{m}$）与实物（水，下标 $\\mathrm{t}$）蝶阀几何相似（均取开度 $\\alpha = 30^\\circ$），且实验处于**自模化区**（高雷诺数阻力平方区），粘性影响消失，粘性力不再限制流速比，动力相似仅要求**欧拉数相等**（$\\mathrm{Eu}_{\\mathrm{t}} = \\mathrm{Eu}_{\\mathrm{m}}$）。\n\n1. **确定各基本物理量的比例尺**（原型比模型）：\n   - **长度比例尺**：\n$$\\lambda_l = \\frac{D_{\\mathrm{t}}}{D_{\\mathrm{m}}} = \\frac{2.5}{0.25} = 10$$\n   - **密度比例尺**（取水密度 $\\rho_{\\mathrm{t}} = 1000\\,\\text{kg/m}^3$）：\n$$\\lambda_\\rho = \\frac{\\rho_{\\mathrm{t}}}{\\rho_{\\mathrm{m}}} = \\frac{1000}{1.25} = 800$$\n   - **体积流量比例尺与流速比例尺**：\n     由 $q_V = \\dfrac{\\pi}{4}D^2 v$，得：\n$$\\lambda_{q_V} = \\frac{q_{V_{\\mathrm{t}}}}{q_{V_{\\mathrm{m}}}} = \\frac{8}{1.6} = 5$$\n$$\\lambda_v = \\frac{v_{\\mathrm{t}}}{v_{\\mathrm{m}}} = \\frac{\\lambda_{q_V}}{\\lambda_l^2} = \\frac{5}{10^2} = 0.05$$\n     （校核具体流速：$v_{\\mathrm{m}} = \\dfrac{1.6}{\\frac{\\pi}{4}\\times 0.25^2} \\approx 32.59\\,\\text{m/s}$，$v_{\\mathrm{t}} = \\dfrac{8}{\\frac{\\pi}{4}\\times 2.5^2} \\approx 1.630\\,\\text{m/s}$，比值为 $0.05$。）\n\n2. **求实物中的压强降 $\\Delta p_{\\mathrm{t}}$**：\n   由欧拉数相等 $\\dfrac{\\Delta p_{\\mathrm{t}}}{\\rho_{\\mathrm{t}} v_{\\mathrm{t}}^2} = \\dfrac{\\Delta p_{\\mathrm{m}}}{\\rho_{\\mathrm{m}} v_{\\mathrm{m}}^2}$，得压强降比例尺：\n$$\\lambda_{\\Delta p} = \\frac{\\Delta p_{\\mathrm{t}}}{\\Delta p_{\\mathrm{m}}} = \\lambda_\\rho \\lambda_v^2 = 800 \\times 0.05^2 = 2$$\n   取 $g = 9.81\\,\\text{m/s}^2$、$\\rho_{\\text{水}} = 1000\\,\\text{kg/m}^3$，模型压强降 $\\Delta p_{\\mathrm{m}} = 0.275 \\times 1000 \\times 9.81 = 2697.75\\,\\text{Pa}$，故实物压强降为：\n$$\\Delta p_{\\mathrm{t}} = 2\\Delta p_{\\mathrm{m}} = 550\\,\\text{mm}\\text{ 水柱} = 0.55\\,\\text{m}\\text{ 水柱} = 2 \\times 2697.75\\,\\text{Pa} = 5395.5\\,\\text{Pa} \\approx 5.40\\,\\text{kPa}$$\n\n3. **求实物蝶阀所受的作用力 $F_{\\mathrm{t}}$**：\n   力与「压强 $\\times$ 面积」同量纲（$F \\propto \\Delta p\\cdot D^2 \\propto \\rho v^2 D^2$），故力比例尺为：\n$$\\lambda_F = \\frac{F_{\\mathrm{t}}}{F_{\\mathrm{m}}} = \\lambda_\\rho \\lambda_v^2 \\lambda_l^2 = \\lambda_{\\Delta p}\\lambda_l^2 = 2 \\times 10^2 = 200$$\n$$F_{\\mathrm{t}} = 200 F_{\\mathrm{m}} = 200 \\times 137 = 27400\\,\\text{N} = 27.4\\,\\text{kN}$$\n\n4. **求实物绕阀门旋转轴的作用力矩 $M_{\\mathrm{t}}$**：\n   力矩与「力 $\\times$ 长度」同量纲（$M \\propto F\\cdot D \\propto \\rho v^2 D^3$），故力矩比例尺为：\n$$\\lambda_M = \\frac{M_{\\mathrm{t}}}{M_{\\mathrm{m}}} = \\lambda_F \\lambda_l = 200 \\times 10 = 2000$$\n$$M_{\\mathrm{t}} = 2000 M_{\\mathrm{m}} = 2000 \\times 2.94 = 5880\\,\\text{N}\\cdot\\text{m} = 5.88\\,\\text{kN}\\cdot\\text{m}$$",
+          "explanation": "1. **自模化区关键机制**：当实验进入自模化区（阻力平方区）时，局部阻力系数 $\\zeta = \\dfrac{\\Delta p}{\\frac{1}{2}\\rho v^2} = 2\\mathrm{Eu}$、受力系数与力矩系数均不再随 $\\mathrm{Re}$ 变化（只要 $\\mathrm{Re}$ 均处于自模化区即可），因此可用气动模型方便安全地换算大型水力阀门。\n2. **量纲比例尺检验**：先求出基本比例尺 $\\lambda_l = 10$、$\\lambda_\\rho = 800$、$\\lambda_v = 0.05$，再按物理量纲导出 $\\lambda_{\\Delta p} = \\lambda_\\rho \\lambda_v^2 = 2$、$\\lambda_F = \\lambda_{\\Delta p}\\lambda_l^2 = 200$、$\\lambda_M = \\lambda_F \\lambda_l = 2000$，三项比例尺成整十倍递进，计算不易出错。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q12",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "在深水中进行火箭的模拟实验，模型的大小与实物之比为 $1:1.5$，若火箭在空气中的速度为 $500\\,\\text{km/h}$，问欲测定其粘性阻力，模型在水中的实验速度为多少？（空气与水的粘度之比 $\\nu_{\\mathrm{a}}/\\nu_{\\mathrm{w}} = 13$。）",
+          "referenceAnswer": "模型在**深水**中实验（无自由表面兴波影响），且题目要求测定其**粘性阻力**，主导作用力为**惯性力与粘性力**，因此模型（水中，下标 $\\mathrm{m}$）与实物（空气中，下标 $\\mathrm{p}$）必须满足**雷诺数相等**：\n$$\\mathrm{Re}_{\\mathrm{m}} = \\mathrm{Re}_{\\mathrm{p}} \\implies \\frac{v_{\\mathrm{m}} l_{\\mathrm{m}}}{\\nu_{\\mathrm{w}}} = \\frac{v_{\\mathrm{p}} l_{\\mathrm{p}}}{\\nu_{\\mathrm{a}}}$$\n\n1. **梳理已知条件与单位换算**：\n   - 模型与实物尺寸比：$\\dfrac{l_{\\mathrm{m}}}{l_{\\mathrm{p}}} = \\dfrac{1}{1.5} = \\dfrac{2}{3}$，即 $\\dfrac{l_{\\mathrm{p}}}{l_{\\mathrm{m}}} = 1.5$；\n   - 火箭在空气中的速度：$v_{\\mathrm{p}} = 500\\,\\text{km/h} = \\dfrac{500}{3.6}\\,\\text{m/s} \\approx 138.89\\,\\text{m/s}$；\n   - 粘度比：$\\dfrac{\\nu_{\\mathrm{a}}}{\\nu_{\\mathrm{w}}} = 13$。\n\n2. **求解模型在水中的实验速度 $v_{\\mathrm{m}}$**：\n$$v_{\\mathrm{m}} = v_{\\mathrm{p}}\\cdot\\frac{l_{\\mathrm{p}}}{l_{\\mathrm{m}}}\\cdot\\frac{\\nu_{\\mathrm{w}}}{\\nu_{\\mathrm{a}}} = \\frac{500}{3.6} \\times 1.5 \\times \\frac{1}{13} = \\frac{750}{46.8}\\,\\text{m/s} \\approx 16.03\\,\\text{m/s}$$\n   （换算为千米每小时：$v_{\\mathrm{m}} = 500 \\times \\dfrac{1.5}{13} \\approx 57.69\\,\\text{km/h}$。）\n\n故模型在水中的实验速度应为 $16.03\\,\\text{m/s}$（约 $57.69\\,\\text{km/h}$）。",
+          "explanation": "利用水比空气运动粘度小得多的特性（$\\nu_{\\mathrm{w}} = \\nu_{\\mathrm{a}}/13$），深水试验即使把模型缩尺到 $1/1.5$，也能在较低的拖曳速度（$16.03\\,\\text{m/s}$）下复现 $500\\,\\text{km/h}$ 飞行器绕流的雷诺数。注意「深水」条件排除了水面波浪（$\\mathrm{Fr}$ 数）的干扰，也需注意此模型实验仅模拟粘性阻力、不考虑高速可压缩性（$\\mathrm{Ma}$ 效应）。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q13",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "用水校验测量空气流量的孔板，孔板直径 $d = 100\\,\\text{mm}$，管道直径 $D = 200\\,\\text{mm}$，由实验得孔板流量系数固定不变时的最小流量为 $q_{V_{\\min}} = 1.6 \\times 10^{-3}\\,\\text{m}^3/\\text{s}$，水银压差计读数为 $h = 45\\,\\text{mm}$。试确定：\n(1) 当孔板用来测定空气流量时，最小流量是多少？\n(2) 相应流量下水银压差计读数为多少？\n设水与空气都在 $20\\,^\\circ\\text{C}$，这时空气粘度 $\\nu_{\\mathrm{a}} = 1.5 \\times 10^{-5}\\,\\text{m}^2/\\text{s}$，水的粘度 $\\nu_{\\mathrm{w}} = 1.003 \\times 10^{-6}\\,\\text{m}^2/\\text{s}$，$\\rho_{\\mathrm{a}} = 1.2\\,\\text{kg/m}^3$，$\\rho_{\\mathrm{w}} = 998.2\\,\\text{kg/m}^3$，$\\rho_{\\mathrm{Hg}} = 13.6 \\times 10^3\\,\\text{kg/m}^3$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_8_13_1.png",
+              "caption": "题 8-13 图"
+            }
+          ],
+          "referenceAnswer": "本题使用**同一孔板与管道**（几何尺寸完全相同，$d = 100\\,\\text{mm}$，$D = 200\\,\\text{mm}$，即 $\\lambda_l = 1$）先后测量水和空气。由题 8-13 图可知，U 形水银压差计接在孔板上下游管壁下方，水银液面上方管路中分别充满被测流体（水或空气）。\n\n**(1) 求测定空气流量时的最小流量 $q_{V_{\\mathrm{a},\\min}}$**：\n   孔板流量系数固定不变（进入阻力平方自模化区）的条件是流动达到临界自模化雷诺数 $\\mathrm{Re}_{\\min}$。对同一几何装置，空气与水在该临界工况下的雷诺数相等：\n$$\\mathrm{Re}_{\\mathrm{a},\\min} = \\mathrm{Re}_{\\mathrm{w},\\min} \\implies \\frac{v_{\\mathrm{a},\\min} D}{\\nu_{\\mathrm{a}}} = \\frac{v_{\\mathrm{w},\\min} D}{\\nu_{\\mathrm{w}}}$$\n   由管径 $D$ 相同及体积流量 $q_V = \\dfrac{\\pi}{4} D^2 v$，得：\n$$\\frac{q_{V_{\\mathrm{a},\\min}}}{q_{V_{\\mathrm{w},\\min}}} = \\frac{v_{\\mathrm{a},\\min}}{v_{\\mathrm{w},\\min}} = \\frac{\\nu_{\\mathrm{a}}}{\\nu_{\\mathrm{w}}}$$\n   代入已知数值 $q_{V_{\\mathrm{w},\\min}} = 1.6 \\times 10^{-3}\\,\\text{m}^3/\\text{s}$，$\\nu_{\\mathrm{a}} = 1.5 \\times 10^{-5}\\,\\text{m}^2/\\text{s}$，$\\nu_{\\mathrm{w}} = 1.003 \\times 10^{-6}\\,\\text{m}^2/\\text{s}$：\n$$q_{V_{\\mathrm{a},\\min}} = 1.6 \\times 10^{-3} \\times \\frac{1.5 \\times 10^{-5}}{1.003 \\times 10^{-6}} \\approx 2.393 \\times 10^{-2}\\,\\text{m}^3/\\text{s}\\quad (\\text{即 } 23.93\\,\\text{L/s})$$\n   （校核断面流速与管径雷诺数：$v_{\\mathrm{w},\\min} = 0.05093\\,\\text{m/s}$，$v_{\\mathrm{a},\\min} = 0.7617\\,\\text{m/s}$，$\\mathrm{Re}_D \\approx 10155$。）\n\n**(2) 求相应流量下的水银压差计读数 $h_{\\mathrm{a}}$**：\n   在 $\\mathrm{Re}$ 相等（且流量系数相同）的动力相似工况下，欧拉数相等（$\\mathrm{Eu}_{\\mathrm{a}} = \\mathrm{Eu}_{\\mathrm{w}}$）：\n$$\\frac{\\Delta p_{\\mathrm{a}}}{\\rho_{\\mathrm{a}} v_{\\mathrm{a},\\min}^2} = \\frac{\\Delta p_{\\mathrm{w}}}{\\rho_{\\mathrm{w}} v_{\\mathrm{w},\\min}^2} \\implies \\frac{\\Delta p_{\\mathrm{a}}}{\\Delta p_{\\mathrm{w}}} = \\frac{\\rho_{\\mathrm{a}}}{\\rho_{\\mathrm{w}}}\\left(\\frac{v_{\\mathrm{a},\\min}}{v_{\\mathrm{w},\\min}}\\right)^2 = \\frac{\\rho_{\\mathrm{a}}}{\\rho_{\\mathrm{w}}}\\left(\\frac{\\nu_{\\mathrm{a}}}{\\nu_{\\mathrm{w}}}\\right)^2$$\n   由 U 形水银压差计静力平衡（计入液柱上方被测流体密度，取 $g = 9.81\\,\\text{m/s}^2$）：\n$$\\Delta p_{\\mathrm{w}} = (\\rho_{\\mathrm{Hg}} - \\rho_{\\mathrm{w}}) g h_{\\mathrm{w}} = (13600 - 998.2) \\times 9.81 \\times 0.045 \\approx 5563.06\\,\\text{Pa}$$\n$$\\Delta p_{\\mathrm{a}} = 5563.06 \\times \\frac{1.2}{998.2} \\times \\left(\\frac{1.5 \\times 10^{-5}}{1.003 \\times 10^{-6}}\\right)^2 \\approx 1495.75\\,\\text{Pa}$$\n   由 $\\Delta p_{\\mathrm{a}} = (\\rho_{\\mathrm{Hg}} - \\rho_{\\mathrm{a}}) g h_{\\mathrm{a}}$，解得水银压差计读数：\n$$h_{\\mathrm{a}} = \\frac{\\Delta p_{\\mathrm{a}}}{(\\rho_{\\mathrm{Hg}} - \\rho_{\\mathrm{a}})g} = \\frac{1495.75}{(13600 - 1.2) \\times 9.81} \\approx 0.01121\\,\\text{m} = 11.21\\,\\text{mm}$$",
+          "explanation": "1. **压差计静力学细节**：题干专门给出了 $\\rho_{\\mathrm{w}} = 998.2\\,\\text{kg/m}^3$ 和 $\\rho_{\\mathrm{Hg}} = 13.6 \\times 10^3\\,\\text{kg/m}^3$，正是为了在用水校验时严格采用 $\\Delta p_{\\mathrm{w}} = (\\rho_{\\mathrm{Hg}} - \\rho_{\\mathrm{w}})gh_{\\mathrm{w}}$（若误省略水柱浮力修正 $\\rho_{\\mathrm{w}}$，则会算成 $12.10\\,\\text{mm}$，产生约 $7.9\\%$ 偏差，且题目所给 $\\rho_{\\mathrm{Hg}}$ 将无从使用）。\n2. **流量系数与雷诺数关系**：在临界雷诺数以上，孔板流束收缩与阻力损失不再依赖 $\\mathrm{Re}$，故可以用水标定孔板并直接用于气体测量。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q14",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "实船的速度为 $37\\,\\text{km/h}$，欲在水池中测定它的兴波阻力，问船模在水池中的拖曳速度为多少？设船模尺寸是实船的 $1/30$。如测得船模阻力为 $10\\,\\text{N}$，则实船阻力为多少？",
+          "referenceAnswer": "兴波阻力是由自由液面重力波引起的阻力，主导作用力为**惯性力与重力**，因此船模（下标 $\\mathrm{m}$）与实船（下标 $\\mathrm{p}$）必须满足**弗劳德数相等**（$\\mathrm{Fr}_{\\mathrm{m}} = \\mathrm{Fr}_{\\mathrm{p}}$）。\n\n1. **梳理已知条件与比例尺**：\n   - 长度比例尺：$\\lambda_l = \\dfrac{l_{\\mathrm{p}}}{l_{\\mathrm{m}}} = 30$（即 $\\dfrac{l_{\\mathrm{m}}}{l_{\\mathrm{p}}} = \\dfrac{1}{30}$）；\n   - 实船速度：$v_{\\mathrm{p}} = 37\\,\\text{km/h} = \\dfrac{37}{3.6}\\,\\text{m/s} \\approx 10.278\\,\\text{m/s}$；\n   - 水池介质与航行水域均按水处理，取 $\\rho_{\\mathrm{p}} = \\rho_{\\mathrm{m}} = 1000\\,\\text{kg/m}^3$（$\\lambda_\\rho = 1$）。\n\n2. **求船模在水池中的拖曳速度 $v_{\\mathrm{m}}$**：\n   由弗劳德相似条件 $\\dfrac{v_{\\mathrm{m}}}{\\sqrt{g l_{\\mathrm{m}}}} = \\dfrac{v_{\\mathrm{p}}}{\\sqrt{g l_{\\mathrm{p}}}}$，得：\n$$v_{\\mathrm{m}} = v_{\\mathrm{p}}\\sqrt{\\frac{l_{\\mathrm{m}}}{l_{\\mathrm{p}}}} = \\frac{37}{3.6}\\times\\frac{1}{\\sqrt{30}} \\approx 1.876\\,\\text{m/s}$$\n   （换算为千米每小时：$v_{\\mathrm{m}} = \\dfrac{37}{\\sqrt{30}} \\approx 6.755\\,\\text{km/h}$。）\n\n3. **求实船阻力 $F_{\\mathrm{p}}$**：\n   在动力相似条件下，阻力比例尺为：\n$$\\lambda_F = \\frac{F_{\\mathrm{p}}}{F_{\\mathrm{m}}} = \\lambda_\\rho \\lambda_v^2 \\lambda_l^2$$\n   由弗劳德准则 $\\lambda_v = \\dfrac{v_{\\mathrm{p}}}{v_{\\mathrm{m}}} = \\sqrt{\\lambda_l}$，且 $\\lambda_\\rho = 1$，故：\n$$\\lambda_F = 1 \\times \\left(\\sqrt{\\lambda_l}\\right)^2 \\times \\lambda_l^2 = \\lambda_l^3 = 30^3 = 27000$$\n   已知测得船模阻力 $F_{\\mathrm{m}} = 10\\,\\text{N}$，则实船阻力为：\n$$F_{\\mathrm{p}} = 27000 \\times 10\\,\\text{N} = 2.7 \\times 10^5\\,\\text{N} = 270\\,\\text{kN}$$",
+          "explanation": "1. **重力相似力比例尺记忆**：在弗劳德相似下（相同流体 $\\lambda_\\rho=1$），速度按几何尺度的 $1/2$ 次方缩放（$\\lambda_v = \\lambda_l^{1/2}$），而力按几何尺度的立方缩放（$\\lambda_F = \\lambda_l^3$），因为重力与体积成正比。\n2. **工程拓展说明**：实际船模试验中，总阻力由粘性摩擦阻力（按 $\\mathrm{Re}$ 换算）和剩余/兴波阻力（按 $\\mathrm{Fr}$ 换算）组成，因同一水池无法同时满足 $\\mathrm{Re}$ 和 $\\mathrm{Fr}$ 相等，工程上采用傅汝德换算法先扣减摩擦阻力后再按 $\\lambda_l^3$ 换算兴波阻力；本题为基本相似题，直接按兴波阻力对应 $\\mathrm{Fr}$ 相似比例尺 $\\lambda_l^3$ 换算。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q15",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "用水试验如图所示的管嘴，模型管嘴直径 $d_{\\mathrm{m}} = 30\\,\\text{mm}$，当 $h = 50\\,\\text{m}$ 时，得流量 $q_{V_{\\mathrm{m}}} = 18 \\times 10^{-3}\\,\\text{m}^3/\\text{s}$，出口射流的平均流速 $V_{\\mathrm{m}} = 30\\,\\text{m/s}$。为保证管嘴流量 $q_V = 0.1\\,\\text{m}^3/\\text{s}$ 及出口射流的平均流速 $V = 60\\,\\text{m/s}$，问原型管嘴直径及水头 $h$ 应为多少？已知实验在阻力平方区（自模化区）。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_8_15_1.png",
+              "caption": "题 8-15 图"
+            }
+          ],
+          "referenceAnswer": "模型（下标 $\\mathrm{m}$）与原型（无下标，题中记为 $d, h, q_V, V$）均以水为介质（$\\lambda_\\rho = 1$），几何相似且处于**阻力平方区（自模化区）**。在自模化区中，几何形状相同的管嘴具有相同的流速系数 $\\varphi$ 与截面收缩系数（故流量与 $V d^2$ 成正比，测压管水头与 $V^2/(2g)$ 成正比，即满足欧拉数相等 $\\mathrm{Eu}_{\\mathrm{p}} = \\mathrm{Eu}_{\\mathrm{m}}$）。\n\n1. **求原型管嘴直径 $d$**：\n   由相似流动体积流量关系 $\\dfrac{q_V}{q_{V_{\\mathrm{m}}}} = \\dfrac{V}{V_{\\mathrm{m}}}\\left(\\dfrac{d}{d_{\\mathrm{m}}}\\right)^2$（几何相似保证了射流收缩比一致）：\n$$\\left(\\frac{d}{d_{\\mathrm{m}}}\\right)^2 = \\frac{q_V / q_{V_{\\mathrm{m}}}}{V / V_{\\mathrm{m}}} = \\frac{0.1 / (18 \\times 10^{-3})}{60 / 30} = \\frac{50 / 9}{2} = \\frac{25}{9}$$\n   开方得长度比例尺 $\\lambda_l = \\dfrac{d}{d_{\\mathrm{m}}} = \\dfrac{5}{3}$，因此原型管嘴直径为：\n$$d = \\frac{5}{3} d_{\\mathrm{m}} = \\frac{5}{3} \\times 30\\,\\text{mm} = 50\\,\\text{mm} = 0.05\\,\\text{m}$$\n\n2. **求原型所需水头 $h$**：\n   由题 8-15 图可知，测压管测量出口上游的静压水头 $h$（即 $\\Delta p = \\rho_{\\text{水}} g h$）。在阻力平方自模化区，欧拉数相等（等价于管嘴流速系数 $\\varphi = \\dfrac{V}{\\sqrt{2gh}}$ 保持不变）：\n$$\\mathrm{Eu} = \\frac{\\Delta p}{\\rho V^2} = \\frac{gh}{V^2} = \\text{const} \\implies \\frac{h}{h_{\\mathrm{m}}} = \\left(\\frac{V}{V_{\\mathrm{m}}}\\right)^2$$\n   代入 $h_{\\mathrm{m}} = 50\\,\\text{m}$、$V_{\\mathrm{m}} = 30\\,\\text{m/s}$、$V = 60\\,\\text{m/s}$：\n$$h = h_{\\mathrm{m}}\\left(\\frac{V}{V_{\\mathrm{m}}}\\right)^2 = 50 \\times \\left(\\frac{60}{30}\\right)^2 = 50 \\times 4 = 200\\,\\text{m}$$\n\n综上，原型管嘴直径应为 $50\\,\\text{mm}$（$0.05\\,\\text{m}$），水头 $h$ 应为 $200\\,\\text{m}$。",
+          "explanation": "1. **为什么不能用 $\\frac{\\pi}{4}d^2 V = q_V$ 硬算？** 模型数据中 $\\frac{\\pi}{4}d_{\\mathrm{m}}^2 V_{\\mathrm{m}} = 2.121\\times 10^{-2}\\,\\text{m}^3/\\text{s} \\neq 1.8\\times 10^{-2}\\,\\text{m}^3/\\text{s}$，说明存在出口流束收缩（收缩比约 $0.849$，$V_{\\mathrm{m}}$ 为射流收缩断面平均流速或实验测定局部流速）。严格采用相似比例尺 $\\frac{q_V}{q_{V_{\\mathrm{m}}}} = \\frac{V}{V_{\\mathrm{m}}}(\\frac{d}{d_{\\mathrm{m}}})^2$ 消去了收缩系数，恰好得到精确整数 $d = 50\\,\\text{mm}$。\n2. **为什么不用弗劳德相似算 $h$？** 此题管嘴由高压水头驱动（$h_{\\mathrm{m}}=50\\,\\text{m}$）且在自模化区同时指定了流量与射流流速，压力水头 $h$ 仅代表测压管压强 $\\Delta p/(\\rho g)$，应按欧拉数（阻力平方区水头损失系数不变）缩放，故 $h\\propto V^2$。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-15（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q16",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "如果一个球通过流体时的运动阻力 $F_{\\mathrm{D}}$ 是流体的密度 $\\rho$，粘度 $\\mu$，球径 $r$ 及速度 $v$ 的函数。用量纲分析法证明阻力 $F_{\\mathrm{D}}$ 可由下式给出：\n$$F_{\\mathrm{D}} = \\frac{\\mu^2}{\\rho} f\\left(\\frac{\\rho v r}{\\mu}\\right)$$\n同时，已知在很低的速度下，阻力 $F_{\\mathrm{D}}$ 与速度 $v$ 成正比，即 $F_{\\mathrm{D}} = \\kappa \\mu r v$，这里 $\\kappa$ 是无量纲数。若有相对密度为 $2.5$ 的细小微粒均匀地悬浮在深 $3.3\\,\\text{m}$ 静止的水中，把微粒当作直径为 $0.002\\,\\text{cm}$ 的球体，求需要多长时间水才能澄清？取 $\\kappa = 6\\pi$，$\\mu = 0.0013\\,\\text{kg}/(\\text{m}\\cdot\\text{s})$。",
+          "referenceAnswer": "**第一部分：用量纲分析法证明阻力公式**\n影响圆球运动阻力 $F_{\\mathrm{D}}$ 的物理量共有 $n = 5$ 个：$F_{\\mathrm{D}}, \\rho, \\mu, r, v$，涉及质量 $\\mathrm{M}$、长度 $\\mathrm{L}$、时间 $\\mathrm{T}$ 三个基本量纲（$k = 3$）。它们的量纲为：\n$$[F_{\\mathrm{D}}] = \\mathrm{M L T^{-2}},\\quad [\\rho] = \\mathrm{M L^{-3}},\\quad [\\mu] = \\mathrm{M L^{-1} T^{-1}},\\quad [r] = \\mathrm{L},\\quad [v] = \\mathrm{L T^{-1}}$$\n选取 $\\rho, \\mu, r$ 作为基本物理量（重复变量），其量纲矩阵行列式为\n$$\\det\\begin{pmatrix} 1 & 1 & 0 \\\\ -3 & -1 & 1 \\\\ 0 & -1 & 0 \\end{pmatrix} = 1 \\neq 0$$\n满足量纲独立条件。根据白金汉 $\\Pi$ 定理，可组成 $n - k = 5 - 3 = 2$ 个独立无量纲数群：\n1. 构造 $\\Pi_1 = F_{\\mathrm{D}}\\,\\rho^{a_1} \\mu^{b_1} r^{c_1}$：\n$$[\\Pi_1] = (\\mathrm{M L T^{-2}})(\\mathrm{M L^{-3}})^{a_1}(\\mathrm{M L^{-1} T^{-1}})^{b_1}(\\mathrm{L})^{c_1} = \\mathrm{M}^{1+a_1+b_1}\\mathrm{L}^{1-3a_1-b_1+c_1}\\mathrm{T}^{-2-b_1} = \\mathrm{M^0 L^0 T^0}$$\n   由各指数为零：$-2 - b_1 = 0 \\implies b_1 = -2$；$1 + a_1 + b_1 = 0 \\implies a_1 = 1$；$1 - 3a_1 - b_1 + c_1 = 0 \\implies c_1 = 0$。故\n$$\\Pi_1 = \\frac{\\rho F_{\\mathrm{D}}}{\\mu^2}$$\n2. 构造 $\\Pi_2 = v\\,\\rho^{a_2} \\mu^{b_2} r^{c_2}$：\n$$[\\Pi_2] = (\\mathrm{L T^{-1}})(\\mathrm{M L^{-3}})^{a_2}(\\mathrm{M L^{-1} T^{-1}})^{b_2}(\\mathrm{L})^{c_2} = \\mathrm{M}^{a_2+b_2}\\mathrm{L}^{1-3a_2-b_2+c_2}\\mathrm{T}^{-1-b_2} = \\mathrm{M^0 L^0 T^0}$$\n   解得 $b_2 = -1$，$a_2 = 1$，$c_2 = 1$，故\n$$\\Pi_2 = \\frac{\\rho v r}{\\mu}$$\n3. 由 $\\Pi$ 定理，$\\Pi_1 = f(\\Pi_2)$，即 $\\dfrac{\\rho F_{\\mathrm{D}}}{\\mu^2} = f\\left(\\dfrac{\\rho v r}{\\mu}\\right)$，移项得：\n$$F_{\\mathrm{D}} = \\frac{\\mu^2}{\\rho} f\\left(\\frac{\\rho v r}{\\mu}\\right)$$\n证毕。\n\n**第二部分：求细小微粒在水中的澄清时间**\n1. **确定颗粒参数**（对应斯托克斯公式 $F_{\\mathrm{D}} = 6\\pi \\mu r v$，$r$ 为球体半径）：\n   - 直径 $d = 0.002\\,\\text{cm} = 2 \\times 10^{-5}\\,\\text{m}$，故球体半径 $r = \\dfrac{d}{2} = 1 \\times 10^{-5}\\,\\text{m}$；\n   - 微粒密度 $\\rho_{\\mathrm{s}} = 2.5\\,\\rho_{\\text{水}} = 2.5 \\times 1000 = 2500\\,\\text{kg/m}^3$；\n   - 水深 $H = 3.3\\,\\text{m}$，动力粘度 $\\mu = 0.0013\\,\\text{kg/(m}\\cdot\\text{s)}$，取 $g = 9.81\\,\\text{m/s}^2$。\n\n2. **计算匀速沉降速度 $v$**：\n   细小微粒在静止水中达到终端沉降速度时，重力、浮力与斯托克斯阻力平衡：\n$$(\\rho_{\\mathrm{s}} - \\rho_{\\text{水}}) g \\cdot \\frac{4}{3}\\pi r^3 = 6\\pi \\mu r v$$\n   解得沉降速度：\n$$v = \\frac{2 r^2 (\\rho_{\\mathrm{s}} - \\rho_{\\text{水}}) g}{9\\mu} = \\frac{2 \\times (1 \\times 10^{-5})^2 \\times (2500 - 1000) \\times 9.81}{9 \\times 0.0013} = \\frac{2.943 \\times 10^{-6}}{0.0117} \\approx 2.5154 \\times 10^{-4}\\,\\text{m/s}$$\n   （检验雷诺数：$\\mathrm{Re}_d = \\dfrac{\\rho_{\\text{水}} v d}{\\mu} \\approx 3.87 \\times 10^{-3} \\ll 1$，完全满足低速斯托克斯区假定。）\n\n3. **求澄清时间 $t$**：\n   最顶层微粒沉降至池底 $H = 3.3\\,\\text{m}$ 处时水即全部澄清（忽略极短的初始加速阶段）：\n$$t = \\frac{H}{v} = \\frac{3.3}{2.51538 \\times 10^{-4}} \\approx 13119\\,\\text{s} \\approx 218.7\\,\\text{min} \\approx 3.64\\,\\text{h}\\quad (\\text{即 } 3\\,\\text{h}\\,38\\,\\text{min}\\,39\\,\\text{s})$$",
+          "explanation": "1. **重复变量技巧**：第一问证明若选 $(\\rho, v, r)$ 也能得到等价形式 $\\rho v^2 r^2 \\varphi(\\mathrm{Re})$，但直接选 $(\\rho, \\mu, r)$ 只需一步就能得出目标形式 $\\frac{\\mu^2}{\\rho} f\\left(\\frac{\\rho v r}{\\mu}\\right)$。\n2. **半径与直径易错点**：注意公式 $F_{\\mathrm{D}} = 6\\pi \\mu r v$ 中 $r$ 为**半径**，题干第二句给出「直径 $0.002\\,\\text{cm}$」，务必折半取 $r = 1\\times 10^{-5}\\,\\text{m}$ 并化为米，同时别忘记减去水的浮力 $\\rho_{\\text{水}}$。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-16（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q17",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "假定气体中的声速 $c$ 依赖于气体的密度 $\\rho$，压强 $p$ 和动力粘度 $\\mu$，试应用量纲分析法求出声速 $c$ 的函数关系。",
+          "referenceAnswer": "1. **列出物理量及基本量纲**：\n   问题共包含 $n = 4$ 个物理量：$c, \\rho, p, \\mu$，均由 $\\mathrm{M}, \\mathrm{L}, \\mathrm{T}$ 三个基本量纲（$k = 3$）构成：\n$$[c] = \\mathrm{L T^{-1}},\\quad [\\rho] = \\mathrm{M L^{-3}},\\quad [p] = \\mathrm{M L^{-1} T^{-2}},\\quad [\\mu] = \\mathrm{M L^{-1} T^{-1}}$$\n\n2. **检验量纲独立性并应用 $\\Pi$ 定理**：\n   选取 $\\rho, p, \\mu$ 作为重复变量，其量纲矩阵行列式为：\n$$\\det\\begin{pmatrix} 1 & 1 & 1 \\\\ -3 & -1 & -1 \\\\ 0 & -2 & -1 \\end{pmatrix} = 2 \\neq 0$$\n   量纲矩阵满秩（$k = 3$），因此共有 $n - k = 4 - 3 = 1$ 个无量纲数群 $\\Pi_1$：\n$$\\Pi_1 = c\\,\\rho^{a} p^{b} \\mu^{d}$$\n   代入量纲并令 $\\mathrm{M},\\mathrm{L},\\mathrm{T}$ 指数为零：\n$$[\\Pi_1] = (\\mathrm{L T^{-1}})(\\mathrm{M L^{-3}})^a(\\mathrm{M L^{-1} T^{-2}})^b(\\mathrm{M L^{-1} T^{-1}})^d = \\mathrm{M}^{a+b+d}\\mathrm{L}^{1-3a-b-d}\\mathrm{T}^{-1-2b-d} = \\mathrm{M^0 L^0 T^0}$$\n   列指数方程组：\n$$\\begin{cases} a + b + d = 0 \\\\ 1 - 3a - b - d = 0 \\\\ -1 - 2b - d = 0 \\end{cases}$$\n   前两式相加得 $1 - 2a = 0 \\implies a = \\dfrac{1}{2}$；代入第一式得 $b + d = -\\dfrac{1}{2}$，与第三式 $-2b - d = 1$ 相加得 $-b = \\dfrac{1}{2} \\implies b = -\\dfrac{1}{2}$，进而解得 $d = 0$。\n\n3. **得出声速函数关系**：\n   唯一的无量纲数群为 $\\Pi_1 = c\\,\\rho^{1/2} p^{-1/2} \\mu^0 = c\\sqrt{\\dfrac{\\rho}{p}}$。由 $\\Pi$ 定理，仅含一个 $\\Pi$ 数时其必为无量纲常数 $C$：\n$$c\\sqrt{\\frac{\\rho}{p}} = C \\implies c = C\\sqrt{\\frac{p}{\\rho}}$$\n   （注意：动力粘度 $\\mu$ 的指数 $d = 0$，说明在此物理假设下声速与 $\\mu$ 无关。对于理想气体等熵声波，热力学理论给出 $C = \\sqrt{\\gamma}$，即 $c = \\sqrt{\\gamma p/\\rho}$，其中 $\\gamma = c_p/c_V$ 为比热比。）",
+          "explanation": "这是一道极具启发性的量纲分析经典题：即使在初步假设中加入了动力粘度 $\\mu$，量纲分析也会自动给出 $d = 0$，揭示出「缺乏特征长度或频率尺度时，粘性 $\\mu$ 无法与 $c, \\rho, p$ 组成无量纲数」的物理事实（宏观无边界气体中小振幅声速取决于弹性压缩性而非粘性）。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-17（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q18",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "流体流动的压强损失 $\\Delta p$ 决定于流速 $v$，密度 $\\rho$ 和一些线性尺寸 $s$，$s_1$，$s_2$，重力 $g$，粘度 $\\mu$ 和体积弹性模量 $K$。试求它的函数式。",
+          "referenceAnswer": "1. **整理变量个数与基本量纲**：\n   影响压强损失 $\\Delta p$ 的全部物理量共有 $n = 9$ 个：$\\Delta p, v, \\rho, s, s_1, s_2, g, \\mu, K$；基本量纲为 $\\mathrm{M}, \\mathrm{L}, \\mathrm{T}$（$k = 3$）：\n$$[\\Delta p] = [K] = \\mathrm{M L^{-1} T^{-2}},\\quad [v] = \\mathrm{L T^{-1}},\\quad [\\rho] = \\mathrm{M L^{-3}}$$\n$$[s] = [s_1] = [s_2] = \\mathrm{L},\\quad [g] = \\mathrm{L T^{-2}},\\quad [\\mu] = \\mathrm{M L^{-1} T^{-1}}$$\n\n2. **选取重复变量并求解全部 $\\Pi$ 数**：\n   选取 $\\rho, v, s$ 作为 $3$ 个基本物理量（其量纲矩阵行列式为 $1 \\neq 0$，覆盖全部三个基本量纲）。由白金汉 $\\Pi$ 定理，共有 $n - k = 9 - 3 = 6$ 个独立无量纲 $\\Pi$ 数：\n   - **$\\Pi_1$（由 $\\Delta p$ 组成）**：$\\Pi_1 = \\Delta p\\,\\rho^{a_1} v^{b_1} s^{c_1} \\implies a_1=-1,\\ b_1=-2,\\ c_1=0$，得\n$$\\Pi_1 = \\frac{\\Delta p}{\\rho v^2} = \\mathrm{Eu}\\quad (\\text{欧拉数})$$\n   - **$\\Pi_2, \\Pi_3$（由其余几何尺寸 $s_1, s_2$ 组成）**：\n$$\\Pi_2 = \\frac{s_1}{s},\\qquad \\Pi_3 = \\frac{s_2}{s}\\quad (\\text{几何比例因子})$$\n   - **$\\Pi_4$（由重力加速度 $g$ 组成）**：$\\Pi_4 = g\\,\\rho^{a_4} v^{b_4} s^{c_4} \\implies a_4=0,\\ b_4=-2,\\ c_4=1$，得\n$$\\Pi_4 = \\frac{g s}{v^2} = \\frac{1}{\\mathrm{Fr}^2}\\quad \\left(\\text{取等效变量 } \\mathrm{Fr} = \\frac{v}{\\sqrt{gs}}\\right)$$\n   - **$\\Pi_5$（由动力粘度 $\\mu$ 组成）**：$\\Pi_5 = \\mu\\,\\rho^{a_5} v^{b_5} s^{c_5} \\implies a_5=-1,\\ b_5=-1,\\ c_5=-1$，得\n$$\\Pi_5 = \\frac{\\mu}{\\rho v s} = \\frac{1}{\\mathrm{Re}}\\quad \\left(\\text{等效于雷诺数 } \\mathrm{Re} = \\frac{\\rho v s}{\\mu}\\right)$$\n   - **$\\Pi_6$（由体积弹性模量 $K$ 组成）**：$\\Pi_6 = K\\,\\rho^{a_6} v^{b_6} s^{c_6} \\implies a_6=-1,\\ b_6=-2,\\ c_6=0$，得\n$$\\Pi_6 = \\frac{K}{\\rho v^2} = \\frac{1}{\\mathrm{Ca}} = \\frac{1}{\\mathrm{Ma}^2}\\quad \\left(\\text{因流体声速 } c=\\sqrt{\\frac{K}{\\rho}},\\ \\mathrm{Ma}=\\frac{v}{c}=\\frac{v}{\\sqrt{K/\\rho}}\\right)$$\n\n3. **写出无量纲函数式**：\n$$\\frac{\\Delta p}{\\rho v^2} = f\\left(\\frac{s_1}{s},\\, \\frac{s_2}{s},\\, \\frac{v}{\\sqrt{g s}},\\, \\frac{\\rho v s}{\\mu},\\, \\frac{v}{\\sqrt{K/\\rho}}\\right)$$\n   或改写为压强损失显式表达式：\n$$\\Delta p = \\rho v^2\\,f\\left(\\frac{s_1}{s},\\, \\frac{s_2}{s},\\, \\mathrm{Fr},\\, \\mathrm{Re},\\, \\mathrm{Ma}\\right)$$",
+          "explanation": "本题通过一次量纲分析同时导出了流体力学中最重要的全部核心无量纲数群：欧拉数 $\\mathrm{Eu}$、几何相似比 $s_1/s, s_2/s$、弗劳德数 $\\mathrm{Fr}$、雷诺数 $\\mathrm{Re}$ 与柯西数/马赫数 $\\mathrm{Ca}/\\mathrm{Ma}$。注意由于无量纲数的倒数或幂次仍无量纲，工程习惯上常把 $\\Pi_4, \\Pi_5, \\Pi_6$ 转化为标准的 $\\mathrm{Fr}, \\mathrm{Re}, \\mathrm{Ma}$ 放进函数括号内。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-18（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q19",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "有一直径为 $d$，密度为 $\\rho$ 的圆球在充满密度为 $\\rho_1$，粘度为 $\\mu_1$ 的无限空间中沉降。试用量纲分析法来确定其沉降速度 $v = f(d, g, \\rho, \\rho_1, \\mu_1)$ 的关系式。",
+          "referenceAnswer": "1. **列出物理量及基本量纲**：\n   问题共含 $n = 6$ 个物理量：$v, d, g, \\rho, \\rho_1, \\mu_1$，基本量纲为 $\\mathrm{M}, \\mathrm{L}, \\mathrm{T}$（$k = 3$）：\n$$[v] = \\mathrm{L T^{-1}},\\quad [d] = \\mathrm{L},\\quad [g] = \\mathrm{L T^{-2}},\\quad [\\rho] = [\\rho_1] = \\mathrm{M L^{-3}},\\quad [\\mu_1] = \\mathrm{M L^{-1} T^{-1}}$$\n\n2. **选取重复变量并应用 $\\Pi$ 定理**：\n   因待求沉降速度 $v$ 放在等式左端，故不选 $v$ 为重复变量；选取 $d, g, \\rho_1$ 为三个基本量（量纲矩阵行列式为 $-2 \\neq 0$，包含全部三个基本量纲）。可构造 $n - k = 6 - 3 = 3$ 个独立无量纲 $\\Pi$ 数：\n   - **$\\Pi_1$（由 $v$ 组成）**：$\\Pi_1 = v\\,d^{a_1} g^{b_1} \\rho_1^{c_1}$\n$$\\begin{cases} c_1 = 0 \\\\ 1 + a_1 + b_1 - 3c_1 = 0 \\\\ -1 - 2b_1 = 0 \\end{cases} \\implies a_1 = -\\frac{1}{2},\\quad b_1 = -\\frac{1}{2},\\quad c_1 = 0 \\implies \\Pi_1 = \\frac{v}{\\sqrt{g d}}$$\n   - **$\\Pi_2$（由球密度 $\\rho$ 组成）**：$\\Pi_2 = \\rho\\,d^{a_2} g^{b_2} \\rho_1^{c_2} \\implies a_2=0,\\ b_2=0,\\ c_2=-1$，得\n$$\\Pi_2 = \\frac{\\rho}{\\rho_1}$$\n   - **$\\Pi_3$（由流体粘度 $\\mu_1$ 组成）**：$\\Pi_3 = \\mu_1\\,d^{a_3} g^{b_3} \\rho_1^{c_3}$\n$$\\begin{cases} 1 + c_3 = 0 \\\\ -1 + a_3 + b_3 - 3c_3 = 0 \\\\ -1 - 2b_3 = 0 \\end{cases} \\implies c_3 = -1,\\quad b_3 = -\\frac{1}{2},\\quad a_3 = -\\frac{3}{2}$$\n     故\n$$\\Pi_3 = \\frac{\\mu_1}{\\rho_1 d \\sqrt{g d}}$$\n\n3. **得到沉降速度关系式**：\n   由 $\\Pi_1 = \\varphi(\\Pi_2, \\Pi_3)$，得：\n$$v = \\sqrt{g d}\\,\\varphi\\left(\\frac{\\rho}{\\rho_1},\\, \\frac{\\mu_1}{\\rho_1 d \\sqrt{g d}}\\right)$$\n   （注：若改选 $d, \\rho_1, \\mu_1$ 为重复变量，则 $\\Pi$ 数变为 $\\dfrac{\\rho_1 v d}{\\mu_1}$、$\\dfrac{\\rho}{\\rho_1}$ 与阿基米德/伽利略数 $\\mathrm{Ga}=\\dfrac{\\rho_1^2 g d^3}{\\mu_1^2}$，得到完全等价的表达式 $v = \\dfrac{\\mu_1}{\\rho_1 d}\\psi\\left(\\dfrac{\\rho}{\\rho_1},\\, \\dfrac{\\rho_1^2 g d^3}{\\mu_1^2}\\right)$。）",
+          "explanation": "1. **重复变量选择原则**：待求目标物理量（本题为 $v$）不能选作重复变量，否则目标量会混入所有 $\\Pi$ 数中而无法显式解出 $v = \\dots$。\n2. **物理解检验**：对比斯托克斯低速沉降速度 $v = \\frac{g d^2(\\rho - \\rho_1)}{18\\mu_1} = \\sqrt{g d}\\cdot\\frac{1}{18}\\left(\\frac{\\rho}{\\rho_1} - 1\\right)\\left(\\frac{\\mu_1}{\\rho_1 d\\sqrt{g d}}\\right)^{-1}$，恰好完全符合上述量纲分析导出形式。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-19（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch08-q20",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "试用量纲分析法验证通过薄壁小孔的气体流量 $q_{\\mathrm{m}}$ 等于\n$$q_{\\mathrm{m}} = d^2 \\sqrt{\\frac{\\Delta p}{\\rho}} f\\left(\\frac{\\mu}{d \\sqrt{\\Delta p \\cdot \\rho}}\\right)$$\n式中 $d$ 为小孔直径，$\\Delta p$ 为小孔两端压差，$\\rho$ 为气体密度，$\\mu$ 为气体的动力粘度。",
+          "referenceAnswer": "1. **明确各物理量量纲（注意公式右端量为体积流量量纲 $\\mathrm{L^3 T^{-1}}$）**：\n   共有 $n = 5$ 个物理量：$q_{\\mathrm{m}}, d, \\Delta p, \\rho, \\mu$，由 $\\mathrm{M}, \\mathrm{L}, \\mathrm{T}$ 三个基本量纲（$k = 3$）描述。从待验证式右端 $[d^2\\sqrt{\\Delta p/\\rho}]=\\mathrm{L^2}\\cdot\\mathrm{L T^{-1}}=\\mathrm{L^3 T^{-1}}$ 可知，此处气体流量 $q_{\\mathrm{m}}$ 为体积流量（$[q_{\\mathrm{m}}] = \\mathrm{L^3 T^{-1}}$）：\n$$[q_{\\mathrm{m}}] = \\mathrm{L^3 T^{-1}},\\quad [d] = \\mathrm{L},\\quad [\\Delta p] = \\mathrm{M L^{-1} T^{-2}},\\quad [\\rho] = \\mathrm{M L^{-3}},\\quad [\\mu] = \\mathrm{M L^{-1} T^{-1}}$$\n\n2. **选取重复变量 $d, \\Delta p, \\rho$ 并验证量纲独立性**：\n   量纲矩阵行列式为：\n$$\\det\\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & -1 & -3 \\\\ 0 & -2 & 0 \\end{pmatrix} = -2 \\neq 0$$\n   故 $d, \\Delta p, \\rho$ 量纲独立。由白金汉 $\\Pi$ 定理，独立无量纲数群共有 $n - k = 5 - 3 = 2$ 个：\n   - **$\\Pi_1$（由 $q_{\\mathrm{m}}$ 组成）**：$\\Pi_1 = q_{\\mathrm{m}}\\,d^{a_1}(\\Delta p)^{b_1}\\rho^{c_1}$\n$$[\\Pi_1] = (\\mathrm{L^3 T^{-1}})\\mathrm{L}^{a_1}(\\mathrm{M L^{-1} T^{-2}})^{b_1}(\\mathrm{M L^{-3}})^{c_1} = \\mathrm{M}^{b_1+c_1}\\mathrm{L}^{3+a_1-b_1-3c_1}\\mathrm{T}^{-1-2b_1} = \\mathrm{M^0 L^0 T^0}$$\n     列指数方程：\n$$\\begin{cases} b_1 + c_1 = 0 \\\\ 3 + a_1 - b_1 - 3c_1 = 0 \\\\ -1 - 2b_1 = 0 \\end{cases} \\implies b_1 = -\\frac{1}{2},\\quad c_1 = \\frac{1}{2},\\quad a_1 = -2$$\n     因此：\n$$\\Pi_1 = \\frac{q_{\\mathrm{m}}}{d^2\\sqrt{\\Delta p / \\rho}}$$\n   - **$\\Pi_2$（由 $\\mu$ 组成）**：$\\Pi_2 = \\mu\\,d^{a_2}(\\Delta p)^{b_2}\\rho^{c_2}$\n$$[\\Pi_2] = (\\mathrm{M L^{-1} T^{-1}})\\mathrm{L}^{a_2}(\\mathrm{M L^{-1} T^{-2}})^{b_2}(\\mathrm{M L^{-3}})^{c_2} = \\mathrm{M}^{1+b_2+c_2}\\mathrm{L}^{-1+a_2-b_2-3c_2}\\mathrm{T}^{-1-2b_2} = \\mathrm{M^0 L^0 T^0}$$\n     列指数方程：\n$$\\begin{cases} 1 + b_2 + c_2 = 0 \\\\ -1 + a_2 - b_2 - 3c_2 = 0 \\\\ -1 - 2b_2 = 0 \\end{cases} \\implies b_2 = -\\frac{1}{2},\\quad c_2 = -\\frac{1}{2},\\quad a_2 = -1$$\n     因此：\n$$\\Pi_2 = \\frac{\\mu}{d\\sqrt{\\Delta p\\cdot\\rho}}$$\n\n3. **写出无量纲函数关系**：\n   由 $\\Pi_1 = f(\\Pi_2)$，整理即得：\n$$q_{\\mathrm{m}} = d^2\\sqrt{\\frac{\\Delta p}{\\rho}}\\,f\\left(\\frac{\\mu}{d\\sqrt{\\Delta p\\cdot\\rho}}\\right)$$\n   证毕。\n   （符号附注：按现行国标习惯，体积流量通常记作 $q_V$，质量流量记作 $q_m$。由上式量纲可知本题中的 $q_{\\mathrm{m}}$ 实指**体积流量**；若表示质量流量 $[q_m]=\\mathrm{M T^{-1}}$，则应乘以 $\\rho$ 写为 $q_m = d^2\\sqrt{\\Delta p\\cdot\\rho}\\,f\\left(\\frac{\\mu}{d\\sqrt{\\Delta p\\cdot\\rho}}\\right)$。）",
+          "explanation": "1. **教材符号勘误**：原教材将传统符号体积流量 $Q$ 改版为 $q_{\\mathrm{m}}$ 时未用体积下标 $q_V$，容易引起与质量流量符号混淆。做量纲分析时务必先看公式右端量纲 $[d^2\\sqrt{\\Delta p/\\rho}] = \\mathrm{L^3 T^{-1}}$，从而确认 $q_{\\mathrm{m}}$ 代表体积流量。\n2. **无量纲数物理意义**：括号内的 $\\dfrac{\\mu}{d\\sqrt{\\Delta p\\cdot\\rho}} = \\dfrac{\\mu}{\\rho d\\sqrt{\\Delta p/\\rho}}$ 本质上是以压差特征速度 $v_c = \\sqrt{\\Delta p/\\rho}$ 定义的雷诺数的倒数，反映了小孔泄流流量系数对压差雷诺数的依赖关系。",
+          "source": "《工程流体力学（第 3 版）》第 8 章 流动相似原理基础 · 习题 8-20（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本试卷收录《工程流体力学（第 3 版）》第 8 章「流动相似原理基础」全部 20 道课后习题（8-1 至 8-20），对应课程第 6 章 §6.6 量纲分析和相似理论。",
+    "原教材未附习题标准答案，所有选择题答案、量纲分析推导及模型-原型相似换算均由 AI 独立演算核对；数值计算统一取 g = 9.81 m/s²、水密度 ρ = 1000 kg/m³（题干另有规定者按题干取值）。"
+  ]
+}

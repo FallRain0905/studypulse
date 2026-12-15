@@ -1,0 +1,582 @@
+{
+  "chapter": 4,
+  "title": "第 4 章 流体力学基本方程组",
+  "subtitle": "系统与控制体 / 雷诺输运定理 / 积分形式基本方程 / 微分形式基本方程 / 定解条件",
+  "estimatedMinutes": 110,
+  "learningGoals": [
+    "分清流体系统（对应拉格朗日法）与控制体/控制面（对应欧拉法）的定义与交换特征",
+    "会用 t 与 t+δt 时刻的 I/II/III 区域拆分严格推导雷诺输运定理，说清「时变项」与「对流净通量项」的物理意义",
+    "会由雷诺输运定理分别令 η=1、η=u⃗、η=ε+u²/2 导出积分形式的连续性方程、动量方程和能量方程",
+    "熟练运用控制体 5 步法与一维稳定流动量方程计算弯管受力与射流冲击挡板受力，分清作用在流体上的力与作用在壁面上的反力",
+    "理清由积分能量方程经高斯散度定理与 5 步简化推至伯努利方程的过程，熟练互换水头、能量、压力三种伯努利方程形式",
+    "掌握由积分+高斯散度定理和由微元六面体泰勒展开两条路线推导微分连续性方程，理解不可压缩条件 ∇·u⃗=0 与线变形速率的关系",
+    "理解微分动量方程（柯西运动方程）的应力张量展开与向欧拉方程、N-S 方程的退化路径，以及微分能量方程",
+    "掌握流体力学定解条件（初始条件、固壁无滑移/法向无穿透条件、流体相界面速度与切应力连续条件）并求解双层平板剪切流"
+  ],
+  "intro": "第 4 章是全书的理论核心，把第 3 章建立的流体运动学描述与第 1 章的受力分析（质量力、表面力）结合三大物理守恒定律，组装成流体动力学基本方程组。整章遵循一条清晰的推导主线：物理学的基本守恒定律（质量、动量、能量守恒）都是针对「流体系统」陈述的，而工程上更关心固定空间区域（控制体）内的流动规律；「雷诺输运定理」正是打通系统（拉格朗日视角）与控制体（欧拉视角）的数学桥梁。跨过这座桥，便得到面向整段管路或设备受力分析的「积分形式三大方程」，再结合高斯散度定理或微元六面体泰勒展开，进一步局部化为求解流场每一点速度与压强的「微分形式三大方程」（包括向第 5 章欧拉方程与第 6 章 N-S 方程演进的柯西运动方程），最后配齐初始条件与边界条件（定解条件），使流动问题在数学上封闭可解。",
+  "sections": [
+    {
+      "id": "fluid-ch04-s1",
+      "title": "§4.1 系统与控制体：拉格朗日法到欧拉法的分析对象转换",
+      "concept": "流体运动学加上流体质点/微团的受力分析，就构成流体动力学基本方程组。质量守恒对应连续性方程，动量守恒对应运动方程，能量守恒对应能量/伯努利方程（另还有动量矩守恒）。然而，经典物理学中的守恒定律都是针对确定质量的「流体系统」建立的。所谓流体系统（Fluid system），是指由确定不变的流体质点组成的流体单元，系统外的一切叫外界，分隔两者的真实或假想表面叫边界；系统与拉格朗日法相联系，质点始终不变（无质量交换），但位置、形状、体积随时间变化，边界上存在动量、能量交换与外界作用力。实际工程（如管道、泵、喷管）很难全程跟踪同一批流体质点及其变形边界，而是关心空间中某一固定区域的流动行为，由此引入「控制体」（Control volume, CV）：相对于选定坐标系位置和任意确定形状固定不变的空间区域，其边界面称为「控制面」（Control surface, CS）。控制体与欧拉法相联系，控制面固定不动，流体质点可自由穿入穿出，因此控制面上同时存在质量、动量、能量交换和外部作用力。如何把基于系统的守恒定律改写成面向控制体的表达形式，正是下一节雷诺输运定理要解决的核心问题。",
+      "syntaxCard": {
+        "title": "流体系统 vs 控制体 核心对照",
+        "syntax": "系统（拉格朗日法，追踪质点，质量不变）$\\xrightarrow{\\text{雷诺输运定理}}$ 控制体（欧拉法，固定空间，允许质量穿行）",
+        "breakdown": [
+          {
+            "part": "流体系统（System）",
+            "meaning": "由确定不变的流体质点组成；位置、形状、体积可变；边界无质量交换，但有动量、能量交换及外力作用"
+          },
+          {
+            "part": "控制体（CV）与控制面（CS）",
+            "meaning": "相对坐标系有固定位置和任意确定形状的空间区域及其边界；流体可穿越控制面，存在质量、动量、能量交换和受力"
+          },
+          {
+            "part": "两大研究方法对应",
+            "meaning": "系统 $\\leftrightarrow$ 拉格朗日法（跟质点）；控制体 $\\leftrightarrow$ 欧拉法（守空间）"
+          }
+        ]
+      },
+      "keyRules": [
+        "三大守恒定律的工程对应：质量守恒 $\\to$ 连续性方程；动量守恒 $\\to$ 运动方程；能量守恒 $\\to$ 伯努利方程/能量方程。",
+        "流体系统的 6 条特征：(1) 可为局部或全部流场质点系；(2) 位置、形状、体积可变；(3) 所含质点与质量不变；(4) 边界无质量交换；(5) 与外界有动量和能量交换；(6) 边界受外界作用力。",
+        "控制体的 4 条特征：(1) 控制面相对坐标系固定；(2) 控制面存在质量交换（流入/流出）；(3) 控制面存在动量与能量交换；(4) 控制面受控制体外物体对控制体内流体的作用力。",
+        "物理守恒定律原生表述针对「系统」，工程计算常用「控制体」，二者转换依赖「雷诺输运定理」。"
+      ],
+      "codeDemo": {
+        "title": "针对同一弯管流动，区分「系统」与「控制体」的选取方式",
+        "code": "设水流稳态流经水平弯管 1-1 断面与 2-2 断面之间的区域：\n1. 若取「流体系统」：在 $t$ 时刻框选 1-1 与 2-2 之间的这批水体（区域 $\\mathrm{I}+\\mathrm{II}$）。经过 $\\delta t$ 后，这批完全相同的水质点向下游移动到了新的位置（区域 $\\mathrm{II}+\\mathrm{III}$），边界形状随流速分布变形，但内部没有任何水质点进出边界。\n2. 若取「控制体」：直接用弯管内壁与 1-1、2-2 两个空间截面围成固定几何区域 CV。任意时刻在 1-1 面都有新水体流入，在 2-2 面都有旧水体流出；CV 本身位置与形状丝毫不动。",
+        "expectedOutput": "系统守质量不变但边界随流变形；控制体守空间不变但控制面有质量通量穿行",
+        "lineByLine": [
+          "框选「同一批质点」属于系统思维，对应的物理定律（如牛顿第二定律、热力学第一定律）可以直接套用。",
+          "固定「弯管内腔空间」属于控制体思维，1-1 与 2-2 截面就是控制面的进出口部分，管壁内表面是控制面的无穿透部分。",
+          "在工程水力计算中，用固定的控制体更便于直接读取截面的压强表和平均流速。"
+        ]
+      },
+      "cautionBox": {
+        "title": "混淆控制体与微团、或误认为系统没有能量/动量交换",
+        "wrongCode": "系统与外界完全孤立，既没有质量交换，也没有动量和能量交换",
+        "rightCode": "封闭系统边界只是「无质量交换」，但仍存在「动量交换、能量交换与外力作用」",
+        "why": "系统与外界的界定仅锁定了流体质点群（质量守恒）。外界对系统边界的压力、切力和传热都会改变系统的动量与能量，只是物质质点本身不穿越系统边界。"
+      }
+    },
+    {
+      "id": "fluid-ch04-s2",
+      "title": "§4.2 雷诺输运定理：系统变化率与控制体通量的桥梁",
+      "concept": "为了将面向流体系统的守恒规律转换为面向固定控制体（CV）的表达，设 $N$ 为 $t$ 时刻系统内某广延物理量的总和，$\\eta$ 为单位质量流体具有的该物理量（称强度量，如 $\\eta=1$ 对应质量，$\\eta=\\vec{u}$ 对应动量，$\\eta=\\varepsilon+u^2/2$ 对应能量），于是 $N=\\int_{sys}\\eta\\rho\\,dV$。考察相邻两时刻：$t$ 时刻系统与固定控制体 CV 完全重合，共同占据空间 $\\mathrm{I}+\\mathrm{II}$；经过微小时段 $\\delta t$ 后，控制体仍占 $\\mathrm{I}+\\mathrm{II}$，而原系统随流体流动移至 $\\mathrm{II}+\\mathrm{III}$，其中 $\\mathrm{II}$ 为重合区，$\\mathrm{I}$ 为系统离开后控制体新涌入的部分，$\\mathrm{III}$ 为系统流出控制体的部分。在 $N_{t+\\delta t}-N_t$ 中恒等加减 $\\left(\\int_{\\mathrm{I}}\\eta\\rho\\,dV\\right)_{t+\\delta t}$ 并除以 $\\delta t$，即可将系统变化率拆为「控制体内物理量的时间变化率」加上「流出区 $\\mathrm{III}$ 减去流入区 $\\mathrm{I}$ 的变化率」。再把 $\\delta t$ 内经流出面 $S_1$ 和流入面 $S_2$ 扫过的柱体体积写成微元面积通量（在 $S_1$ 流出面上外法线与速度夹角为锐角，$\\vec{u}\\cdot d\\vec{A}>0$；在 $S_2$ 流入面上外法线与速度夹角为钝角，$\\vec{u}\\cdot d\\vec{A}<0$，因此「流出减流入」恰好统一为整个闭合控制面 CS 上的积分 $+\\int_{CS}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$）。取 $\\delta t\\to 0$，即得雷诺输运定理。令单位体积物理量 $\\psi=\\eta\\rho$，定理右侧两项分别代表「时间不均匀性引起的变化量（时变）」和「对流引起的变化量（位变）」，与第 3 章欧拉法质点导数 $\\frac{D\\Psi}{Dt}=\\frac{\\partial\\Psi}{\\partial t}+\\vec{u}\\cdot\\nabla\\Psi$ 的物理本质完全一致。",
+      "syntaxCard": {
+        "title": "雷诺输运定理（Reynolds Transport Theorem）",
+        "syntax": "$$\\frac{dN}{dt}=\\frac{d}{dt}\\int_{sys}\\eta\\rho\\,dV=\\frac{\\partial}{\\partial t}\\int_{CV}\\eta\\rho\\,dV+\\int_{CS}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$$",
+        "breakdown": [
+          {
+            "part": "$\\dfrac{dN}{dt}=\\dfrac{d}{dt}\\int_{sys}\\eta\\rho\\,dV$",
+            "meaning": "系统内物理量随时间的变化率（拉格朗日全导数）"
+          },
+          {
+            "part": "$\\dfrac{\\partial}{\\partial t}\\int_{CV}\\eta\\rho\\,dV$",
+            "meaning": "控制体内物理量随时间的变化率（时间不均匀性引起的「时变」项）"
+          },
+          {
+            "part": "$\\int_{CS}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$",
+            "meaning": "单位时间经过整个闭合控制面 CS 的物理量净流出通量（对流引起的「位变」项）"
+          },
+          {
+            "part": "$d\\vec{A}=\\vec{n}\\,dA$",
+            "meaning": "控制面微元面积矢量，方向规定为控制体的「外法线」方向"
+          }
+        ]
+      },
+      "keyRules": [
+        "物理量对应关系：质量守恒取 $\\eta=1$；动量守恒取 $\\eta=\\vec{u}$；能量守恒取 $\\eta=\\varepsilon+u^2/2$。",
+        "区域拆分记忆：$t$ 时刻系统与 CV 重合为 $\\mathrm{I}+\\mathrm{II}$；$t+\\delta t$ 时刻系统为 $\\mathrm{II}+\\mathrm{III}$，CV 仍为 $\\mathrm{I}+\\mathrm{II}$；关键配项是恒等加减 $(\\int_{\\mathrm{I}}\\eta\\rho\\,dV)_{t+\\delta t}$。",
+        "外法线符号法则：$d\\vec{A}$ 永远指向控制体外部。流出面 $\\vec{u}\\cdot d\\vec{A}>0$（贡献正通量），流入面 $\\vec{u}\\cdot d\\vec{A}<0$（贡献负通量），壁面无穿透 $\\vec{u}\\cdot d\\vec{A}=0$。",
+        "稳定流简化规律：流场参数不随时间变化（$\\partial/\\partial t=0$）时，雷诺输运定理右侧第一项（控制体时变项）直接为零，只剩控制面净通量积分。",
+        "与质点导数的类比：令 $\\psi=\\eta\\rho$，积分形式的「控制体时变 + 控制面净通量」与微元质点导数的「局部导数 $\\partial\\Psi/\\partial t$ + 迁移导数 $(\\vec{u}\\cdot\\nabla)\\Psi$」同样体现了「时变 + 位变」。"
+      ],
+      "codeDemo": {
+        "title": "雷诺输运定理从 I/II/III 分区到闭合控制面积分的 4 步推导",
+        "code": "第 1 步（写出两时刻系统的积分）：\n$$N_t=\\left(\\int_{\\mathrm{I}+\\mathrm{II}}\\eta\\rho\\,dV\\right)_t,\\qquad N_{t+\\delta t}=\\left(\\int_{\\mathrm{II}}\\eta\\rho\\,dV\\right)_{t+\\delta t}+\\left(\\int_{\\mathrm{III}}\\eta\\rho\\,dV\\right)_{t+\\delta t}$$\n第 2 步（恒等加减 $\\mathrm{I}$ 区在 $t+\\delta t$ 的积分并除以 $\\delta t$）：\n$$\\frac{N_{t+\\delta t}-N_t}{\\delta t}=\\frac{\\left(\\int_{\\mathrm{I}+\\mathrm{II}}\\eta\\rho\\,dV\\right)_{t+\\delta t}-\\left(\\int_{\\mathrm{I}+\\mathrm{II}}\\eta\\rho\\,dV\\right)_t}{\\delta t}+\\frac{\\left(\\int_{\\mathrm{III}}\\eta\\rho\\,dV\\right)_{t+\\delta t}}{\\delta t}-\\frac{\\left(\\int_{\\mathrm{I}}\\eta\\rho\\,dV\\right)_{t+\\delta t}}{\\delta t}$$\n第 3 步（将 $\\mathrm{III}$ 流出与 $\\mathrm{I}$ 流入转为 $S_1$ 与 $S_2$ 面积分）：\n$$\\frac{\\int_{\\mathrm{III}}\\eta\\rho\\,dV}{\\delta t}\\to\\int_{S_1}\\eta\\rho\\vec{u}\\cdot d\\vec{A},\\qquad -\\frac{\\int_{\\mathrm{I}}\\eta\\rho\\,dV}{\\delta t}\\to -\\int_{S_2}\\eta\\rho\\vec{u}\\cdot (-d\\vec{A})_{\\text{内}}=\\int_{S_2}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$$\n第 4 步（取 $\\delta t\\to 0$，$\\mathrm{I}+\\mathrm{II}=CV$，$S_1\\cup S_2=CS$）：\n$$\\frac{dN}{dt}=\\frac{\\partial}{\\partial t}\\left(\\int_{CV}\\eta\\rho\\,dV\\right)+\\int_{CS}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$$",
+        "expectedOutput": "dN/dt = ∂/∂t ∫_CV ηρ dV + ∫_CS ηρ (u⃗·dA⃗)",
+        "lineByLine": [
+          "第 1 步利用了 $t$ 时刻系统边界与控制面恰好重合的前提，把系统写成重合区 $\\mathrm{II}$ 加上上下游月牙区 $\\mathrm{I}$ 或 $\\mathrm{III}$。",
+          "第 2 步是推导核心技巧：为了凑出控制体（固定域 $\\mathrm{I}+\\mathrm{II}$）在不同时刻的导数，把 $(\\int_{\\mathrm{II}})_{t+\\delta t}$ 补成 $(\\int_{\\mathrm{I}+\\mathrm{II}})_{t+\\delta t}$ 并同时减去 $(\\int_{\\mathrm{I}})_{t+\\delta t}$。",
+          "第 3 步需要注意 $S_2$ 流入面上的速度指向控制体内部，与外法线 $d\\vec{A}$ 相反，因此流入量本身等于 $-\\int_{S_2}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$，减去流入量恰好变成正号 $+\\int_{S_2}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$。",
+          "第 4 步中，因为控制体空间域固定，对固定区域求时间极限写成偏导数 $\\partial/\\partial t$。"
+        ]
+      },
+      "cautionBox": {
+        "title": "写反控制面流入项与流出项的符号",
+        "wrongCode": "展开 $\\int_{CS}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$ 时，把流入面和流出面通量简单相加：$\\eta_1\\rho_1 u_1 A_1 + \\eta_2\\rho_2 u_2 A_2$",
+        "rightCode": "控制面总通量恒为「流出减流入」：在流出面 $\\vec{u}\\cdot d\\vec{A}=+u_n dA$，在流入面 $\\vec{u}\\cdot d\\vec{A}=-u_n dA$，故为 $\\eta_2\\rho_2 v_2 A_2 - \\eta_1\\rho_1 v_1 A_1$",
+        "why": "面积微元矢量 $d\\vec{A}$ 默认朝向控制体外侧。进口处流体流向控制体内侧，速度与外法线夹角为 $180^\\circ$（若正交入流），点积天然带负号。"
+      }
+    },
+    {
+      "id": "fluid-ch04-s3",
+      "title": "§4.3 积分形式基本方程（一）：连续性方程与动量方程",
+      "concept": "把具体物理量代入雷诺输运定理，即可直接写出积分形式守恒方程。(1) 质量守恒（连续性方程）：取 $\\eta=1$，系统质量在运动中不变（$dN/dt=0$），得 $\\frac{\\partial}{\\partial t}\\int_{CV}\\rho\\,dV+\\int_{CS}\\rho\\vec{u}\\cdot d\\vec{A}=0$，即控制体内质量增加率加上净流出控制面的质量流量等于零。对于一维稳定流（$\\partial/\\partial t=0$），仅有一进（$A_1$）一出（$A_2$），则流出质量等于流入质量 $|\\int_{A_1}\\rho_1\\vec{u}_1\\cdot d\\vec{A}|=|\\int_{A_2}\\rho_2\\vec{u}_2\\cdot d\\vec{A}|$（沿总流任意断面质量流量为常数）；若流体进一步不可压缩（$\\rho_1=\\rho_2=\\rho=\\text{const}$），引入断面平均流速 $v=\\frac{\\int_A u_n\\,dA}{A}$，化简为工程最常用的连续性方程 $v_1 A_1=v_2 A_2=\\cdots=v_n A_n=Q$，说明不可压缩稳定流中平均流速与过流断面积成反比。(2) 动量守恒（动量方程）：取 $\\eta=\\vec{u}$，系统动量变化率等于作用于系统的合力 $\\sum\\vec{F}$，得 $\\frac{\\partial}{\\partial t}\\int_{CV}\\vec{u}\\rho\\,dV+\\int_{CS}\\vec{u}\\rho\\vec{u}\\cdot d\\vec{A}=\\sum\\vec{F}$。对于稳定流（$\\partial/\\partial t=0$），积分退化为 $\\int_{CS}\\vec{u}\\rho u_n\\,dA=\\sum\\vec{F}$，其中合力包含质量力 $\\vec{F}_V=\\int_{CV}\\vec{f}\\rho\\,dV$ 与表面力 $\\vec{F}_S=\\int_{CS}\\vec{\\sigma}\\,dA$（正压力与切应力）。当流动进一步为一维单进口单出口稳定流（且断面速度分布均匀或以平均流速代表动量通量）时，由于 $\\rho v_1 A_1=\\rho v_2 A_2=\\rho Q$，方程简化为 $\\rho Q(\\vec{u}_2-\\vec{u}_1)=\\sum\\vec{F}$，可拆分为 $x, y, z$ 三个方向的分量平衡方程，是求解弯管、三通、喷嘴及射流挡板受力的核心利器。",
+      "syntaxCard": {
+        "title": "积分连续性方程与积分动量方程",
+        "syntax": "$$\\frac{\\partial}{\\partial t}\\int_{CV}\\rho\\,dV+\\int_{CS}\\rho\\vec{u}\\cdot d\\vec{A}=0,\\qquad \\frac{\\partial}{\\partial t}\\int_{CV}\\vec{u}\\rho\\,dV+\\int_{CS}\\vec{u}\\rho\\vec{u}\\cdot d\\vec{A}=\\sum\\vec{F}$$",
+        "breakdown": [
+          {
+            "part": "一维不可压缩稳定连续性",
+            "meaning": "$v_1 A_1=v_2 A_2=Q$，$v_1/v_2=A_2/A_1$（$v=\\frac{1}{A}\\int_A u_n\\,dA$ 为断面平均流速）"
+          },
+          {
+            "part": "稳定流积分动量方程",
+            "meaning": "$\\int_{CS}\\vec{u}\\rho u_n\\,dA=\\sum\\vec{F}=\\vec{F}_V+\\vec{F}_S$（其中 $\\vec{u}\\cdot d\\vec{A}=u_n\\,dA$）"
+          },
+          {
+            "part": "一维单进一出动量方程",
+            "meaning": "$\\rho Q(\\vec{u}_2-\\vec{u}_1)=\\sum\\vec{F}$，按 $x,y,z$ 分量投影后即得 3 个标量方程"
+          }
+        ]
+      },
+      "keyRules": [
+        "应用积分动量方程求解流体与固体壁面相互作用力的标准 5 步：选控制体 $\\to$ 建坐标系 $\\to$ 连续性方程求流量或流速 $\\to$ 设待求壁面反力 $\\vec{R}$ 并画受力图 $\\to$ 沿坐标轴列动量平衡方程。",
+        "动量方程是矢量方程，必须先设定正方向再分别投影到 $x,y,z$ 轴；在 $\\rho Q(\\vec{u}_2-\\vec{u}_1)=\\sum\\vec{F}$ 中，动量变化项永远是「出口动量通量 $\\rho Q\\vec{u}_2$ 减去进口动量通量 $\\rho Q\\vec{u}_1$」。",
+        "压强处理技巧：闭合控制面外侧均受到均匀大气压 $p_a$ 作用，因闭合面静水压力合力为零（$\\oint_{CS}(-p_a)d\\vec{A}=\\vec{0}$），全表面直接用「表压」代入即可自动消去大气压。",
+        "动量方程右侧的 $\\vec{R}$ 是「固体壁面对控制体内流体的作用力」；题目若求「弯管或挡板所受流体冲击力」，必须取反力 $\\vec{F}_{\\text{固}}=-\\vec{R}$（等大反向）。"
+      ],
+      "codeDemo": {
+        "title": "一维稳定流动量方程的 5 步列式要点（以水平弯管转弯为例）",
+        "code": "第 1 步：选取弯管内 1-1 进口到 2-2 出口之间的水体作为控制体 CV；\n第 2 步：沿 1-1 来流方向建 $+x$ 轴，水平面内垂直向上建 $+y$ 轴（转角 $\\alpha$）；\n第 3 步：用连续性方程 $Q=A_1 v_1=A_2 v_2$ 统一进出口流速；\n第 4 步：标注控制体受的三个外力——进口表压推力 $+p_1 A_1$（向 $+x$）、出口表压推力 $-p_2 A_2(\\cos\\alpha\\,\\vec{i}+\\sin\\alpha\\,\\vec{j})$（垂直出口面向内压）、管壁对流体未知合力 $\\vec{R}=(R_x, R_y)$；\n第 5 步：分别按 $x, y$ 轴列「受力 = 出口动量流率 - 进口动量流率」：\n$$p_1 A_1 - p_2 A_2\\cos\\alpha + R_x = \\rho Q(v_2\\cos\\alpha - v_1),\\qquad -p_2 A_2\\sin\\alpha + R_y = \\rho Q(v_2\\sin\\alpha - 0)$$",
+        "expectedOutput": "解出流体受力 R⃗=(Rx, Ry) 后，弯管受力为 F⃗_管 = -R⃗",
+        "lineByLine": [
+          "控制面选在垂直流束的 1-1 和 2-2 截面，能使截面压力和速度方向最整齐。",
+          "截面压力永远指向控制体内部：进口流向与外法线反向，压力推向右；出口外法线朝 $(\\cos\\alpha,\\sin\\alpha)$，外界压力推向 $(-\\cos\\alpha,-\\sin\\alpha)$。",
+          "表压已扣除了大气压 $p_a$，在自由射流问题中所有敞开截面表压直接为 0。",
+          "解出的 $R_x, R_y$ 若为负值，说明实际作用方向与所设坐标轴正方向相反。"
+        ]
+      },
+      "cautionBox": {
+        "title": "出口压强方向搞反，或把「流体受力」直接当成「弯管受力」",
+        "wrongCode": "把出口截面压强项写成 $+p_2 A_2\\cos\\alpha$，或者算出 $\\vec{R}$ 后直接回答管壁所受的力就是 $\\vec{R}$",
+        "rightCode": "控制体出口处外界流体向内挤压控制体，压力矢量是 $-p_2 A_2\\vec{n}_2$（带负号）；且 $\\vec{R}$ 是管壁推流体的力，弯管受力为 $-\\vec{R}$",
+        "why": "压力始终是压应力（沿控制面内法线方向）。若把出口压力方向写反、或混淆作用力与反作用力，求出的力大小与方向都会彻底错误。"
+      }
+    },
+    {
+      "id": "fluid-ch04-s4",
+      "title": "§4.3 积分形式基本方程（二）：能量守恒、伯努利方程与积分方程汇总",
+      "concept": "针对封闭系统应用热力学第一定律，取单位质量流体总能量（内能加宏观动能）$\\eta=\\varepsilon+u^2/2$，系统总能量变化率等于外界对系统做功功率 $\\zeta$ 与外界向系统传热速率 $\\varphi$ 之和，代入雷诺输运定理得积分能量方程：$\\frac{\\partial}{\\partial t}\\int_{CV}(\\varepsilon+\\frac{u^2}{2})\\rho\\,dV+\\int_{CS}(\\varepsilon+\\frac{u^2}{2})\\rho\\vec{u}\\cdot d\\vec{A}=\\zeta+\\varphi$。将外界做功按力源拆为三项 $\\zeta=\\zeta_V+\\zeta_P+\\zeta_T$：仅考虑重力（质量力 $\\vec{f}=-g\\vec{k}$）时 $\\zeta_V=-\\int_{CV}\\rho g\\vec{k}\\cdot\\vec{u}\\,dV$，借助高斯散度定理（令 $\\vec{F}=\\rho gz\\vec{u}$，利用不可压缩 $\\nabla\\cdot\\vec{u}=0$）可化为控制面积分 $\\zeta_V=-\\int_{CS}\\rho gz\\vec{u}\\cdot d\\vec{A}$；压力与外法线相反，故压力做功 $\\zeta_P=-\\int_{CS}p\\vec{u}\\cdot d\\vec{A}$；内摩擦力（粘性力）做功记为 $\\zeta_T$。课件通过 5 步依次简化（1. 稳定流 $\\partial/\\partial t=0$；2. 不计热交换 $\\varphi=0$；3. 不可压缩一维稳定流除以质量流量 $Q_m=\\rho Q$；4. 理想流体 $\\zeta_T=0$；5. 内能仅与温度相关故 $\\varepsilon_2=\\varepsilon_1$），移项得到不可压缩理想流体伯努利方程 $\\frac{p}{\\rho}+\\frac{u^2}{2}+gz=C$（即水头、能量、压力三种等价形式），并揭示当 $u=0$ 时退化为第 2 章静力学基本方程 $p+\\gamma z=C$。至此，§4.3 积分形式基本方程组共包含质量（1 个）、动量（3 个）和能量（1 个）共计 5 个独立方程。",
+      "syntaxCard": {
+        "title": "积分能量方程与伯努利方程的三种等价形式",
+        "syntax": "水头：$\\dfrac{p}{\\rho g}+\\dfrac{u^2}{2g}+z=C$ ｜ 能量：$\\dfrac{p}{\\rho}+\\dfrac{u^2}{2}+gz=C$ ｜ 压力：$p+\\dfrac{1}{2}\\rho u^2+\\rho gz=C$",
+        "breakdown": [
+          {
+            "part": "完整积分能量方程",
+            "meaning": "$\\frac{\\partial}{\\partial t}\\int_{CV}(\\varepsilon+\\frac{u^2}{2})\\rho\\,dV+\\int_{CS}(\\varepsilon+\\frac{u^2}{2})\\rho\\vec{u}\\cdot d\\vec{A}=\\zeta+\\varphi$"
+          },
+          {
+            "part": "水头形式（单位：$\\mathrm{m}$）",
+            "meaning": "压力水头 $p/(\\rho g)$ + 速度水头 $u^2/(2g)$ + 位置水头 $z$（单位重量流体的机械能）"
+          },
+          {
+            "part": "能量形式（单位：$\\mathrm{J/kg}$）",
+            "meaning": "比压能 $p/\\rho$ + 比动能 $u^2/2$ + 比位能 $gz$（单位质量流体的机械能）"
+          },
+          {
+            "part": "压力形式（单位：$\\mathrm{Pa}$）",
+            "meaning": "静压 $p$ + 动压 $\\frac{1}{2}\\rho u^2$ + 静水压/位压 $\\rho gz$（单位体积流体的机械能）"
+          }
+        ]
+      },
+      "keyRules": [
+        "能量守恒中的重力功转换：借高斯散度定理把体积分 $\\zeta_V=-\\int_{CV}\\rho g\\vec{k}\\cdot\\vec{u}\\,dV$ 变成控制面积分 $-\\int_{CS}\\rho gz\\vec{u}\\cdot d\\vec{A}$，从而与压力功 $-\\int_{CS}p\\vec{u}\\cdot d\\vec{A}$ 合并进 $\\left(\\varepsilon+\\frac{u^2}{2}+gz+\\frac{p}{\\rho}\\right)$。",
+        "一维不可压缩稳定流能量方程（含摩擦损失项）：$\\left(\\frac{u_1^2}{2}+\\frac{p_1}{\\rho}+gz_1\\right)-\\left(\\frac{u_2^2}{2}+\\frac{p_2}{\\rho}+gz_2\\right)=\\varepsilon_2-\\varepsilon_1-\\frac{\\zeta_T}{Q_m}$，右端反映粘性摩擦导致的机械能损失与温升内能变化。",
+        "推至理想伯努利方程必须同时满足 5 个条件：稳定流、绝热（无热交换）、不可压缩、理想无粘、内能不变；一般传热流动仍须用完整能量方程。",
+        "与第 2 章静力学联系：令流速 $u=0$，伯努利方程直接退化为重力场静力学方程 $p+\\gamma z=C$（测压管水头 $p/\\gamma+z=C'$，总势能守恒）。",
+        "§4.3 积分形式基本方程总汇总：质量守恒（1 个方程，$\\eta=1$）+ 动量守恒（3 个方程，$\\eta=\\vec{u}$）+ 能量守恒（1 个方程，$\\eta=\\varepsilon+u^2/2$）。"
+      ],
+      "codeDemo": {
+        "title": "用高斯散度定理将重力功率 ζ_V 转化为面积分，并完成伯努利 5 步简化",
+        "code": "1. 高斯散度定理转化重力功（不可压缩 $\\nabla\\cdot\\vec{u}=0$）：\n$$\\operatorname{div}(\\rho gz\\vec{u})=\\rho gz\\cancel{\\operatorname{div}(\\vec{u})}+\\vec{u}\\cdot\\nabla(\\rho gz)=\\vec{u}\\cdot(\\rho g\\vec{k})$$\n$$\\implies \\zeta_V=-\\int_{CV}\\rho g\\vec{k}\\cdot\\vec{u}\\,dV=-\\int_{CV}\\operatorname{div}(\\rho gz\\vec{u})\\,dV=-\\int_{CS}\\rho gz\\vec{u}\\cdot d\\vec{A}$$\n2. 代入积分能量方程并做简化 1（稳定流 $\\partial/\\partial t=0$）与简化 2（绝热 $\\varphi=0$）：\n$$\\int_{CS}\\left(\\varepsilon+\\frac{u^2}{2}+gz+\\frac{p}{\\rho}\\right)\\rho\\vec{u}\\cdot d\\vec{A}=\\zeta_T$$\n3. 简化 3（不可压缩一维稳定流，除以 $Q_m=\\rho u_{n1}A_1=\\rho u_{n2}A_2$）并移项：\n$$\\left(\\frac{u_1^2}{2}+\\frac{p_1}{\\rho}+gz_1\\right)-\\left(\\frac{u_2^2}{2}+\\frac{p_2}{\\rho}+gz_2\\right)=\\varepsilon_2-\\varepsilon_1-\\frac{\\zeta_T}{Q_m}$$\n4. 简化 4（理想流体 $\\zeta_T=0$）+ 简化 5（内能 $\\varepsilon$ 不变）：\n$$\\frac{p_1}{\\rho}+\\frac{u_1^2}{2}+gz_1=\\frac{p_2}{\\rho}+\\frac{u_2^2}{2}+gz_2=C$$",
+        "expectedOutput": "p/ρ + u²/2 + gz = C（能量形式伯努利方程）",
+        "lineByLine": [
+          "注意 $\\nabla(\\rho gz)=\\rho g\\vec{k}$ 且不可压缩流动散度为零，因此重力体积分顺利化作控制面上的势能通量项。",
+          "压力功 $-\\int_{CS}p\\vec{u}\\cdot d\\vec{A}$ 写入括号内部变成 $+p/\\rho$，体现了「流动功」的概念。",
+          "在简化 3 中，$\\zeta_T/Q_m$ 代表单位质量流体受到内摩擦所做的功（常使机械能减少并转化为热/内能）。",
+          "把能源项同时除以 $g$ 变水头形式（$\\mathrm{m}$），同时乘以 $\\rho$ 变压力形式（$\\mathrm{Pa}$）。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把三种伯努利方程形式的量纲混在一起相加，或忽略不可压缩与理想假设",
+        "wrongCode": "$\\frac{p}{\\rho}+\\frac{u^2}{2g}+z=C$，或者对强粘性长管直接套用理想伯努利方程 $\\frac{p_1}{\\rho g}+\\frac{u_1^2}{2g}+z_1=\\frac{p_2}{\\rho g}+\\frac{u_2^2}{2g}+z_2$",
+        "rightCode": "同一方程各项量纲必须一致：水头式全用长度（$\\mathrm{m}$），能量式全用 $\\mathrm{J/kg}$，压力式全用 $\\mathrm{Pa}$；真实粘性流体的压差须计入机械能损失",
+        "why": "$p/\\rho$ 的单位是 $\\mathrm{J/kg}$，而 $u^2/(2g)$ 与 $z$ 的单位是 $\\mathrm{m}$，两者相差重力加速度 $g$；只有第 4、5 步简化都成立时，机械能才严格守恒。"
+      }
+    },
+    {
+      "id": "fluid-ch04-s5",
+      "title": "§4.4 微分形式基本方程（一）：连续性方程的两种推导与物理意义",
+      "concept": "积分方程适合求宏观进出口总量和合力，而要求解流场内部每一点的速度与压强分布，就必须将方程「微分局部化」。微分形式连续性方程有两条等价推导路径。路径一（积分方程 + 高斯散度定理）：从积分质量守恒 $\\frac{\\partial}{\\partial t}\\int_{CV}\\rho\\,dV+\\int_{CS}\\rho\\vec{u}\\cdot d\\vec{A}=0$ 出发，因 CV 空间域固定，可将 $\\partial/\\partial t$ 移入体积分内部；对面积分应用高斯散度定理 $\\oiint_A\\vec{F}\\cdot d\\vec{A}=\\iiint_V\\operatorname{div}(\\vec{F})\\,dV$（取矢量 $\\vec{F}=\\rho\\vec{u}$），合并得到 $\\int_{CV}\\left[\\frac{\\partial\\rho}{\\partial t}+\\operatorname{div}(\\rho\\vec{u})\\right]dV=0$。由控制体任意性，被积函数必处处为零，得 $\\frac{\\partial\\rho}{\\partial t}+\\operatorname{div}(\\rho\\vec{u})=0$。路径二（微元六面体控制体 + 泰勒展开）：在流场空间点 $(x,y,z)$ 取边长 $dx,dy,dz$ 的固定六面体控制体（注意：这是欧拉法固定控制体，不是随流体运动的微团）。以 $z$ 向为例，$dt$ 时间内从底面流入质量 $m_{in}=\\rho u_z\\,dxdydt$，顶面位置 $z+dz$ 处做一阶泰勒展开得到流出质量 $m_{out}=\\left[\\rho u_z+\\frac{\\partial(\\rho u_z)}{\\partial z}dz\\right]dxdydt$，净流出 $\\Delta m_z=\\frac{\\partial(\\rho u_z)}{\\partial z}dxdydzdt$。三方向净流出之和加上控制体内质量增量 $m_{t+dt}-m_t=\\frac{\\partial\\rho}{\\partial t}dt\\,dxdydz$ 必须等于零，消去 $dxdydzdt$ 同样得到微分连续性方程。其两类典型简化及物理意义分别为：(1) 可压缩流体稳定流（$\\partial\\rho/\\partial t=0$）：$\\nabla\\cdot(\\rho\\vec{u})=0$，单位时间经单位体积流出与流入的质量相等；(2) 不可压缩流体（$\\rho=\\text{const}$ 或质点导数 $d\\rho/dt=0$）：$\\nabla\\cdot\\vec{u}=\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$，结合 §3.4 微团体积膨胀率 $\\varepsilon=\\varepsilon_x+\\varepsilon_y+\\varepsilon_z=\\nabla\\cdot\\vec{u}=0$，表示单位时间经单位体积流出与流入的体积相等（线变形速度之和为零）。",
+      "syntaxCard": {
+        "title": "微分形式连续性方程（通用与特例）",
+        "syntax": "$$\\frac{\\partial\\rho}{\\partial t}+\\frac{\\partial(\\rho u_x)}{\\partial x}+\\frac{\\partial(\\rho u_y)}{\\partial y}+\\frac{\\partial(\\rho u_z)}{\\partial z}=0 \\quad\\xrightarrow{\\text{不可压缩}}\\quad \\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$$",
+        "breakdown": [
+          {
+            "part": "$\\dfrac{\\partial\\rho}{\\partial t}$",
+            "meaning": "空间点密度的局部变化率；稳定流时该项为 0"
+          },
+          {
+            "part": "$\\operatorname{div}(\\rho\\vec{u})=\\nabla\\cdot(\\rho\\vec{u})$",
+            "meaning": "质量通量矢量 $\\rho\\vec{u}$ 的散度，即单位体积空间的净质量流出率"
+          },
+          {
+            "part": "不可压缩简化 $\\nabla\\cdot\\vec{u}=0$",
+            "meaning": "速度场散度为零，等同于 §3.4 流体微团体积膨胀率 $\\varepsilon=\\varepsilon_x+\\varepsilon_y+\\varepsilon_z=0$"
+          }
+        ]
+      },
+      "keyRules": [
+        "两种推导路线殊途同归：高斯散度定理把「面积分」化为「散度体积分」再脱积分号；微元控制体直接用泰勒展开一阶线性项算三轴净通量差。",
+        "微元六面体推导法针对的是「固定空间控制体」（欧拉法），不是随波逐流的微团。",
+        "可压缩稳定流虽有 $\\partial\\rho/\\partial t=0$，但密度 $\\rho(x,y,z)$ 随空间位置变化，因此不能从 $\\partial(\\rho u_x)/\\partial x$ 中提出来，必须保留乘积求导 $\\rho\\partial u_x/\\partial x+u_x\\partial\\rho/\\partial x$。",
+        "不可压缩流体连续性方程 $\\partial u_x/\\partial x+\\partial u_y/\\partial y+\\partial u_z/\\partial z=0$ 对「非定常」和「定常」不可压缩流动均严格成立（因为 $\\partial\\rho/\\partial t+\\vec{u}\\cdot\\nabla\\rho=D\\rho/Dt=0$）。"
+      ],
+      "codeDemo": {
+        "title": "微元六面体法与 §3.4 线变形速率物理意义的统一验证",
+        "code": "1. 六面体控制体法（边长 $dx, dy, dz$）：\n$z$ 向净流出：$\\Delta m_z = m_{out}-m_{in} = \\left[\\rho u_z+\\frac{\\partial(\\rho u_z)}{\\partial z}dz\\right]dxdydt - \\rho u_z dxdydt = \\frac{\\partial(\\rho u_z)}{\\partial z}dxdydzdt$\n同理得 $\\Delta m_x, \\Delta m_y$；而 $dt$ 内控制体自身质量增量 $m_{t+dt}-m_t=\\frac{\\partial\\rho}{\\partial t}dxdydzdt$。\n质量守恒要求：$(m_{t+dt}-m_t)+(\\Delta m_x+\\Delta m_y+\\Delta m_z)=0$\n$$\\implies \\frac{\\partial\\rho}{\\partial t}+\\frac{\\partial(\\rho u_x)}{\\partial x}+\\frac{\\partial(\\rho u_y)}{\\partial y}+\\frac{\\partial(\\rho u_z)}{\\partial z}=0$$\n2. 不可压缩流（$d\\rho/dt=0$）化简与 §3.4 对比：\n展开得 $\\left(\\frac{\\partial\\rho}{\\partial t}+u_x\\frac{\\partial\\rho}{\\partial x}+u_y\\frac{\\partial\\rho}{\\partial y}+u_z\\frac{\\partial\\rho}{\\partial z}\\right)+\\rho\\left(\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}\\right)=0$\n因为 $\\frac{d\\rho}{dt}=0$ 且 $\\rho\\ne 0$，故 $\\varepsilon=\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$。",
+        "expectedOutput": "通用形式：∂ρ/∂t + ∇·(ρu⃗) = 0；不可压缩：∇·u⃗ = 0（微团体积变化率为 0）",
+        "lineByLine": [
+          "注意第 1 步中的「正负号定义」：$\\Delta m_z=m_{out}-m_{in}$ 是净流出量，而 $m_{t+dt}-m_t$ 是体内储存增量；储存增量 + 净流出量 = 0。",
+          "第 2 步说明了不可压缩条件的本质其实是质点密度随体导数 $D\\rho/Dt=0$，不仅密度均匀的均质流体满足，分层非均匀但不可压缩的流体同样满足 $\\nabla\\cdot\\vec{u}=0$。",
+          "联系第 3 章微团运动分析：$V^*=(1+\\varepsilon_x dt)(1+\\varepsilon_y dt)(1+\\varepsilon_z dt)V$ 略去高阶小量得体积相对变化率 $\\frac{V^*-V}{Vdt}\\approx \\varepsilon_x+\\varepsilon_y+\\varepsilon_z=\\nabla\\cdot\\vec{u}$。"
+        ]
+      },
+      "cautionBox": {
+        "title": "对「非均匀密度」可压缩稳定流误用 ∇·u = 0",
+        "wrongCode": "因为是稳定流（$\\partial\\rho/\\partial t=0$），直接消去 $\\rho$ 写成 $\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$",
+        "rightCode": "可压缩稳定流方程是 $\\frac{\\partial(\\rho u_x)}{\\partial x}+\\frac{\\partial(\\rho u_y)}{\\partial y}+\\frac{\\partial(\\rho u_z)}{\\partial z}=0$，展开为 $\\rho\\nabla\\cdot\\vec{u}+\\vec{u}\\cdot\\nabla\\rho=0$",
+        "why": "稳定流只代表 $\\partial\\rho/\\partial t=0$（不随时间变），可压缩流体密度 $\\rho$ 仍随空间位置变化，只有同时满足不可压缩（$D\\rho/Dt=0$）时才会有 $\\nabla\\cdot\\vec{u}=0$。"
+      }
+    },
+    {
+      "id": "fluid-ch04-s6",
+      "title": "§4.4 微分形式基本方程（二）：柯西运动方程、微分能量方程与总结",
+      "concept": "继续将积分动量方程与积分能量方程微分局部化。先看微分动量方程（柯西运动方程）：(1) 左侧输运项化简——以 $x$ 分量为例，把积分动量方程中的面积分 $\\int_{CS}(\\rho\\vec{u})u_x\\cdot d\\vec{A}$ 用高斯散度定理变为体积分，与 $\\frac{\\partial}{\\partial t}\\int_{CV}\\rho u_x\\,dV$ 合并；再把 $\\frac{\\partial(\\rho u_x)}{\\partial t}+\\operatorname{div}(\\rho\\vec{u}u_x)$ 按乘积求导拆开，恰好凑出连续性方程乘以 $u_x$（该项恒为 $0$！）以及密度乘以质点随体加速度 $\\rho\\left(\\frac{\\partial u_x}{\\partial t}+\\vec{u}\\cdot\\nabla u_x\\right)=\\rho\\frac{du_x}{dt}$，于是左侧变为 $\\int_{CV}\\rho\\frac{d\\vec{u}}{dt}\\,dV$。(2) 右侧表面力微元泰勒展开——在流场取中心为 $(x,y,z)$、边长 $dx,dy,dz$ 的流体六面体微团 `ABCDEFGH`，三个坐标法向平面各有 1 个正应力 $\\sigma_{ii}$ 和 2 个切应力 $\\tau_{ij}$（首角标代表平面法向，次角标代表受力方向，共 9 个应力分量组成二阶应力张量 $T$）。前后两对面取中心一阶泰勒展开 $\\pm\\frac{1}{2}\\frac{\\partial}{\\partial x_k}dx_k$ 并相减（正面对外法线朝 $+x_k$，反面朝 $-x_k$），$x$ 方向表面合力恰好为 $\\left(\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}\\right)dxdydz$。加上质量力 $f_x\\rho\\,dxdydz$ 并消去微元体积、除以 $\\rho$，得到通用于任意连续介质的「柯西运动方程」：$\\vec{a}=\\frac{d\\vec{u}}{dt}=\\vec{f}+\\frac{1}{\\rho}\\nabla\\cdot T$。它有两个核心退化方向：若假设为理想流体（无粘性切应力 $\\tau_{ij}=0$，法向压应力各向相等 $\\sigma_{xx}=\\sigma_{yy}=\\sigma_{zz}=-p$），即得第 5 章的「欧拉运动方程」；若代入牛顿流体广义内摩擦本构关系，即得第 6 章的「Navier–Stokes（N–S）方程」。再看微分能量方程：由积分能量方程（稳定流、绝热、理想流体 $\\zeta_T=0$、不可压缩）出发，用高斯散度定理合并压力功与重力功，令 $\\lambda=\\varepsilon+u^2/2+p/\\rho$ 并利用 $\\nabla\\cdot\\vec{u}=0$ 消去 $\\lambda\\nabla\\cdot\\vec{u}$，即得 $u_x(\\frac{\\partial\\lambda}{\\partial x}-f_x)+u_y(\\frac{\\partial\\lambda}{\\partial y}-f_y)+u_z(\\frac{\\partial\\lambda}{\\partial z}-f_z)=0$（原课件末尾汇总页将页眉误印作「§4.3 微分形式的基本方程」，对应本章目录「§4.4」）。",
+      "syntaxCard": {
+        "title": "柯西运动方程与微分能量方程",
+        "syntax": "$$\\frac{du_x}{dt}=f_x+\\frac{1}{\\rho}\\left(\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}\\right),\\qquad u_x\\left(\\frac{\\partial\\lambda}{\\partial x}-f_x\\right)+u_y\\left(\\frac{\\partial\\lambda}{\\partial y}-f_y\\right)+u_z\\left(\\frac{\\partial\\lambda}{\\partial z}-f_z\\right)=0$$",
+        "breakdown": [
+          {
+            "part": "左端加速度 $\\dfrac{du_x}{dt}$",
+            "meaning": "质点全导数 $\\frac{\\partial u_x}{\\partial t}+u_x\\frac{\\partial u_x}{\\partial x}+u_y\\frac{\\partial u_x}{\\partial y}+u_z\\frac{\\partial u_x}{\\partial z}$（局部加速度 + 迁移加速度）"
+          },
+          {
+            "part": "应力张量角标 $\\tau_{ij}$",
+            "meaning": "第一个角标 $i$ 表示微元面的法线方向，第二个角标 $j$ 表示该应力分量的受力方向"
+          },
+          {
+            "part": "矢量记法 $\\vec{a}=\\vec{f}+\\frac{1}{\\rho}\\nabla\\cdot T$",
+            "meaning": "单位质量流体的加速度 = 单位质量力 + 单位质量表面力（含正应力与切应力散度）"
+          },
+          {
+            "part": "微分能量方程中的 $\\lambda$",
+            "meaning": "$\\lambda=\\varepsilon+\\frac{u^2}{2}+\\frac{p}{\\rho}$（一维理想且内能不变时退化为伯努利方程）"
+          }
+        ]
+      },
+      "keyRules": [
+        "动量方程左端由 $\\partial(\\rho u_x)/\\partial t+\\operatorname{div}(\\rho\\vec{u}u_x)$ 化简时，必须借助连续性方程消去 $u_x[\\partial\\rho/\\partial t+\\operatorname{div}(\\rho\\vec{u})]=0$，才会干净地剩下 $\\rho\\,du_x/dt$。",
+        "柯西运动方程的 $x$ 分量表面力是 $\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}$：注意第二、三项依次是作用在 $y$ 面和 $z$ 面上的 $x$ 向切应力（角标顺序为 $yx, zx$）。",
+        "柯西方程的两大简化方向：理想流体（$\\tau_{ij}=0, \\sigma_{ii}=-p$）$\\to$ 第 5 章「欧拉运动方程」；真实牛顿流体（代入广义内摩擦定律）$\\to$ 第 6 章「N–S 方程」。",
+        "§4.4 微分形式基本方程总计 5 个标量方程：质量守恒（1 个）+ 柯西运动方程（3 个）+ 能量守恒（1 个）。"
+      ],
+      "codeDemo": {
+        "title": "从积分动量方程到柯西运动方程（x 方向）的关键两步演算",
+        "code": "第 1 步（积分方程左端利用高斯散度定理与连续性方程消元）：\n$$\\frac{\\partial(\\rho u_x)}{\\partial t}+\\operatorname{div}(\\rho\\vec{u}u_x)=\\left[\\frac{\\partial\\rho}{\\partial t}+\\operatorname{div}(\\rho\\vec{u})\\right]u_x+\\rho\\left(\\frac{\\partial u_x}{\\partial t}+\\vec{u}\\cdot\\nabla u_x\\right)=0+\\rho\\frac{du_x}{dt}$$\n第 2 步（六面体三对平行面在 $x$ 方向的表面合力）：\n- 垂直 $x$ 的面 `ABCD`/`EFGH`（面积 $dydz$）：$\\left[\\left(\\sigma_{xx}+\\frac{1}{2}\\frac{\\partial\\sigma_{xx}}{\\partial x}dx\\right)-\\left(\\sigma_{xx}-\\frac{1}{2}\\frac{\\partial\\sigma_{xx}}{\\partial x}dx\\right)\\right]dydz=\\frac{\\partial\\sigma_{xx}}{\\partial x}dxdydz$\n- 垂直 $y$ 的面 `BFGC`/`AEHD`（面积 $dxdz$）：$\\frac{\\partial\\tau_{yx}}{\\partial y}dydxdz$；垂直 $z$ 的面 `CGHD`/`ABFE`（面积 $dxdy$）：$\\frac{\\partial\\tau_{zx}}{\\partial z}dzdxdy$\n合并质量力 $f_x\\rho\\,dxdydz$ 并消去 $dxdydz$ 除以 $\\rho$：\n$$\\frac{du_x}{dt}=f_x+\\frac{1}{\\rho}\\left(\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}\\right)$$",
+        "expectedOutput": "x, y, z 三方向合称柯西运动方程 a⃗ = f⃗ + (1/ρ)∇·T",
+        "lineByLine": [
+          "第 1 步中梯度 $\\nabla u_x=\\left(\\frac{\\partial u_x}{\\partial x},\\frac{\\partial u_x}{\\partial y},\\frac{\\partial u_x}{\\partial z}\\right)$ 与 $\\vec{u}$ 点积恰好给出迁移加速度，与局部加速度之和正是质点导数 $du_x/dt$。",
+          "第 2 步中，六面体前方面外法线指向正坐标轴、应力取正，后方面外法线指向负坐标轴、应力取负，相减后中心值恰好抵消，只留偏导增量项。",
+          "把 $x$ 轮换为 $y, z$，即得另外两个方向的柯西分量方程。"
+        ]
+      },
+      "cautionBox": {
+        "title": "写错柯西运动方程中切应力的双角标顺序，或忘记迁移加速度项",
+        "wrongCode": "把 $x$ 方向方程写为 $\\frac{\\partial u_x}{\\partial t}=f_x+\\frac{1}{\\rho}\\left(\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{xy}}{\\partial y}+\\frac{\\partial\\tau_{xz}}{\\partial z}\\right)$",
+        "rightCode": "$\\frac{du_x}{dt}=\\frac{\\partial u_x}{\\partial t}+\\vec{u}\\cdot\\nabla u_x=f_x+\\frac{1}{\\rho}\\left(\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}\\right)$",
+        "why": "一方面，左端是「随体全导数」$du_x/dt$ 而非单纯的局部导数 $\\partial u_x/\\partial t$；另一方面，首角标是平面法向、次角标是力方向，$x$ 方向合力必须汇总 $x,y,z$ 三个面上的 $x$ 向分量（$\\sigma_{xx},\\tau_{yx},\\tau_{zx}$）。（注：由微元力矩平衡可得切应力互等 $\\tau_{xy}=\\tau_{yx}$，但推导逻辑中必须先分清物理角标）。"
+      }
+    },
+    {
+      "id": "fluid-ch04-s7",
+      "title": "§4.5 定解条件：初始条件与各类边界条件",
+      "concept": "流体力学基本方程组是一组偏微分方程组，包含对时间和空间的偏导数，积分后会出现任意函数或任意常数。只有配合具体的「初始条件」和「边界条件」（统称定解条件），方程组才能给出唯一确定的流动特解。1. 初始条件（Initial conditions）：描述非定常流动在初始时刻 $t=t_0$ 时整个流场内各物理量（速度、压强、密度、温度及其时间导数）的空间分布，即 $v(\\vec{r},t_0)=v_0(\\vec{r})$、$p(\\vec{r},t_0)=p_0(\\vec{r})$、$\\rho(\\vec{r},t_0)=\\rho_0(\\vec{r})$、$T(\\vec{r},t_0)=T_0(\\vec{r})$（稳定流参数不随时间变化，不需初始条件）。2. 边界条件（Boundary conditions）：描述流场边界面上流动物理量必须满足的约束，常见包括：(1) 固壁边界条件（固体与流体接触界面）：通常流体不能穿入固体，对于实际「粘性流体」，在固壁边界上流体与固体的速度和温度分别相等（$\\vec{v}_f=\\vec{v}_s, T_f=T_s$）；若固壁静止（$\\vec{v}_s=0$），则粘性流体在固壁处的速度为零（$\\vec{v}=0$，切向和法向均无相对滑动），称为「粘附条件」或「无滑移条件」。而对于「理想流体」（无粘性），允许流体沿固壁切向自由滑动，仅要求不穿透固壁，即固壁法向速度相等（静止固壁 $v_n=0$）。(2) 流体-流体相界面条件：两种互不相溶流体分界面处，必须同时满足速度连续（$\\vec{v}_1=\\vec{v}_2$）和切应力连续（$\\tau_1=\\tau_2$，不计表面张力时正应力亦相等）。(3) 自由表面条件与无穷远条件：如明渠水面、自由射流边界上压强等于外界环境压强（表压 $p=0$）；绕流外流场无穷远处趋于均匀来流状态。",
+      "syntaxCard": {
+        "title": "定解条件分类速记",
+        "syntax": "初始条件（$t=t_0$ 空间分布，仅非定常流需要） + 边界条件（固壁 / 相界面 / 自由面 / 无穷远）",
+        "breakdown": [
+          {
+            "part": "粘性流体固壁条件",
+            "meaning": "粘附（无滑移）条件：$\\vec{v}_f=\\vec{v}_s,\\ T_f=T_s$（静止固壁 $\\vec{v}=0$）"
+          },
+          {
+            "part": "理想流体固壁条件",
+            "meaning": "法向无穿透条件：$v_n=v_{s,n}$（静止固壁 $v_n=0$，允许切向滑移）"
+          },
+          {
+            "part": "流体-流体相界面条件",
+            "meaning": "速度连续（$\\vec{v}_1=\\vec{v}_2$）且切应力连续（$\\tau_1=\\tau_2$）"
+          },
+          {
+            "part": "初始条件（$t=t_0$）",
+            "meaning": "给出 $v(\\vec{r},t_0), p(\\vec{r},t_0), \\rho(\\vec{r},t_0), T(\\vec{r},t_0)$ 等已知分布函数"
+          }
+        ]
+      },
+      "keyRules": [
+        "控制方程本身只描述局部物理规律的普遍形式，必须加上定解条件（初始条件 + 边界条件）才能得到唯一解。",
+        "静止固壁对「粘性流体」提出无滑移条件（$v_n=0$ 且 $v_\\tau=0$）；对「理想流体」只能提法向无穿透条件（$v_n=0$，切向可滑移）。",
+        "两层互不相溶流体交界面上需要列出两个独立连续性边界条件：界面处速度相等、切应力相等（牛顿流体即 $\\mu_1\\frac{du_1}{dy}=\\mu_2\\frac{du_2}{dy}$）。",
+        "定常流动（稳定流）中所有量对时间的偏导数为零，求解时不需初始条件，只需空间边界条件。"
+      ],
+      "codeDemo": {
+        "title": "如何按流体类型与界面类型匹配边界条件",
+        "code": "场景 A（定常、不可压缩「粘性」流体在两静止平行平板间流动，间距 $h$）：\n- 方程含二阶粘性扩散项 $\\mu\\nabla^2\\vec{u}$，需两处无滑移条件：$y=0$ 处 $u=0$，$y=h$ 处 $u=0$；定常故无需初始条件。\n场景 B（定常「理想」流体沿倾斜平板表面流动）：\n- 欧拉方程只有一阶空间导数，仅需法向无穿透条件：壁面上 $u_n=0$；切向速度 $u_\\tau$ 由内部流场解出而非强设为 0。\n场景 C（双层互不相溶液体受上板拖曳剪切）：\n- 固-液面（2 个）：下固定板 $u_2(0)=0$，上动板 $u_1(h_1+h_2)=u_0$；\n- 液-液相界面（2 个）：$y=h_2$ 处 $u_1=u_2$（速度连续）且 $\\mu_1\\frac{du_1}{dy}=\\mu_2\\frac{du_2}{dy}$（切应力连续）。",
+        "expectedOutput": "方程阶数与物理界面决定边界条件个数；无滑移（粘性）与无穿透（理想）严格区分",
+        "lineByLine": [
+          "粘性方程（N-S）比理想方程（欧拉）多出粘性切应力二阶导数，因此能在固壁上同时约束法向和切向速度（无滑移）。",
+          "若对理想流体强加无滑移条件，数学上会出现过约束导致无解。",
+          "双层流体界面的「切应力连续」本质是界面微元层厚度趋于零时牛顿第三定律与动量平衡的必然结果。"
+        ]
+      },
+      "cautionBox": {
+        "title": "对理想流体强加无滑移条件，或忽略双层液相界面上的切应力连续条件",
+        "wrongCode": "求解理想流体绕流时设壁面流速 $v=0$；或计算双层流体剪切流动时只写 $u_1=u_2$ 却以为两层速度梯度直接相等",
+        "rightCode": "理想流体固壁只满足法向无穿透 $v_n=0$；双层液相界面必须联立速度连续 $u_1=u_2$ 与切应力连续 $\\mu_1(du_1/dy)=\\mu_2(du_2/dy)$",
+        "why": "双层液体粘度 $\\mu_1\\ne\\mu_2$ 时，切应力 $\\tau$ 相等必然导致速度梯度 $du/dy$ 在界面处发生折转（不相等），只用速度相等无法求出界面速度。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "fluid-ch04-we1",
+      "title": "例题 1：水平弯管转弯处水流受力计算（完整解析解）",
+      "difficulty": "常考",
+      "source": "第 4 章 流体力学基本方程组 · §4.3 动量方程例题 1",
+      "problemStatement": "等截面水平弯管截面积为 $A$，进口（1-1 截面）流速为 $v_1$、表压为 $p_1$，出口（2-2 截面）表压为 $p_2$，弯管使流体水平向左上方偏转夹角 $\\alpha$（即 1-1 截面沿 $+x$ 方向流入，2-2 截面与 $+x$ 方向成夹角 $\\alpha$ 流出）。流体密度为 $\\rho$，忽略重力与沿程摩阻，求流体所受管壁作用力 $R$ 及弯管所受水流的冲击力大小与方向。（原课件仅列至平衡方程并提问「几个方程几个未知数？」，此处补全显式解析解。）",
+      "thinkingSteps": [
+        "考点：一维单进口单出口稳定流的连续性方程与积分动量方程。",
+        "严格遵循控制体动量分析 5 步法：选定控制体 $\\to$ 建立坐标系 $\\to$ 用连续性方程消去未知出口流速 $v_2$ $\\to$ 设管壁对流体的作用力分量 $\\to$ 列 $x,y$ 两轴动量方程。",
+        "题干给的是表压 $p_1, p_2$，意味着周围大气压 $p_a$ 在闭合控制面上的合力已自动抵消。",
+        "特别注意区分「管壁作用在流体上的力 $\\vec{R}$」与「水流作用在弯管上的力 $\\vec{F}_{\\text{管}}=-\\vec{R}$」。"
+      ],
+      "code": "第 1 步（选取控制体）：取弯管内 1-1 截面与 2-2 截面之间的水体为控制体 CV。\n第 2 步（建立坐标系）：以 1-1 来流方向为 $+x$ 轴，水平面内逆时针转 $90^\\circ$ 为 $+y$ 轴。\n第 3 步（连续性方程求出口速度与流量）：\n$$A v_1 = A v_2 = Q \\implies v_2 = v_1 = v,\\qquad Q = A v$$\n第 4 步（受力分析，设管壁对流体作用力 $\\vec{R}$）：\n按原课件约定设 $R_x = -R\\cos\\beta$（沿 $-x$），$R_y = R\\sin\\beta$（沿 $+y$）。\n- $x$ 方向流体所受表面压力合力：$(p_1 - p_2\\cos\\alpha)A$\n- $y$ 方向流体所受表面压力合力：$-p_2\\sin\\alpha\\cdot A$\n第 5 步（列 $x,y$ 动量方程：「外力合力 = 出口动量通量 - 进口动量通量」）：\n$$\\begin{cases}(p_1 - p_2\\cos\\alpha)A - R\\cos\\beta = \\rho Q(v\\cos\\alpha - v)\\\\ -p_2\\sin\\alpha\\cdot A + R\\sin\\beta = \\rho Q(v\\sin\\alpha - 0)\\end{cases}$$\n【原课件停在此处并问：几个方程几个未知数？】\n回答：共 2 个独立方程、2 个未知数（$R$ 与方向角 $\\beta$，或直接视为 $R_x, R_y$），方程封闭可解。\n补全显式解析解（利用 $Q=Av$）：\n$$R\\cos\\beta = (p_1 - p_2\\cos\\alpha)A + \\rho Q v(1 - \\cos\\alpha) = (p_1 - p_2\\cos\\alpha)A + \\rho A v^2(1 - \\cos\\alpha)$$\n$$R\\sin\\beta = p_2 A\\sin\\alpha + \\rho Q v\\sin\\alpha = (p_2 + \\rho v^2)A\\sin\\alpha$$\n因此，管壁作用在流体上的力为：\n$$R_x = -\\left[(p_1 - p_2\\cos\\alpha)A + \\rho Q v(1 - \\cos\\alpha)\\right],\\qquad R_y = (p_2 A + \\rho Q v)\\sin\\alpha$$\n合力大小与方向角 $\\beta$（指向第二象限，相对 $-x$ 轴顺时针偏角 $\\beta$）：\n$$R = \\sqrt{R_x^2 + R_y^2},\\qquad \\tan\\beta = \\frac{(p_2 A + \\rho Q v)\\sin\\alpha}{(p_1 - p_2\\cos\\alpha)A + \\rho Q v(1 - \\cos\\alpha)}$$\n最后，弯管所受水流的实际冲击力 $\\vec{F}_{\\text{管}}$ 与 $\\vec{R}$ 等大反向：\n$$F_{\\text{管},x} = -R_x = (p_1 - p_2\\cos\\alpha)A + \\rho Q v(1 - \\cos\\alpha)\\ (\\text{向右 } +x),\\qquad F_{\\text{管},y} = -R_y = -(p_2 A + \\rho Q v)\\sin\\alpha\\ (\\text{向下 } -y)$$",
+      "sampleOutput": "管壁对流体力 Rx=-[(p1-p2cosα)A+ρQv(1-cosα)]，Ry=(p2A+ρQv)sinα；弯管受力与 R⃗ 等大反向，大小 R=√(Rx²+Ry²) 指向右下方",
+      "codeWalkthrough": [
+        {
+          "lines": "第 1–3 步",
+          "explanation": "因为弯管等截面，由一维不可压缩连续性方程立即得出进出口平均流速相等（$v_2=v_1=v$）。"
+        },
+        {
+          "lines": "第 4–5 步",
+          "explanation": "进口压强推水向右（$+p_1 A$），出口外界流体推水斜向左下（$-p_2 A\\cos\\alpha, -p_2 A\\sin\\alpha$）；动量变化是「流出减流入」，$y$ 向流入速度为 0。"
+        },
+        {
+          "lines": "方程封闭性判断",
+          "explanation": "未知量只有力 $R$ 的大小和倾角 $\\beta$（共 2 个），恰好由 $x, y$ 两个动量方程唯一解出。"
+        },
+        {
+          "lines": "反力方向物理解读",
+          "explanation": "由于水流被弯管折向上方且向前推弯管，弯管对水的作用力 $\\vec{R}$ 朝向左上，而水流推弯管的力 $\\vec{F}_{\\text{管}}=-\\vec{R}$ 则朝向右下方。"
+        }
+      ],
+      "commonMistakes": [
+        "漏掉进出口截面的静水压强推力 $p_1 A$ 与 $p_2 A$，只算了动量变化项 $\\rho Q(v_2-v_1)$。",
+        "出口截面压强在 $x$ 轴的投影误写成 $+p_2 A\\cos\\alpha$，忽略了压力总是指向控制体内部。",
+        "把求解出来的管壁反力 $\\vec{R}$ 当作弯管本身所受的力，没有取反号。"
+      ],
+      "variationTip": "若弯管是渐缩弯管（$A_2 < A_1$），则必须由 $v_2 = (A_1/A_2)v_1$ 单独算出出口流速再代入压强和动量通量表达式；若是 $90^\\circ$ 直角等截面弯管（$\\alpha=90^\\circ$），结果立即简化为 $F_{\\text{管},x}=(p_1+\\rho v^2)A$，$F_{\\text{管},y}=-(p_2+\\rho v^2)A$。"
+    },
+    {
+      "id": "fluid-ch04-we2",
+      "title": "例题 2：水射流冲击倾斜挡板分流受力（含笔误辨析与两种分流解）",
+      "difficulty": "常考",
+      "source": "第 4 章 流体力学基本方程组 · §4.3 动量方程例题 2",
+      "problemStatement": "水平自由水射流以流量 $Q_0$、速度 $v_0$ 冲击挡板后分成两股自由出流：上股流量 $Q_1$、流速 $v_1$，与 $+x$ 轴夹角 $\\alpha_1$；下股流量 $Q_2$、流速 $v_2$，与 $+x$ 轴向下偏转夹角 $\\alpha_2$（注：原课件题干印刷有三处笔误——将「挡板」误印为「弯管」、将两夹角误印成「$\\alpha_2$ 与 $\\alpha_2$」、并在分步推导页的 $y$ 向第二项误将 $\\sin\\alpha_2$ 印为 $\\sin\\alpha_1$，下步已自行纠正）。求分流流量 $Q_1, Q_2$ 及挡板受力大小与方向。",
+      "thinkingSteps": [
+        "考点：自由射流分流控制体的连续性方程、大气压消去原理与动量方程闭合求解。",
+        "【思考】为什么不用考虑大气压？因整个自由射流表面与 0-0、1-1、2-2 敞开断面全处于同一大气压 $p_a$ 中，均匀大气压在闭合控制面上的积分合力为零，表压全为 $0$。",
+        "先列出一般符号下的连续性方程与 $x,y$ 动量方程，指出原课件停顿处「几个方程几个未知数？」（仅 3 个方程却有 $Q_1,Q_2,v_1,v_2,R,\\beta$ 多个未知量，需补充理想无粘假定才能封闭）。",
+        "分别补充两种典型闭合模型：(A) 题图所示光滑倾斜平板（由切向力为零唯一求得 $Q_1,Q_2$ 与法向力 $R$）；(B) 原课件讨论的对称分流挡板（$\\alpha_1=\\alpha_2=\\alpha$ 及其 $90^\\circ, 180^\\circ$ 特例）。"
+      ],
+      "code": "第 1–2 步：选取包络 0-0 进口与 1-1、2-2 出口的控制体 CV，沿来流方向建 $+x$ 轴、竖直向上建 $+y$ 轴。\n因自由射流周围全为大气压 $p_a$，各敞开断面表压均为 $0$，压力合力为零。\n第 3 步（连续性方程）：\n$$Q_0 = Q_1 + Q_2 \\quad (\\text{原课件注为 } A_0 v_0 = A_1 v_1 + A_2 v_2)$$\n第 4–5 步（设挡板对流体合力为 $R_x=-R\\cos\\beta,\\ R_y=R\\sin\\beta$，列动量方程）：\n$$\\begin{cases}-R\\cos\\beta = \\rho Q_1 v_1\\cos\\alpha_1 + \\rho Q_2 v_2\\cos\\alpha_2 - \\rho Q_0 v_0\\\\ R\\sin\\beta = \\rho Q_1 v_1\\sin\\alpha_1 - \\rho Q_2 v_2\\sin\\alpha_2\\end{cases}$$\n（注：原课件分步列式时曾误印 $-v_2\\sin\\alpha_1\\rho Q_2$，在联立方程中已更正为 $-\\rho Q_2 v_2\\sin\\alpha_2$）。\n下面补充完整封闭求解（忽略重力与粘性摩擦，由伯努利方程得 $v_1 = v_2 = v_0$）：\n\n【情形 A：光滑倾斜平板分流（平板与 $+x$ 轴夹角 $\\alpha$，两股出流沿平板反向贴壁流出）】\n此时上股方向 $\\alpha_1=\\alpha$，下股沿平板反方向流出故 $\\alpha_2=180^\\circ-\\alpha$（即 $\\cos\\alpha_2=-\\cos\\alpha,\\ \\sin\\alpha_2=\\sin\\alpha$）。\n光滑平板对流体切向无摩擦力，沿平板方向动量守恒：\n$$\\rho Q_1 v_0 - \\rho Q_2 v_0 - \\rho Q_0 v_0\\cos\\alpha = 0 \\implies Q_1 - Q_2 = Q_0\\cos\\alpha$$\n联立连续性方程 $Q_1 + Q_2 = Q_0$，解得分流流量：\n$$Q_1 = \\frac{1+\\cos\\alpha}{2}Q_0,\\qquad Q_2 = \\frac{1-\\cos\\alpha}{2}Q_0$$\n代回 $x, y$ 动量方程（并利用 $1-\\cos^2\\alpha=\\sin^2\\alpha$）：\n$$R_x = -\\rho Q_0 v_0\\sin^2\\alpha,\\qquad R_y = \\rho Q_0 v_0\\sin\\alpha\\cos\\alpha$$\n故阻力大小与方向为：$R = \\sqrt{R_x^2+R_y^2} = \\rho Q_0 v_0\\sin\\alpha$，$\\tan\\beta = \\cot\\alpha\\ (\\beta=90^\\circ-\\alpha)$，即 $\\vec{R}$ 垂直于倾斜平板（挡板受力方向垂直平板指向右下方，大小 $\\rho Q_0 v_0\\sin\\alpha$）。\n\n【情形 B：原课件重点讨论的对称分流情形（$\\alpha_1=\\alpha_2=\\alpha$，$Q_1=Q_2=Q_0/2$）】\n此时 $y$ 方向动量互相抵消（$R\\sin\\beta=0\\implies \\beta=0$，原课件用斜线划去 $y$ 方程），$x$ 向直接得：\n(1) 一般对称角 $\\alpha$：$R = \\rho Q_0 v_0 (1 - \\cos\\alpha)$\n(2) 垂直挡板 $\\alpha = 90^\\circ$：$R = \\rho Q_0 v_0$（与光滑平板 $\\alpha=90^\\circ$ 一致）\n(3) $180^\\circ$ 半圆形折流挡板 $\\alpha = 180^\\circ$：$R = 2\\rho Q_0 v_0$（动量完全反向，冲击力翻倍）",
+      "sampleOutput": "光滑倾斜平板：Q1=Q0(1+cosα)/2，Q2=Q0(1-cosα)/2，R=ρQ0v0sinα（垂直平板）；对称折流板：R=ρQ0v0(1-cosα)（90°时为 ρQ0v0，180°时为 2ρQ0v0）",
+      "codeWalkthrough": [
+        {
+          "lines": "题干与符号校勘",
+          "explanation": "逐一纠正原课件「弯管与水平夹角 $\\alpha_2$ 与 $\\alpha_2$」以及 $y$ 向第二项角标误印 $\\sin\\alpha_1$ 的印刷笔误，保证下标与示意图完全吻合。"
+        },
+        {
+          "lines": "光滑平板的闭合条件",
+          "explanation": "光滑平板无切向摩擦，沿板切向受力为零，因此得到 $Q_1-Q_2=Q_0\\cos\\alpha$，与连续性方程 $Q_1+Q_2=Q_0$ 联立即可唯一求得两股分流量。"
+        },
+        {
+          "lines": "3 种对称特例",
+          "explanation": "对称流场 $\\alpha_1=\\alpha_2=\\alpha$ 时 $y$ 向冲量平衡消去 $R_y$；当 $\\alpha=180^\\circ$ 时回流使动量改变 $2\\rho Q_0 v_0$，体现出冲击水轮机勺斗设计的物理原理。"
+        }
+      ],
+      "commonMistakes": [
+        "错把下股出流对 $y$ 轴的动量写成正号 $+\\rho Q_2 v_2\\sin\\alpha_2$，忘记图上 $\\alpha_2$ 向下偏转、$v_{2y} = -v_2\\sin\\alpha_2$。",
+        "误把光滑倾斜平板（$\\alpha_2=180^\\circ-\\alpha$）套进对称分流公式 $R=\\rho Q_0 v_0(1-\\cos\\alpha)$；前者 $R=\\rho Q_0 v_0\\sin\\alpha$，只在 $\\alpha=90^\\circ$ 时两者重合。",
+        "盲目去算大气压 $p_a$ 乘以射流截面积，却漏算控制体侧面同样受到大气压作用。"
+      ],
+      "variationTip": "如果挡板本身以速度 $u_b$ 沿 $+x$ 方向退让运动（如水轮机叶片），必须把控制体固定在移动挡板上（采用相对速度 $v_r = v_0 - u_b$ 进出控制面），此时流入质量流量变为 $Q_r = A_0(v_0 - u_b)$，冲击力按相对速度平方成正比减小。"
+    },
+    {
+      "id": "fluid-ch04-we3",
+      "title": "例题 3：已知不可压缩流场的两个速度分量求第三分量并全面分析流场",
+      "difficulty": "入门",
+      "source": "第 4 章 流体力学基本方程组 · §4.4 连续性方程例题 3",
+      "problemStatement": "已知不可压缩流体运动速度 $\\vec{u}$ 在 $x, y$ 两个坐标轴方向的分量为 $u_x = 2x^2 + y$，$u_y = 2y^2 + z$，且在 $z = 0$ 平面上满足 $u_z = 0$。如果流动连续，求 $z$ 轴方向的速度分量 $u_z$，并回答课件延伸思考：是否稳定流？迹线与流线关系？质点加速度？角变形速度？是否有旋？",
+      "thinkingSteps": [
+        "考点：微分形式不可压缩连续性方程 $\\nabla\\cdot\\vec{u}=0$ 的偏积分求解，及第 3 章流体运动学综合判定。",
+        "先对 $u_x$ 求 $x$ 偏导、对 $u_y$ 求 $y$ 偏导，移项得到 $\\partial u_z/\\partial z$。",
+        "对 $z$ 不定积分时注意严谨写法应附加关于 $(x,y)$ 的任意函数 $f(x,y)$（课件简记为 $C$），再由 $z=0$ 处 $u_z=0$ 定出该函数为零。",
+        "逐一检验时间导数、散度、旋度与随体加速度，一口气串通第 3 章与第 4 章。"
+      ],
+      "code": "1. 求速度分量 $u_z$：\n不可压缩流体微分连续性方程为：\n$$\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$$\n分别求偏导：$\\frac{\\partial u_x}{\\partial x}=4x$，$\\frac{\\partial u_y}{\\partial y}=4y$，代入得：\n$$\\frac{\\partial u_z}{\\partial z}=-\\left(\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}\\right)=-4(x+y)$$\n对 $z$ 积分得 $u_z = -4(x+y)z + f(x,y)$（原课件记积分常数为 $C$）。\n代入边界条件 $z=0$ 处 $u_z=0$，得 $f(x,y)=0$，故：\n$$u_z = -4(x+y)z$$\n回代检验：$\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=4x+4y-4(x+y)\\equiv 0$，满足不可压缩连续性条件。\n\n2. 回答原课件【思考】延伸问题：\n- **是否稳定流**：速度分量 $u_x, u_y, u_z$ 均不显含时间 $t$（$\\partial\\vec{u}/\\partial t=\\vec{0}$），因此是**稳定流（定常流）**。\n- **流线与迹线**：因属于稳定流，流线与迹线**完全重合**，微分方程为 $\\frac{dx}{2x^2+y}=\\frac{dy}{2y^2+z}=\\frac{dz}{-4(x+y)z}$（高度非线性，无初等显式解）。\n- **拉格朗日速度与加速度**：由 $\\vec{a}=\\frac{\\partial\\vec{u}}{\\partial t}+(\\vec{u}\\cdot\\nabla)\\vec{u}$（局部加速度为 0，仅剩迁移加速度）：\n  $$a_x=(2x^2+y)(4x)+(2y^2+z)(1)=8x^3+4xy+2y^2+z$$\n  $$a_y=(2y^2+z)(4y)-4(x+y)z(1)=8y^3-4xz$$\n  $$a_z=(2x^2+y)(-4z)+(2y^2+z)(-4z)+[-4(x+y)z][-4(x+y)]=8x^2z+32xyz+8y^2z-4yz-4z^2$$\n- **角变形速度与是否有旋**：\n  $$\\varepsilon_{xy}=\\frac{1}{2}\\left(\\frac{\\partial u_y}{\\partial x}+\\frac{\\partial u_x}{\\partial y}\\right)=\\frac{1}{2},\\quad \\varepsilon_{yz}=\\frac{1}{2}(-4z+1),\\quad \\varepsilon_{zx}=-2z$$\n  $$\\omega_x=\\frac{1}{2}\\left(\\frac{\\partial u_z}{\\partial y}-\\frac{\\partial u_y}{\\partial z}\\right)=-2z-\\frac{1}{2},\\quad \\omega_y=\\frac{1}{2}\\left(\\frac{\\partial u_x}{\\partial z}-\\frac{\\partial u_z}{\\partial x}\\right)=2z,\\quad \\omega_z=\\frac{1}{2}\\left(\\frac{\\partial u_y}{\\partial x}-\\frac{\\partial u_x}{\\partial y}\\right)=-\\frac{1}{2}$$\n  因旋转角速度 $\\vec{\\omega}\\ne\\vec{0}$，故该流动是**有旋流动**。",
+      "sampleOutput": "uz = -4(x+y)z；流动为定常（稳定）、不可压缩、有旋流，流线与迹线重合",
+      "codeWalkthrough": [
+        {
+          "lines": "偏积分细节",
+          "explanation": "对 $\\partial u_z/\\partial z$ 积分得到 $-4(x+y)z + f(x,y)$；因条件给定的是整个 $z=0$ 平面上 $u_z=0$，所以 $f(x,y)\\equiv 0$。"
+        },
+        {
+          "lines": "稳定流与流迹线",
+          "explanation": "不含 $t$ 即定常；定常流场中任意质点的迹线就是它经过的那条流线。"
+        },
+        {
+          "lines": "加速度计算",
+          "explanation": "算 $a_y$ 时 $u_y\\frac{\\partial u_y}{\\partial y}=8y^3+4yz$ 与 $u_z\\frac{\\partial u_y}{\\partial z}=-4xz-4yz$ 中的 $\\pm 4yz$ 正好消去，化简为 $8y^3-4xz$。"
+        },
+        {
+          "lines": "有旋判据",
+          "explanation": "只要 $\\omega_x, \\omega_y, \\omega_z$ 中至少有一个不为零（这里 $\\omega_z=-1/2$ 恒非零），流动就是有旋流动。"
+        }
+      ],
+      "commonMistakes": [
+        "对 $\\partial u_z/\\partial z = -4(x+y)$ 积分时把 $(x+y)$ 当成随 $z$ 变化的变量，或者忘记在定解后把 $u_z$ 代回连续性方程验算。",
+        "求旋转角速度 $\\omega_x, \\omega_y, \\omega_z$ 时漏掉前面的系数 $\\frac{1}{2}$，或者把「加号（角变形）」与「减号（旋转）」搞混。",
+        "因为没有给出显式的拉格朗日轨迹函数，就误以为不能求加速度；其实欧拉场直接用随体导数即可求得空间各点的质点加速度。"
+      ],
+      "variationTip": "若题目给出的边界条件改为「在 $z = 1$ 平面上有 $u_z = x^2$」，则积分后需代 $z=1$ 解得 $f(x,y) = x^2 + 4(x+y)$，最终 $u_z = -4(x+y)(z-1) + x^2$——这就是为什么偏积分必须写 $f(x,y)$ 而不能随便写成数字常数 $C$。"
+    },
+    {
+      "id": "fluid-ch04-we4",
+      "title": "例题 4（课后作业）：非定常可压缩流场连续性方程检验及课件笔误辨析",
+      "difficulty": "常考",
+      "source": "第 4 章 流体力学基本方程组 · §4.4 课后作业例题 4",
+      "problemStatement": "某非定常可压缩流场的速度场分布为 $\\vec{u} = -\\frac{x}{t}\\vec{i} + 3z^2\\vec{j} - \\left(\\frac{z^3}{y} + y\\right)\\vec{k}$，密度场分布为 $\\rho = 4ty$（$t>0, y\\ne 0$）。问该速度场与密度场是否满足连续性方程？（注：原课件仅给出展开提示但未完成代回计算，且在改写分量时漏写了 $u_z$ 前的负号，此处完成全步验算并剖析漏写负号的影响。）",
+      "thinkingSteps": [
+        "考点：非定常可压缩流体微分连续性方程 $\\frac{\\partial\\rho}{\\partial t}+\\frac{\\partial(\\rho u_x)}{\\partial x}+\\frac{\\partial(\\rho u_y)}{\\partial y}+\\frac{\\partial(\\rho u_z)}{\\partial z}=0$ 的逐项计算。",
+        "先按原题干正确分量 $u_z=-(\\frac{z^3}{y}+y)$ 计算 $\\partial\\rho/\\partial t$ 与三个空间通量散度分量（既可用乘法求导展开，也可先算出 $\\rho u_i$ 再求导，两者互相印证）。",
+        "将四项相加，判断和是否恒等于 $0$。",
+        "最后对比原课件「抄漏 $u_z$ 负号」引起的符号错误与相反结论，提醒读题抄写务必核对负号。"
+      ],
+      "code": "【一、按原题干正确分量进行完整检验】\n已知：$u_x = -\\frac{x}{t}$，$u_y = 3z^2$，$u_z = -\\left(\\frac{z^3}{y}+y\\right)$，$\\rho = 4ty$。\n可压缩非定常连续性方程为：\n$$\\frac{\\partial\\rho}{\\partial t}+\\frac{\\partial(\\rho u_x)}{\\partial x}+\\frac{\\partial(\\rho u_y)}{\\partial y}+\\frac{\\partial(\\rho u_z)}{\\partial z}=0$$\n逐项计算（先算局部时间偏导，再按乘积法则展开三向空间偏导）：\n1. 时间偏导项：\n$$\\frac{\\partial\\rho}{\\partial t} = 4y$$\n2. $x$ 方向项（$\\rho u_x = -4xy$）：\n$$\\frac{\\partial(\\rho u_x)}{\\partial x} = \\rho\\frac{\\partial u_x}{\\partial x}+u_x\\frac{\\partial\\rho}{\\partial x} = (4ty)\\left(-\\frac{1}{t}\\right)+\\left(-\\frac{x}{t}\\right)(0) = -4y$$\n3. $y$ 方向项（$\\rho u_y = 12tyz^2$）：\n$$\\frac{\\partial(\\rho u_y)}{\\partial y} = \\rho\\frac{\\partial u_y}{\\partial y}+u_y\\frac{\\partial\\rho}{\\partial y} = (4ty)(0)+(3z^2)(4t) = 12tz^2$$\n4. $z$ 方向项（$\\rho u_z = -4tz^3 - 4ty^2$）：\n$$\\frac{\\partial(\\rho u_z)}{\\partial z} = \\rho\\frac{\\partial u_z}{\\partial z}+u_z\\frac{\\partial\\rho}{\\partial z} = (4ty)\\left(-\\frac{3z^2}{y}\\right)+\\left(-\\frac{z^3}{y}-y\\right)(0) = -12tz^2$$\n四项求和：\n$$\\frac{\\partial\\rho}{\\partial t}+\\nabla\\cdot(\\rho\\vec{u}) = 4y + (-4y) + 12tz^2 + (-12tz^2) \\equiv 0$$\n结论：按原题干给出的流场，**严格满足可压缩非定常连续性方程**（是物理上可能存在的真实流动）。\n\n【二、原课件漏写 $u_z$ 负号的影响剖析】\n原课件在分步改写速度分量时，漏掉了 $\\vec{k}$ 前的负号，误记作 $u_z = \\frac{z^3}{y} + y$。\n若按此误记表达式计算第 4 项，则得 $\\frac{\\partial(\\rho u_z)}{\\partial z} = +12tz^2$，此时四项相加变为：\n$$4y - 4y + 12tz^2 + 12tz^2 = 24tz^2 \\ne 0$$\n从而会错误地得出「不满足连续性方程」的相反结论！解题抄录矢量分量时务必仔细核对符号。",
+      "sampleOutput": "按原题干四项之和 = 4y - 4y + 12tz² - 12tz² = 0，满足连续性方程（课件漏写 uz 负号会错算成 24tz² ≠ 0）",
+      "codeWalkthrough": [
+        {
+          "lines": "第 1–4 项展开",
+          "explanation": "既可以用课件提示的 $\\rho\\frac{\\partial u_i}{\\partial x_i}+u_i\\frac{\\partial\\rho}{\\partial x_i}$ 展开，也可以直接先乘出 $\\rho u_x=-4xy,\\ \\rho u_y=12tyz^2,\\ \\rho u_z=-4tz^3-4ty^2$ 再分别求导，两者完全一致，后者更不易漏项。"
+        },
+        {
+          "lines": "正负抵消结构",
+          "explanation": "$\\partial\\rho/\\partial t=4y$ 与 $x$ 向通量散度 $-4y$ 抵消；$y$ 向通量散度 $+12tz^2$ 与 $z$ 向通量散度 $-12tz^2$ 抵消，四项恰好恒为零。"
+        },
+        {
+          "lines": "笔误影响提示",
+          "explanation": "这是原课件中极易让人困惑的陷阱：抄写 $u_z$ 时一旦丢失题干 $\\vec{k}$ 前的负号，结果就由 $0$ 变成 $24tz^2$，直接颠覆结论。"
+        }
+      ],
+      "commonMistakes": [
+        "误把该流动当成不可压缩流，直接计算 $\\nabla\\cdot\\vec{u}=-\\frac{1}{t}-\\frac{3z^2}{y}\\ne 0$ 后错误判定为不满足连续性方程。",
+        "沿用原课件改写步骤中漏负号的 $u_z = z^3/y+y$ 去算，导致得出「不满足」的错判。",
+        "只计算空间散度 $\\nabla\\cdot(\\rho\\vec{u})=12tz^2-12tz^2-4y=-4y$，忘记加上非定常时间偏导项 $\\partial\\rho/\\partial t=+4y$。"
+      ],
+      "variationTip": "若题设只问「该流动是否为不可压缩流动」，除直接验证 $\\nabla\\cdot\\vec{u}\\ne 0$ 外，也可以求密度随体导数 $\\frac{D\\rho}{Dt}=\\frac{\\partial\\rho}{\\partial t}+\\vec{u}\\cdot\\nabla\\rho = 4y + 3z^2(4t) = 4y+12tz^2\\ne 0$，它同样证明了流体微团密度在随流变化，确为可压缩流动。"
+    },
+    {
+      "id": "fluid-ch04-we5",
+      "title": "例题 5：§4.5 双层流体平板剪切流动定解条件与粘性应力求解",
+      "difficulty": "综合压轴",
+      "source": "AI 补全求解，依据第 4 章 §4.5 定解条件双层平板例题",
+      "problemStatement": "一块上平板以匀速 $u_0$ 水平向右运动，其与固定不动的下平板之间充满两种互不相溶的牛顿液体（上层动力粘度为 $\\mu_1$、厚度为 $h_1$，下层动力粘度为 $\\mu_2$、厚度为 $h_2$），两液体间存在明显相界面。假设两层流体内部的速度均呈线性分布，求：(1) 固-液与液-液定解条件；(2) 两层液体相界面速度 $u_i$ 及速度分布；(3) 平板间流体内部的粘性切应力 $\\tau$。（原课件仅给出题目与边界条件提示，未附过程与答案，此处补全完整求解。）",
+      "thinkingSteps": [
+        "考点：粘性流体固壁无滑移边界条件 + 流体-流体相界面速度连续与切应力连续条件 + 牛顿内摩擦定律。",
+        "建立从下固定平板（$y=0$）向上垂直于平板的 $y$ 轴，明确下层液体区间 $0\\le y\\le h_2$（粘度 $\\mu_2$），上层液体区间 $h_2\\le y\\le h_1+h_2$（粘度 $\\mu_1$）。",
+        "依据课件提示写出 4 个边界条件：上下固壁无滑移条件 + 中间液-液界面速度和切应力相等条件。",
+        "利用速度线性分布和牛顿内摩擦定律 $\\tau=\\mu\\frac{du}{dy}$ 联立求得界面速度 $u_i$ 与剪切应力 $\\tau$，并用 $\\mu_1=\\mu_2=\\mu$ 特例检验结果。"
+      ],
+      "code": "1. 建立坐标系：\n以固定下平板上表面为坐标原点 $y=0$，垂直平板向上为 $+y$ 轴。\n- 下层液体（粘度 $\\mu_2$，厚度 $h_2$）：$0 \\le y \\le h_2$\n- 相界面位置：$y = h_2$，设界面处共同速度为 $u_i$\n- 上层液体（粘度 $\\mu_1$，厚度 $h_1$）：$h_2 \\le y \\le h_1 + h_2$\n\n2. 列出完整边界条件（定解条件）：\n- 固体-流体无滑移条件：\n  $$u_2(0) = 0 \\quad (\\text{下板固定}),\\qquad u_1(h_1 + h_2) = u_0 \\quad (\\text{上板匀速 } u_0)$$\n- 流体-流体相界面连续条件（$y = h_2$ 处）：\n  $$u_1(h_2) = u_2(h_2) = u_i \\quad (\\text{速度连续}),\\qquad \\tau_1\\big|_{y=h_2} = \\tau_2\\big|_{y=h_2} \\quad (\\text{切应力连续})$$\n\n3. 结合线性分布与牛顿内摩擦定律求解：\n因为两层内部速度分布均为线性，各层内速度梯度为常数：\n$$u_2(y) = \\frac{u_i}{h_2} y \\quad (0\\le y\\le h_2),\\qquad \\frac{du_2}{dy} = \\frac{u_i}{h_2}$$\n$$u_1(y) = u_i + \\frac{u_0 - u_i}{h_1}(y - h_2) \\quad (h_2\\le y\\le h_1+h_2),\\qquad \\frac{du_1}{dy} = \\frac{u_0 - u_i}{h_1}$$\n由牛顿内摩擦定律 $\\tau = \\mu\\frac{du}{dy}$，两层各自内部的切应力分别为：\n$$\\tau_2 = \\mu_2 \\frac{u_i}{h_2},\\qquad \\tau_1 = \\mu_1 \\frac{u_0 - u_i}{h_1}$$\n代入相界面切应力连续条件 $\\tau_1 = \\tau_2 = \\tau$：\n$$\\mu_1 \\frac{u_0 - u_i}{h_1} = \\mu_2 \\frac{u_i}{h_2} \\implies \\left(\\frac{\\mu_1}{h_1}+\\frac{\\mu_2}{h_2}\\right)u_i = \\frac{\\mu_1}{h_1}u_0$$\n解得相界面速度 $u_i$：\n$$u_i = \\frac{\\mu_1 h_2}{\\mu_1 h_2 + \\mu_2 h_1} u_0$$\n代回任一层即得两层内处处相等的粘性切应力 $\\tau$：\n$$\\tau = \\mu_2 \\frac{u_i}{h_2} = \\frac{\\mu_1 \\mu_2}{\\mu_1 h_2 + \\mu_2 h_1} u_0 = \\frac{u_0}{\\dfrac{h_1}{\\mu_1} + \\dfrac{h_2}{\\mu_2}}$$\n退化检验：当两层流体相同（$\\mu_1=\\mu_2=\\mu$）时，$\\tau = \\frac{\\mu u_0}{h_1+h_2}$，与单层平板剪切流结果完全一致。",
+      "sampleOutput": "界面速度 ui = μ1*h2*u0 / (μ1*h2 + μ2*h1)；两层内切应力相等，τ = μ1*μ2*u0 / (μ1*h2 + μ2*h1)",
+      "codeWalkthrough": [
+        {
+          "lines": "坐标系与层次",
+          "explanation": "特别对照原课件配图确认：上层紧贴运动平板的是 $(\\mu_1, h_1)$，下层紧贴静止底板的是 $(\\mu_2, h_2)$，下标切勿颠倒。"
+        },
+        {
+          "lines": "4 条边界条件",
+          "explanation": "上下固壁由粘性流体无滑移条件给出两个速度值；中间交界面由互不滑脱和动量作用-反作用平衡给出速度连续和切应力连续。"
+        },
+        {
+          "lines": "串联电阻类比",
+          "explanation": "最终写为 $\\tau = u_0 / (h_1/\\mu_1 + h_2/\\mu_2)$ 后可见，$h_k/\\mu_k$ 犹如两层流体的「剪切阻尼」，两者串联共同承担总速度差 $u_0$。"
+        }
+      ],
+      "commonMistakes": [
+        "误认为相界面速度一定等于 $u_0/2$，或者认为两层液体的速度梯度 $\\frac{du_1}{dy}=\\frac{du_2}{dy}$（只在 $\\mu_1=\\mu_2$ 时成立）。",
+        "把上层 $(\\mu_1,h_1)$ 与下层 $(\\mu_2,h_2)$ 的厚度和粘度代入时下标配错。",
+        "求解完 $\\tau_1$ 与 $\\tau_2$ 表达式后，忘记利用线性分布下每层内部 $\\tau$ 为常数、从而两层全厚度范围内均等于同一 $\\tau$ 的结论。"
+      ],
+      "variationTip": "如果把上、下两块平板反过来：下板向右以 $u_0$ 运动、上板固定，或者改由外加压强梯度驱动的层流（第 6 章平板泊肃叶流），基本思路完全相同——控制方程定出速度分布形式，再靠固壁无滑移条件与相界面连续条件确定所有积分常数。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "系统与控制体",
+      "snippet": "系统（拉格朗日法，质量固定）vs 控制体（欧拉法，空间固定）",
+      "note": "控制体与外界同时存在质量、动量、能量交换与表面力"
+    },
+    {
+      "label": "雷诺输运定理",
+      "snippet": "$\\frac{d}{dt}\\int_{sys}\\eta\\rho\\,dV=\\frac{\\partial}{\\partial t}\\int_{CV}\\eta\\rho\\,dV+\\int_{CS}\\eta\\rho\\vec{u}\\cdot d\\vec{A}$",
+      "note": "控制体时变 + 控制面净流出通量；与质点导数「时变 + 位变」同构"
+    },
+    {
+      "label": "积分连续性方程",
+      "snippet": "$\\frac{\\partial}{\\partial t}\\int_{CV}\\rho\\,dV+\\int_{CS}\\rho\\vec{u}\\cdot d\\vec{A}=0$；一维不可压稳定流 $v_1A_1=v_2A_2=Q$",
+      "note": "取 $\\eta=1$；断面平均流速与过流面积成反比"
+    },
+    {
+      "label": "积分动量方程",
+      "snippet": "$\\frac{\\partial}{\\partial t}\\int_{CV}\\vec{u}\\rho\\,dV+\\int_{CS}\\vec{u}\\rho\\vec{u}\\cdot d\\vec{A}=\\sum\\vec{F}$；一维稳定流 $\\rho Q(\\vec{u}_2-\\vec{u}_1)=\\sum\\vec{F}$",
+      "note": "取 $\\eta=\\vec{u}$；用表压自动消大气压，求壁面受力取 $\\vec{F}_{\\text{壁}}=-\\vec{R}$"
+    },
+    {
+      "label": "积分能量与伯努利",
+      "snippet": "水头 $\\frac{p}{\\rho g}+\\frac{u^2}{2g}+z=C$ ｜ 能量 $\\frac{p}{\\rho}+\\frac{u^2}{2}+gz=C$ ｜ 压力 $p+\\frac{1}{2}\\rho u^2+\\rho gz=C$",
+      "note": "取 $\\eta=\\varepsilon+u^2/2$，经稳定、绝热、不可压、理想、内能不变 5 步简化"
+    },
+    {
+      "label": "微分连续性方程",
+      "snippet": "$\\frac{\\partial\\rho}{\\partial t}+\\nabla\\cdot(\\rho\\vec{u})=0$；不可压缩 $\\nabla\\cdot\\vec{u}=\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$",
+      "note": "可由高斯散度定理或微元六面体泰勒展开导出；不可压缩等价于线变形速度之和为 0"
+    },
+    {
+      "label": "柯西运动与微分能量",
+      "snippet": "$\\frac{du_x}{dt}=f_x+\\frac{1}{\\rho}\\left(\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}\\right)$；$\\sum u_i\\left(\\frac{\\partial\\lambda}{\\partial x_i}-f_i\\right)=0$",
+      "note": "理想退化为欧拉方程（第 5 章），代入广义内摩擦定律得 N-S 方程（第 6 章）"
+    },
+    {
+      "label": "定解条件",
+      "snippet": "初始条件（$t=t_0$）；粘性固壁 $\\vec{v}_f=\\vec{v}_s$（无滑移）；理想固壁 $v_n=v_{s,n}$（无穿透）；相界面 $u_1=u_2,\\tau_1=\\tau_2$",
+      "note": "稳态问题只需边界条件；两不相溶流体界面必须同时匹配速度与切应力连续"
+    }
+  ]
+}

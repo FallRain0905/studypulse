@@ -1,0 +1,607 @@
+{
+  "chapter": 2,
+  "title": "第 2 章 矩阵及其运算",
+  "subtitle": "运算与转置 · 逆矩阵 · 伴随 · 矩阵方程 · 秩与初等变换",
+  "estimatedMinutes": 100,
+  "learningGoals": [
+    "掌握矩阵乘法、转置、逆与伴随的基本公式",
+    "会用伴随矩阵与初等变换两种方法求逆",
+    "能解含 $A^*$、含分块对角的矩阵方程",
+    "理解秩、等价标准形与初等矩阵的左右乘含义"
+  ],
+  "intro": "矩阵是线性代数的主角：方程组、二次型、特征值都用矩阵语言表达。本章的重点不是背定义，而是把「逆—伴随—秩」这三件事串起来：$A^{-1}=\\frac{1}{|A|}A^*$ 是求逆的公式，$A^*A=|A|E$ 是化简矩阵方程的钥匙，秩决定矩阵能不能求逆、方程有没有唯一解。A1 组的十道矩阵方程全部建立在 «两边同乘、同侧提取» 这两个动作上。",
+  "sections": [
+    {
+      "id": "linalg-ch02-s1",
+      "title": "矩阵运算与转置",
+      "concept": "矩阵的加法、数乘、乘法都按元素与行列规则定义：$AB$ 的第 $(i,j)$ 元是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列的内积，所以 $AB$ 有意义要求 $A$ 的列数等于 $B$ 的行数。乘法不满足交换律，也不满足消去律：$AB=AC$ 且 $A\\ne O$ 推不出 $B=C$，只有 $A$ 可逆时才能消去。转置满足 $(AB)^T=B^TA^T$，顺序要反。$(A+B)^2=A^2+AB+BA+B^2$，中间两项不能合并。",
+      "keyRules": [
+        "$AB$ 一般不等于 $BA$；$AB=O$ 推不出 $A=O$ 或 $B=O$。",
+        "$(AB)^T=B^TA^T$，$(AB)^{-1}=B^{-1}A^{-1}$，顺序都要反。",
+        "$(A+B)^2=A^2+AB+BA+B^2$，不是 $A^2+2AB+B^2$。",
+        "$AB$ 可逆 $\\iff A,B$ 都可逆（同阶方阵时）。",
+        "对角矩阵与任何同阶矩阵相乘，等于按对角元缩放对应的行或列。"
+      ],
+      "codeDemo": {
+        "title": "矩阵乘法的顺序",
+        "code": "设 $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$，$B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$。\n$$AB=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$$\n$$BA=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}=\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}$$\n$AB\\ne BA$，说明矩阵乘法一般不可交换。",
+        "expectedOutput": "$AB=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$，$BA=\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}$，不相等",
+        "lineByLine": [
+          "$AB$ 的第 1 行第 1 列 $=1\\cdot0+2\\cdot1=2$。",
+          "$BA$ 的第 1 行第 1 列 $=0\\cdot1+1\\cdot3=3$。",
+          "两个结果不同，验证了不可交换。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "转置与乘法",
+        "syntax": "$(AB)^T=B^TA^T$；$(AB)^{-1}=B^{-1}A^{-1}$；$(kA)^T=kA^T$",
+        "breakdown": [
+          {
+            "part": "$(AB)^T$",
+            "meaning": "先转置再交换顺序，等于 $B^TA^T$"
+          },
+          {
+            "part": "$(AB)^{-1}$",
+            "meaning": "同样反序，等于 $B^{-1}A^{-1}$"
+          },
+          {
+            "part": "$A^T$",
+            "meaning": "行列互换，$(A^T)_{ij}=a_{ji}$"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "把 $(A+B)^2$ 写成 $A^2+2AB+B^2$",
+        "wrongCode": "$(A+B)^2=A^2+2AB+B^2$",
+        "rightCode": "$(A+B)^2=A^2+AB+BA+B^2$",
+        "why": "$AB$ 与 $BA$ 一般不等，中间两项不能合并。"
+      }
+    },
+    {
+      "id": "linalg-ch02-s2",
+      "title": "逆矩阵与伴随矩阵",
+      "concept": "$A$ 可逆的充要条件是 $|A|\\ne0$，此时 $A^{-1}=\\dfrac{1}{|A|}A^*$。伴随矩阵满足 $AA^*=A^*A=|A|E$，它的元素是代数余子式的转置：$A^*=(A_{ij})^T$。常用公式：$|A^*|=|A|^{n-1}$，$(A^*)^{-1}=(A^{-1})^*=\\dfrac{1}{|A|}A$，$(kA)^{-1}=\\dfrac{1}{k}A^{-1}$。求逆的两种办法：伴随矩阵法（二阶、三阶好用）与初等行变换法 $[A\\mid E]\\to[E\\mid A^{-1}]$。",
+      "keyRules": [
+        "$A$ 可逆 $\\iff |A|\\ne0$。",
+        "$A^{-1}=\\dfrac{1}{|A|}A^*$；二阶时可以直接「主对角交换、副对角变号、除以行列式」。",
+        "$|A^*|=|A|^{n-1}$，$|A^{-1}|=|A|^{-1}$。",
+        "$(A^*)^{-1}=(A^{-1})^*$，但 $A^*$ 本身不是 $A^{-1}$，差一个 $1/|A|$。",
+        "求逆可以用 $[A\\mid E]$ 行变换，也可以用伴随矩阵。"
+      ],
+      "codeDemo": {
+        "title": "二阶矩阵求逆",
+        "code": "设 $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$，$|A|=ad-bc\\ne0$。\n$$A^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$$\n例：$A=\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}$，$|A|=5$，$A^{-1}=\\dfrac{1}{5}\\begin{pmatrix}3&-1\\\\-1&2\\end{pmatrix}$。",
+        "expectedOutput": "$A^{-1}=\\dfrac{1}{5}\\begin{pmatrix}3&-1\\\\-1&2\\end{pmatrix}$",
+        "lineByLine": [
+          "主对角线 $2,3$ 交换位置。",
+          "副对角线 $1,1$ 变号。",
+          "整体除以行列式 $5$。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "逆与伴随",
+        "syntax": "$A^{-1}=\\dfrac{1}{|A|}A^*$；$AA^*=A^*A=|A|E$；$|A^*|=|A|^{n-1}$",
+        "breakdown": [
+          {
+            "part": "$A^*$",
+            "meaning": "代数余子式矩阵的转置，不是直接排成矩阵"
+          },
+          {
+            "part": "$|A|$",
+            "meaning": "先算行列式，判断可逆再求逆"
+          },
+          {
+            "part": "$A^{-1}$",
+            "meaning": "$A$ 可逆时才有，且唯一"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "把 $A^*$ 当成 $A^{-1}$",
+        "wrongCode": "$A^{-1}=A^*$",
+        "rightCode": "$A^{-1}=\\dfrac{1}{|A|}A^*$",
+        "why": "$AA^*=|A|E$，只有 $|A|=1$ 时 $A^*$ 才恰好等于 $A^{-1}$。"
+      }
+    },
+    {
+      "id": "linalg-ch02-s3",
+      "title": "矩阵方程",
+      "concept": "矩阵方程的关键是「把未知矩阵孤立出来」，每一步都要注意左乘还是右乘。常用手法：两边同乘 $A$ 或 $A^*$ 把伴随、逆消掉；提取公因子时只能提同一侧，例如 $AX+A=A(X+E)$，但 $AX+A$ 不能写成 $(X+E)A$。含伴随的方程先用 $A^*A=|A|E$ 化简，再判断哪个因子可逆。最后代回原方程验算，这是最可靠的检查。",
+      "keyRules": [
+        "$AX=B$ 且 $A$ 可逆：$X=A^{-1}B$；$XA=B$：$X=BA^{-1}$。",
+        "含 $A^*$ 的方程先右乘（或左乘）$A$，用 $A^*A=AA^*=|A|E$ 消去伴随。",
+        "提取公因子只能在同侧：$AX+A=A(X+E)$，$XA+A=(X+E)A$。",
+        "解出 $X$ 后代回原方程验算。",
+        "若 $A$ 不可逆，方程可能无解或有无穷多解，要按秩讨论。"
+      ],
+      "codeDemo": {
+        "title": "含伴随的矩阵方程",
+        "code": "设 $A=\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}$，$X$ 满足 $AXA^*=2XA^*+E$。\n$|A|=5$，$A^*A=5E$。两边右乘 $A$：\n$$AXA^*A=2XA^*A+A\\Rightarrow5AX=10X+A$$\n$$5(A-2E)X=A\\Rightarrow X=\\frac{1}{5}(A-2E)^{-1}A$$",
+        "expectedOutput": "$X=\\dfrac{1}{5}(A-2E)^{-1}A$（再代入具体元素即可）",
+        "lineByLine": [
+          "先算 $|A|=5$，把 $A^*A$ 换成 $5E$。",
+          "两边右乘 $A$ 后整理成 $(A-2E)X$ 的形式。",
+          "左乘 $(A-2E)^{-1}$ 解出 $X$。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "矩阵方程的化简",
+        "syntax": "$AX=B\\Rightarrow X=A^{-1}B$（左乘）；$XA=B\\Rightarrow X=BA^{-1}$（右乘）",
+        "breakdown": [
+          {
+            "part": "$AX=B$",
+            "meaning": "$A$ 在左，解出 $X$ 要左乘 $A^{-1}$"
+          },
+          {
+            "part": "$XA=B$",
+            "meaning": "$A$ 在右，解出 $X$ 要右乘 $A^{-1}$"
+          },
+          {
+            "part": "$A^*$",
+            "meaning": "先用 $A^*A=|A|E$ 换成 $|A|A^{-1}$"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "提取公因子时提错侧",
+        "wrongCode": "$AX+A=(X+E)A$",
+        "rightCode": "$AX+A=A(X+E)$",
+        "why": "$A$ 在 $X$ 的左边，提取后仍在左边；写成 $(X+E)A$ 等于把 $A$ 移到了右边。"
+      }
+    },
+    {
+      "id": "linalg-ch02-s4",
+      "title": "秩、初等变换与等价标准形",
+      "concept": "矩阵的秩是最高阶非零子式的阶数，也等于行阶梯形中非零行的个数。初等行（列）变换不改变秩；求秩就是化行阶梯形数非零行。等价标准形：$m\\times n$ 矩阵经初等变换可化为 $\\begin{pmatrix}E_r&0\\\\0&0\\end{pmatrix}$，$r=R(A)$。初等矩阵是单位阵经一次初等变换得到的矩阵，左乘初等矩阵做行变换，右乘做列变换。可逆矩阵的标准形是 $E$；行满秩的 $3\\times4$ 矩阵标准形是 $(E_3\\mid0)$。",
+      "keyRules": [
+        "初等行（列）变换不改变秩。",
+        "$A$ 与 $B$ 等价 $\\iff$ 存在可逆 $P,Q$ 使 $A=PBQ$ $\\iff$ $R(A)=R(B)$（同型）。",
+        "$n$ 阶可逆矩阵的标准形是 $E_n$。",
+        "$m\\times n$ 行满秩（$R(A)=m$）时标准形是 $(E_m\\mid0)$。",
+        "左乘初等矩阵做行变换，右乘做列变换；$AQ=C$ 中的 $Q$ 是列变换的乘积。"
+      ],
+      "codeDemo": {
+        "title": "行满秩矩阵的等价标准形",
+        "code": "$A$ 是 $3\\times4$ 矩阵且行满秩，$R(A)=3$。\n等价标准形是把前 $3$ 列化成单位阵、第 $4$ 列化成零：\n$$\\begin{pmatrix}1&0&0&0\\\\0&1&0&0\\\\0&0&1&0\\end{pmatrix}=(E_3\\mid0)$$",
+        "expectedOutput": "$(E_3\\mid0)=\\begin{pmatrix}1&0&0&0\\\\0&1&0&0\\\\0&0&1&0\\end{pmatrix}$",
+        "lineByLine": [
+          "行满秩说明秩等于行数 $3$。",
+          "标准形左边是 $3$ 阶单位阵，右边是 $3\\times1$ 零块。",
+          "写成 $(E_3\\mid0)$。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "秩与标准形",
+        "syntax": "$R(A)=r\\iff A$ 等价于 $\\begin{pmatrix}E_r&0\\\\0&0\\end{pmatrix}$；初等变换不改变秩",
+        "breakdown": [
+          {
+            "part": "$R(A)$",
+            "meaning": "行阶梯形非零行的个数，或最高阶非零子式的阶数"
+          },
+          {
+            "part": "左乘初等矩阵",
+            "meaning": "相当于做一次相应的行变换"
+          },
+          {
+            "part": "右乘初等矩阵",
+            "meaning": "相当于做一次相应的列变换"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "把初等矩阵的左右乘弄反",
+        "wrongCode": "左乘初等矩阵做列变换",
+        "rightCode": "左乘初等矩阵做行变换，右乘做列变换",
+        "why": "用 $E$ 试一次就能看出：$E_{12}A$ 交换 $A$ 的第 1、2 行，$AE_{12}$ 交换第 1、2 列。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "linalg-ch02-we1",
+      "title": "例题 1：含伴随的矩阵方程（2021 三）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2021 三 · 10 分",
+      "problemStatement": "设矩阵 $A=\\begin{pmatrix}2&1&1\\\\1&2&3\\\\-1&0&1\\end{pmatrix}$，矩阵 $X$ 满足方程 $AXA^*=2XA^*+E$，其中 $A^*$ 为 $A$ 的伴随矩阵，$E$ 是 3 阶单位矩阵，求矩阵 $X$。",
+      "thinkingSteps": [
+        "先算 $|A|$，把 $A^*$ 换成 $|A|A^{-1}$ 的思路。",
+        "两边右乘 $A$，用 $A^*A=|A|E$ 消去伴随。",
+        "整理成 $(A-2E)X$ 的形式，再左乘逆矩阵。",
+        "用 $[A-2E\\mid A]$ 行变换求 $(A-2E)^{-1}A$。"
+      ],
+      "code": "$|A|=2$，$A^*A=2E$。两边右乘 $A$：\n$$AXA^*A=2XA^*A+A\\Rightarrow2AX=4X+A$$\n$$2(A-2E)X=A\\Rightarrow X=\\frac{1}{2}(A-2E)^{-1}A$$\n对 $(A-2E\\mid A)$ 做行变换得 $(E\\mid(A-2E)^{-1}A)=\\left(E\\mid\\begin{pmatrix}1&-1&-3\\\\2&0&-1\\\\0&1&2\\end{pmatrix}\\right)$。\n$$X=\\frac{1}{2}\\begin{pmatrix}1&-1&-3\\\\2&0&-1\\\\0&1&2\\end{pmatrix}=\\begin{pmatrix}1/2&-1/2&-3/2\\\\1&0&-1/2\\\\0&1/2&1\\end{pmatrix}$$",
+      "sampleOutput": "$X=\\begin{pmatrix}1/2&-1/2&-3/2\\\\1&0&-1/2\\\\0&1/2&1\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "算 $|A|$",
+          "explanation": "按第一行展开得 $|A|=2$，于是 $A^*A=2E$。"
+        },
+        {
+          "lines": "右乘 $A$",
+          "explanation": "$AXA^*A=2XA^*A+A$ 化为 $2AX=4X+A$。"
+        },
+        {
+          "lines": "整理",
+          "explanation": "$2(A-2E)X=A$，$X=\\frac12(A-2E)^{-1}A$。"
+        },
+        {
+          "lines": "行变换求逆",
+          "explanation": "对增广矩阵 $(A-2E\\mid A)$ 做行变换，左边化成 $E$，右边就是 $(A-2E)^{-1}A$。"
+        }
+      ],
+      "commonMistakes": [
+        "两边左乘 $A$ 而不是右乘，导致 $A^*$ 消不掉。",
+        "把 $A^*A$ 写成 $|A|E$ 后忘记系数 2。",
+        "行变换过程中把增广矩阵的右块也做了列变换。"
+      ],
+      "variationTip": "若方程是 $XA^*A=2XA+E$，则需要左乘或右乘的方向反过来，先判断未知矩阵在哪一侧。"
+    },
+    {
+      "id": "linalg-ch02-we2",
+      "title": "例题 2：四阶分块矩阵方程（2020 四）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2020 四 · 12 分",
+      "problemStatement": "设四阶矩阵 $B$ 满足 $\\left(\\frac14A^*\\right)^{-1}BA^{-1}+AB-E=O$，且 $A=\\begin{pmatrix}1&3&0&0\\\\1&1&0&0\\\\0&0&2&3\\\\0&0&2&2\\end{pmatrix}$，求矩阵 $B$。",
+      "thinkingSteps": [
+        "先算 $|A|$，由 $A^*=|A|A^{-1}$ 把 $\\left(\\frac14A^*\\right)^{-1}$ 化简。",
+        "$|A|=4$ 时 $\\frac14A^*=A^{-1}$，它的逆就是 $A$。",
+        "方程化为 $ABA^{-1}+AB=E$，提取 $B$ 后解出。",
+        "分块对角矩阵的逆按块求。"
+      ],
+      "code": "$|A|=4$，故 $A^*=4A^{-1}$，$\\left(\\frac14A^*\\right)^{-1}=(A^{-1})^{-1}=A$。\n方程化为 $ABA^{-1}+AB=E$，即 $AB(A^{-1}+E)=E$，所以\n$$B=A^{-1}(A^{-1}+E)^{-1}$$\n$A$ 是分块对角，两个 $2\\times2$ 块分别计算：\n$$B=\\begin{pmatrix}2&-3&0&0\\\\-1&2&0&0\\\\0&0&1&-1\\\\0&0&-2/3&1\\end{pmatrix}$$",
+      "sampleOutput": "$B=\\begin{pmatrix}2&-3&0&0\\\\-1&2&0&0\\\\0&0&1&-1\\\\0&0&-2/3&1\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "化简系数",
+          "explanation": "$|A|=4$，$\\frac14A^*=A^{-1}$，再取逆得 $A$。"
+        },
+        {
+          "lines": "整理方程",
+          "explanation": "$AB(A^{-1}+E)=E$，$B=A^{-1}(A^{-1}+E)^{-1}$。"
+        },
+        {
+          "lines": "分块计算",
+          "explanation": "左上块 $\\begin{pmatrix}1&3\\\\1&1\\end{pmatrix}$ 与右下块 $\\begin{pmatrix}2&3\\\\2&2\\end{pmatrix}$ 分别求逆相乘。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $\\left(\\frac14A^*\\right)^{-1}$ 算成 $4(A^*)^{-1}$，多出系数。",
+        "矩阵乘法顺序写反：$AB(A^{-1}+E)$ 不能写成 $(A^{-1}+E)AB$。",
+        "右下块的逆算错，$2\\times2$ 行列式为 $-2$。"
+      ],
+      "variationTip": "本题的 $A$ 是分块对角，若块不是对角，就要整体求逆，计算量会大很多。"
+    },
+    {
+      "id": "linalg-ch02-we3",
+      "title": "例题 3：由伴随反求矩阵再解方程（2019 四）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2019 四 · 15 分",
+      "problemStatement": "已知 $A=\\begin{pmatrix}2&0&1\\\\0&3&0\\\\2&0&2\\end{pmatrix}$，$B^*=\\begin{pmatrix}2&0&0\\\\0&-1&0\\\\0&0&-2\\end{pmatrix}$，$|B|>0$。若 $Y$ 满足 $AY+2B=BA+2Y$，求 $Y^3$。",
+      "thinkingSteps": [
+        "先由 $|B^*|=|B|^2$ 求 $|B|$，再由 $B^*=|B|B^{-1}$ 反求 $B$。",
+        "把方程整理成 $(A-2E)Y=B(A-2E)$。",
+        "$A-2E$ 可逆，解出 $Y$。",
+        "$Y$ 是对角阵，直接立方。"
+      ],
+      "code": "$|B^*|=4=|B|^2$，$|B|>0$ 得 $|B|=2$，于是 $B=2(B^*)^{-1}=\\begin{pmatrix}1&0&0\\\\0&-2&0\\\\0&0&-1\\end{pmatrix}$。\n方程移项：$(A-2E)Y=B(A-2E)$，所以\n$$Y=(A-2E)^{-1}B(A-2E)=\\begin{pmatrix}-1&0&0\\\\0&-2&0\\\\0&0&1\\end{pmatrix}$$\n$$Y^3=\\begin{pmatrix}-1&0&0\\\\0&-8&0\\\\0&0&1\\end{pmatrix}$$",
+      "sampleOutput": "$Y=\\begin{pmatrix}-1&0&0\\\\0&-2&0\\\\0&0&1\\end{pmatrix}$，$Y^3=\\begin{pmatrix}-1&0&0\\\\0&-8&0\\\\0&0&1\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "求 $B$",
+          "explanation": "$|B^*|=|B|^2=4$，取正根 $|B|=2$，$B=2(B^*)^{-1}$。"
+        },
+        {
+          "lines": "整理方程",
+          "explanation": "$AY-2Y=BA-2B$，即 $(A-2E)Y=B(A-2E)$。"
+        },
+        {
+          "lines": "解出 $Y$",
+          "explanation": "$Y=(A-2E)^{-1}B(A-2E)$，代入得对角阵。"
+        },
+        {
+          "lines": "立方",
+          "explanation": "对角阵的立方逐元立方，$-2$ 的三次方是 $-8$。"
+        }
+      ],
+      "commonMistakes": [
+        "由 $|B^*|=|B|^2$ 得到 $|B|=\\pm2$ 后不取舍，直接取 $-2$。",
+        "方程两边提取 $A-2E$ 时左右侧弄混。",
+        "把 $Y^3$ 算成 $Y$ 的每个元素乘 3。"
+      ],
+      "variationTip": "若把 $Y^3$ 改成 $Y^{-1}$，对角阵求逆同样逐元取倒数。"
+    },
+    {
+      "id": "linalg-ch02-we4",
+      "title": "例题 4：伴随矩阵方程（2018 五）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2018 五 · 10 分",
+      "problemStatement": "设方阵 $B$ 满足 $A^*B=2E+2B$，其中 $A=\\begin{pmatrix}1&1&-1\\\\-1&1&1\\\\1&-1&1\\end{pmatrix}$，求矩阵 $B$。",
+      "thinkingSteps": [
+        "先算 $|A|=4$，再写出 $A^*$。",
+        "把方程整理成 $(A^*-2E)B=2E$。",
+        "$B=2(A^*-2E)^{-1}$。",
+        "$A^*-2E$ 是一个置换矩阵的倍数，逆容易写。"
+      ],
+      "code": "$|A|=4$，$A^*=4A^{-1}=\\begin{pmatrix}2&0&2\\\\2&2&0\\\\0&2&2\\end{pmatrix}$。\n方程化为 $(A^*-2E)B=2E$，而 $A^*-2E=\\begin{pmatrix}0&0&2\\\\2&0&0\\\\0&2&0\\end{pmatrix}$。\n$$B=2(A^*-2E)^{-1}=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{pmatrix}$$",
+      "sampleOutput": "$B=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "求 $A^*$",
+          "explanation": "$A^*=|A|A^{-1}=4A^{-1}$，算出具体元素。"
+        },
+        {
+          "lines": "整理",
+          "explanation": "$A^*B-2B=2E$，$(A^*-2E)B=2E$。"
+        },
+        {
+          "lines": "求逆",
+          "explanation": "$A^*-2E$ 是 $2$ 乘一个置换矩阵，逆是转置再除 $2$。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $A^*$ 直接当成 $A^{-1}$，漏掉因子 4。",
+        "提取 $B$ 时写成 $B(A^*-2E)$。",
+        "置换矩阵求逆没有用转置。"
+      ],
+      "variationTip": "若方程是 $BA^*=2E+2B$，则 $B$ 在左侧，需要右乘逆矩阵，结果不同。"
+    },
+    {
+      "id": "linalg-ch02-we5",
+      "title": "例题 5：由伴随反求 A 再解方程（2017 四）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2017 四 · 15 分",
+      "problemStatement": "已知三阶矩阵 $A$ 的伴随矩阵 $A^*=\\begin{pmatrix}1&0&0\\\\1&1&0\\\\1&1&1\\end{pmatrix}$，且 $|A|>0$。（1）求矩阵 $A$；（2）求满足 $A^{-1}XA+XA+2E=O$ 的矩阵 $X$。",
+      "thinkingSteps": [
+        "由 $|A^*|=|A|^2=1$ 与 $|A|>0$ 得 $|A|=1$。",
+        "$|A|=1$ 时 $A=(A^*)^{-1}$，直接求逆。",
+        "第二问令 $Y=XA$，把方程化成 $(A^{-1}+E)Y=-2E$。",
+        "解出 $Y$ 后再右乘 $A^{-1}$ 得 $X$。"
+      ],
+      "code": "$|A^*|=1=|A|^2$，$|A|>0$ 得 $|A|=1$，所以 $A=(A^*)^{-1}=\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&-1&1\\end{pmatrix}$。\n令 $Y=XA$，方程化为 $A^{-1}Y+Y=-2E$，即 $(A^{-1}+E)Y=-2E$。\n$$Y=-2(A^{-1}+E)^{-1}=\\begin{pmatrix}-2&0&0\\\\-1&-2&0\\\\-1/2&-1&-2\\end{pmatrix}$$\n$$X=YA^{-1}=\\begin{pmatrix}-1&0&0\\\\-1/2&-1&0\\\\-1/4&-1/2&-1\\end{pmatrix}$$",
+      "sampleOutput": "$A=\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&-1&1\\end{pmatrix}$，$X=\\begin{pmatrix}-1&0&0\\\\-1/2&-1&0\\\\-1/4&-1/2&-1\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "定 $|A|$",
+          "explanation": "$|A^*|=|A|^{n-1}=|A|^2=1$，由 $|A|>0$ 取 $|A|=1$。"
+        },
+        {
+          "lines": "求 $A$",
+          "explanation": "$|A|=1$ 时 $A^*=A^{-1}$ 的逆，即 $A=(A^*)^{-1}$。"
+        },
+        {
+          "lines": "换元",
+          "explanation": "令 $Y=XA$，方程变成关于 $Y$ 的一次方程。"
+        },
+        {
+          "lines": "回代",
+          "explanation": "$X=YA^{-1}$，注意右乘。"
+        }
+      ],
+      "commonMistakes": [
+        "由 $|A^*|=1$ 直接得 $|A|=1$，忘记 $|A|$ 可能是 $-1$，本题靠 $|A|>0$ 取舍。",
+        "令 $Y=XA$ 后忘了 $X=YA^{-1}$，直接写 $X=Y$。",
+        "$(A^{-1}+E)^{-1}$ 算成 $A+E$。"
+      ],
+      "variationTip": "若条件改成 $|A|<0$，则 $|A|=-1$，$A=-(A^*)^{-1}$，所有元素变号。"
+    },
+    {
+      "id": "linalg-ch02-we6",
+      "title": "例题 6：分块对角矩阵方程（2016 三 1）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2016 三 1 · 10 分",
+      "problemStatement": "设 $A=\\begin{pmatrix}2&3&0&0\\\\1&5&0&0\\\\0&0&3&5\\\\0&0&4&9\\end{pmatrix}$，$|A|^{-1}A^*BA=BA-E$，求 $B$。",
+      "thinkingSteps": [
+        "$|A|^{-1}A^*=A^{-1}$，方程化为 $A^{-1}BA=BA-E$。",
+        "移项提取 $B$：$(E-A^{-1})BA=E$。",
+        "$B=(E-A^{-1})^{-1}A^{-1}=(A-E)^{-1}$。",
+        "分块求 $(A-E)^{-1}$。"
+      ],
+      "code": "$|A|^{-1}A^*=A^{-1}$，方程化为 $A^{-1}BA=BA-E$，即 $(E-A^{-1})BA=E$。\n而 $E-A^{-1}=A^{-1}(A-E)$，所以 $B=(A-E)^{-1}$。\n$A-E$ 仍为分块对角，两块分别求逆：\n$$B=\\begin{pmatrix}4&-3&0&0\\\\-1&1&0&0\\\\0&0&-2&5/4\\\\0&0&1&-1/2\\end{pmatrix}$$",
+      "sampleOutput": "$B=\\begin{pmatrix}4&-3&0&0\\\\-1&1&0&0\\\\0&0&-2&5/4\\\\0&0&1&-1/2\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "化简系数",
+          "explanation": "$|A|^{-1}A^*=A^{-1}$，这是本题的关键一步。"
+        },
+        {
+          "lines": "整理",
+          "explanation": "$(E-A^{-1})BA=E$，再用 $E-A^{-1}=A^{-1}(A-E)$。"
+        },
+        {
+          "lines": "求逆",
+          "explanation": "$B=(A-E)^{-1}$，左上块行列式为 $1$，右下块行列式为 $7$。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $|A|^{-1}A^*$ 当成 $A^*$，多出 $1/|A|$。",
+        "提取 $B$ 时写成 $B(E-A^{-1})A$。",
+        "右下块 $\\begin{pmatrix}2&5\\\\4&8\\end{pmatrix}$ 的逆算错。"
+      ],
+      "variationTip": "本题也可以用 $[A-E\\mid E]$ 行变换直接求逆，避免手工算 $2\\times2$ 逆。"
+    },
+    {
+      "id": "linalg-ch02-we7",
+      "title": "例题 7：由和式反解矩阵（2013 五）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2013 五 · 10 分",
+      "problemStatement": "已知 $B=\\begin{pmatrix}1&-3&0\\\\2&1&0\\\\0&0&2\\end{pmatrix}$，且 $A+B=AB$，求 $A$。",
+      "thinkingSteps": [
+        "把 $A+B=AB$ 移项：$AB-A-B=O$。",
+        "两边加 $E$ 配成 $(A-E)(B-E)=E$。",
+        "于是 $A-E=(B-E)^{-1}$，$A=E+(B-E)^{-1}$。",
+        "分块求 $(B-E)^{-1}$。"
+      ],
+      "code": "$AB-A-B=O$，两边加 $E$：\n$$(A-E)(B-E)=E\\Rightarrow A-E=(B-E)^{-1}$$\n$B-E=\\begin{pmatrix}0&-3&0\\\\2&0&0\\\\0&0&1\\end{pmatrix}$，左上块逆为 $\\begin{pmatrix}0&1/2\\\\-1/3&0\\end{pmatrix}$，右下块逆为 $1$。\n$$A=\\begin{pmatrix}1&1/2&0\\\\-1/3&1&0\\\\0&0&2\\end{pmatrix}$$",
+      "sampleOutput": "$A=\\begin{pmatrix}1&1/2&0\\\\-1/3&1&0\\\\0&0&2\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "移项配方",
+          "explanation": "$AB-A-B+E=E$，左边正好是 $(A-E)(B-E)$。"
+        },
+        {
+          "lines": "求逆",
+          "explanation": "$B-E$ 分块对角，左上块 $\\begin{pmatrix}0&-3\\\\2&0\\end{pmatrix}$ 行列式为 $6$。"
+        },
+        {
+          "lines": "回加 $E$",
+          "explanation": "$A=E+(B-E)^{-1}$，对角元各加 1。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $A+B=AB$ 直接写成 $A(E-B)=B$，符号出错。",
+        "配方时写成 $(A+E)(B+E)=E$，展开是 $AB+A+B+E$，与原式不符。",
+        "求逆后忘记加 $E$。"
+      ],
+      "variationTip": "这类「和等于积」的方程统一配成 $(A-E)(B-E)=E$；若是 $A+B+AB=O$，则配成 $(A+E)(B+E)=E$。"
+    },
+    {
+      "id": "linalg-ch02-we8",
+      "title": "例题 8：同类项合并（2012 五 / 2009 三 2）",
+      "difficulty": "入门",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2012 五、2009 三 2 · 8~10 分",
+      "problemStatement": "已知 $A=\\begin{pmatrix}1&0&1\\\\0&2&3\\\\5&6&3\\end{pmatrix}$，且 $AX+E=A^2+X$，求 $X$。",
+      "thinkingSteps": [
+        "把含 $X$ 的项移到一边：$AX-X=A^2-E$。",
+        "左边提取 $X$：$(A-E)X=A^2-E$。",
+        "右边因式分解：$A^2-E=(A-E)(A+E)$。",
+        "$A-E$ 可逆，两边约去得 $X=A+E$。"
+      ],
+      "code": "$AX-X=A^2-E\\Rightarrow(A-E)X=(A-E)(A+E)$。\n$|A-E|=-5\\ne0$，$A-E$ 可逆，两边左乘 $(A-E)^{-1}$：\n$$X=A+E=\\begin{pmatrix}2&0&1\\\\0&3&3\\\\5&6&4\\end{pmatrix}$$",
+      "sampleOutput": "$X=A+E=\\begin{pmatrix}2&0&1\\\\0&3&3\\\\5&6&4\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "移项",
+          "explanation": "$AX-X=A^2-E$，注意 $E$ 移到右边变成 $-E$。"
+        },
+        {
+          "lines": "提取",
+          "explanation": "$(A-E)X=A^2-E$。"
+        },
+        {
+          "lines": "因式分解",
+          "explanation": "$A^2-E=(A-E)(A+E)$。"
+        },
+        {
+          "lines": "约去",
+          "explanation": "$A-E$ 可逆，$X=A+E$。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $A^2-E$ 写成 $(A-E)^2$。",
+        "没有验证 $A-E$ 可逆就直接约去。"
+      ],
+      "variationTip": "若方程是 $AX+E=A^2+X$ 但 $A-E$ 不可逆，则要按秩讨论，不能直接约。"
+    },
+    {
+      "id": "linalg-ch02-we9",
+      "title": "例题 9：提取公因子求逆（2011 四）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2011 四 · 8 分",
+      "problemStatement": "已知 $A=\\begin{pmatrix}1&1&-1\\\\0&1&1\\\\0&0&-1\\end{pmatrix}$，且 $A^2-AB=E$，求 $B$。",
+      "thinkingSteps": [
+        "$A^2-AB=E$ 左边提取 $A$：$A(A-B)=E$。",
+        "这说明 $A$ 可逆且 $A-B=A^{-1}$。",
+        "于是 $B=A-A^{-1}$。",
+        "$A$ 是上三角，逆容易求。"
+      ],
+      "code": "$A(A-B)=E\\Rightarrow A-B=A^{-1}$，所以 $B=A-A^{-1}$。\n$A^{-1}=\\begin{pmatrix}1&-1&-2\\\\0&1&1\\\\0&0&-1\\end{pmatrix}$，故\n$$B=\\begin{pmatrix}0&2&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$$",
+      "sampleOutput": "$B=\\begin{pmatrix}0&2&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "提取",
+          "explanation": "$A(A-B)=E$，由定义知 $A$ 可逆且 $A-B=A^{-1}$。"
+        },
+        {
+          "lines": "求 $A^{-1}$",
+          "explanation": "$A$ 是上三角，对角线 $1,1,-1$，逆仍上三角。"
+        },
+        {
+          "lines": "相减",
+          "explanation": "$B=A-A^{-1}$，只有右上角元素非零。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $A(A-B)=E$ 写成 $(A-B)A=E$，虽然本题可交换，但一般矩阵不行。",
+        "$A^{-1}$ 的右上角 $-2$ 算错。"
+      ],
+      "variationTip": "看到 $XY=E$ 要立刻反应：$X$ 可逆且 $Y=X^{-1}$，这是矩阵方程里最快的一步。"
+    },
+    {
+      "id": "linalg-ch02-we10",
+      "title": "例题 10：转置与逆混合（2007 四）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2007 四 · 12 分",
+      "problemStatement": "设 $B=\\begin{pmatrix}1&3&1\\\\0&1&2\\\\0&0&3\\end{pmatrix}$，$C=\\begin{pmatrix}1&2&1\\\\1&2&2\\\\1&1&2\\end{pmatrix}$，且 $(2E-C^{-1}B)A^T=C^{-1}$，求 $A$。",
+      "thinkingSteps": [
+        "两边左乘 $C$，把 $C^{-1}$ 消掉：$(2C-B)A^T=E$。",
+        "于是 $A^T=(2C-B)^{-1}$。",
+        "再转置得 $A=((2C-B)^{-1})^T$。",
+        "先算 $2C-B$，再求逆，最后转置。"
+      ],
+      "code": "两边左乘 $C$：\n$$C(2E-C^{-1}B)A^T=E\\Rightarrow(2C-B)A^T=E$$\n所以 $A^T=(2C-B)^{-1}$。\n$2C-B=\\begin{pmatrix}1&1&1\\\\2&3&2\\\\2&2&1\\end{pmatrix}$，求逆后转置：\n$$A=\\begin{pmatrix}1&-2&2\\\\-1&1&0\\\\1&0&-1\\end{pmatrix}$$",
+      "sampleOutput": "$A=\\begin{pmatrix}1&-2&2\\\\-1&1&0\\\\1&0&-1\\end{pmatrix}$",
+      "codeWalkthrough": [
+        {
+          "lines": "左乘 $C$",
+          "explanation": "$C\\cdot C^{-1}$ 消掉，得到 $(2C-B)A^T=E$。"
+        },
+        {
+          "lines": "解 $A^T$",
+          "explanation": "$XY=E$ 时 $Y=X^{-1}$，所以 $A^T=(2C-B)^{-1}$。"
+        },
+        {
+          "lines": "转置",
+          "explanation": "$A$ 是 $A^T$ 的转置，行与列互换。"
+        }
+      ],
+      "commonMistakes": [
+        "右乘 $C$ 而不是左乘，$C^{-1}$ 消不掉。",
+        "求出 $(2C-B)^{-1}$ 后忘记转置。",
+        "$2C-B$ 的元素算错，尤其是对角元。"
+      ],
+      "variationTip": "若方程改成 $A(2E-BC^{-1})=C^{-1}$，需要右乘 $C$，思路对称。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "转置反序",
+      "snippet": "$(AB)^T=B^TA^T$，$(AB)^{-1}=B^{-1}A^{-1}$",
+      "note": "顺序都要反"
+    },
+    {
+      "label": "逆与伴随",
+      "snippet": "$A^{-1}=\\dfrac{1}{|A|}A^*$，$AA^*=|A|E$",
+      "note": "先算行列式"
+    },
+    {
+      "label": "伴随的行列式",
+      "snippet": "$|A^*|=|A|^{n-1}$",
+      "note": "$n$ 是阶数"
+    },
+    {
+      "label": "二阶求逆",
+      "snippet": "主对角交换、副对角变号、除以行列式",
+      "note": "$ad-bc\\ne0$"
+    },
+    {
+      "label": "和的平方",
+      "snippet": "$(A+B)^2=A^2+AB+BA+B^2$",
+      "note": "中间两项不能合并"
+    },
+    {
+      "label": "和等于积",
+      "snippet": "$A+B=AB\\iff(A-E)(B-E)=E$",
+      "note": "配方后求逆"
+    },
+    {
+      "label": "等价标准形",
+      "snippet": "$\\begin{pmatrix}E_r&0\\\\0&0\\end{pmatrix}$",
+      "note": "$r=R(A)$"
+    },
+    {
+      "label": "初等矩阵",
+      "snippet": "左乘做行变换，右乘做列变换",
+      "note": "用 $E$ 试一次就清楚"
+    }
+  ]
+}

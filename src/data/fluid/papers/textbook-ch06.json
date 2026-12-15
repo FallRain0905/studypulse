@@ -1,0 +1,323 @@
+{
+  "paperId": "textbook-ch06",
+  "title": "《流体力学》教材第 6 章 粘性流体动力学 · 习题",
+  "totalScore": 198,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "单项选择题",
+      "type": "mcq",
+      "each": 4,
+      "total": 8,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch06-q1",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "粘性流体总水头线沿程的变化是（　）：",
+          "options": {
+            "A": "沿程下降",
+            "B": "沿程上升",
+            "C": "保持水平",
+            "D": "前三种情况都有可能"
+          },
+          "answer": "A",
+          "explanation": "在无水泵等外加机械能输入的一般管流或明渠流中，粘性流体因克服内摩擦阻力与局部旋涡耗散，机械能（总水头 $H = z + \\dfrac{p}{\\gamma} + \\dfrac{\\alpha V^2}{2g}$）必然不断转化为热能而不可逆损失（$h_w > 0$），故总水头线只能**沿程下降**（选 A）。仅理想流体无损失时总水头线保持水平，只有在管路中加装泵等能量输入设备时总水头才可能跃升。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q2",
+          "chapter": 7,
+          "type": "mcq",
+          "stem": "粘性流体测压管水头线的沿程变化是（　）：",
+          "options": {
+            "A": "沿程下降",
+            "B": "沿程上升",
+            "C": "保持水平",
+            "D": "前三种情况都有可能"
+          },
+          "answer": "D",
+          "explanation": "测压管水头 $H_p = z + \\dfrac{p}{\\gamma} = H - \\dfrac{\\alpha V^2}{2g}$。沿流向由粘性总流伯努利方程得 $H_{p1} - H_{p2} = h_w + \\dfrac{\\alpha_2 V_2^2 - \\alpha_1 V_1^2}{2g}$。在等径管或渐缩管中 $V_2 \\ge V_1$，测压管水头线沿程下降；而在渐扩管中流速减小（$V_2 < V_1$），动能转化为压能：当速度水头降幅小于损失 $h_w$ 时仍下降，恰好等于 $h_w$ 时保持水平，大于 $h_w$ 时则沿程上升。因此**前三种情况都有可能**（选 D）。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-2（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    },
+    {
+      "id": "calc",
+      "no": "二",
+      "name": "计算与证明题",
+      "type": "subjective",
+      "each": 10,
+      "total": 190,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch06-q3",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "已知粘度为 $\\mu$ 的不可压缩流体流动的速度分量为\n$$v_x = Ax + By, \\quad v_y = Cx + Dy, \\quad v_z = 0$$\n且在原点 $p = 0$。试求该流场中任一点 $M(x, y, z)$ 上各方向的应力。",
+          "referenceAnswer": "1. **由不可压缩连续性条件确定参数关系**：\n不可压缩流体满足连续性方程 $\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} + \\dfrac{\\partial v_z}{\\partial z} = 0$：\n$$A + D + 0 = 0 \\implies D = -A$$\n故速度场为 $v_x = Ax + By,\\; v_y = Cx - Ay,\\; v_z = 0$。\n\n2. **计算加速度并由 Navier-Stokes 方程求压强分布 $p(x,y,z)$**：\n（设流场定常且不计质量力，流体密度为 $\\rho$。）由于 $v_x, v_y$ 均为线性函数，二阶偏导全部为零，即 $\\nabla^2 v_x = \\nabla^2 v_y = \\nabla^2 v_z = 0$，N-S 方程粘性力散度项为零。计算质点加速度：\n$$a_x = v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y} = (Ax + By)A + (Cx - Ay)B = (A^2 + BC)x$$\n$$a_y = v_x\\frac{\\partial v_y}{\\partial x} + v_y\\frac{\\partial v_y}{\\partial y} = (Ax + By)C + (Cx - Ay)(-A) = (A^2 + BC)y$$\n$$a_z = 0$$\n代入 N-S 方程 $\\nabla p = -\\rho\\vec{a}$：\n$$\\frac{\\partial p}{\\partial x} = -\\rho(A^2 + BC)x, \\qquad \\frac{\\partial p}{\\partial y} = -\\rho(A^2 + BC)y, \\qquad \\frac{\\partial p}{\\partial z} = 0$$\n积分并代入原点条件 $p(0, 0, 0) = 0$，得水动压强分布：\n$$p(x, y, z) = -\\frac{1}{2}\\rho(A^2 + BC)(x^2 + y^2)$$\n\n3. **由广义牛顿内摩擦定律求任一点 $M(x,y,z)$ 的全部分量应力**：\n计算各方向应变率：$\\dfrac{\\partial v_x}{\\partial x} = A$，$\\dfrac{\\partial v_y}{\\partial y} = D = -A$，$\\dfrac{\\partial v_z}{\\partial z} = 0$，$\\dfrac{\\partial v_y}{\\partial x} + \\dfrac{\\partial v_x}{\\partial y} = B + C$。\n代入 $\\sigma_{ii} = -p + 2\\mu\\dfrac{\\partial v_i}{\\partial x_i}$ 与 $\\tau_{ij} = \\mu\\left(\\dfrac{\\partial v_i}{\\partial x_j} + \\dfrac{\\partial v_j}{\\partial x_i}\\right)$，得：\n- **法向正应力**：\n$$\\sigma_{xx} = \\frac{1}{2}\\rho(A^2 + BC)(x^2 + y^2) + 2\\mu A$$\n$$\\sigma_{yy} = \\frac{1}{2}\\rho(A^2 + BC)(x^2 + y^2) - 2\\mu A$$\n$$\\sigma_{zz} = \\frac{1}{2}\\rho(A^2 + BC)(x^2 + y^2)$$\n- **切向应力**：\n$$\\tau_{xy} = \\tau_{yx} = \\mu(B + C), \\qquad \\tau_{yz} = \\tau_{zy} = \\tau_{zx} = \\tau_{xz} = 0$$\n（注：若考虑沿 $-z$ 方向的重力质量力 $f_z = -g$，则压强中增加 $-\\rho g z$ 项，三个正应力 $\\sigma_{xx},\\sigma_{yy},\\sigma_{zz}$ 均相应加上 $+\\rho g z$。）",
+          "explanation": "本题综合考查「不可压缩条件 $D = -A$」「N-S 方程求压强场」与「广义牛顿内摩擦定律求 9 个应力分量」三大核心步骤。极易遗漏的是先用连续性方程消去 $D = -A$——只有代入 $D = -A$ 后，$a_x$ 中的 $y$ 项 $(AB+BD)y$ 与 $a_y$ 中的 $x$ 项 $(AC+CD)x$ 才会恰好抵消，使 $\\nabla\\times\\vec{a}=\\vec{0}$ 从而保证压强场可积。同时注意正应力记号 $\\sigma_{ii} = -p + 2\\mu\\frac{\\partial v_i}{\\partial x_i}$（压为负、拉为正）。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q4",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "试证明粘性不可压缩流体在一般情况下不可能有势。",
+          "referenceAnswer": "证明如下（从控制方程、固壁无滑移边界条件、涡量生成及能量耗散四个相互印证的层面说明）：\n\n1. **有势假定与 N-S 方程的内部退化**：\n假设粘性不可压缩流体（$\\mu > 0,\\; \\rho = \\text{const}$）有势，则存在速度势函数 $\\varphi$ 使得 $\\vec{v} = \\nabla\\varphi$。由不可压缩条件 $\\nabla\\cdot\\vec{v} = 0$ 得拉普拉斯方程：\n$$\\nabla^2\\varphi = 0$$\n此时粘性力散度项为\n$$\\nu\\nabla^2\\vec{v} = \\nu\\nabla^2(\\nabla\\varphi) = \\nu\\nabla(\\nabla^2\\varphi) = \\vec{0}$$\n可见在流场内部，无旋速度场虽然使 N-S 方程中的净粘性力项 $\\nu\\nabla^2\\vec{v}$ 形式上消失（退化为欧拉方程），但这**并不意味着流场无粘性应力或无能量耗散**，真正决定有势流动能否实现的是**边界条件**。\n\n2. **固壁无滑移边界条件的根本矛盾（决定性证明）**：\n- 对于有势流动，拉普拉斯方程 $\\nabla^2\\varphi = 0$ 是二阶椭圆型偏微分方程，在固壁边界 $S$ 上仅能指定**一个**法向边界条件（不可穿透条件）：\n$$\\left.\\frac{\\partial\\varphi}{\\partial n}\\right|_S = \\left.\\vec{v}\\cdot\\vec{n}\\right|_S = \\vec{v}_{\\text{壁}}\\cdot\\vec{n}$$\n由调和函数诺伊曼问题（Neumann 问题）的唯一性定理，法向边界条件一旦给定，势函数 $\\varphi$（除相差一个常数外）即被完全唯一确定，壁面处的切向速度 $v_\\tau|_S = \\left.\\dfrac{\\partial\\varphi}{\\partial\\tau}\\right|_S$ 也随之固定，一般并不等于壁面切向速度（例如对固定不动边界 $\\vec{v}_{\\text{壁}}=\\vec{0}$，一般总有切向滑移 $v_\\tau|_S \\ne 0$）。\n- 然而真实粘性流体（$\\mu \\ne 0$）在固壁上必须同时满足**无滑移条件**：不仅法向速度为零，**切向相对速度也必须为零**（静止固壁上 $\\left.\\vec{v}\\right|_S = \\vec{0}$）。若强行要求 $\\left.\\frac{\\partial\\varphi}{\\partial n}\\right|_S = 0$ 且 $\\left.\\frac{\\partial\\varphi}{\\partial\\tau}\\right|_S = 0$，则由唯一性定理（例如闭域内由格林第一恒等式 $\\int_V|\\nabla\\varphi|^2\\,dV = \\oint_S \\varphi\\frac{\\partial\\varphi}{\\partial n}\\,dS - \\int_V\\varphi\\nabla^2\\varphi\\,dV = 0$）必导出 $\\nabla\\varphi \\equiv \\vec{0}$，即流体只能处于**静止状态**，不存在非平凡的运动势流。\n\n3. **涡量动力学与能量耗散补充论证**：\n- **壁面生涡与粘性扩散**：固体边壁无滑移导致壁面附近出现强烈切向速度梯度 $\\frac{\\partial v_\\tau}{\\partial n} \\ne 0$，直接产生旋转角速度（涡量 $\\vec{\\omega} = \\frac{1}{2}\\nabla\\times\\vec{v} \\ne \\vec{0}$），并通过粘性涡量输运方程 $\\frac{D\\vec{\\omega}}{Dt} = (\\vec{\\omega}\\cdot\\nabla)\\vec{v} + \\nu\\nabla^2\\vec{\\omega}$ 向流场内部扩散，使流动变成有旋流。\n- **能量耗散约束**：对静止固壁包围的有界流场，单位体积粘性耗散率 $\\Phi = 2\\mu S_{ij}S_{ij} \\ge 0$。因壁面 $\\vec{v}|_S = \\vec{0}$，表面应力做功功率 $\\oint_S(\\boldsymbol{\\sigma}\\cdot\\vec{v})\\cdot\\vec{n}\\,dS = 0$，无外功输入时必致 $\\Phi \\equiv 0$，同样仅余静止解。\n- **非有势质量力**：若质量力非有势（$\\nabla\\times\\vec{f}\\ne\\vec{0}$），对 N-S 方程取旋度亦直接破坏无旋性。\n\n综上，除少数无固定边壁或特殊边界匹配的理想化特例（如无限大空间均匀直匀流、无界点汇/点源或两同轴旋转圆柱间匹配角速度的纯自由涡）外，粘性不可压缩流体在一般情况下不可能有势。",
+          "explanation": "本题最常见的误区是「把有势流动代入 N-S 方程后发现 $\\nabla^2\\vec{v}=\\nabla(\\nabla^2\\varphi)=0$，从而误以为方程被满足就等于粘性流体可以有势」或错误声称「$\\nabla^2\\vec{v}\\ne 0$」。切记：在数学上恰恰是 $\\nu\\nabla^2\\vec{v}=0$ 成立，导致 N-S 方程降阶退化为理想欧拉方程，**失去了在边界上同时满足无滑移切向条件 $\\vec{v}_{\\tau}|_S=0$ 的自由度**！把控制方程阶次与边界条件矛盾讲透，再结合涡量扩散，即得严谨完整的证明。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q5",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "有一容器的出水管直径 $d = 10\\ \\mathrm{cm}$，当龙头关闭时压强计读数为 $49\\,000\\ \\mathrm{Pa}$(表压)，龙头开启后压强计读数降为 $19\\,600\\ \\mathrm{Pa}$(表压)，如果总的能量损失为 $4\\,900\\ \\mathrm{Pa}$，试求通过管路的水流流量 $q_v$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_5_1.png",
+              "caption": "题 6-5 图"
+            }
+          ],
+          "referenceAnswer": "1. **确定容器水头与断面位置（结合题 6-5 图）**：\n由图可知，压强计安装在出水管龙头（阀门）**上游**，并与容器水面保持恒定高差 $H$（取等径出水管轴线为基准面 $z_2 = 0$，容器大液面为断面 $1\\text{-}1$，压强计所在断面为断面 $2\\text{-}2$）。\n- 龙头关闭时管内水静止（$V = 0$），由静力学基本方程得容器液面对应的静水压强（表压）：\n$$\\rho g H = p_{\\text{静}} = 49\\,000\\ \\mathrm{Pa}$$\n\n2. **列容器液面 $1\\text{-}1$ 至压强计断面 $2\\text{-}2$ 的粘性流体伯努利方程**：\n容器液面面积远大于管截面（$V_1 \\approx 0$），表压 $p_1 = 0$；断面 $2\\text{-}2$ 表压 $p_2 = 19\\,600\\ \\mathrm{Pa}$，动能修正系数取 $\\alpha \\approx 1$，从 $1\\text{-}1$ 到 $2\\text{-}2$ 断面的能量损失 $\\Delta p_w = 4\\,900\\ \\mathrm{Pa}$：\n$$\\rho g H = p_2 + \\frac{1}{2}\\rho V^2 + \\Delta p_w$$\n代入数据（$\\rho = 1000\\ \\mathrm{kg/m^3}$）：\n$$\\frac{1}{2}\\rho V^2 = 49\\,000 - 19\\,600 - 4\\,900 = 24\\,500\\ \\mathrm{Pa}$$\n解得管内水流速度：\n$$V = \\sqrt{\\frac{2 \\times 24\\,500}{1000}} = \\sqrt{49} = 7.0\\ \\mathrm{m/s}$$\n\n3. **计算体积流量 $q_v$**：\n管道直径 $d = 10\\ \\mathrm{cm} = 0.10\\ \\mathrm{m}$，过流断面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi \\times 0.10^2}{4} \\approx 7.854 \\times 10^{-3}\\ \\mathrm{m^2}$：\n$$q_v = A V = 7.854 \\times 10^{-3} \\times 7.0 = 0.0175\\pi \\approx 0.0550\\ \\mathrm{m^3/s}\\quad (54.98\\ \\mathrm{L/s})$$",
+          "explanation": "看懂配图是关键：压强计装在阀门上游而非管口外，开启龙头后阀门本身会产生局部节流损失（把 $19\\,600\\ \\mathrm{Pa}$ 压能降为出口大气压 $0$），而「总的能量损失 $4\\,900\\ \\mathrm{Pa}$」是指从液面至压强计测点 $2\\text{-}2$ 间的进口与沿程总损失。由此刚好得到 $\\frac{1}{2}\\rho V^2 = 24\\,500\\ \\mathrm{Pa}$、流速整值 $V = 7.0\\ \\mathrm{m/s}$。若误将损失理解为至大气出口的总损失，不仅会完全丢弃已知条件 $p_2 = 19\\,600\\ \\mathrm{Pa}$，算得 $V = \\sqrt{88.2}\\approx 9.39\\ \\mathrm{m/s}$ 也与实验测压位置不符。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-5（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q6",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "烟囱直径 $d = 1\\ \\mathrm{m}$，通过烟气量 $q_m = 17.96\\ \\mathrm{kg/h}$，烟气密度 $\\rho_{\\mathrm{s}} = 0.7\\ \\mathrm{kg/m^3}$，周围大气密度 $\\rho = 1.2\\ \\mathrm{kg/m^3}$，烟囱内压强损失 $\\Delta h_w = 0.035\\,\\frac{h}{d}\\cdot\\frac{V^2}{2g}$。为保证烟囱底部断面 $1$ 的负压不小于 $10\\ \\mathrm{mm}$ 水柱，烟囱高度 $h$ 应为多少？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_6_1.png",
+              "caption": "题 6-6 图"
+            }
+          ],
+          "referenceAnswer": "1. **计算烟囱内烟气流速 $V$**：\n烟囱截面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi \\times 1^2}{4} \\approx 0.7854\\ \\mathrm{m^2}$。\n按题面所给质量流量 $q_m = 17.96\\ \\mathrm{kg/h} = \\dfrac{17.96}{3600}\\ \\mathrm{kg/s} \\approx 4.989 \\times 10^{-3}\\ \\mathrm{kg/s}$：\n$$V = \\frac{q_m}{\\rho_{\\mathrm{s}} A} = \\frac{17.96/3600}{0.7 \\times \\pi/4} \\approx 9.074 \\times 10^{-3}\\ \\mathrm{m/s}$$\n\n2. **建立烟囱底部（断面 $1$）至顶部出口（断面 $2$）的绝对压强关系**：\n取断面 $1$ 为基准面（$z_1 = 0$），烟囱顶部出口断面 $2$ 高程 $z_2 = h$。等径烟囱内 $V_1 = V_2 = V$（动能修正系数 $\\alpha_1 = \\alpha_2$）。\n- 烟囱内烟气沿 $1 \\to 2$ 列伯努利方程（注意题目所给 $\\Delta h_w = 0.035\\,\\frac{h}{d}\\cdot\\frac{V^2}{2g}$ 的量纲为烟气柱高度 $\\mathrm{m}$，即水头损失 $h_w$）：\n$$\\frac{p_{1,\\mathrm{abs}}}{\\rho_{\\mathrm{s}} g} + \\frac{V^2}{2g} + 0 = \\frac{p_{2,\\mathrm{abs}}}{\\rho_{\\mathrm{s}} g} + \\frac{V^2}{2g} + h + 0.035\\,\\frac{h}{d}\\cdot\\frac{V^2}{2g}$$\n即：\n$$p_{1,\\mathrm{abs}} = p_{2,\\mathrm{abs}} + \\rho_{\\mathrm{s}} g h + 0.035\\,\\frac{h}{d}\\cdot\\frac{\\rho_{\\mathrm{s}} V^2}{2}$$\n- 烟囱出口压强等于高程 $h$ 处的环境大气压 $p_{2,\\mathrm{abs}} = p_{a2}$；烟囱外部静止大气从高程 $h$ 到底部 $0$ 满足静力学关系 $p_{a1} = p_{a2} + \\rho g h$，故 $p_{2,\\mathrm{abs}} = p_{a1} - \\rho g h$。\n\n3. **求断面 $1$ 负压（抽力）并解出烟囱高度 $h$**：\n断面 $1$ 相对同高度周围大气的负压 $\\Delta p_1 = p_{a1} - p_{1,\\mathrm{abs}}$：\n$$\\Delta p_1 = (\\rho - \\rho_{\\mathrm{s}}) g h - 0.035\\,\\frac{h}{d}\\cdot\\frac{\\rho_{\\mathrm{s}} V^2}{2} = h\\left[(\\rho - \\rho_{\\mathrm{s}}) g - 0.035\\,\\frac{\\rho_{\\mathrm{s}} V^2}{2d}\\right]$$\n要求负压不小于 $10\\ \\mathrm{mm}$ 水柱：\n$$\\Delta p_{1,\\min} = 10\\times 10^{-3} \\times \\rho_{\\text{水}} g = 0.010 \\times 1000 \\times 9.81 = 98.1\\ \\mathrm{Pa}$$\n代入数值计算方括号内两项：\n- 热浮力抽力梯度：$(\\rho - \\rho_{\\mathrm{s}}) g = (1.2 - 0.7)\\times 9.81 = 4.905\\ \\mathrm{Pa/m}$；\n- 摩阻压强损失梯度：$0.035\\,\\dfrac{\\rho_{\\mathrm{s}} V^2}{2d} = 0.035\\times\\dfrac{0.7\\times(9.074\\times 10^{-3})^2}{2\\times 1} \\approx 1.01\\times 10^{-6}\\ \\mathrm{Pa/m}$（可忽略）。\n解得所需烟囱高度：\n$$h \\ge \\frac{98.1}{4.905 - 1.01\\times 10^{-6}} \\approx 20.0\\ \\mathrm{m}$$\n即烟囱高度 $h$ 应不小于 $20.0\\ \\mathrm{m}$。",
+          "explanation": "本题核心在于处理变密度环境：必须全部用**绝对压强**列伯努利方程，再利用炉外冷空气静力学关系 $p_{a1}-p_{a2}=\\rho g h$ 把出口压强折算回底部大气压，从而导出自然通风抽力公式 $\\Delta p_1 = (\\rho-\\rho_{\\mathrm{s}})gh - \\Delta p_w$。另外需特别提示教材印刷数值可能存在的量级笔误：原题印作 $q_m = 17.96\\ \\mathrm{kg/h}$ 时烟速仅约 $9\\ \\mathrm{mm/s}$，摩阻项可忽略，$h \\ge 20.0\\ \\mathrm{m}$；若教材原意实为 $17.96\\ \\mathrm{t/h}$（即 $17\\,960\\ \\mathrm{kg/h} \\approx 4.989\\ \\mathrm{kg/s}$，对应工业烟囱典型流速 $V \\approx 9.074\\ \\mathrm{m/s}$），则摩阻梯度达 $1.009\\ \\mathrm{Pa/m}$，此时净抽力梯度降至 $3.896\\ \\mathrm{Pa/m}$，所需烟囱高度应为 $h \\ge \\dfrac{98.1}{3.896} \\approx 25.18\\ \\mathrm{m}$。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q7",
+          "chapter": 6,
+          "type": "subjective",
+          "stem": "在锅炉省煤器的进口断面测得负压 $\\Delta h_1 = 102.97\\ \\mathrm{Pa}$，出口断面负压 $\\Delta h_2 = 196.13\\ \\mathrm{Pa}$，两测点的高差 $h = 5\\ \\mathrm{m}$，烟气的平均密度 $\\rho_{\\mathrm{s}} = 0.6\\ \\mathrm{kg/m^3}$，炉外空气密度 $\\rho_{\\mathrm{a}} = 1.2\\ \\mathrm{kg/m^3}$。求烟气通过省煤器时的压强损失值。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_7_1.png",
+              "caption": "题 6-7 图"
+            }
+          ],
+          "referenceAnswer": "1. **明确流向与测压关系（结合题 6-7 图）**：\n由图可见，烟气自上向下通过省煤器：进口断面 $1$ 在上（取高程 $z_1 = h = 5\\ \\mathrm{m}$），出口断面 $2$ 在下（$z_2 = 0$），且上下风道截面相等（$V_1 = V_2$，动能修正系数 $\\alpha_1 = \\alpha_2$）。\n两测点外侧分别处于不同高程的炉外静止大气中，按负压（真空度）定义：\n$$p_{1,\\mathrm{abs}} = p_{\\mathrm{a}1} - \\Delta h_1, \\qquad p_{2,\\mathrm{abs}} = p_{\\mathrm{a}2} - \\Delta h_2$$\n其中炉外空气静压满足 $p_{\\mathrm{a}2} = p_{\\mathrm{a}1} + \\rho_{\\mathrm{a}} g h$。\n\n2. **列进口断面 $1$ 至出口断面 $2$ 的粘性流体伯努利方程（压力形式）**：\n$$p_{1,\\mathrm{abs}} + \\rho_{\\mathrm{s}} g z_1 + \\frac{1}{2}\\rho_{\\mathrm{s}} V_1^2 = p_{2,\\mathrm{abs}} + \\rho_{\\mathrm{s}} g z_2 + \\frac{1}{2}\\rho_{\\mathrm{s}} V_2^2 + \\Delta p_w$$\n因 $V_1 = V_2$、$z_1 - z_2 = h$，化简得压强损失 $\\Delta p_w$：\n$$\\Delta p_w = (p_{1,\\mathrm{abs}} - p_{2,\\mathrm{abs}}) + \\rho_{\\mathrm{s}} g h$$\n代入绝对压强表达式：\n$$\\Delta p_w = (p_{\\mathrm{a}1} - \\Delta h_1) - (p_{\\mathrm{a}1} + \\rho_{\\mathrm{a}} g h - \\Delta h_2) + \\rho_{\\mathrm{s}} g h = (\\Delta h_2 - \\Delta h_1) - (\\rho_{\\mathrm{a}} - \\rho_{\\mathrm{s}}) g h$$\n\n3. **代入数值计算**：\n$$\\Delta p_w = (196.13 - 102.97) - (1.2 - 0.6)\\times 9.81\\times 5 = 93.16 - 29.43 = 63.73\\ \\mathrm{Pa}$$",
+          "explanation": "与题 6-6 类似，不同高度处烟气密度 $\\rho_{\\mathrm{s}}$ 与炉外冷空气密度 $\\rho_{\\mathrm{a}}$ 不同，不可直接把两点相对当地大气的负压差 $\\Delta h_2 - \\Delta h_1$ 当成压降！由于烟气较轻而炉外空气较重，即使烟气静止无流损，下方出口处相对当地大气的真空度也会自然多出 $(\\rho_{\\mathrm{a}}-\\rho_{\\mathrm{s}})gh = 29.43\\ \\mathrm{Pa}$（热浮力阻碍烟气向下流动），因此真实流动损失需从表观负压增幅中减去该浮力压差。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q8",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "齿轮泵从油箱吸油。如果齿轮泵安装在油面之上 $0.4\\ \\mathrm{m}$ 处，泵的流量为 $25\\ \\mathrm{L/min}$，吸油口直径 $d = 30\\ \\mathrm{mm}$，设滤油网及管道内总的压降为 $0.3 \\times 10^5\\ \\mathrm{Pa}$，油液相对密度为 $0.88$。求进油口的绝对压强。(设油面上的大气压强 $p_{\\mathrm{a}} = 9.81 \\times 10^4\\ \\mathrm{Pa}$)。",
+          "referenceAnswer": "1. **换算已知物理量**：\n- 油液密度：$\\rho = 0.88 \\times 1000 = 880\\ \\mathrm{kg/m^3}$；\n- 体积流量：$q_v = 25\\ \\mathrm{L/min} = \\dfrac{25 \\times 10^{-3}}{60}\\ \\mathrm{m^3/s} \\approx 4.167 \\times 10^{-4}\\ \\mathrm{m^3/s}$；\n- 吸油管直径 $d = 30\\ \\mathrm{mm} = 0.030\\ \\mathrm{m}$，过流面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times 0.030^2}{4} \\approx 7.069 \\times 10^{-4}\\ \\mathrm{m^2}$；\n- 进油口平均流速：\n$$V_2 = \\frac{q_v}{A} = \\frac{4.167\\times 10^{-4}}{7.069\\times 10^{-4}} \\approx 0.5895\\ \\mathrm{m/s}$$\n\n2. **列油箱液面 $1\\text{-}1$ 至泵进油口 $2\\text{-}2$ 的粘性流体伯努利方程**：\n以油箱自由液面为基准面（$z_1 = 0$，$z_2 = 0.4\\ \\mathrm{m}$）；液面大面积近似 $V_1 \\approx 0$、$p_1 = p_{\\mathrm{a}} = 9.81\\times 10^4\\ \\mathrm{Pa}$，动能修正系数 $\\alpha_2 \\approx 1$，总能量损失 $\\Delta p_w = 0.3\\times 10^5\\ \\mathrm{Pa}$：\n$$p_{\\mathrm{a}} + 0 + 0 = p_2 + \\rho g z_2 + \\frac{1}{2}\\rho V_2^2 + \\Delta p_w$$\n\n3. **求解进油口绝对压强 $p_2$**：\n$$\\rho g z_2 = 880 \\times 9.81 \\times 0.4 = 3453.12\\ \\mathrm{Pa}$$\n$$\\frac{1}{2}\\rho V_2^2 = 0.5 \\times 880 \\times 0.5895^2 \\approx 152.89\\ \\mathrm{Pa}$$\n$$p_2 = 9.81\\times 10^4 - 3453.12 - 152.89 - 30\\,000 \\approx 64\\,494\\ \\mathrm{Pa} \\approx 6.45 \\times 10^4\\ \\mathrm{Pa}$$",
+          "explanation": "吸油管计算注意三点：(1) 单位统一化为国际制（$\\mathrm{L/min} \\to \\mathrm{m^3/s}$ 除以 $60\\,000$，$\\mathrm{mm} \\to \\mathrm{m}$）；(2) 题干问「绝对压强」，因此液面压强取 $p_1 = p_{\\mathrm{a}} = 9.81\\times 10^4\\ \\mathrm{Pa}$；(3) 吸油口位于液面之上，泵必须克服位置提升、管路滤网阻力以及建立吸油流速所需的动压头，所以进油口产生约 $33.61\\ \\mathrm{kPa}$ 的真空度（绝压低于大气压）。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q9",
+          "chapter": 7,
+          "type": "subjective",
+          "stem": "嵌入支座的一段输水管，直径 $D = 1.5\\ \\mathrm{m}$，$d = 1\\ \\mathrm{m}$，当支座前的压强 $p = 3.92 \\times 10^5\\ \\mathrm{Pa}$ 和流量 $q_v = 1.8\\ \\mathrm{m^3/s}$ 时，试确定支座所承受的轴向力(忽略损失)。",
+          "referenceAnswer": "1. **求渐缩管前后断面流速与出口压强（连续性 + 伯努利方程）**：\n取支座前大管断面 $1\\text{-}1$（$D = 1.5\\ \\mathrm{m}$）与支座后小管断面 $2\\text{-}2$（$d = 1.0\\ \\mathrm{m}$）之间的水体为水平控制体（$z_1 = z_2$，全管采用表压计算，忽略损失）：\n$$A_1 = \\frac{\\pi D^2}{4} = \\frac{\\pi\\times 1.5^2}{4} \\approx 1.7671\\ \\mathrm{m^2}, \\qquad A_2 = \\frac{\\pi d^2}{4} = \\frac{\\pi\\times 1.0^2}{4} \\approx 0.7854\\ \\mathrm{m^2}$$\n$$V_1 = \\frac{q_v}{A_1} = \\frac{1.8}{1.7671} \\approx 1.0186\\ \\mathrm{m/s}, \\qquad V_2 = \\frac{q_v}{A_2} = \\frac{1.8}{0.7854} \\approx 2.2918\\ \\mathrm{m/s}$$\n由不计损失的伯努利方程求小管断面 $2\\text{-}2$ 的表压 $p_2$（$\\rho = 1000\\ \\mathrm{kg/m^3}$）：\n$$p_2 = p_1 + \\frac{1}{2}\\rho(V_1^2 - V_2^2) = 3.92\\times 10^5 + 500\\times(1.0186^2 - 2.2918^2) \\approx 389\\,893\\ \\mathrm{Pa}$$\n\n2. **列轴向（沿流向 $+x$）动量方程求支座受力**：\n设支座管壁对控制体内水体的轴向作用力为 $-R_x$（向左阻止水流），则沿 $+x$ 方向有：\n$$p_1 A_1 - p_2 A_2 - R_x = \\rho q_v (V_2 - V_1)$$\n解得支座管壁对水体的向左反力 $R_x$（数值上等于水流对支座向右的轴向推力 $F_x$）：\n$$F_x = R_x = p_1 A_1 - p_2 A_2 - \\rho q_v (V_2 - V_1)$$\n代入各项数值：\n- 入口压力：$p_1 A_1 = 3.92\\times 10^5 \\times 1.76715 \\approx 692\\,721\\ \\mathrm{N}$；\n- 出口压力：$p_2 A_2 = 389\\,892.5 \\times 0.78540 \\approx 306\\,221\\ \\mathrm{N}$；\n- 动量流率差：$\\rho q_v (V_2 - V_1) = 1000 \\times 1.8 \\times (2.2918 - 1.0186) \\approx 2\\,292\\ \\mathrm{N}$。\n故：\n$$F_x = 692\\,721 - 306\\,221 - 2\\,292 = 384\\,208\\ \\mathrm{N} \\approx 384.2\\ \\mathrm{kN}$$\n方向沿水流前进方向（轴向向右）。",
+          "explanation": "本题需先判断下游并非直接排入大气：因为 $p_1 = 3.92\\times 10^5\\ \\mathrm{Pa}$（约 $4\\ \\mathrm{at}$）与 $q_v = 1.8\\ \\mathrm{m^3/s}$ 均已独立给定，若出口直通大气则 $p_1$ 只能等于动压差 $2107.5\\ \\mathrm{Pa}$；因此这是一段封闭承压渐缩输水管。同时注意闭合控制面外侧受到均匀大气压合成为零，直接用表压即可消去大气压，不可只算 $p_1(A_1-A_2)$ 而忽略 $p_2$ 与动压变化。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q10",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "将一平板深入水的自由射流内，垂直于射流的轴线。该平板截去射流流量的一部分 $q_{v_1}$，引起射流剩余部分偏转角度 $\\alpha$。已知射流流速 $V = 30\\ \\mathrm{m/s}$，全部流量 $q_v = 36 \\times 10^{-3}\\ \\mathrm{m^3/s}$，截去流量 $q_{v_1} = 12 \\times 10^{-3}\\ \\mathrm{m^3/s}$。求偏角 $\\alpha$ 及平板受力 $F$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_10_1.png",
+              "caption": "题 6-10 图"
+            }
+          ],
+          "referenceAnswer": "1. **确定出流参数与控制体**：\n以平板前缘附近分流区域内的水体为控制体，忽略重力与粘性摩擦阻力；因射流全表面暴露于大气中（表压为 $0$），两股出流速度大小均保持为 $V = 30\\ \\mathrm{m/s}$。\n由连续性方程，向上偏转的剩余流量为：\n$$q_{v_2} = q_v - q_{v_1} = 36\\times 10^{-3} - 12\\times 10^{-3} = 24\\times 10^{-3}\\ \\mathrm{m^3/s}$$\n\n2. **列铅垂方向（$y$ 向）动量方程求偏角 $\\alpha$**：\n光滑平板铅直放置，对水流无 $y$ 向切向摩擦力（$R_y = 0$）。由图 6-10 知，$q_{v_1}$ 沿 $-y$ 方向垂直向下流出，$q_{v_2}$ 沿与 $+x$ 轴成 $+\\alpha$ 角方向斜向上流出：\n$$0 = \\rho q_{v_2} (V\\sin\\alpha) + \\rho q_{v_1} (-V) - 0$$\n化简得：\n$$\\sin\\alpha = \\frac{q_{v_1}}{q_{v_2}} = \\frac{12\\times 10^{-3}}{24\\times 10^{-3}} = 0.5 \\implies \\alpha = 30^\\circ$$\n\n3. **列水平方向（$x$ 向）动量方程求平板受力 $F$**：\n设平板对水体的向左反力为 $-R_x$，则：\n$$-R_x = \\rho q_{v_2} (V\\cos\\alpha) + \\rho q_{v_1} (0) - \\rho q_v V$$\n由牛顿第三定律，水流对平板的冲击力 $F = R_x$（水平向右，$F_y = 0$）：\n$$F = \\rho V (q_v - q_{v_2}\\cos\\alpha) = 1000\\times 30\\times\\left(36 - 24\\cos 30^\\circ\\right)\\times 10^{-3}$$\n$$F = 1080 - 360\\sqrt{3} \\approx 456.46\\ \\mathrm{N}$$\n方向水平向右（垂直于平板指向右侧）。",
+          "explanation": "自由射流在无摩阻且忽略重力时沿程压强恒为大气压，故速度大小不变；光滑铅直平板只能提供水平正压力而不能提供铅垂摩擦力，正是这一力学约束决定了斜向上偏转股的竖直动量通量必须恰好平衡向下截流股的竖直动量通量，从而唯一确定偏转角 $\\alpha = \\arcsin(q_{v_1}/q_{v_2}) = 30^\\circ$。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q11",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "如图所示，水由水箱 $1$ 经圆滑无阻力的孔口水平射出，冲击到一平板上，平板封盖着另一水箱 $2$ 的孔口，两水箱孔口中心线重合，水位高分别为 $h_1$ 和 $h_2$，孔口径 $d_1 = \\frac{1}{2} d_2$。求保证平板压在 $2$ 箱孔口上时 $h_1$ 与 $h_2$ 的关系(不计平板的重量及摩擦力)。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_11_1.png",
+              "caption": "题 6-11 图"
+            }
+          ],
+          "referenceAnswer": "1. **求水箱 $1$ 射流对平板的冲击推力 $F_1$**：\n水箱 $1$ 孔口圆滑无阻力（收缩系数与流速系数均为 $1$），设水箱大面积液面下降速度可忽略，由托里拆利公式得孔口射流速度与射流面积：\n$$V_1 = \\sqrt{2gh_1}, \\qquad A_1 = \\frac{\\pi d_1^2}{4}, \\qquad q_v = A_1 V_1$$\n射流水平向右冲击铅直平板后沿板面垂直于射流轴线向四周散开（出口 $x$ 向速度为 $0$）。由水平动量方程，射流对平板向右的推力为：\n$$F_1 = \\rho q_v V_1 = \\rho A_1 V_1^2 = \\rho \\left(\\frac{\\pi d_1^2}{4}\\right)(2gh_1) = \\frac{1}{2}\\pi\\rho g h_1 d_1^2$$\n\n2. **求水箱 $2$ 对平板的静水压力 $F_2$**：\n水箱 $2$ 中水静止，孔口中心淹没深度为 $h_2$，封口面积 $A_2 = \\dfrac{\\pi d_2^2}{4}$，两侧均作用有等大外部大气压并相互抵消，故水箱 $2$ 内水对平板向左的静水总压力为：\n$$F_2 = \\rho g h_2 A_2 = \\frac{1}{4}\\pi\\rho g h_2 d_2^2$$\n\n3. **列平衡条件确定 $h_1$ 与 $h_2$ 的关系**：\n要保证平板紧压在 $2$ 箱孔口上不脱开，需满足 $F_1 \\ge F_2$：\n$$\\frac{1}{2}\\pi\\rho g h_1 d_1^2 \\ge \\frac{1}{4}\\pi\\rho g h_2 d_2^2$$\n代入几何关系 $d_1 = \\dfrac{1}{2}d_2$（即 $d_1^2 = \\dfrac{1}{4}d_2^2$）：\n$$\\frac{1}{2} h_1 \\left(\\frac{1}{4} d_2^2\\right) \\ge \\frac{1}{4} h_2 d_2^2 \\implies h_1 \\ge 2h_2 \\quad \\left(\\text{或 } h_2 \\le \\frac{1}{2}h_1\\right)$$",
+          "explanation": "本题巧妙对比了「动量冲击推力 $F_1 = 2\\rho g h_1 A_1$（背压等于 $2$ 倍静水压）」与「静水压力 $F_2 = \\rho g h_2 A_2$」。正因为射流撞击平板时的滞止动量力是同水头静水压力的 $2$ 倍，虽然面积比仅为 $A_1/A_2 = (1/2)^2 = 1/4$，所需水头比却只需 $h_1/h_2 \\ge 2$ 而非 $4$。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q12",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "一股直径 $d = 50\\ \\mathrm{mm}$，速度 $V = 70\\ \\mathrm{m/s}$ 的射流射入图示水斗，水斗出水口角度 $\\beta = 10^\\circ$。不计损失，求下列两种情况下水斗受力：\n(1) 水斗不动；\n(2) 水斗以 $u = 35\\ \\mathrm{m/s}$ 等速运动。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_12_1.png",
+              "caption": "题 6-12 图"
+            }
+          ],
+          "referenceAnswer": "射流截面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi \\times 0.050^2}{4} \\approx 1.9635\\times 10^{-3}\\ \\mathrm{m^2}$，水的密度 $\\rho = 1000\\ \\mathrm{kg/m^3}$。由图 6-12 可见水斗对称，上下两股出流的 $y$ 向动量相互抵消（$F_y = 0$），且出水口偏角 $\\beta = 10^\\circ$ 自向后水平方向（$-x$ 轴）起算，故出流速度在 $+x$ 方向投影为 $-V_r\\cos\\beta$。\n\n**(1) 水斗不动（$u = 0$）时**：\n进入水斗的质量流量 $\\dot{m}_1 = \\rho A V = 1000 \\times 1.9635\\times 10^{-3} \\times 70 \\approx 137.445\\ \\mathrm{kg/s}$。不计损失时出口速率仍为 $V = 70\\ \\mathrm{m/s}$，由水平动量方程得水斗受力：\n$$F_1 = \\rho A V \\big[V - (-V\\cos\\beta)\\big] = \\rho A V^2 (1 + \\cos\\beta)$$\n$$F_1 = 1000 \\times 1.9635\\times 10^{-3} \\times 70^2 \\times (1 + \\cos 10^\\circ) \\approx 19\\,096.1\\ \\mathrm{N} \\approx 19.10\\ \\mathrm{kN}$$\n方向水平向右（沿来流 $+x$ 方向）。\n\n**(2) 单个水斗以 $u = 35\\ \\mathrm{m/s}$ 顺射流等速运动时**：\n建立随水斗运动的惯性参考系（水斗相对静止）：\n- 射流相对水斗的进入速度：$V_r = V - u = 70 - 35 = 35\\ \\mathrm{m/s}$；\n- 单位时间内追上并进入**单个移动水斗**的质量流量：$\\dot{m}_2 = \\rho A (V - u) \\approx 68.722\\ \\mathrm{kg/s}$；\n- 不计损失，水斗出口相对速率仍为 $V_r = V - u = 35\\ \\mathrm{m/s}$，相对 $x$ 方向分量改变量为 $(V - u)(1 + \\cos\\beta)$。\n代入动量方程得水斗受力：\n$$F_2 = \\rho A (V - u)^2 (1 + \\cos\\beta) = 1000 \\times 1.9635\\times 10^{-3} \\times (70 - 35)^2 \\times (1 + \\cos 10^\\circ) \\approx 4\\,774.0\\ \\mathrm{N} \\approx 4.774\\ \\mathrm{kN}$$\n方向水平向右。",
+          "explanation": "本题有两个经典考点：(1) 由题 6-12 图务必看清 $\\beta = 10^\\circ$ 是相对于**反向水平线（$-x$）**的夹角，因此是 $(1 + \\cos\\beta)$ 而非 $(1 - \\cos\\beta)$；(2) 本题研究**单个运动水斗**，因为水斗远离喷嘴移动，每秒拦截的质量流量减少为 $\\rho A(V - u)$，故受力按速度差的平方 $(V - u)^2$ 缩放（恰好降为静止时的 $1/4$）。注：若题境换为冲击式水轮机转轮（一排连续水斗轮流接替拦截整股射流），则总质量流率仍为 $\\rho A V$，推力为 $\\rho A V(V - u)(1 + \\cos\\beta)$。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q13",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "使带有倾斜光滑平板的小车逆着射流方向以速度 $u$ 移动(如图)，若射流喷嘴固定不动，射流断面积为 $A$，流速为 $V$，不计小车与地面的摩擦力，求推动小车所需的功率。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_13_1.png",
+              "caption": "题 6-13 图"
+            }
+          ],
+          "referenceAnswer": "1. **在随小车运动的惯性系中确定相对入流**：\n由图 6-13 知，射流沿 $+x$ 方向以绝对速度 $V$ 向右喷出，小车逆着射流沿 $-x$ 方向以匀速 $u$ 向左运动，倾斜光滑平板与水平面的夹角为 $\\theta$。\n以固定在小车上的坐标系为参考系（相对静止的惯性系），射流相对平板的速度与截获的体积流量分别为：\n$$V_r = V + u, \\qquad q_{V,r} = A(V + u)$$\n\n2. **求射流对倾斜光滑平板的作用力**：\n不计摩擦与损失（光滑平板），在相对坐标系中，沿板面切向无摩擦力，射流冲击平板后分两股沿板面向上下流出，两股流束出口速度在垂直于板面法线方向 $n$ 上的分量均为 $0$；而来流沿板面法线（指向右下方）的速度分量为 $V_r\\sin\\theta = (V + u)\\sin\\theta$。\n沿板面法向列动量方程，得射流对平板的法向总压力：\n$$F_n = \\rho q_{V,r}\\big[(V + u)\\sin\\theta - 0\\big] = \\rho A (V + u)^2 \\sin\\theta$$\n（方向垂直于倾斜平板指向右下方。）\n该作用力在水平方向（阻碍小车向左推进的阻力，指向 $+x$ 向右）分量为：\n$$F_x = F_n \\sin\\theta = \\rho A (V + u)^2 \\sin^2\\theta$$\n（其竖直向下分量 $F_y = F_n\\cos\\theta$ 由水平地面对小车的法向支反力平衡。）\n\n3. **求推动小车所需的功率 $P$**：\n不计小车与地面摩擦力，匀速向左推动小车所需施加的水平推力 $F_{\\text{推}} = F_x$，故所需功率为：\n$$P = F_{\\text{推}} \\cdot u = \\rho A u (V + u)^2 \\sin^2\\theta$$",
+          "explanation": "注意必须先观察题 6-13 图才能获取题干未写明的平板倾角 $\\theta$（板面与水平面的夹角）。解答关键有三步：(1) 小车**逆流**运动，故相对速度为求和 $V + u$，且每秒捕获射流质量随之增至 $\\rho A(V+u)$；(2) 光滑平板对流体只存在法向作用力 $F_n = \\rho q_{V,r} V_r \\sin\\theta$；(3) 推动功率只与水平阻力分量 $F_x = F_n\\sin\\theta$（在水平位移方向做功）有关，故出现 $\\sin^2\\theta$ 因子。特例校验：当 $\\theta = 90^\\circ$（铅直平板）时退化为 $P = \\rho A u(V+u)^2$。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q14",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "偏心管接头如图所示，管内截面积为 $A$，管中流体的流速为 $V$，流体密度为 $\\rho$，试求防止管接头转动所需施加的外力矩 $M$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_14_1.png",
+              "caption": "题 6-14 图"
+            }
+          ],
+          "referenceAnswer": "1. **分析几何位置与建立动量矩方程**：\n由图 6-14 可见，偏心管接头的入口与出口管段均水平向右（速度均为 $+V\\vec{i}$，截面积均为 $A$），入口中心线位于点 $O$ 上方距离 $h$ 处，出口中心线位于点 $O$ 下方距离 $h$ 处（总偏心距为 $2h$）。\n以管接头内流体为控制体，取逆时针方向（垂直纸面向外 $+z$）为力矩正方向，对中心点 $O$ 应用定常流动量矩（角动量）方程：\n$$\\sum M_O = \\oint_{CS} (\\vec{r}\\times\\vec{V})_z\\,\\rho(\\vec{V}\\cdot\\vec{n})\\,dA$$\n\n2. **计算进、出口动量矩通量与外力矩**：\n- 入口断面（位于 $y_1 = +h$，流向向右 $\\vec{V}_1 = V\\vec{i}$，外法线 $\\vec{n}_1 = -\\vec{i}$）：\n$$(\\vec{r}_1\\times\\vec{V}_1)_z = -hV, \\qquad \\vec{V}_1\\cdot\\vec{n}_1 = -V \\implies \\text{通量贡献} = (-hV)\\rho A(-V) = +\\rho A V^2 h$$\n- 出口断面（位于 $y_2 = -h$，流向向右 $\\vec{V}_2 = V\\vec{i}$，外法线 $\\vec{n}_2 = +\\vec{i}$）：\n$$(\\vec{r}_2\\times\\vec{V}_2)_z = +hV, \\qquad \\vec{V}_2\\cdot\\vec{n}_2 = +V \\implies \\text{通量贡献} = (+hV)\\rho A(+V) = +\\rho A V^2 h$$\n两断面角动量流出率之和为 $+2\\rho A V^2 h$（逆时针方向）。\n\n3. **求防转外力矩 $M$**：\n在自由射流或零表压条件下（题干未给出管内表压，取进出口表压 $p_1 = p_2 = 0$），管壁对流体施加的力矩 $M_{\\text{壁}\\to\\text{流}} = +2\\rho A V^2 h$（逆时针）；由牛顿第三定律，流体对偏心管接头施加大小为 $2\\rho A V^2 h$ 的**顺时针**力偶矩（直观上流体在左弯折处向上顶管壁、在右弯折处向下压管壁，使接头顺时针转动）。\n因此，为防止管接头转动所需施加的外力矩为：\n$$M = 2\\rho A V^2 h \\quad (\\text{方向：逆时针})$$\n（注：若管内同时存在工作表压 $p_1 = p_2 = p$，则进、出口端面压力共同形成额外顺时针力偶 $2pAh$，此时防转外力矩应为 $M = 2(p + \\rho V^2)Ah$，仍为逆时针。）",
+          "explanation": "本题最易犯两类错误：(1) 未仔细看题 6-14 图，漏掉上下两管各自距中心 $O$ 的垂直偏移量 $h$（全距 $2h$）；(2) 误认为进出口速度大小、方向相同所以动量变化量为零进而力矩为零！其实线动量变化虽为零（管接头不受净合外力），但上下两段处于不同高度形成偏心力偶，角动量通量贡献符号**相同**而非抵消，总力矩为 $2\\rho A V^2 h$（并注意若在有压管路中还需计入端面表压产生的 $2pAh$）。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q15",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "如图所示，水自铅垂方向的管嘴喷流而出射向下方的水平板面上。已知水的密度 $\\rho = 1\\,000\\ \\mathrm{kg/m^3}$，管嘴直径 $d = 30\\ \\mathrm{mm}$，管嘴处水流速度 $V = 15\\ \\mathrm{m/s}$，板面至管嘴的高度 $h = 5\\ \\mathrm{m}$。假设射流冲击板面后沿板面向四周流去，不计板面上四周流水的重量，求此射流对板面的冲击力。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_15_1.png",
+              "caption": "题 6-15 图"
+            }
+          ],
+          "referenceAnswer": "1. **计算流量与射流到达板面时的速度**：\n管嘴面积与体积流量：\n$$A = \\frac{\\pi d^2}{4} = \\frac{\\pi \\times 0.030^2}{4} \\approx 7.0686 \\times 10^{-4}\\ \\mathrm{m^2}$$\n$$q_v = A V = 7.0686\\times 10^{-4} \\times 15 \\approx 0.010603\\ \\mathrm{m^3/s}$$\n射流离开管嘴后在重力作用下自由下落高度 $h = 5\\ \\mathrm{m}$ 到达板面正上方（不计空气阻力，自由表面表压为 $0$），由伯努利方程（或自由落体运动学）得冲击板面前的流速 $V_1$：\n$$V_1 = \\sqrt{V^2 + 2gh} = \\sqrt{15^2 + 2\\times 9.81\\times 5} = \\sqrt{323.1} \\approx 17.975\\ \\mathrm{m/s}$$\n\n2. **列铅垂方向动量方程求冲击力**：\n取板面附近薄控制体（含刚到板面上方的射流及向四周水平散开的薄层水流，忽略板上四周薄层水重），出流竖直分速度为 $0$，则射流对板面向下的冲击力为：\n$$F = \\rho q_v V_1 = 1000 \\times 0.010603 \\times 17.975 \\approx 190.59\\ \\mathrm{N}$$\n方向铅垂向下。\n\n（注：若直接取自管嘴出口至板面的整段下落水柱为大控制体，因水柱重力 $G_{\\text{柱}} = \\rho g\\int_0^h A(z)\\,dz = \\rho q_v(V_1 - V)$，由动量方程 $F - G_{\\text{柱}} = \\rho q_v V$ 同样得出 $F = \\rho q_v V_1 \\approx 190.59\\ \\mathrm{N}$，两种控制体严格等价。）",
+          "explanation": "切勿直接用管嘴出口速度 $V = 15\\ \\mathrm{m/s}$ 计算 $\\rho q_v V = 159.04\\ \\mathrm{N}$！题 6-15 图刻意绘出了向下逐渐变细的射流束并标注落高 $h = 5\\ \\mathrm{m}$，正是提示水流下落过程中重力势能转化为动能使射流加速至 $V_1 = \\sqrt{V^2+2gh}$。同时题目说明「不计板面上四周流水的重量」，与下落水柱本身重力在两种等效控制体中的转化完全自洽。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-15（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q16",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "图示为一均匀厚度的平板，受水平射流冲击，冲击后使平板与铅垂方向偏离 $\\alpha = 30^\\circ$ 角，此射流作用在平板的形心处。已知射流流速 $V = 10\\ \\mathrm{m/s}$，流量为 $q_v = 50\\ \\mathrm{L/min}$，射流与铰链的垂直距离为 $h = 15\\ \\mathrm{cm}$。不计流动损失，求：\n(1) 分流流量 $q_{v_1}$，$q_{v_2}$；\n(2) 射流对平板的作用力(取射流密度 $\\rho = 1\\,000\\ \\mathrm{kg/m^3}$)；\n(3) 平板的质量。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_16_1.png",
+              "caption": "题 6-16 图"
+            }
+          ],
+          "referenceAnswer": "换算流量：$q_v = 50\\ \\mathrm{L/min} = \\dfrac{50\\times 10^{-3}}{60}\\ \\mathrm{m^3/s} \\approx 8.3333\\times 10^{-4}\\ \\mathrm{m^3/s}$。\n\n**(1) 求分流流量 $q_{v_1}$ 与 $q_{v_2}$**：\n由图 6-16 知，平板与铅垂方向夹角 $\\alpha = 30^\\circ$，故沿板面向下（$q_{v_2}$ 方向）与水平射流方向（$+x$）的夹角为 $90^\\circ - \\alpha = 60^\\circ$，沿板面向上（$q_{v_1}$ 方向）与 $+x$ 夹角为 $90^\\circ + \\alpha$。\n不计损失时板面光滑，沿平板切向无摩擦外力且出口速率均为 $V$。沿板面向下切向列动量方程（来流切向分速为 $V\\sin\\alpha$）：\n$$\\rho q_{v_2} V - \\rho q_{v_1} V - \\rho q_v V\\sin\\alpha = 0 \\implies q_{v_2} - q_{v_1} = q_v\\sin\\alpha$$\n联立连续性方程 $q_{v_1} + q_{v_2} = q_v$，解得：\n$$q_{v_1} = \\frac{1 - \\sin\\alpha}{2}q_v = \\frac{1 - \\sin 30^\\circ}{2}\\times 50 = 12.5\\ \\mathrm{L/min}\\quad (\\approx 2.083\\times 10^{-4}\\ \\mathrm{m^3/s})$$\n$$q_{v_2} = \\frac{1 + \\sin\\alpha}{2}q_v = \\frac{1 + \\sin 30^\\circ}{2}\\times 50 = 37.5\\ \\mathrm{L/min}\\quad (\\approx 6.250\\times 10^{-4}\\ \\mathrm{m^3/s})$$\n\n**(2) 求射流对平板的作用力 $F$**：\n光滑平板受力必垂直于板面（法向指向右上方，与 $+x$ 轴夹角 $\\alpha = 30^\\circ$）。来流沿板面法向分速为 $V\\cos\\alpha$，出流法向分速为 $0$，由法向动量方程：\n$$F = \\rho q_v V\\cos\\alpha = 1000 \\times 8.3333\\times 10^{-4} \\times 10 \\times \\cos 30^\\circ = \\frac{25\\sqrt{3}}{6} \\approx 7.217\\ \\mathrm{N}$$\n（分量为 $F_x = F\\cos 30^\\circ = 6.25\\ \\mathrm{N}$ 向右，$F_y = F\\sin 30^\\circ \\approx 3.608\\ \\mathrm{N}$ 向上；合力大小 $7.217\\ \\mathrm{N}$，垂直板面指向右上方，与水平方向夹角 $30^\\circ$。）\n\n**(3) 求平板的质量 $m$**：\n射流与铰链的垂直距离（竖直高度差）为 $h = 15\\ \\mathrm{cm} = 0.15\\ \\mathrm{m}$，因射流作用于均匀平板形心，形心到铰链沿板面的距离为 $L_c = \\dfrac{h}{\\cos\\alpha}$，形心到铰链铅垂线的水平距离（重力臂）为 $L_c\\sin\\alpha = h\\tan\\alpha$。\n对铰链列力矩平衡方程 $\\sum M_{\\text{铰链}} = 0$：\n$$F \\cdot L_c = m g \\cdot (L_c \\sin\\alpha) \\implies F = m g \\sin\\alpha$$\n（等价于 $F_x h + F_y h\\tan\\alpha = mg h\\tan\\alpha$，即 $\\rho q_v V h = m g h\\tan\\alpha$，可见 $h$ 自然消去。）\n解得平板质量：\n$$m = \\frac{F}{g\\sin\\alpha} = \\frac{\\rho q_v V\\cot\\alpha}{g} = \\frac{1000\\times 8.3333\\times 10^{-4}\\times 10\\times\\cot 30^\\circ}{9.81} \\approx 1.471\\ \\mathrm{kg}$$",
+          "explanation": "本题物理图景非常清晰：(1) $\\alpha$ 是板与**铅垂线**的夹角，故切向投影用 $\\sin\\alpha$、法向投影用 $\\cos\\alpha$，切忌与「板与水平面夹角」的情况混背公式；(2) 因射流正作用在均匀平板形心，射流合力臂 $L_c$ 与重力臂 $L_c\\sin\\alpha$ 中 $h$ 恰好约去；若改作用于非形心位置，则不可消去。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-16（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q17",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "图示一平板与水平面成 $\\alpha = 45^\\circ$ 角沿不动的水面滑行。已知平板前进速度 $V = 10\\ \\mathrm{m/s}$，在平板后引起的水位降低 $\\Delta h = 10\\ \\mathrm{mm}$。忽略流动阻力和水的自重，求水对单位宽度平板的作用力。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_17_1.png",
+              "caption": "题 6-17 图"
+            }
+          ],
+          "referenceAnswer": "1. **转换参考系并利用连续性与伯努利方程**：\n以平板为参考系（速度 $V = 10\\ \\mathrm{m/s}$ 向右运动的惯性系），水体在平板前方以速度 $V$ 水平向左流来（设未受扰动水深为 $H$），经过平板后，一部分水在平板左后方继续以水深 $H - \\Delta h$ 向左流出，另一部分水沿平板前表面斜向上以角度 $\\alpha = 45^\\circ$ 喷射流出。\n忽略流动阻力及水的自重（水面及流场各处表压近似为零），由伯努利方程可知各股自由流束的速度大小均等于来流速度 $V$。\n取单位宽度（$b = 1\\ \\mathrm{m}$），由连续性方程求沿平板向上喷射股的体积流量 $q_2$：\n$$q_0 = V H, \\qquad q_1 = V(H - \\Delta h) \\implies q_2 = q_0 - q_1 = V\\Delta h$$\n\n2. **列水平方向（$x$ 向）动量方程求水平力分量**：\n设水平向右为 $+x$ 方向。水平底床光滑无阻力，其对水体只有铅垂向上支反力 $R_{\\text{底}}$，**无水平方向作用力**（$R_{\\text{底}, x} = 0$）。对单位宽度水体控制体列 $x$ 向动量方程（设平板对水体的水平作用力向右为 $R_x$）：\n$$R_x = \\rho q_1(-V) + \\rho q_2(V\\cos\\alpha) - \\rho q_0(-V)$$\n代入 $q_1 = V(H - \\Delta h)$、$q_2 = V\\Delta h$、$q_0 = VH$，水深 $H$ 消去：\n$$R_x = \\rho V^2\\big[-(H - \\Delta h) + \\Delta h\\cos\\alpha + H\\big] = \\rho V^2\\Delta h(1 + \\cos\\alpha)$$\n由牛顿第三定律，水对单位宽度平板的水平阻力（向左，$-x$ 方向）大小为：\n$$F_x = R_x = \\rho V^2\\Delta h(1 + \\cos\\alpha)$$\n\n3. **结合光滑平板受力方向求合作用力 $F$**：\n因平板光滑（忽略流动阻力），水对平板的作用力 $\\vec{F}$ 必垂直于平板表面指向左上方（法向与竖直方向夹角为 $\\alpha$），故 $F_x = F\\sin\\alpha$，$F_y = F\\cos\\alpha$：\n$$F = \\frac{F_x}{\\sin\\alpha} = \\rho V^2\\Delta h\\frac{1 + \\cos\\alpha}{\\sin\\alpha} = \\rho V^2\\Delta h\\cot\\frac{\\alpha}{2}$$\n代入 $\\rho = 1000\\ \\mathrm{kg/m^3}$、$V = 10\\ \\mathrm{m/s}$、$\\Delta h = 0.010\\ \\mathrm{m}$、$\\alpha = 45^\\circ$：\n$$F_x = 1000\\times 10^2\\times 0.010\\times(1 + \\cos 45^\\circ) \\approx 1707.11\\ \\mathrm{N/m}$$\n$$F = 1000\\times 10^2\\times 0.010\\times\\frac{1 + \\sqrt{2}/2}{\\sqrt{2}/2} = 1000(\\sqrt{2} + 1) \\approx 2414.21\\ \\mathrm{N/m}$$\n方向垂直于平板指向左上方（与水平方向向左偏上 $45^\\circ$，其中向左水平阻力 $1707.11\\ \\mathrm{N/m}$，向上升力 $1707.11\\ \\mathrm{N/m}$）。",
+          "explanation": "这是经典的滑行平板（水翼）动量问题，关键突破口在于「底部刚性水平壁面的存在」：因为水体射流向上喷出时在底部产生了向上的支反力 $R_{\\text{底}}$（并非自由悬空射流），不能直接令竖直方向总外力只剩平板压力而得出水向下拉平板的错误结论；相反，光滑水平底面对水无水平力（$R_{\\text{底},x}=0$），因此利用 $x$ 向动量守恒先精确求得 $F_x$，再由光滑平板合力垂直于板面即可封闭求解总作用力（含升力与阻力）。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-17（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q18",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "油在如图所示的管中流动。已知油的密度 $\\rho = 850\\ \\mathrm{kg/m^3}$，流量 $q_v = 0.5\\ \\mathrm{m^3/s}$，管径 $d = 25\\ \\mathrm{cm}$，两个弯头之间距离 $l = 1\\ \\mathrm{m}$，下部弯头出口处压强 $p = 1\\ \\mathrm{MPa}$。求油流对上部弯头的作用力矩大小和方向(不计损失)。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_18_1.png",
+              "caption": "题 6-18 图"
+            }
+          ],
+          "referenceAnswer": "1. **求管内流速与上部弯头处压强**：\n管截面面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times 0.25^2}{4} \\approx 0.049087\\ \\mathrm{m^2}$，流速：\n$$V = \\frac{q_v}{A} = \\frac{0.5}{0.049087} \\approx 10.1859\\ \\mathrm{m/s}$$\n管路等径且不计损失，上部弯头中心高出下部弯头出口 $l = 1\\ \\mathrm{m}$，由伯努利方程得上部弯头断面处表压：\n$$p_{\\text{上}} = p - \\rho g l = 1\\times 10^6 - 850\\times 9.81\\times 1 = 991\\,661.5\\ \\mathrm{Pa}$$\n\n2. **求油流对上部弯头的作用力（图 6-18 上部弯头虚线控制体）**：\n取上部 $90^\\circ$ 弯头两切线断面（水平向右入流、铅垂向下出流）之间的油液为控制体（均取表压，设管壁对油作用力为 $(R_x, R_y)$）：\n- 水平方向（向右为 $+x$）：$p_{\\text{上}} A + R_x = \\rho q_v (0 - V) \\implies R_x = -(p_{\\text{上}} A + \\rho q_v V)$；\n- 铅垂方向（向上为 $+y$，下断面油压力向上推控制体）：$p_{\\text{上}} A + R_y = \\rho q_v (-V - 0) \\implies R_y = -(p_{\\text{上}} A + \\rho q_v V)$。\n故油流对上部弯头的作用力 $\\vec{F} = -\\vec{R}$ 沿右上方 $45^\\circ$：\n$$p_{\\text{上}} A = 991\\,661.5 \\times 0.0490874 \\approx 48\\,678.1\\ \\mathrm{N}, \\qquad \\rho q_v V = 850 \\times 0.5 \\times 10.1859 \\approx 4\\,329.0\\ \\mathrm{N}$$\n$$F_x = F_y = 48\\,678.1 + 4\\,329.0 = 53\\,007.1\\ \\mathrm{N} \\approx 53.01\\ \\mathrm{kN}$$\n$$F = \\sqrt{F_x^2 + F_y^2} = \\sqrt{2}\\,F_x \\approx 74\\,963.3\\ \\mathrm{N} \\approx 74.96\\ \\mathrm{kN}\\quad (\\text{方向：右上方 } 45^\\circ)$$\n\n3. **关于「作用力矩」的补充说明与对下部弯头中心之矩**：\n原图仅标注上部弯头控制体截线与上下弯头轴线间距 $l = 1\\ \\mathrm{m}$，未标注上部弯头自身曲率半径或单独支点 $O$；结合提问措辞「大小和方向」，「作用力矩」通常系教材「作用力」的印刷衍误（答案即上述 $F \\approx 74.96\\ \\mathrm{kN}$，指向右上方 $45^\\circ$）。若按字面计算该上部弯头作用力对下部弯头轴线交点的力矩（竖直分量 $F_y$ 作用线穿过该交点，力臂为 $0$；水平分量 $F_x$ 力臂为 $l = 1\\ \\mathrm{m}$），则：\n$$M = F_x \\cdot l = 53\\,007.1 \\times 1 \\approx 53.01\\ \\mathrm{kN\\cdot m}\\quad (\\text{方向：顺时针})$$",
+          "explanation": "首先，题 6-18 图刻意在两个弯头前后画出了 4 条断面截线，明确要求针对「上部弯头」单独隔离出控制体列动量方程（千万不要误用整条 Z 形管总控制体）；其次，由于上部弯头高出 $l = 1\\ \\mathrm{m}$，需先由伯努利方程扣减油柱静压 $\\rho g l = 8338.5\\ \\mathrm{Pa}$ 得到 $p_{\\text{上}}$；最后针对教材原文「作用力矩大小和方向」一词一并给出弯头合力与对下部弯头中心之力矩，确保两种解读均可核验。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-18（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q19",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "图示为一安全阀，其阀座直径 $d = 25\\ \\mathrm{mm}$，当阀座处的压力 $p = 4\\ \\mathrm{MPa}$ 时，通过油的流量 $q_v = 10\\ \\mathrm{L/s}$，油的密度 $\\rho = 900\\ \\mathrm{kg/m^3}$，此时阀的开度 $x = 5\\ \\mathrm{mm}$。如开启阀的初始压强 $p_0 = 3\\ \\mathrm{MPa}$，阀的弹簧刚度 $k = 20\\ \\mathrm{N/mm}$，忽略流动损失，试确定射流方向角 $\\alpha$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_19_1.png",
+              "caption": "题 6-19 图"
+            }
+          ],
+          "referenceAnswer": "1. **求阀座来流流速与出口环形射流流速（连续性 + 伯努利方程）**：\n阀座过流面积 $A_1 = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times 0.025^2}{4} \\approx 4.9087\\times 10^{-4}\\ \\mathrm{m^2}$，流量 $q_v = 10\\ \\mathrm{L/s} = 0.010\\ \\mathrm{m^3/s}$：\n$$V_1 = \\frac{q_v}{A_1} = \\frac{0.010}{4.9087\\times 10^{-4}} \\approx 20.3718\\ \\mathrm{m/s}$$\n忽略流动损失，从阀座断面（表压 $p = 4\\ \\mathrm{MPa}$、流速 $V_1$）到泄入大气的环形自由射流（表压 $0$、流速 $V_2$）列伯努利方程：\n$$p + \\frac{1}{2}\\rho V_1^2 = \\frac{1}{2}\\rho V_2^2 \\implies V_2 = \\sqrt{V_1^2 + \\frac{2p}{\\rho}}$$\n代入 $\\rho = 900\\ \\mathrm{kg/m^3}$、$p = 4\\times 10^6\\ \\mathrm{Pa}$：\n$$V_2 = \\sqrt{20.3718^2 + \\frac{2\\times 4\\times 10^6}{900}} = \\sqrt{415.01 + 8888.89} \\approx 96.4567\\ \\mathrm{m/s}$$\n\n2. **求开度 $x = 5\\ \\mathrm{mm}$ 时弹簧对阀芯的作用力 $F_s$**：\n开启临界时刻（$x = 0,\\; q_v = 0$），弹簧预紧力平衡开启初压 $p_0 = 3\\ \\mathrm{MPa}$ 作用在阀座面积上的静压力：\n$$F_0 = p_0 A_1 = 3\\times 10^6 \\times 4.90874\\times 10^{-4} \\approx 1472.62\\ \\mathrm{N}$$\n当阀芯向右开启 $x = 5\\ \\mathrm{mm}$ 时，弹簧压缩增加力 $k x = 20 \\times 5 = 100\\ \\mathrm{N}$，故弹簧总推力（油流经阀芯受到的向左反力）为：\n$$F_s = F_0 + k x = 1472.62 + 100 = 1572.62\\ \\mathrm{N}$$\n\n3. **列轴向（$+x$ 向）动量方程求射流方向角 $\\alpha$**：\n取阀座断面至环缝出口之间的油液为控制体（出口环面轴对称，出流速率均为 $V_2$，与 $+x$ 轴夹角为 $\\alpha$）：\n$$p A_1 - F_s = \\rho q_v (V_2 \\cos\\alpha - V_1)$$\n其中 $p A_1 = 4\\times 10^6 \\times 4.90874\\times 10^{-4} \\approx 1963.50\\ \\mathrm{N}$，$\\rho q_v V_1 = 900\\times 0.010\\times 20.3718 \\approx 183.35\\ \\mathrm{N}$，$\\rho q_v V_2 = 900\\times 0.010\\times 96.4567 \\approx 868.11\\ \\mathrm{N}$。\n解得：\n$$\\cos\\alpha = \\frac{p A_1 - F_s + \\rho q_v V_1}{\\rho q_v V_2} = \\frac{1963.50 - 1572.62 + 183.35}{868.11} \\approx 0.66146$$\n$$\\alpha = \\arccos(0.66146) \\approx 48.59^\\circ$$",
+          "explanation": "安全阀问题串联了**静力预紧（$F_0 = p_0 A_1$）、弹簧力学（$F_s = F_0 + kx$）、伯努利方程求喷速 $V_2$** 以及**控制体动量方程求射流角 $\\alpha$** 四大步骤。常见失分点有两个：(1) 忽略弹簧的初始预紧力 $p_0 A_1$，只算 $kx = 100\\ \\mathrm{N}$；(2) 计算 $V_2$ 时忘记计入阀座来流动压 $\\frac{1}{2}\\rho V_1^2$（或动量方程右端漏减 $\\rho q_v V_1$），虽然 $V_1^2$ 只占约 $4.5\\%$，但精密算题仍须保留。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-19（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q20",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "有一质量为 $1.5\\ \\mathrm{kg}$ 的火箭，由其末端内径 $d = 10\\ \\mathrm{mm}$ 的喷嘴喷出气体。已知气体流量为 $q_v = 8 \\times 10^{-2}\\ \\mathrm{m^3/s}$，密度 $\\rho = 0.103\\ \\mathrm{kg/m^3}$。求这个火箭铅直向上发射之后的加速度。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_20_1.png",
+              "caption": "题 6-20 图"
+            }
+          ],
+          "referenceAnswer": "1. **求喷嘴出口燃气相对喷射速度 $V_e$ 与火箭推力 $T$**：\n喷嘴出口面积：\n$$A = \\frac{\\pi d^2}{4} = \\frac{\\pi \\times 0.010^2}{4} \\approx 7.8540 \\times 10^{-5}\\ \\mathrm{m^2}$$\n喷气相对速度：\n$$V_e = \\frac{q_v}{A} = \\frac{8\\times 10^{-2}}{7.8540\\times 10^{-5}} \\approx 1018.59\\ \\mathrm{m/s}$$\n（取喷口出口压强近似等于周围大气压），燃气对火箭产生的铅直向上反推力为：\n$$T = \\rho q_v V_e = 0.103 \\times 0.08 \\times 1018.59 \\approx 8.393\\ \\mathrm{N}$$\n\n2. **列火箭铅直向上（$+z$ 方向）动力学方程**：\n火箭自身重力为：\n$$G = m g = 1.5 \\times 9.81 = 14.715\\ \\mathrm{N}$$\n由牛顿第二定律（以向上为正方向）：\n$$m a = T - m g \\implies a = \\frac{T}{m} - g = \\frac{8.3932}{1.5} - 9.81 = 5.5955 - 9.81 \\approx -4.21\\ \\mathrm{m/s^2}$$",
+          "explanation": "按教材印定的题面参数严格演算，所得推力 $T \\approx 8.39\\ \\mathrm{N}$ **小于**火箭自重 $mg \\approx 14.72\\ \\mathrm{N}$，因此若火箭处于初始飞行中（发射之后已有向上初速度），其合加速度为 $-4.21\\ \\mathrm{m/s^2}$（向上减速）；若从发射架静止点火，则无法克服自身重力起飞。原教材此处很可能存在印刷数量级笔误（例如气体密度误印少了 $10$ 倍或流量少了一个数量级），或者部分参考解答忽略了火箭重力而仅算 $a = T/m \\approx 5.60\\ \\mathrm{m/s^2}$（但这与「铅直向上」及配图不符）。做题时务必在答案中清晰写明 $T$ 与 $mg$ 的数值比较。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-20（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch06-q21",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "图示一洒水装置的旋转半径 $R = 200\\ \\mathrm{mm}$，喷嘴直径 $d = 8\\ \\mathrm{mm}$，喷射方向角 $\\theta = 45^\\circ$，两个喷嘴的流量均为 $q_v = 0.28\\ \\mathrm{L/s}$。若已知摩擦阻力矩 $M = 0.2\\ \\mathrm{N\\cdot m}$，求转速 $n$。若在喷水时不让其旋转，应施加多大的力矩。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_6_21_1.png",
+              "caption": "题 6-21 图"
+            }
+          ],
+          "referenceAnswer": "1. **求喷嘴相对喷射速度 $V_r$**：\n单个喷嘴面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times 0.008^2}{4} \\approx 5.0265\\times 10^{-5}\\ \\mathrm{m^2}$，单嘴流量 $q_v = 0.28\\ \\mathrm{L/s} = 2.8\\times 10^{-4}\\ \\mathrm{m^3/s}$：\n$$V_r = \\frac{q_v}{A} = \\frac{2.8\\times 10^{-4}}{5.0265\\times 10^{-5}} \\approx 5.5704\\ \\mathrm{m/s}$$\n\n2. **由图 6-21 判别转向并列定常旋转动量矩方程**：\n由图 6-21 可见，右端喷嘴朝右上方偏转 $\\theta = 45^\\circ$（切向向逆时针方向喷出），左端喷嘴朝左下方偏转 $\\theta = 45^\\circ$（切向同样向逆时针方向喷出）；故反作用力矩驱动洒水杆沿**顺时针**方向旋转（设顺时针角速度为 $\\omega > 0$，喷嘴牵连线速度 $u = \\omega R$ 沿顺时针方向）。\n取整个旋转杆及内部水体为控制体：水从旋转轴心进入（入口动量矩为 $0$）；两个喷嘴在半径 $R = 0.200\\ \\mathrm{m}$ 处出流，绝对速度沿**顺时针**切向的投影分量为：\n$$V_{\\theta,\\mathrm{abs}} = \\omega R - V_r\\sin\\theta$$\n摩擦阻力矩 $M = 0.2\\ \\mathrm{N\\cdot m}$ 阻碍顺时针旋转（沿逆时针作用，顺时针投影为 $-M$）。对中心轴列定常动量矩方程：\n$$-M = 2\\rho q_v R (\\omega R - V_r\\sin\\theta) - 0 \\implies M = 2\\rho q_v R (V_r\\sin\\theta - \\omega R)$$\n\n3. **求解工作转速 $n$**：\n代入 $\\rho = 1000\\ \\mathrm{kg/m^3}$、$q_v = 2.8\\times 10^{-4}\\ \\mathrm{m^3/s}$、$R = 0.200\\ \\mathrm{m}$、$\\theta = 45^\\circ$、$M = 0.2\\ \\mathrm{N\\cdot m}$：\n$$2\\rho q_v R = 2\\times 1000\\times 2.8\\times 10^{-4}\\times 0.200 = 0.112\\ \\mathrm{N\\cdot s}$$\n$$\\omega R = V_r\\sin 45^\\circ - \\frac{M}{2\\rho q_v R} = 5.5704\\times\\frac{\\sqrt{2}}{2} - \\frac{0.2}{0.112} = 3.9389 - 1.7857 = 2.1532\\ \\mathrm{m/s}$$\n$$\\omega = \\frac{2.1532}{0.200} \\approx 10.7658\\ \\mathrm{rad/s}$$\n$$n = \\frac{60\\omega}{2\\pi} = \\frac{60\\times 10.7658}{2\\pi} \\approx 102.81\\ \\mathrm{r/min}\\quad (\\text{顺时针旋转})$$\n\n4. **求静止不让其旋转时所需施加的外力矩**：\n令 $\\omega = 0$，喷水产生的主动驱动力矩（需外加反向逆时针力矩平衡之）为：\n$$M_{\\text{静}} = 2\\rho q_v R V_r\\sin\\theta = 0.112 \\times 3.9389 \\approx 0.4412\\ \\mathrm{N\\cdot m}\\quad (\\text{逆时针方向})$$",
+          "explanation": "旋转洒水器问题是动量矩方程的高频压轴考点，核心在于把相对喷速 $\\vec{V}_r$ 正确合成为**绝对速度** $\\vec{V}_{\\text{abs}} = \\vec{V}_r + \\vec{u}$ 再算角动量通量！本题尤为注意两点：(1) 根据题 6-21 图，喷射方向角 $\\theta$ 是喷嘴与径向延长线的夹角，因此产生力矩的切向分量是 $V_r\\sin\\theta$（等效于力臂为 $R\\sin\\theta$），不要错写成 $\\cos\\theta$；(2) 题干写明「两个喷嘴的流量均为 $q_v = 0.28\\ \\mathrm{L/s}$」，总流量为 $2q_v$，公式前务必乘以喷嘴数 $2$。",
+          "source": "《工程流体力学（第 3 版）》第 6 章 粘性流体动力学 · 习题 6-21（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本题集完整收录《工程流体力学（第 3 版）》第 6 章（粘性流体动力学）全部 21 道习题（题 6-1 至 6-21），按教材对应到本平台第 6 章（微元与 N-S 方程）、第 7 章（粘性总流伯努利）及第 4 章（动量与动量矩方程）。",
+    "因原教材未附习题标准答案，所有参考答案与详细推导均由 AI 基于流体力学基本方程独立演算并通过 Python（sympy / math）数值复核；物性参数标准取值 g = 9.81 m/s²、水密度 ρ = 1000 kg/m³。"
+  ]
+}

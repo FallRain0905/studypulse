@@ -196,11 +196,15 @@ export interface PythonRunResponse {
   error?: string;
 }
 
-export type SubjectId = 'hub' | 'notes' | 'drive' | 'admin' | 'cet4' | 'cet6' | 'python';
+export type SubjectId = 'hub' | 'notes' | 'drive' | 'admin' | 'cet4' | 'cet6' | 'python' | 'youceng' | 'linalg' | 'regong' | 'dahua' | 'fluid';
+
+/** 接入统一科目框架（src/subjects/registry.ts）的科目。 */
+export type CourseSubjectId = 'youceng' | 'linalg' | 'regong' | 'dahua' | 'fluid';
 
 export type AppTab =
   | 'dashboard'
   | 'tutorials'
+  | 'homework'
   | 'quiz'
   | 'exam'
   | 'labs'

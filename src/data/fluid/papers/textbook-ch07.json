@@ -1,0 +1,172 @@
+{
+  "paperId": "textbook-ch07",
+  "title": "《流体力学》教材第 7 章 理想流体平面势流 · 习题",
+  "totalScore": 160,
+  "durationMinutes": 100,
+  "sections": [
+    {
+      "id": "calc",
+      "no": "一",
+      "name": "计算与证明题",
+      "type": "subjective",
+      "each": 10,
+      "total": 160,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch07-q1",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "平面不可压缩流体的速度分布为：\n(1) $v_x = y,\\; v_y = -x$；\n(2) $v_x = x - y,\\; v_y = x + y$；\n(3) $v_x = x^2 - y^2 + x,\\; v_y = -(2xy + y)$。\n试判断它们是否满足 $\\varphi$ 和 $\\psi$ 的存在条件，并将存在的 $\\varphi$ 或 $\\psi$ 求出。",
+          "referenceAnswer": "平面不可压缩流场中，流函数 $\\psi$ 存在的充要条件是连续性方程 $\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = 0$；速度势 $\\varphi$ 存在的充要条件是无旋条件 $\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y} = 0$。采用正梯度约定 $v_x = \\dfrac{\\partial\\varphi}{\\partial x} = \\dfrac{\\partial\\psi}{\\partial y}$，$v_y = \\dfrac{\\partial\\varphi}{\\partial y} = -\\dfrac{\\partial\\psi}{\\partial x}$。\n\n**(1) $v_x = y,\\; v_y = -x$**：\n- 连续性：$\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = 0 + 0 = 0 \\implies$ **存在流函数 $\\psi$**；\n- 无旋性：$\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y} = -1 - 1 = -2 \\ne 0 \\implies$ 为有旋流动，**不存在速度势 $\\varphi$**。\n求 $\\psi$：由 $\\dfrac{\\partial\\psi}{\\partial y} = y$ 积分得 $\\psi = \\dfrac{1}{2}y^2 + f(x)$；再由 $-\\dfrac{\\partial\\psi}{\\partial x} = -f'(x) = -x$ 得 $f(x) = \\dfrac{1}{2}x^2 + C$，故：\n$$\\psi = \\frac{1}{2}(x^2 + y^2) + C$$\n\n**(2) $v_x = x - y,\\; v_y = x + y$**：\n- 连续性：$\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = 1 + 1 = 2 \\ne 0 \\implies$ **不存在流函数 $\\psi$**；\n- 无旋性：$\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y} = 1 - (-1) = 2 \\ne 0 \\implies$ **不存在速度势 $\\varphi$**。\n（即该速度分布既不满足不可压缩连续性，也不满足无旋条件，$\\varphi$ 与 $\\psi$ 均不存在。）\n\n**(3) $v_x = x^2 - y^2 + x,\\; v_y = -(2xy + y)$**：\n- 连续性：$\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = (2x + 1) + (-2x - 1) = 0 \\implies$ **存在流函数 $\\psi$**；\n- 无旋性：$\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y} = -2y - (-2y) = 0 \\implies$ **存在速度势 $\\varphi$**。\n求 $\\varphi$：由 $\\dfrac{\\partial\\varphi}{\\partial x} = x^2 - y^2 + x$ 得 $\\varphi = \\dfrac{1}{3}x^3 - xy^2 + \\dfrac{1}{2}x^2 + g(y)$；再由 $\\dfrac{\\partial\\varphi}{\\partial y} = -2xy + g'(y) = -2xy - y$ 得 $g(y) = -\\dfrac{1}{2}y^2 + C_1$，故：\n$$\\varphi = \\frac{1}{3}x^3 - xy^2 + \\frac{1}{2}(x^2 - y^2) + C_1$$\n求 $\\psi$：由 $\\dfrac{\\partial\\psi}{\\partial y} = x^2 - y^2 + x$ 得 $\\psi = x^2 y - \\dfrac{1}{3}y^3 + xy + h(x)$；再由 $-\\dfrac{\\partial\\psi}{\\partial x} = -2xy - y - h'(x) = -(2xy + y)$ 得 $h'(x) = 0$，故：\n$$\\psi = x^2 y - \\frac{1}{3}y^3 + xy + C_2$$",
+          "explanation": "判断 $\\psi$ 与 $\\varphi$ 是否存在务必先验算两个偏微分判据，不可跳过判定直接强行积分。注意 (1) 对应刚体式顺时针等角速度旋转（$\\omega_z = -1$），可压缩意义上它不可压缩故存在同心圆流线 $\\psi$，但因有旋故无势函数 $\\varphi$；(3) 对应复势函数 $W(z) = \\frac{1}{3}z^3 + \\frac{1}{2}z^2$。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q2",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "绘出下列流函数所表示的流动图形(标明流动方向)，计算其速度、加速度，并求出速度势函数，绘出等势线。\n(1) $\\psi = x + y$；(2) $\\psi = xy$；(3) $\\psi = x/y$；(4) $\\psi = x^2 - y^2$。",
+          "referenceAnswer": "采用平面流函数定义 $v_x = \\dfrac{\\partial\\psi}{\\partial y}$、$v_y = -\\dfrac{\\partial\\psi}{\\partial x}$，定常加速度 $a_x = v_x\\dfrac{\\partial v_x}{\\partial x} + v_y\\dfrac{\\partial v_x}{\\partial y}$、$a_y = v_x\\dfrac{\\partial v_y}{\\partial x} + v_y\\dfrac{\\partial v_y}{\\partial y}$。\n\n**(1) $\\psi = x + y$**：\n- **速度与加速度**：$v_x = 1,\\; v_y = -1$（速度大小 $V = \\sqrt{2}$，方向沿第四象限 $-45^\\circ$）；$a_x = 0,\\; a_y = 0$。\n- **有势性及势函数**：$2\\omega_z = \\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y} = 0$，积分得 $\\varphi = x - y + C$。\n- **流线与等势线图形特征**：流线簇为平行直线 $x + y = C_1$（斜率 $-1$，沿右下方向流动）；等势线簇为正交平行直线 $x - y = C_2$（斜率 $+1$）。\n\n**(2) $\\psi = xy$**：\n- **速度与加速度**：$v_x = x,\\; v_y = -y$（速率 $V = \\sqrt{x^2 + y^2}$）；$a_x = x(1) + (-y)(0) = x,\\; a_y = x(0) + (-y)(-1) = y$。\n- **有势性及势函数**：$2\\omega_z = 0 - 0 = 0$，积分得 $\\varphi = \\dfrac{1}{2}(x^2 - y^2) + C$。\n- **流线与等势线图形特征**：流线为等轴双曲线 $xy = C_1$（$x, y$ 轴为 $\\psi = 0$ 分界流线：第一象限沿 $+y$ 轴向下流入、转向 $+x$ 轴向右流出；其余象限关于坐标轴对称；原点为驻点）；等势线为共轭双曲线 $x^2 - y^2 = 2C_2$（渐近线为 $y = \\pm x$，处处与流线正交）。\n\n**(3) $\\psi = x/y$（$y \\ne 0$）**：\n- **速度与加速度**：$v_x = -\\dfrac{x}{y^2},\\; v_y = -\\dfrac{1}{y}$（速率 $V = \\dfrac{\\sqrt{x^2 + y^2}}{y^2}$）；\n$$a_x = \\left(-\\frac{x}{y^2}\\right)\\left(-\\frac{1}{y^2}\\right) + \\left(-\\frac{1}{y}\\right)\\left(\\frac{2x}{y^3}\\right) = -\\frac{x}{y^4}, \\qquad a_y = 0 + \\left(-\\frac{1}{y}\\right)\\left(\\frac{1}{y^2}\\right) = -\\frac{1}{y^3}$$\n- **有势性检验**：\n$$2\\omega_z = \\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y} = 0 - \\frac{2x}{y^3} = -\\frac{2x}{y^3} \\ne 0$$\n（等价于 $\\nabla^2\\psi = \\dfrac{2x}{y^3} \\ne 0$），故**流动有旋，速度势函数 $\\varphi$ 不存在**（无等势线）。\n- **流线图形特征**：流线方程 $x = C_1 y$ 是过原点的射线族；上半平面（$y > 0$）$v_y = -1/y < 0$，流体沿射线向 $x$ 轴汇流；下半平面（$y < 0$）$v_y = -1/y > 0$，流体同样沿射线趋向奇异线 $y = 0$。\n\n**(4) $\\psi = x^2 - y^2$**：\n- **速度与加速度**：$v_x = -2y,\\; v_y = -2x$（速率 $V = 2\\sqrt{x^2 + y^2}$）；$a_x = (-2y)(0) + (-2x)(-2) = 4x,\\; a_y = (-2y)(-2) + (-2x)(0) = 4y$。\n- **有势性及势函数**：$2\\omega_z = -2 - (-2) = 0$，积分得 $\\varphi = -2xy + C$。\n- **流线与等势线图形特征**：流线为双曲线 $x^2 - y^2 = C_1$（零流线为直线 $y = \\pm x$，实为第 (2) 小题壁角驻点流顺时针旋转 $45^\\circ$ 并放大 $2$ 倍：右象限区在 $(1,0)$ 处 $v_y = -2$ 向下、上象限区在 $(0,1)$ 处 $v_x = -2$ 向左）；等势线为双曲线 $xy = -\\dfrac{C_2}{2}$（以坐标轴为渐近线）。",
+          "explanation": "第 (3) 小题 $\\psi = x/y$ 是典型陷阱题：如果不先检验 $\\nabla^2\\psi = 0$（即无旋条件）而直接盲目积分 $\\varphi$，就会遇到 $\\frac{\\partial}{\\partial y}\\left(-\\frac{x^2}{2y^2}\\right) = \\frac{x^2}{y^3} \\ne -\\frac{1}{y}$ 的矛盾。另外，判别流线上的流动方向可直接看 $(v_x, v_y)$ 符号，或记住「顺流向看去，$\\psi$ 值总在左侧增大」。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-2（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q3",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "设 $\\varphi = xyz$，求点 $(1, 2, 1)$ 处的速度、加速度和流线方程。又 $\\varphi = xyzt$ 时情况又如何？",
+          "referenceAnswer": "1. **定常情形 $\\varphi = xyz$**：\n（验证 $\\nabla^2\\varphi = 0$，满足三维不可压缩势流连续性。）\n- **速度**：\n$$v_x = \\frac{\\partial\\varphi}{\\partial x} = yz, \\qquad v_y = \\frac{\\partial\\varphi}{\\partial y} = xz, \\qquad v_z = \\frac{\\partial\\varphi}{\\partial z} = xy$$\n在点 $(1, 2, 1)$ 处：$\\vec{v} = (2,\\; 1,\\; 2)$，速率 $V = \\sqrt{2^2 + 1^2 + 2^2} = 3$。\n- **加速度（定常流仅含迁移加速度）**：\n$$a_x = v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y} + v_z\\frac{\\partial v_x}{\\partial z} = 0 + (xz)z + (xy)y = x(y^2 + z^2)$$\n同理 $a_y = y(x^2 + z^2)$，$a_z = z(x^2 + y^2)$。\n在点 $(1, 2, 1)$ 处：$a_x = 1(4+1) = 5$，$a_y = 2(1+1) = 4$，$a_z = 1(1+4) = 5$，即 $\\vec{a} = (5,\\; 4,\\; 5)$，大小 $a = \\sqrt{5^2+4^2+5^2} = \\sqrt{66} \\approx 8.124$。\n- **流线方程**：\n$$\\frac{dx}{yz} = \\frac{dy}{xz} = \\frac{dz}{xy} \\implies x\\,dx = y\\,dy = z\\,dz$$\n积分得 $x^2 - y^2 = C_1,\\; y^2 - z^2 = C_2$。代入点 $(1, 2, 1)$ 得 $C_1 = -3,\\; C_2 = 3$，故过该点的流线方程为：\n$$y^2 - x^2 = 3, \\qquad z = x \\quad (x > 0,\\; z > 0)$$\n\n2. **非定常情形 $\\varphi = xyzt$**：\n仍满足 $\\nabla^2\\varphi = 0$，为非定常三维势流。\n- **速度**：$v_x = yzt,\\; v_y = xzt,\\; v_z = xyt$。在 $(1, 2, 1)$ 处 $\\vec{v} = (2t,\\; t,\\; 2t)$，速率 $V = 3|t|$。\n- **加速度（需计入局部加速度 $\\dfrac{\\partial\\vec{v}}{\\partial t}$）**：\n$$a_x = \\frac{\\partial v_x}{\\partial t} + x(y^2 + z^2)t^2 = yz + x(y^2 + z^2)t^2$$\n$$a_y = xz + y(x^2 + z^2)t^2, \\qquad a_z = xy + z(x^2 + y^2)t^2$$\n在 $(1, 2, 1)$ 处：$\\vec{a} = (2 + 5t^2,\\; 1 + 4t^2,\\; 2 + 5t^2)$。\n- **瞬时流线方程**：\n任一 $t \\ne 0$ 时刻，$\\dfrac{dx}{yzt} = \\dfrac{dy}{xzt} = \\dfrac{dz}{xyt}$ 中参变量 $t$ 消去，故瞬时流线形状保持不变，过 $(1, 2, 1)$ 的瞬时流线仍为 $y^2 - x^2 = 3,\\; z = x\\ (x>0)$（而在 $t = 0$ 瞬间全流场速度为零）。",
+          "explanation": "本题对比定常与非定常三维势流：引入因子 $t$ 后速度呈比例随时间线性增长，瞬时流线方程虽然形式不变，但质点加速度必须计入时变局部加速度项 $\\frac{\\partial\\vec{v}}{\\partial t}$；同时此时流线与质点迹线一般仍重合（因速度方向恒定不变），但质点沿该曲线加速通过。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q4",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "设有一不可压缩流体的平面势流，其 $x$ 方向的速度分量为 $v_x = 3ax^2 - 3ay^2$，在 $y = 0$ 处 $y$ 方向速度分量 $v_y = 0$。试求通过 $(0, 0)$ 及 $(1, 1)$ 两点连线的流体的流量。",
+          "referenceAnswer": "1. **由不可压缩连续性方程求 $v_y$**：\n$$\\frac{\\partial v_y}{\\partial y} = -\\frac{\\partial v_x}{\\partial x} = -6ax \\implies v_y = -6axy + f(x)$$\n代入边界条件 $y = 0$ 时 $v_y = 0$，得 $f(x) = 0$，故 $v_y = -6axy$。（验证无旋条件：$\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y} = -6ay - (-6ay) = 0$，确为势流。）\n\n2. **求流函数 $\\psi$**：\n由 $\\dfrac{\\partial\\psi}{\\partial y} = v_x = 3ax^2 - 3ay^2$ 积分得：\n$$\\psi = 3ax^2 y - ay^3 + g(x)$$\n再由 $-\\dfrac{\\partial\\psi}{\\partial x} = -6axy - g'(x) = v_y = -6axy$ 得 $g'(x) = 0$，故：\n$$\\psi(x, y) = a(3x^2 y - y^3) + C$$\n\n3. **求通过 $(0, 0)$ 与 $(1, 1)$ 两点连线的单位厚度体积流量**：\n由流函数性质，通过连接 $A(0, 0)$ 与 $B(1, 1)$ 任意曲线的体积流量大小等于两点流函数之差的绝对值：\n$$q_V = |\\psi(1, 1) - \\psi(0, 0)| = |a(3\\cdot 1^2\\cdot 1 - 1^3) - 0| = 2|a|$$\n（若按从 $A$ 到 $B$ 连线右法向计算有向通量，直接线积分 $\\int_A^B (v_x\\,dy - v_y\\,dx) = \\int_0^1 [3a(x^2-x^2)+6ax^2]\\,dx = 2a$，与 $\\psi(1,1)-\\psi(0,0) = 2a$ 一致。）",
+          "explanation": "直接用 $\\psi_B - \\psi_A$ 计算二维流场两定点间的流量是最简洁的解法，既与两点间连线路径无关，也能自动避免直接写曲线法向向量时容易出错的正负号问题；最后用直接路径积分校验亦得 $2a$，互为印证。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q5",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "理想不可压缩流体作平面有势流动，其速度势为 $\\varphi = ax(x^2 - 3y^2)$，$a < 0$，试确定其运动速度及流函数，并求通过连接 $A(0, 0)$ 及 $B(1, 1)$ 两点的直线段的流体的流量。",
+          "referenceAnswer": "1. **求运动速度分量及速率**：\n展开 $\\varphi = a(x^3 - 3xy^2)$，由 $v_x = \\dfrac{\\partial\\varphi}{\\partial x}$、$v_y = \\dfrac{\\partial\\varphi}{\\partial y}$：\n$$v_x = 3a(x^2 - y^2), \\qquad v_y = -6axy$$\n速度大小为：\n$$V = \\sqrt{v_x^2 + v_y^2} = 3|a|\\sqrt{(x^2 - y^2)^2 + 4x^2 y^2} = -3a(x^2 + y^2) \\quad (a < 0)$$\n\n2. **求流函数 $\\psi$**：\n由柯西-黎曼关系 $\\dfrac{\\partial\\psi}{\\partial y} = v_x = 3a(x^2 - y^2)$ 积分得 $\\psi = a(3x^2 y - y^3) + h(x)$；代入 $-\\dfrac{\\partial\\psi}{\\partial x} = -6axy - h'(x) = v_y = -6axy$，得 $h'(x) = 0$，故：\n$$\\psi = a(3x^2 y - y^3) + C$$\n\n3. **求通过连接 $A(0, 0)$ 与 $B(1, 1)$ 直线段的单位厚度流量**：\n$$\\psi_B - \\psi_A = \\psi(1, 1) - \\psi(0, 0) = a(3 - 1) - 0 = 2a < 0$$\n因此通过线段 $AB$ 的流体体积流量大小为：\n$$q_V = |\\psi_B - \\psi_A| = 2|a| = -2a$$\n（因 $a < 0$，沿从 $A$ 望向 $B$ 的方向，流体自右下方穿向左侧上方。）",
+          "explanation": "本题与题 7-4 属于同一复势家族 $W(z) = az^3$（即 $60^\\circ$ 夹角拐角流），但特别给定了符号条件 $a < 0$。在书写绝对值结果时注意利用 $a < 0 \\implies |a| = -a$，即速率 $V = -3a(x^2+y^2)$、流量大小 $q_V = -2a$。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-5（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q6",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "若平面不可压缩流体运动的速度势 $\\varphi = \\frac{x}{x^2 + y^2}$，试求离原点(奇点)$0.5\\ \\mathrm{m}$ 处的运动速度。",
+          "referenceAnswer": "1. **求速度分量**：\n对 $\\varphi = \\dfrac{x}{x^2 + y^2}$ 分别求偏导数：\n$$v_x = \\frac{\\partial\\varphi}{\\partial x} = \\frac{(x^2 + y^2) - x(2x)}{(x^2 + y^2)^2} = \\frac{y^2 - x^2}{(x^2 + y^2)^2}$$\n$$v_y = \\frac{\\partial\\varphi}{\\partial y} = \\frac{-2xy}{(x^2 + y^2)^2}$$\n\n2. **求速度大小 $V$ 与距原点 $r = 0.5\\ \\mathrm{m}$ 处的速度**：\n计算合速度大小（记极径 $r = \\sqrt{x^2 + y^2}$）：\n$$V = \\sqrt{v_x^2 + v_y^2} = \\frac{\\sqrt{(y^2 - x^2)^2 + 4x^2 y^2}}{(x^2 + y^2)^2} = \\frac{x^2 + y^2}{(x^2 + y^2)^2} = \\frac{1}{x^2 + y^2} = \\frac{1}{r^2}$$\n将 $r = 0.5\\ \\mathrm{m}$ 代入，得圆周 $r = 0.5\\ \\mathrm{m}$ 上任意一点的运动速度大小均为：\n$$V = \\frac{1}{0.5^2} = 4\\ \\mathrm{m/s}$$\n（速度矢量方向随极角 $\\theta$ 变化：$\\vec{v} = -4(\\cos 2\\theta\\,\\vec{i} + \\sin 2\\theta\\,\\vec{j})\\ \\mathrm{m/s}$，即在 $(0.5, 0)$ 处指向 $-x$、在 $(0, 0.5)$ 处指向 $+x$。）",
+          "explanation": "该速度势正是二维平面偶极子（doublet，复势 $W(z) = 1/z$），其重要几何特征是：在以原点为圆心的同一圆周 $r = \\text{const}$ 上，虽然各点速度方向连续旋转两圈（$-2\\theta$），但速度大小 $V = 1/r^2$ 处处相等！",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q7",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "二维势流的速度势为 $\\varphi = k\\theta$，式中 $\\theta$ 是极角，$k$ 为常数，试计算：\n(1) 沿圆周 $x^2 + y^2 = R^2$ 的环量；\n(2) 沿圆周 $(x - a)^2 + y^2 = R^2\\ (R < a)$ 的环量。",
+          "referenceAnswer": "由极坐标速度势公式得径向与周向速度分量为：\n$$v_r = \\frac{\\partial\\varphi}{\\partial r} = 0, \\qquad v_\\theta = \\frac{1}{r}\\frac{\\partial\\varphi}{\\partial\\theta} = \\frac{k}{r}$$\n（对应位于原点的二维点涡，无旋区覆盖除奇点 $(0,0)$ 外的整个平面。）\n\n**(1) 沿圆周 $x^2 + y^2 = R^2$ 的环量**：\n该圆周包围原点奇点，取逆时针积分路径（$ds = R\\,d\\theta$，$\\theta$ 从 $0$ 增至 $2\\pi$）：\n$$\\Gamma_1 = \\oint_{x^2+y^2=R^2} \\vec{v}\\cdot d\\vec{s} = \\int_0^{2\\pi} v_\\theta R\\,d\\theta = \\int_0^{2\\pi} \\frac{k}{R} \\cdot R\\,d\\theta = 2\\pi k$$\n（也可直接由势函数多值性得 $\\Gamma_1 = \\varphi(2\\pi) - \\varphi(0) = 2\\pi k$。）\n\n**(2) 沿圆周 $(x - a)^2 + y^2 = R^2\\ (R < a)$ 的环量**：\n由于 $R < a$，该圆的圆心在 $(a, 0)$，半径小于 $a$，故圆周内部完全不包含原点奇点 $(0, 0)$，圆域内处处连续可微且无旋（$\\omega_z \\equiv 0$）。由斯托克斯（Stokes）定理：\n$$\\Gamma_2 = \\oint_C \\vec{v}\\cdot d\\vec{s} = \\iint_D 2\\omega_z\\,dA = 0$$\n（或直接观察极角 $\\theta$ 沿该闭曲线绕行一周后回到初值，单值势函数闭路积分 $\\oint d\\varphi = 0$。）",
+          "explanation": "本题经典阐明斯托克斯环量定理中的「单连通无旋域」前提：点涡在除原点外的单连通区域内完全无旋（$\\omega_z = 0$），因此任何**不包围**原点奇点的闭曲线环量恒为 $0$；而一旦闭曲线**包围**了原点奇点（区域变为多连通，速度势 $\\varphi = k\\theta$ 变成多值函数），每绕行一圈环量就等于 $2\\pi k$。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q8",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "如图所示，距离 $h = 2\\ \\mathrm{m}$ 的两平板表面间的速度分布为\n$$v_x = 10\\left(\\frac{1}{4}h^2 - y^2\\right)$$\n式中 $v_x$ 是两平面间 $y$ 处的速度。试求流函数 $\\psi$ 的表达式，并绘制流线。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_7_8_1.png",
+              "caption": "题 7-8 图"
+            }
+          ],
+          "referenceAnswer": "1. **确认坐标系与连续性条件**：\n由题 7-8 图可见，$x$ 轴沿两平行平板中心对称线向右，$y$ 轴铅垂向上，故上下平板壁面分别位于 $y = +\\dfrac{h}{2} = +1\\ \\mathrm{m}$ 与 $y = -\\dfrac{h}{2} = -1\\ \\mathrm{m}$。流场为一维平行流动（$v_y = 0$），满足不可压缩连续性方程 $\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = 0 + 0 = 0$，流函数 $\\psi$ 存在。（注：此流动有旋，不存在速度势 $\\varphi$。）\n\n2. **积分求流函数 $\\psi$ 表达式**：\n$$\\frac{\\partial\\psi}{\\partial y} = v_x = 10\\left(\\frac{1}{4}h^2 - y^2\\right), \\qquad \\frac{\\partial\\psi}{\\partial x} = -v_y = 0$$\n对 $y$ 积分得：\n$$\\psi(y) = 10\\left(\\frac{1}{4}h^2 y - \\frac{1}{3}y^3\\right) + C$$\n取中心线 $y = 0$ 为零流线（令 $\\psi(0) = 0 \\implies C = 0$），代入 $h = 2\\ \\mathrm{m}$：\n$$\\psi(y) = 10\\left(y - \\frac{1}{3}y^3\\right) = 10y - \\frac{10}{3}y^3 \\quad (-1 \\le y \\le 1)$$\n\n3. **流线图形与等流量间距分布特征**：\n流线族 $\\psi = \\text{const}$ 是一组平行于 $x$ 轴的水平直线（均沿 $+x$ 向右流动）：\n- 中心线 $y = 0$ 处流速最大（$v_{x,\\max} = 10\\ \\mathrm{m/s}$），对应 $\\psi = 0$；\n- 上下平板壁面 $y = \\pm 1\\ \\mathrm{m}$ 满足无滑移条件（$v_x = 0$），对应 $\\psi = \\pm\\dfrac{20}{3}\\ \\mathrm{m^2/s}$（板间总流量为 $\\dfrac{40}{3}\\ \\mathrm{m^2/s}$）；\n- 按等流函数间隔 $\\Delta\\psi$ 绘制流线时，靠近中心线区域流线较密（流速大），靠近上下壁面区域流线渐疏（流速趋零）。",
+          "explanation": "本题结合题 7-8 图明确了坐标原点位于两平板正中对称轴上（$y \\in [-h/2, +h/2]$），切勿误把下壁面当成 $y=0$。此外本题也强化了一个重要概念：流函数 $\\psi$ 仅要求流动二维不可压缩，不要求无旋——如平板泊肃叶层流就有 $\\omega_z = 10y \\ne 0$，因此只有流函数 $\\psi$ 而没有速度势 $\\varphi$。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q9",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "已知某平面流场速度势函数为\n$$\\varphi = K(x^2 - y^2)$$\n式中 $K$ 为常数。试求流函数。",
+          "referenceAnswer": "1. **求速度分量**：\n$$v_x = \\frac{\\partial\\varphi}{\\partial x} = 2Kx, \\qquad v_y = \\frac{\\partial\\varphi}{\\partial y} = -2Ky$$\n（检验连续性：$\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = 2K - 2K = 0$，流函数存在。）\n\n2. **利用柯西-黎曼方程积分求流函数 $\\psi$**：\n由 $\\dfrac{\\partial\\psi}{\\partial y} = v_x = 2Kx$ 积分得：\n$$\\psi = 2Kxy + f(x)$$\n再代入 $-\\dfrac{\\partial\\psi}{\\partial x} = -2Ky - f'(x) = v_y = -2Ky$，得 $f'(x) = 0 \\implies f(x) = C$。\n故所求流函数为：\n$$\\psi = 2Kxy + C$$",
+          "explanation": "$\\varphi = K(x^2-y^2)$ 对应直角壁角绕流（或双曲驻点流），势线族为 $x^2-y^2 = \\text{const}$，流线族为正交的等轴双曲线 $xy = \\text{const}$。积分时不要遗漏任意积分常数 $C$。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q10",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试判断下列流场是否连续，是否有势，并求其速度势函数和流函数。式中 $K$ 为常数。\n(1) $v_x = Kx,\\; v_y = -Ky$；\n(2) $v_x = Ky,\\; v_y = Kx$；\n(3) $v_x = x - y,\\; v_y = x + y$；\n(4) $v_x = x^2 + 2xy,\\; v_y = y^2 + 2xy$。",
+          "referenceAnswer": "对二维定常不可压缩流动，连续性判据为 $\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = 0$（满足则存在 $\\psi$），有势判据为 $2\\omega_z = \\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y} = 0$（满足则存在 $\\varphi$）。\n\n**(1) $v_x = Kx,\\; v_y = -Ky$**：\n- 连续性：$K + (-K) = 0$（**连续**，存在 $\\psi$）；\n- 无旋性：$0 - 0 = 0$（**有势**，存在 $\\varphi$）。\n- 求解：\n$$\\varphi = \\frac{1}{2}K(x^2 - y^2) + C_1, \\qquad \\psi = Kxy + C_2$$\n\n**(2) $v_x = Ky,\\; v_y = Kx$**：\n- 连续性：$0 + 0 = 0$（**连续**，存在 $\\psi$）；\n- 无旋性：$K - K = 0$（**有势**，存在 $\\varphi$）。\n- 求解：由 $\\dfrac{\\partial\\varphi}{\\partial x} = Ky,\\; \\dfrac{\\partial\\varphi}{\\partial y} = Kx$ 得 $\\varphi = Kxy + C_1$；由 $\\dfrac{\\partial\\psi}{\\partial y} = Ky,\\; -\\dfrac{\\partial\\psi}{\\partial x} = Kx$ 得：\n$$\\varphi = Kxy + C_1, \\qquad \\psi = \\frac{1}{2}K(y^2 - x^2) + C_2$$\n\n**(3) $v_x = x - y,\\; v_y = x + y$**：\n- 连续性：$1 + 1 = 2 \\ne 0$（**不连续**，不存在 $\\psi$）；\n- 无旋性：$1 - (-1) = 2 \\ne 0$（**无势**，有旋，不存在 $\\varphi$）。\n\n**(4) $v_x = x^2 + 2xy,\\; v_y = y^2 + 2xy$**：\n- 连续性：$(2x + 2y) + (2y + 2x) = 4(x + y) \\ne 0$（**不连续**，不存在 $\\psi$）；\n- 无旋性：$2y - 2x \\ne 0$（**无势**，有旋，不存在 $\\varphi$）。",
+          "explanation": "特别留意第 (2) 小题 $v_x = Ky,\\; v_y = Kx$ 与常见的旋转流（$v_x = Ky,\\; v_y = -Kx$）仅差一个负号：正因两偏导同为 $+K$ 相互抵消，它反而是**无旋有势**的驻点流，而且求 $\\psi$ 时由 $-\\frac{\\partial\\psi}{\\partial x} = Kx$ 积分可得 $\\frac{1}{2}K(y^2 - x^2)$，符号次序务必写对（即 $y^2$ 在前、$x^2$ 在后）。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q11",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "已知某二维不可压缩流场的流函数为 $\\psi = 3x^2 y - y^3$，试论证其有势并求出速度势函数。",
+          "referenceAnswer": "1. **论证流动有势**：\n方法一（直接验算拉普拉斯方程）：对流函数求二阶偏导：\n$$\\frac{\\partial^2\\psi}{\\partial x^2} + \\frac{\\partial^2\\psi}{\\partial y^2} = 6y + (-6y) \\equiv 0$$\n满足 $\\nabla^2\\psi = 0$，即流动无旋，故必存在速度势函数。\n（方法二：先求速度 $v_x = \\dfrac{\\partial\\psi}{\\partial y} = 3x^2 - 3y^2$、$v_y = -\\dfrac{\\partial\\psi}{\\partial x} = -6xy$，再算 $2\\omega_z = \\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y} = -6y - (-6y) \\equiv 0$，结论相同。）\n\n2. **求速度势函数 $\\varphi$**：\n由 $\\dfrac{\\partial\\varphi}{\\partial x} = v_x = 3x^2 - 3y^2$ 积分得：\n$$\\varphi = x^3 - 3xy^2 + f(y)$$\n代入 $\\dfrac{\\partial\\varphi}{\\partial y} = -6xy + f'(y) = v_y = -6xy$，得 $f'(y) = 0 \\implies f(y) = C$。\n故速度势函数为：\n$$\\varphi = x^3 - 3xy^2 + C$$",
+          "explanation": "流函数满足调和方程 $\\nabla^2\\psi = 0$ 与流动无旋（存在势函数 $\\varphi$）严格等价（因为 $2\\omega_z = \\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y} = -\\nabla^2\\psi$）。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q12",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试推证分别用下列速度势函数和流函数表示的两个流动相同：\n(1) $\\varphi_1 = \\frac{1}{2}(x^2 - y^2) + 2x - 3y$；\n(2) $\\psi_2 = xy + 3x + 2y$。",
+          "referenceAnswer": "1. **求由速度势 $\\varphi_1$ 给出的速度场**：\n$$v_{1x} = \\frac{\\partial\\varphi_1}{\\partial x} = x + 2, \\qquad v_{1y} = \\frac{\\partial\\varphi_1}{\\partial y} = -y - 3$$\n\n2. **求由流函数 $\\psi_2$ 给出的速度场**：\n$$v_{2x} = \\frac{\\partial\\psi_2}{\\partial y} = x + 2, \\qquad v_{2y} = -\\frac{\\partial\\psi_2}{\\partial x} = -(y + 3) = -y - 3$$\n\n3. **比较并得出结论**：\n在流场平面每一点 $(x, y)$ 处均恒有\n$$v_{1x} \\equiv v_{2x}, \\qquad v_{1y} \\equiv v_{2y}$$\n（等价于 $\\varphi_1$ 与 $\\psi_2$ 严格满足柯西-黎曼方程 $\\dfrac{\\partial\\varphi_1}{\\partial x} = \\dfrac{\\partial\\psi_2}{\\partial y}$ 与 $\\dfrac{\\partial\\varphi_1}{\\partial y} = -\\dfrac{\\partial\\psi_2}{\\partial x}$，对应同一复势 $W(z) = \\dfrac{1}{2}z^2 + (2 + 3\\mathrm{i})z$）。因此两者表示的是**同一个平面有势流动**。",
+          "explanation": "两个描述同一平面流动的充要条件就是速度场 $(v_x, v_y)$ 处处完全相等；本题也同时完美印证了教材采用正梯度速度势 $v_x = +\\frac{\\partial\\varphi}{\\partial x}$ 与标准流函数 $v_x = \\frac{\\partial\\psi}{\\partial y},\\; v_y = -\\frac{\\partial\\psi}{\\partial x}$ 的符号约定。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q13",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "某二维流场速度势函数为 $\\varphi = x^2 - y^2$，试求其流函数和过点 $(1, 1)$ 的速度。",
+          "referenceAnswer": "1. **求速度场与流函数 $\\psi$**：\n$$v_x = \\frac{\\partial\\varphi}{\\partial x} = 2x, \\qquad v_y = \\frac{\\partial\\varphi}{\\partial y} = -2y$$\n由 $\\dfrac{\\partial\\psi}{\\partial y} = 2x$ 与 $-\\dfrac{\\partial\\psi}{\\partial x} = -2y$ 积分，得流函数：\n$$\\psi = 2xy + C$$\n\n2. **求点 $(1, 1)$ 处的速度**：\n将 $x = 1,\\; y = 1$ 代入速度表达式：\n$$v_x(1, 1) = 2, \\qquad v_y(1, 1) = -2$$\n即速度矢量 $\\vec{v} = 2\\vec{i} - 2\\vec{j}$，速度大小为：\n$$V = \\sqrt{2^2 + (-2)^2} = 2\\sqrt{2} \\approx 2.828$$\n方向指向第四象限，与 $+x$ 轴夹角为 $-45^\\circ$。",
+          "explanation": "求某点速度不仅要写出速度大小 $V = 2\\sqrt{2}$，还应同时明确分量 $(2, -2)$ 及方向角（与 $+x$ 轴成 $-45^\\circ$），避免丢分。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q14",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "一点源置于 $(1, 0)$ 点，强度 $q_1 = 10\\ \\mathrm{m^3/s}$，点汇置于 $(-1, 0)$，强度 $q_2 = -10\\ \\mathrm{m^3/s}$。现与速度 $v = v_x = 25\\ \\mathrm{m/s}$ 的沿 $x$ 轴反向的平行流叠加，试求：\n(1) 叠加流动前、后驻点间的距离 $l$；\n(2) 上游无穷远处和 $(1, 1)$ 点处的压差。",
+          "referenceAnswer": "1. **写出叠加流场的速度势与速度分布**：\n（平面势流按单位厚度计，取 $q = 10\\ \\mathrm{m^2/s}$，平行流沿 $-x$ 方向，即 $v_{x,\\infty} = -U = -25\\ \\mathrm{m/s}$，$v_{y,\\infty} = 0$，上游位于 $x \\to +\\infty$。）\n叠加后的速度势为：\n$$\\varphi(x, y) = -Ux + \\frac{q}{2\\pi}\\ln\\sqrt{(x - 1)^2 + y^2} - \\frac{q}{2\\pi}\\ln\\sqrt{(x + 1)^2 + y^2}$$\n速度分量为：\n$$v_x(x, y) = -U + \\frac{q}{2\\pi}\\left[\\frac{x - 1}{(x - 1)^2 + y^2} - \\frac{x + 1}{(x + 1)^2 + y^2}\\right]$$\n$$v_y(x, y) = \\frac{q}{2\\pi}\\left[\\frac{y}{(x - 1)^2 + y^2} - \\frac{y}{(x + 1)^2 + y^2}\\right]$$\n\n**(1) 求前、后驻点间距离 $l$**：\n驻点处满足 $v_x = 0$ 且 $v_y = 0$。当 $y \\ne 0$ 时，$v_y = 0 \\implies x = 0$，此时 $v_x(0, y) = -U - \\frac{q}{\\pi(1+y^2)} < 0$ 无解；故驻点必在 $x$ 轴（$y = 0$）上。令 $v_x(x, 0) = 0$：\n$$-U + \\frac{q}{2\\pi}\\left(\\frac{1}{x - 1} - \\frac{1}{x + 1}\\right) = 0 \\implies \\frac{q}{\\pi(x^2 - 1)} = U$$\n$$x = \\pm\\sqrt{1 + \\frac{q}{\\pi U}} = \\pm\\sqrt{1 + \\frac{10}{25\\pi}} = \\pm\\sqrt{1 + \\frac{2}{5\\pi}} \\approx \\pm 1.0618\\ \\mathrm{m}$$\n（前驻点在 $(+1.0618, 0)$，后驻点在 $(-1.0618, 0)$。）因此前、后驻点间距离为：\n$$l = 2\\sqrt{1 + \\frac{10}{25\\pi}} \\approx 2.1235\\ \\mathrm{m}$$\n\n**(2) 求上游无穷远处与 $(1, 1)$ 点处的压差**：\n计算点 $(1, 1)$ 处的速度分量（$(1-1)^2+1^2 = 1$，$(1+1)^2+1^2 = 5$）：\n$$v_x(1, 1) = -25 + \\frac{10}{2\\pi}\\left(0 - \\frac{2}{5}\\right) = -25 - \\frac{2}{\\pi} \\approx -25.6366\\ \\mathrm{m/s}$$\n$$v_y(1, 1) = \\frac{10}{2\\pi}\\left(1 - \\frac{1}{5}\\right) = \\frac{4}{\\pi} \\approx 1.2732\\ \\mathrm{m/s}$$\n$$V_{(1,1)}^2 = v_x^2 + v_y^2 = \\left(25 + \\frac{2}{\\pi}\\right)^2 + \\left(\\frac{4}{\\pi}\\right)^2 = 625 + \\frac{100}{\\pi} + \\frac{20}{\\pi^2} \\approx 658.857\\ \\mathrm{m^2/s^2}$$\n因整个无旋势流共用同一伯努利常数（同一水平面不计高差）：\n$$p_\\infty - p_{(1,1)} = \\frac{1}{2}\\rho\\left(V_{(1,1)}^2 - U^2\\right) = \\frac{1}{2}\\rho\\left(\\frac{100}{\\pi} + \\frac{20}{\\pi^2}\\right) \\approx 16.929\\rho\\ \\mathrm{Pa}$$\n因题干未给定流体密度 $\\rho$，保留密度表达为 $\\Delta p = 16.93\\rho\\ \\mathrm{Pa}$（若介质为水 $\\rho = 1000\\ \\mathrm{kg/m^3}$，则 $\\Delta p \\approx 16.93\\ \\mathrm{kPa}$；若为空气 $\\rho = 1.2\\ \\mathrm{kg/m^3}$，则 $\\Delta p \\approx 20.31\\ \\mathrm{Pa}$）。",
+          "explanation": "该叠加流动构成绕兰金椭圆（Rankine oval）的势流。注意来流沿 $-x$ 方向，因此**点源**置于正半轴 $(+1,0)$ 上游一侧、**点汇**置于负半轴 $(-1,0)$ 下游一侧，正好形成闭合卵形边界；由于题目未写明介质种类及密度 $\\rho$，第 (2) 问写明含 $\\rho$ 精确通式并附水与空气常见密度数值更为严谨。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q15",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "长 $l = 8\\ \\mathrm{m}$，直径 $D = 1\\ \\mathrm{m}$ 的圆柱体，垂直地置于平板汽车上，汽车以速度 $v_1 = 30\\ \\mathrm{m/s}$ 等速直线行驶，且该圆柱体以 $300\\ \\mathrm{r/min}$ 绕垂直轴旋转，并受到垂直于汽车行驶方向的侧风作用，风速 $v_2 = 15\\ \\mathrm{m/s}$，空气密度 $\\rho = 1.2\\ \\mathrm{kg/m^3}$，试求圆柱体所受的力。",
+          "referenceAnswer": "1. **求相对合成来流速度 $V_\\infty$**：\n在随汽车平移的参考系中，空气相对圆柱体既有迎面来流 $v_1 = 30\\ \\mathrm{m/s}$（与行驶方向相反），又有垂直于车速的侧风 $v_2 = 15\\ \\mathrm{m/s}$，故合成相对来流速度大小与方向角为：\n$$V_\\infty = \\sqrt{v_1^2 + v_2^2} = \\sqrt{30^2 + 15^2} = 15\\sqrt{5} \\approx 33.541\\ \\mathrm{m/s}$$\n（来流方向与汽车后方纵轴夹角 $\\alpha = \\arctan\\frac{v_2}{v_1} = \\arctan 0.5 \\approx 26.57^\\circ$。）\n\n2. **求旋转圆柱面的速度环量 $\\Gamma$**：\n圆柱半径 $R = \\dfrac{D}{2} = 0.5\\ \\mathrm{m}$，旋转角速度：\n$$\\omega = \\frac{2\\pi n}{60} = \\frac{2\\pi\\times 300}{60} = 10\\pi \\approx 31.4159\\ \\mathrm{rad/s}$$\n柱面周向线速度 $u_\\theta = \\omega R = 5\\pi\\ \\mathrm{m/s}$，环量为：\n$$\\Gamma = 2\\pi R \\cdot u_\\theta = 2\\pi R^2\\omega = 2\\pi\\times 0.5^2\\times 10\\pi = 5\\pi^2 \\approx 49.348\\ \\mathrm{m^2/s}$$\n\n3. **由库塔-茹科夫斯基（Kutta-Joukowski）升力定理求受力**：\n在理想流体平面有势绕流模型下，沿来流方向的阻力为零（达朗贝尔佯谬），圆柱体仅受垂直于合成相对来流 $\\vec{V}_\\infty$ 的马格努斯（Magnus）升力：\n$$F = \\rho V_\\infty \\Gamma l = 1.2 \\times 33.5410 \\times 49.3480 \\times 8 \\approx 15\\,889.8\\ \\mathrm{N} \\approx 15.89\\ \\mathrm{kN}$$\n作用方向位于水平面内，**垂直于合成相对风速 $\\vec{V}_\\infty$**（即将 $\\vec{V}_\\infty$ 逆圆柱旋转方向旋转 $90^\\circ$，视圆柱俯视为顺时针或逆时针旋转指向侧前方或侧后方，与汽车横向夹角约为 $26.57^\\circ$）。",
+          "explanation": "本题即弗莱特纳旋筒风帆（Flettner rotor）的理想势流模型。关键在于先将车速反向与侧风矢量合成为相对远场风速 $V_\\infty = \\sqrt{v_1^2 + v_2^2}$，再用壁面线速度匹配求环量 $\\Gamma = \\pi D (\\omega R) = 2\\pi R^2\\omega$，最后套用三维柱长放大公式 $F = \\rho V_\\infty \\Gamma l$。注意不要漏乘柱长 $l = 8\\ \\mathrm{m}$，也不要误用单一方向速度 $v_1$ 或 $v_2$ 替代合成速度 $V_\\infty$。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-15（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch07-q16",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "已知不可压缩平面势流的 $v_x = yt - x$，且在 $t = 0$ 时，$x = 0$，$y = 0$ 处 $v_y = 0$。试求势函数 $\\varphi$，流函数 $\\psi$，及 $t = 0$ 时过 $(1, 1)$ 点的流线方程。",
+          "referenceAnswer": "1. **联立不可压缩与无旋条件求 $v_y$**：\n- 由不可压缩连续性方程 $\\dfrac{\\partial v_y}{\\partial y} = -\\dfrac{\\partial v_x}{\\partial x} = 1$，对 $y$ 积分得：\n$$v_y = y + f(x, t)$$\n- 由平面势流无旋条件 $\\dfrac{\\partial v_y}{\\partial x} = \\dfrac{\\partial v_x}{\\partial y} = t$，得 $\\dfrac{\\partial f}{\\partial x} = t \\implies f(x, t) = xt + g(t)$，即：\n$$v_y = xt + y + g(t)$$\n由题给条件 $t = 0, x = 0, y = 0$ 时 $v_y = 0$，得 $g(0) = 0$（若原点在各时刻均为驻点，则 $g(t) \\equiv 0$，即 $v_y = xt + y$）。\n\n2. **求速度势函数 $\\varphi$ 与流函数 $\\psi$**：\n- 由 $\\dfrac{\\partial\\varphi}{\\partial x} = yt - x$ 与 $\\dfrac{\\partial\\varphi}{\\partial y} = xt + y + g(t)$ 积分得：\n$$\\varphi(x, y, t) = xyt + \\frac{1}{2}(y^2 - x^2) + g(t)y + C_1(t)$$\n（当 $g(t) \\equiv 0$ 时，$\\varphi = xyt + \\frac{1}{2}(y^2 - x^2) + C_1(t)$。）\n- 由 $\\dfrac{\\partial\\psi}{\\partial y} = yt - x$ 与 $-\\dfrac{\\partial\\psi}{\\partial x} = xt + y + g(t)$ 积分得：\n$$\\psi(x, y, t) = \\frac{1}{2}(y^2 - x^2)t - xy - g(t)x + C_2(t)$$\n（当 $g(t) \\equiv 0$ 时，$\\psi = \\frac{1}{2}(y^2 - x^2)t - xy + C_2(t)$。）\n\n3. **求 $t = 0$ 时过 $(1, 1)$ 点的流线方程**：\n在 $t = 0$ 时刻，由 $g(0) = 0$ 严格有 $\\psi(x, y, 0) = -xy + C_2(0)$。将点 $(1, 1)$ 代入流线方程 $\\psi(x, y, 0) = \\psi(1, 1, 0)$：\n$$-xy = -1\\cdot 1 \\implies xy = 1$$\n（亦可用流线微分方程验证：$t = 0$ 时 $v_x = -x,\\; v_y = y$，由 $\\dfrac{dx}{-x} = \\dfrac{dy}{y}$ 积分并过 $(1, 1)$ 同样得 $xy = 1$。）",
+          "explanation": "非定常流动中，对空间变量积分出来的任意「常数」实际上可以是时间 $t$ 的任意函数 $g(t), C_1(t), C_2(t)$；本题条件只给出了 $t = 0$ 时刻原点的速度值 $g(0) = 0$，因此通用表达式中保留 $g(t)$（并注明常见恒定驻点取 $g(t)=0$），而在求 $t = 0$ 瞬时流线时由于 $g(0) = 0$ 恰好完全确定，得到双曲线 $xy = 1$。",
+          "source": "《工程流体力学（第 3 版）》第 7 章 理想流体平面势流 · 习题 7-16（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本题集完整收录《工程流体力学（第 3 版）》第 7 章（理想流体平面势流）全部 16 道习题（题 7-1 至 7-16），统一对应本平台第 5 章（理想流体流动 · §5.4 势函数与流函数）。",
+    "平面势流符号统一遵循教材正梯度约定（v_x = ∂φ/∂x = ∂ψ/∂y，v_y = ∂φ/∂y = -∂ψ/∂x）。因原教材未附答案，所有推导与数值均由 AI 独立演算并通过 Python（sympy / math）核验。"
+  ]
+}

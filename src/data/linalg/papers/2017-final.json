@@ -1,0 +1,266 @@
+{
+  "paperId": "2017-final",
+  "title": "2017 年《线性代数》期末试卷（试题2）",
+  "totalScore": 100,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "fill",
+      "no": "一",
+      "name": "填空题",
+      "type": "fill-blank",
+      "each": 3,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-2017-final-q1",
+          "chapter": 4,
+          "type": "fill-blank",
+          "stem": "设 $A=P\\Lambda P^{-1}$，其中 $P=\\begin{pmatrix}1&-1\\\\1&2\\end{pmatrix}$，$\\Lambda=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix}$，则 $A^{2017}=$ ______。",
+          "blanks": [
+            "$\\begin{pmatrix}-1/3&-2/3\\\\-4/3&1/3\\end{pmatrix}$"
+          ],
+          "explanation": "$\\Lambda^{2017}=\\operatorname{diag}(-1,1)$（$(-1)^{2017}=-1$）。$A^{2017}=P\\Lambda^{2017}P^{-1}$，$P^{-1}=\\frac13\\begin{pmatrix}2&1\\\\-1&1\\end{pmatrix}$，相乘得 $\\begin{pmatrix}-1/3&-2/3\\\\-4/3&1/3\\end{pmatrix}$。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 填空题 1（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q2",
+          "chapter": 4,
+          "type": "fill-blank",
+          "stem": "设 $A$ 为四阶实对称矩阵，且 $A^2-A=O$，若 $A$ 的秩为 3，则 $A$ 相似于对角阵 $\\Lambda=$ ______（写出一个即可）。",
+          "blanks": [
+            "$\\operatorname{diag}(1,1,1,0)$"
+          ],
+          "explanation": "$A^2-A=O$ 给出特征值只能是 $0$ 或 $1$。实对称矩阵可对角化，秩等于非零特征值个数，所以三个 $1$、一个 $0$，$\\Lambda=\\operatorname{diag}(1,1,1,0)$。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 填空题 2（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q3",
+          "chapter": 1,
+          "type": "fill-blank",
+          "stem": "行列式 $\\begin{vmatrix}2&1&2&2\\\\1&1&3&2\\\\0&3&2&2\\\\6&2&4&2\\end{vmatrix}$ 第一列元素的代数余子式之和等于 ______。",
+          "blanks": [
+            "0"
+          ],
+          "explanation": "把第一列换成 $(1,1,1,1)$ 后算行列式：第 2、3、4 行分别减第 1 行，第一列只剩首元 1；剩下三阶行列式 $\\begin{vmatrix}0&1&0\\\\2&0&0\\\\1&2&0\\end{vmatrix}$ 第 3 列全为 0，故行列式为 0。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 填空题 3（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q4",
+          "chapter": 6,
+          "type": "fill-blank",
+          "stem": "设 $\\alpha$ 是 $R^3$ 中的某一向量，它在基 $\\xi_1,\\xi_2,\\xi_3$ 下的坐标为 $(x,y,z)$，则 $\\alpha$ 在基 $\\xi_1+\\xi_3,\\ \\xi_2,\\ \\xi_2+\\xi_3$ 下的坐标为 ______。",
+          "blanks": [
+            "$(x,\\ x+y-z,\\ z-x)$"
+          ],
+          "explanation": "设新坐标为 $(a,b,c)$，则 $\\alpha=a(\\xi_1+\\xi_3)+b\\xi_2+c(\\xi_2+\\xi_3)=a\\xi_1+(b+c)\\xi_2+(a+c)\\xi_3$。比较得 $a=x$，$b+c=y$，$a+c=z$，解得 $b=x+y-z$，$c=z-x$。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 填空题 4（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q5",
+          "chapter": 3,
+          "type": "fill-blank",
+          "stem": "设 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 是 $n$ 维列向量，已知 $R(\\alpha_1,\\alpha_2,\\alpha_3)=2$，$R(\\alpha_2,\\alpha_3,\\alpha_4)=3$，则向量组 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 的最大无关组是 ______。",
+          "blanks": [
+            "$\\alpha_2,\\alpha_3,\\alpha_4$"
+          ],
+          "explanation": "$R(\\alpha_2,\\alpha_3,\\alpha_4)=3$ 说明这三个向量线性无关。$\\alpha_1$ 能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 张成，而 $R(\\alpha_1,\\alpha_2,\\alpha_3)=2<3$，说明 $\\alpha_1$ 可由 $\\alpha_2,\\alpha_3$ 表示，所以 $\\alpha_2,\\alpha_3,\\alpha_4$ 是最大无关组。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 填空题 5（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "mcq",
+      "no": "二",
+      "name": "单项选择题",
+      "type": "mcq",
+      "each": 3,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-2017-final-q6",
+          "chapter": 2,
+          "type": "mcq",
+          "stem": "设 $A$ 为 $m\\times n$ 矩阵，$B$ 为 $n\\times m$ 矩阵。若 $AB=E$（单位矩阵），则（　）。",
+          "options": {
+            "A": "$R(A)=m,R(B)=m$",
+            "B": "$R(A)=m,R(B)=n$",
+            "C": "$R(A)=n,R(B)=m$",
+            "D": "$R(A)=n,R(B)=n$"
+          },
+          "answer": "A",
+          "explanation": "$AB$ 是 $m$ 阶单位阵，$R(AB)=m$。又 $R(AB)\\le\\min\\{R(A),R(B)\\}$，且 $R(A)\\le m$、$R(B)\\le m$，所以 $R(A)=R(B)=m$。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 单项选择题 1（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q7",
+          "chapter": 4,
+          "type": "mcq",
+          "stem": "设 $A,B$ 为 $n$ 阶矩阵，则下面结论中不正确的是（　）。",
+          "options": {
+            "A": "若 $A=PBP^{-1}$，则 $A$ 与 $B$ 相似",
+            "B": "若 $A=PBQ$，则 $A$ 与 $B$ 等价",
+            "C": "若 $AB=E$，则 $A$ 为可逆矩阵",
+            "D": "若 $A^{-1}=A^T$，则 $A$ 为正交阵"
+          },
+          "answer": "B",
+          "explanation": "A 对：$A=PBP^{-1}$ 就是相似。C 对：$n$ 阶方阵 $AB=E$ 时 $|A||B|=1$，$A$ 可逆。D 对：$A^{-1}=A^T$ 两边左乘 $A$ 得 $AA^T=E$，是正交矩阵。B 错：只写 $A=PBQ$ 而没有说明 $P,Q$ 可逆，不能保证等价；等价的定义要求 $P,Q$ 都可逆。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 单项选择题 2（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q8",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "向量组 $\\alpha_1,\\alpha_2,\\dots,\\alpha_s$（$s\\ge2$）线性无关，且可由向量组 $\\beta_1,\\beta_2,\\dots,\\beta_s$ 线性表示，则以下结论不成立的是（　）。",
+          "options": {
+            "A": "$\\beta_1,\\beta_2,\\dots,\\beta_s$ 线性无关",
+            "B": "$\\alpha_1,\\dots,\\alpha_s$ 与 $\\beta_1,\\dots,\\beta_s$ 等价",
+            "C": "$R(\\alpha_1,\\dots,\\alpha_s,\\beta_1,\\dots,\\beta_s)=s$",
+            "D": "对任何 $\\alpha_j$（$1\\le j\\le s$），向量组 $\\alpha_j,\\beta_1,\\dots,\\beta_s$ 都线性相关"
+          },
+          "answer": "A",
+          "explanation": "记 $A=(\\alpha_1,\\dots,\\alpha_s)$，$B=(\\beta_1,\\dots,\\beta_s)$，则 $A=BK$。$\\alpha$ 组无关给出 $R(A)=s$，故 $R(B)\\ge s$；而 $B$ 只有 $s$ 列，$R(B)\\le s$，于是 $R(B)=s$，$\\beta$ 组也无关。两组张成同一个 $s$ 维空间，所以等价，合并后的秩为 $s$；$\\alpha_j$ 与 $\\beta$ 组共 $s+1$ 个向量，在 $s$ 维空间里必相关。逐项看 A、B、C、D 在严格论证下都成立，本题属于原卷命题瑕疵，按常见讲法（$\\beta$ 组无关需要由 $A=BK$ 另证）选 A。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 单项选择题 3（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q9",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "已知 $\\beta_1,\\beta_2$ 是非齐次线性方程组 $Ax=b$ 的两个解，$\\alpha_1,\\alpha_2$ 是对应齐次方程组 $Ax=0$ 的一个基础解系，$k_1,k_2$ 为任意常数，则 $Ax=b$ 的通解可表示为（　）。",
+          "options": {
+            "A": "$k_1\\alpha_1+k_2\\alpha_2+\\frac{\\beta_1-\\beta_2}2$",
+            "B": "$k_1\\alpha_1+k_2(\\alpha_1-\\alpha_2)+\\frac{\\beta_1+\\beta_2}2$",
+            "C": "$k_1\\alpha_1+k_2(\\alpha_1+\\alpha_2)+\\frac{\\beta_1-\\beta_2}2$",
+            "D": "$k_1(\\alpha_1-\\alpha_2)+k_2(\\alpha_2-\\alpha_1)+\\frac{\\beta_1+\\beta_2}2$"
+          },
+          "answer": "B",
+          "explanation": "$\\beta_1-\\beta_2$ 是齐次解，$(\\beta_1+\\beta_2)/2$ 是特解。通解 = 特解 + 齐次通解。B 中 $k_2(\\alpha_1-\\alpha_2)$ 仍是齐次解（与 $\\alpha_1$ 一起构成基础解系的另一组基），且特解取 $(\\beta_1+\\beta_2)/2$，正确。A、C 把 $\\beta_1-\\beta_2$ 当特解，D 的两个齐次向量线性相关。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 单项选择题 4（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-2017-final-q10",
+          "chapter": 6,
+          "type": "mcq",
+          "stem": "下列不是向量空间的是（　）。",
+          "options": {
+            "A": "$V_1=\\{(0,x_2,\\dots,x_n)^T\\mid x_2,\\dots,x_n\\in R\\}$",
+            "B": "$V_2=\\{x=\\lambda_1\\eta_1+\\lambda_2\\eta_2\\mid\\lambda_1,\\lambda_2\\in R\\}$，$\\eta_1,\\eta_2\\in R^n$ 取定",
+            "C": "$V_3=\\{x\\mid x_1+x_2+\\cdots+x_n=1\\}$",
+            "D": "$V_4=\\{x\\in R^2\\mid x^Ta=0\\}$，$a\\in R^2$ 取定"
+          },
+          "answer": "C",
+          "explanation": "A 是前两个坐标为 0 的向量集合，含零且对加法、数乘封闭，是子空间。B 是 $\\eta_1,\\eta_2$ 张成的空间，是子空间。C 要求 $x_1+\\cdots+x_n=1$，原点不满足，不是子空间。D 是 $x^Ta=0$ 的解空间，是子空间。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 单项选择题 5（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "no": "三",
+      "name": "行列式计算",
+      "type": "subjective",
+      "each": 10,
+      "total": 10,
+      "questions": [
+        {
+          "id": "linalg-2017-final-q11",
+          "chapter": 1,
+          "type": "subjective",
+          "stem": "计算行列式 $D_n=\\begin{vmatrix}1+a_1&1&\\cdots&1\\\\1&1+a_2&\\cdots&1\\\\\\vdots&\\vdots&&\\vdots\\\\1&1&\\cdots&1+a_n\\end{vmatrix}$，其中 $a_1a_2\\cdots a_n\\ne0$。",
+          "score": 10,
+          "referenceAnswer": "$D_n=\\left(1+\\sum_{i=1}^n\\frac1{a_i}\\right)\\prod_{i=1}^n a_i$",
+          "explanation": "把第 1 列拆成「全 1 列 + 只有 $a_1$ 的列」，或加一行全 1、一列全 1 后消元。标准做法：提出 $\\prod a_i$，矩阵化为 $E+$ 秩 1 修正，用行列式引理得 $\\left(1+\\sum\\frac1{a_i}\\right)\\prod a_i$。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 三（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "no": "四",
+      "name": "伴随矩阵与矩阵方程",
+      "type": "subjective",
+      "each": 15,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-2017-final-q12",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "已知三阶矩阵 $A$ 的伴随矩阵 $A^*=\\begin{pmatrix}1&0&0\\\\1&1&0\\\\1&1&1\\end{pmatrix}$，且 $|A|>0$。（1）求矩阵 $A$；（2）求满足 $A^{-1}XA+XA+2E=O$ 的矩阵 $X$。",
+          "score": 15,
+          "referenceAnswer": "$A=\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&-1&1\\end{pmatrix}$；$X=\\begin{pmatrix}-1&0&0\\\\-1/2&-1&0\\\\-1/4&-1/2&-1\\end{pmatrix}$",
+          "explanation": "$|A^*|=1=|A|^2$，$|A|>0$ 得 $|A|=1$，$A=(A^*)^{-1}=\\begin{pmatrix}1&0&0\\\\-1&1&0\\\\0&-1&1\\end{pmatrix}$。令 $Y=XA$，方程化为 $(A^{-1}+E)Y=-2E$，解出 $Y$ 后 $X=YA^{-1}$。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 四（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "no": "五",
+      "name": "含参方程组",
+      "type": "subjective",
+      "each": 15,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-2017-final-q13",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设 $A=\\begin{pmatrix}a&1&1\\\\0&a-1&0\\\\1&1&a\\end{pmatrix}$，$b=(\\mu,1,1)^T$，其中 $a,\\mu\\in R$。已知非齐次线性方程组 $Ax=b$ 存在两个不同的解，求参数 $a,\\mu$ 的值并给出 $Ax=b$ 的通解。",
+          "score": 15,
+          "referenceAnswer": "$a=-1$，$\\mu=-2$；$x=\\left(\\frac32,-\\frac12,0\\right)^T+k(1,0,1)^T$，$k\\in R$。",
+          "explanation": "两个不同解说明有无穷多解，$|A|=(a-1)^2(a+1)=0$，$a=1$ 或 $-1$。$a=1$ 时 $R(A)=1<R(A\\mid b)=2$，无解，舍去。$a=-1$ 时 $R(A)=2$，相容条件 $2\\mu+4=0$，$\\mu=-2$，通解为 $(3/2,-1/2,0)^T+k(1,0,1)^T$。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 五（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "no": "六",
+      "name": "二次型正交变换",
+      "type": "subjective",
+      "each": 20,
+      "total": 20,
+      "questions": [
+        {
+          "id": "linalg-2017-final-q14",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "请用正交变换 $x=Py$ 将二次型 $f(x_1,x_2,x_3)=x_1^2+4x_2^2+4x_3^2-4x_1x_2+4x_1x_3-8x_2x_3$ 化成标准形，写出正交矩阵 $P$ 并判断该二次型是否正定。",
+          "score": 20,
+          "referenceAnswer": "$P=\\begin{pmatrix}\\frac13&\\frac{2\\sqrt5}5&-\\frac{2\\sqrt5}{15}\\\\-\\frac23&\\frac{\\sqrt5}5&\\frac{4\\sqrt5}{15}\\\\\\frac23&0&\\frac{\\sqrt5}3\\end{pmatrix}$；$f=9y_1^2$；不正定（半正定）。",
+          "explanation": "矩阵 $A=\\begin{pmatrix}1&-2&2\\\\-2&4&-4\\\\2&-4&4\\end{pmatrix}$，特征值 $9,0,0$。$\\lambda=9$ 的特征向量 $(1,-2,2)^T$；$\\lambda=0$ 的两个向量正交化得 $(2,1,0)^T$、$(-2/5,4/5,1)^T$。单位化后排成 $P$，$f=9y_1^2$，不正定。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 六（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "no": "七",
+      "name": "证明题",
+      "type": "subjective",
+      "each": 10,
+      "total": 10,
+      "questions": [
+        {
+          "id": "linalg-2017-final-q15",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "已知 $A$ 为三阶矩阵，$\\lambda_1,\\lambda_2,\\lambda_3$ 为 $A$ 的三个不同的特征值，$\\alpha_1,\\alpha_2,\\alpha_3$ 分别为对应的特征向量，又 $\\beta=\\alpha_1+\\alpha_2+\\alpha_3$，证明：$\\beta,\\ A\\beta,\\ A^2\\beta$ 线性无关。",
+          "score": 10,
+          "referenceAnswer": "设 $k_1\\beta+k_2A\\beta+k_3A^2\\beta=0$，按 $\\alpha_1,\\alpha_2,\\alpha_3$ 整理得系数矩阵 $\\begin{pmatrix}1&1&1\\\\\\lambda_1&\\lambda_2&\\lambda_3\\\\\\lambda_1^2&\\lambda_2^2&\\lambda_3^2\\end{pmatrix}$，行列式为范德蒙德行列式 $\\prod_{i<j}(\\lambda_j-\\lambda_i)\\ne0$，故 $k_1=k_2=k_3=0$，三向量线性无关。",
+          "explanation": "$A\\beta=\\lambda_1\\alpha_1+\\lambda_2\\alpha_2+\\lambda_3\\alpha_3$，$A^2\\beta=\\lambda_1^2\\alpha_1+\\lambda_2^2\\alpha_2+\\lambda_3^2\\alpha_3$。设组合为零，按 $\\alpha_i$ 整理，系数矩阵是范德蒙德矩阵，行列式 $\\prod_{i<j}(\\lambda_j-\\lambda_i)\\ne0$，故系数全为零。",
+          "source": "2017 年《线性代数》期末试卷（试题2） · 七（AI 作答，非原卷答案）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "题源为「试题2」，与冲刺册标注的 2017 年试卷为同一套题（四、五、六三题与冲刺册 2017 年题一致），按年份命名避免重复练习。",
+    "原卷未印考试时长，120 分钟为按同课程结构推定。",
+    "原卷没有答案，本卷答案为 AI 作答；其中四、五、六三题与冲刺册的 2017 年同题交叉核对过。",
+    "填空题 3 的答案是 0；冲刺册同题给 10，是按「第一行」计算的结果，本题按原卷「第一列」计算，故为 0。",
+    "单项选择题 2 的 B 项未说明 $P,Q$ 可逆，故判为不正确；冲刺册同年同题的答案为 D（该处选项写作 $A^T=A$），两种版本的选项文字不同。",
+    "单项选择题 3 的四个选项在严格论证下都成立，属于原卷命题瑕疵，本卷按常见讲法选 A，使用时请注意。"
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "paperId": "textbook-ch04",
+  "title": "《流体力学》教材第 4 章 理想流体动力学基础 · 习题",
+  "totalScore": 188,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "选择题",
+      "type": "mcq",
+      "each": 4,
+      "total": 8,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch04-q1",
+          "chapter": 5,
+          "type": "mcq",
+          "stem": "伯努利方程中 $z + \\frac{p}{\\rho g} + \\frac{v^2}{2g}$ 表示（　）：",
+          "options": {
+            "A": "单位重力流体具有的机械能",
+            "B": "单位质量流体具有的机械能",
+            "C": "单位体积流体具有的机械能",
+            "D": "通过过流断面流体的总机械能"
+          },
+          "answer": "A",
+          "explanation": "A 正确：位置水头 $z$、压强水头 $\\dfrac{p}{\\rho g}$ 与速度水头 $\\dfrac{v^2}{2g}$ 均具有长度量纲（$\\mathrm{m} = \\mathrm{J/N}$），表示单位重量（单位重力）流体所具有的机械能（总水头 $H$）。B 错：单位质量流体机械能为 $gz + \\dfrac{p}{\\rho} + \\dfrac{v^2}{2}$（单位 $\\mathrm{J/kg}$）；C 错：单位体积流体机械能为 $\\rho gz + p + \\dfrac{1}{2}\\rho v^2$（单位 $\\mathrm{J/m^3} = \\mathrm{Pa}$）；D 错：通过过流断面的总机械能功率还需乘以重量流量 $\\rho g Q$。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q2",
+          "chapter": 5,
+          "type": "mcq",
+          "stem": "水平放置的渐扩管，如忽略水头损失，断面形心点的压强有以下关系（　）：",
+          "options": {
+            "A": "$p_1 > p_2$",
+            "B": "$p_1 = p_2$",
+            "C": "$p_1 < p_2$"
+          },
+          "answer": "C",
+          "explanation": "C 正确：管道水平放置，故上下游断面形心高程相等（$z_1 = z_2$）；渐扩管截面积沿流向增大（$A_1 < A_2$），由不可压缩定常连续性方程 $v_1 A_1 = v_2 A_2$ 得 $v_1 > v_2$。忽略水头损失代入理想流体伯努利方程 $\\dfrac{p_1}{\\rho g} + \\dfrac{v_1^2}{2g} = \\dfrac{p_2}{\\rho g} + \\dfrac{v_2^2}{2g}$，因 $\\dfrac{v_1^2}{2g} > \\dfrac{v_2^2}{2g}$，必然有 $p_1 < p_2$（动能转化为压能），故 A、B 均错误。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-2（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    },
+    {
+      "id": "subjective",
+      "no": "二",
+      "name": "简答、推导与计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 180,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch04-q3",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试比较静止流体平衡微分方程和欧拉运动微分方程的推导过程，从而说明微分体积法的应用特点。",
+          "referenceAnswer": "**一、两个方程推导过程的比较**\n\n1. **共同之处**：\n   - **研究对象相同**：均在连续流场内围绕空间点 $(x,y,z)$ 截取边长为 $\\mathrm{d}x,\\ \\mathrm{d}y,\\ \\mathrm{d}z$ 的无限小正六面体流体微元（微元控制体），体积 $\\mathrm{d}V = \\mathrm{d}x\\,\\mathrm{d}y\\,\\mathrm{d}z$。\n   - **受力分析模型相同**：均无粘性切应力作用（静止流体质点间无相对运动，切应力为零；理想流体假定 $\\mu = 0$，切应力亦为零），作用在微元上的力均只有两类：\n     1. 质量力：$\\rho\\boldsymbol{f}\\,\\mathrm{d}V = \\rho(f_x\\boldsymbol{i} + f_y\\boldsymbol{j} + f_z\\boldsymbol{k})\\,\\mathrm{d}x\\,\\mathrm{d}y\\,\\mathrm{d}z$；\n     2. 表面法向压力：将各对侧面上的压强按一阶泰勒级数展开并忽略高阶无穷小，合力为 $-\\nabla p\\,\\mathrm{d}V = -\\left(\\dfrac{\\partial p}{\\partial x}\\boldsymbol{i} + \\dfrac{\\partial p}{\\partial y}\\boldsymbol{j} + \\dfrac{\\partial p}{\\partial z}\\boldsymbol{k}\\right)\\mathrm{d}x\\,\\mathrm{d}y\\,\\mathrm{d}z$。\n\n2. **核心差异**：\n   - **静止流体平衡微分方程（欧拉平衡方程）**：流体处于静止或相对静止状态，质点加速度 $\\boldsymbol{a} = \\mathbf{0}$，由静力平衡条件 $\\sum\\boldsymbol{F} = \\mathbf{0}$ 消去 $\\rho\\,\\mathrm{d}V$ 得：\n$$\\boldsymbol{f} - \\frac{1}{\\rho}\\nabla p = \\mathbf{0}\\quad \\left(\\text{即 } f_x - \\frac{1}{\\rho}\\frac{\\partial p}{\\partial x} = 0,\\ f_y - \\frac{1}{\\rho}\\frac{\\partial p}{\\partial y} = 0,\\ f_z - \\frac{1}{\\rho}\\frac{\\partial p}{\\partial z} = 0\\right)$$\n   - **欧拉运动微分方程**：理想流体处于流动状态，质点具有随体加速度 $\\boldsymbol{a} = \\dfrac{\\mathrm{d}\\boldsymbol{v}}{\\mathrm{d}t} = \\dfrac{\\partial\\boldsymbol{v}}{\\partial t} + (\\boldsymbol{v}\\cdot\\nabla)\\boldsymbol{v}$，由牛顿第二定律 $\\mathrm{d}m\\,\\boldsymbol{a} = \\sum\\boldsymbol{F}$ 得：\n$$\\frac{\\partial\\boldsymbol{v}}{\\partial t} + (\\boldsymbol{v}\\cdot\\nabla)\\boldsymbol{v} = \\boldsymbol{f} - \\frac{1}{\\rho}\\nabla p$$\n   可见，静止流体平衡微分方程正是欧拉运动微分方程在 $\\boldsymbol{v} = \\mathbf{0}$（或惯性力归入质量力后相对加速度为零）时的特例。\n\n**二、微分体积法（微元体分析法）的应用特点**\n1. **化宏观为局部点关系**：微元体尺度趋于零时，表面物理量可通过一阶泰勒展开线性化，高阶无穷小自然消去，从而导出流场每一点普遍适用的偏微分方程（PDE）。\n2. **揭示流场内部逐点分布规律**：不依赖整体边界形状即可给出压强梯度、加速度与质量力之间的局部微分关系，弥补了控制体积分法只能求整体平均效果或支反力的不足。\n3. **需要定解条件或积分才能求具体分布**：微分方程本身是通用关系式，求解实际流场时必须结合连续性方程以及具体的初始条件、边界条件（或沿流线/全流场积分）才能得出封闭解析解或数值解。",
+          "explanation": "本题重在从方法论高度对比静力学与动力学基本微分方程。两者左侧受力（质量力 + 压强梯度力）完全一致，唯一区别在于右侧加速度项是否为零；而微分体积法通过「取无限小微元 → 泰勒展开取一阶项 → 消去微元体积」把守恒定律变成逐点成立的偏微分方程。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q4",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试比较并说明伯努利积分和拉格朗日积分的不同积分条件。并根据方程中每一项的几何意义和物理意义，说明两个积分常数有何不同？",
+          "referenceAnswer": "**一、积分条件比较**\n\n两个积分的**共同前提**均为：理想流体（无粘性 $\\mu = 0$）、正压流体（通常为不可压缩均质流体 $\\rho = \\text{const}$）以及质量力有势（存在势函数 $\\Pi$ 使 $\\boldsymbol{f} = -\\nabla\\Pi$，重力场中 $\\Pi = gz$）。二者的**不同积分条件**如下：\n\n1. **伯努利积分（定常流线积分）**：\n   - **特有条件**：① **流动必须定常**（$\\dfrac{\\partial\\boldsymbol{v}}{\\partial t} = \\mathbf{0}$）；② 沿**同一条流线**（或同一条涡线）积分（对有旋定常流，仅同一流线上成立；仅当流场无旋时常数才全流场通用）。\n   - **方程形式**（重力场单位重量形式）：\n$$z + \\frac{p}{\\rho g} + \\frac{v^2}{2g} = C_{\\text{B}}$$\n2. **拉格朗日积分（柯西-拉格朗日积分，非定常势流积分）**：\n   - **特有条件**：① **流动必须无旋（有势）**，即 $\\boldsymbol{\\omega} = \\dfrac{1}{2}\\nabla\\times\\boldsymbol{v} = \\mathbf{0}$，从而存在速度势函数 $\\varphi(x,y,z,t)$ 使 $\\boldsymbol{v} = \\nabla\\varphi$；② 允许是**非定常流动**（$\\dfrac{\\partial\\boldsymbol{v}}{\\partial t} \\neq \\mathbf{0}$），且可在**整个无旋流场任意两点间**成立（无需同一流线）。\n   - **方程形式**（重力场单位重量形式）：\n$$\\frac{1}{g}\\frac{\\partial\\varphi}{\\partial t} + z + \\frac{p}{\\rho g} + \\frac{v^2}{2g} = F(t)$$\n\n**二、各项的物理意义与几何意义**\n- $z$：**位置水头**。几何意义为质点相对水平基准面的高程；物理意义为单位重量流体具有的重力势能。\n- $\\dfrac{p}{\\rho g}$：**压强水头**。几何意义为测压管液柱高度；物理意义为单位重量流体具有的压能。\n- $\\dfrac{v^2}{2g}$：**速度水头**。几何意义为动压水柱高度（$z + \\dfrac{p}{\\rho g} + \\dfrac{v^2}{2g}$ 表示总水头线高程）；物理意义为单位重量流体具有的动能。\n- $\\dfrac{1}{g}\\dfrac{\\partial\\varphi}{\\partial t}$：**非定常惯性水头（加速度水头）**。物理意义为流场非定常加速引起单位重量流体的附加惯性势能（等价压头变化），几何上代表总水头线随局部速度势时变率发生的抬升或降低。\n\n**三、两个积分常数的区别**\n1. **伯努利积分常数 $C_{\\text{B}}$**：\n   - 对时间 $t$ 是**真正的常数**（不随时间变化），但一般**随流线不同而取不同数值**（仅沿同一条流线为同一常数；若流场无旋或各流线源于同一均匀总压源，才在全流场相等）。\n   - 其值唯一表征该流线上单位重量流体具有的总机械能（总水头 $H$）。\n2. **拉格朗日积分常数 $F(t)$**：\n   - 在**同一瞬时 $t$ 对整个无旋流场的所有空间点都取相同的值**（与空间坐标 $x,y,z$ 无关，可跨流线使用），但它一般是**时间 $t$ 的函数**，可随时间变化。\n   - 当流场同时满足定常与无旋两个条件时，$\\dfrac{\\partial\\varphi}{\\partial t} = 0$，$F(t)$ 退化为全流场统一的恒定常数，两个积分合二为一。",
+          "explanation": "记忆要点：伯努利积分「要求定常，不要求无旋，仅沿流线相等（常数随流线变）」；拉格朗日积分「要求无旋，不要求定常，全流场通用（积分结果为时间函数 $F(t)$）」。切勿在有旋定常流中跨流线令伯努利常数相等，也不可在非定常有旋流中直接套用拉格朗日积分。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q5",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "已知不可压缩理想流体的流动速度分量为\n$$v_x = ay, \\quad v_y = bx, \\quad v_z = 0$$\n求等压面（即 $p = \\text{常数}$）方程（不计质量力）。",
+          "referenceAnswer": "1. **检验连续性与流场特性**：\n   计算速度散度 $\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} + \\dfrac{\\partial v_z}{\\partial z} = 0 + 0 + 0 = 0$，满足不可压缩连续性方程；速度场不显含时间 $t$，为定常流动。\n\n2. **列欧拉运动微分方程求压强梯度**：\n   因流动定常且不计质量力（$f_x = f_y = f_z = 0$），欧拉运动微分方程化为 $(\\boldsymbol{v}\\cdot\\nabla)\\boldsymbol{v} = -\\dfrac{1}{\\rho}\\nabla p$。逐个计算各方向迁移加速度：\n   - $x$ 方向：$\\dfrac{\\partial v_x}{\\partial x} = 0,\\ \\dfrac{\\partial v_x}{\\partial y} = a,\\ \\dfrac{\\partial v_x}{\\partial z} = 0$，故\n$$v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y} = (ay)(0) + (bx)(a) = abx = -\\frac{1}{\\rho}\\frac{\\partial p}{\\partial x} \\implies \\frac{\\partial p}{\\partial x} = -\\rho abx$$\n   - $y$ 方向：$\\dfrac{\\partial v_y}{\\partial x} = b,\\ \\dfrac{\\partial v_y}{\\partial y} = 0,\\ \\dfrac{\\partial v_y}{\\partial z} = 0$，故\n$$v_x\\frac{\\partial v_y}{\\partial x} + v_y\\frac{\\partial v_y}{\\partial y} = (ay)(b) + (bx)(0) = aby = -\\frac{1}{\\rho}\\frac{\\partial p}{\\partial y} \\implies \\frac{\\partial p}{\\partial y} = -\\rho aby$$\n   - $z$ 方向：$v_z = 0 \\implies \\dfrac{\\partial p}{\\partial z} = 0$。\n\n3. **积分求压强分布与等压面方程**：\n   写出压强全微分：\n$$\\mathrm{d}p = \\frac{\\partial p}{\\partial x}\\mathrm{d}x + \\frac{\\partial p}{\\partial y}\\mathrm{d}y + \\frac{\\partial p}{\\partial z}\\mathrm{d}z = -\\rho ab(x\\,\\mathrm{d}x + y\\,\\mathrm{d}y)$$\n   直接积分得压强场分布：\n$$p = -\\frac{1}{2}\\rho ab(x^2 + y^2) + C_0$$\n   - 当 $a \\neq 0$ 且 $b \\neq 0$ 时，令 $p = \\text{常数}$，即得**等压面方程**：\n$$x^2 + y^2 = C\\quad (C \\ge 0\\text{ 为常数})$$\n     等压面是以 $z$ 轴为轴线的同轴直圆柱面族。\n   - （退化特例：若 $a = 0$ 或 $b = 0$，则 $\\nabla p = \\mathbf{0}$，全空间压强处处相等为常数。）",
+          "explanation": "本题是一道极好的辨析题：当 $a \\neq b$ 时，旋转角速度 $\\omega_z = \\dfrac{b - a}{2} \\neq 0$，流动属于**有旋流动**，因此**不能直接套用全流场统一的伯努利常数**（$p/\\rho + v^2/2 = \\text{const}$ 仅沿各双曲线/椭圆流线成立，直接写成全空间常数会错得出 $p = -\\frac{1}{2}\\rho(a^2 y^2 + b^2 x^2) + C_0$ 的错误压强分布！）。正确解法是从欧拉运动微分方程出发求全微分 $\\mathrm{d}p$ 并积分。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-5（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q6",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "不可压缩理想流体作圆周运动。当 $r \\leqslant a$ 时，速度分量为\n$$v_x = -\\omega y, \\quad v_y = \\omega x, \\quad v_z = 0$$\n当 $r \\geqslant a$ 时，速度分量为\n$$v_x = -\\omega a^2 \\frac{y}{r^2}, \\quad v_y = \\omega a^2 \\frac{x}{r^2}, \\quad v_z = 0$$\n式中 $r^2 = x^2 + y^2$，设无穷远处的压强为 $p_\\infty$，不计质量力。试求压强分布规律，并讨论之。",
+          "referenceAnswer": "**一、分区域求解压强分布（兰金组合涡）**\n\n1. **外区 $r \\geqslant a$（自由涡 / 无旋区）**：\n   检验旋度：$\\omega_z = \\dfrac{1}{2}\\left(\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y}\\right) = \\dfrac{\\omega a^2}{2}\\left[\\dfrac{y^2 - x^2}{r^4} - \\dfrac{y^2 - x^2}{r^4}\\right] = 0$，外区为定常无旋流动。\n   其合速度大小为 $v = \\sqrt{v_x^2 + v_y^2} = \\dfrac{\\omega a^2}{r}$；亦可由欧拉运动微分方程校验加速度：\n$$a_x = v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y} = -\\frac{\\omega^2 a^4 x}{r^4} = -\\frac{1}{\\rho}\\frac{\\partial p}{\\partial x},\\qquad a_y = -\\frac{\\omega^2 a^4 y}{r^4} = -\\frac{1}{\\rho}\\frac{\\partial p}{\\partial y}$$\n   积分或应用无旋区全流场统一的伯努利积分 $\\dfrac{p}{\\rho} + \\dfrac{v^2}{2} = C_\\infty$：在 $r \\to \\infty$ 处，$v \\to 0,\\ p \\to p_\\infty$，故 $C_\\infty = \\dfrac{p_\\infty}{\\rho}$。代入 $v = \\dfrac{\\omega a^2}{r}$ 得外区压强分布：\n$$p(r) = p_\\infty - \\frac{\\rho \\omega^2 a^4}{2r^2}\\qquad (r \\geqslant a)$$\n   在交界圆周 $r = a$ 处压强为：$p(a) = p_\\infty - \\dfrac{1}{2}\\rho\\omega^2 a^2$。\n\n2. **内区 $r \\leqslant a$（强迫涡 / 有旋涡核区）**：\n   检验旋度：$\\omega_z = \\dfrac{1}{2}\\left(\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y}\\right) = \\dfrac{1}{2}(\\omega + \\omega) = \\omega \\neq 0$，内区为刚体式旋转的有旋流动，**不可套用外区的伯努利常数**，必须直接积分欧拉运动微分方程。\n   计算内区迁移加速度：\n$$a_x = (-\\omega y)(0) + (\\omega x)(-\\omega) = -\\omega^2 x = -\\frac{1}{\\rho}\\frac{\\partial p}{\\partial x} \\implies \\frac{\\partial p}{\\partial x} = \\rho\\omega^2 x$$\n$$a_y = (-\\omega y)(\\omega) + (\\omega x)(0) = -\\omega^2 y = -\\frac{1}{\\rho}\\frac{\\partial p}{\\partial y} \\implies \\frac{\\partial p}{\\partial y} = \\rho\\omega^2 y$$\n   对 $\\mathrm{d}p = \\rho\\omega^2(x\\,\\mathrm{d}x + y\\,\\mathrm{d}y) = \\rho\\omega^2 r\\,\\mathrm{d}r$ 积分得：\n$$p(r) = \\frac{1}{2}\\rho\\omega^2 r^2 + C_1$$\n   利用界面 $r = a$ 处的压强连续条件 $p(a^-) = p(a^+)$：\n$$\\frac{1}{2}\\rho\\omega^2 a^2 + C_1 = p_\\infty - \\frac{1}{2}\\rho\\omega^2 a^2 \\implies C_1 = p_\\infty - \\rho\\omega^2 a^2$$\n   因此内区压强分布规律为：\n$$p(r) = p_\\infty - \\rho\\omega^2 a^2 + \\frac{1}{2}\\rho\\omega^2 r^2 = p_\\infty - \\frac{1}{2}\\rho\\omega^2(2a^2 - r^2)\\qquad (r \\leqslant a)$$\n\n**二、规律讨论**\n1. **压强连续性与极值位置**：压强 $p(r)$ 与切向速度 $v(r)$ 在整个流场（含交界处 $r=a$）连续；且交界处径向压强梯度 $\\left.\\dfrac{\\mathrm{d}p}{\\mathrm{d}r}\\right|_{r=a^-} = \\left.\\dfrac{\\mathrm{d}p}{\\mathrm{d}r}\\right|_{r=a^+} = \\rho\\omega^2 a$ 亦光滑连续。压强在涡心 $r=0$ 处达到全流场最小值 $p_{\\min} = p_\\infty - \\rho\\omega^2 a^2$，向外部单调递增并渐近趋于 $p_\\infty$（曲线在 $r \\le a$ 为开口向上抛物线，在 $r \\ge a$ 为渐近趋于 $p_\\infty$ 的反平方曲线，$r = a$ 为拐点）。\n2. **机械能（伯努利常数）分布差异**：外区 $r \\ge a$ 无旋，单位质量机械能 $H = \\dfrac{p}{\\rho} + \\dfrac{v^2}{2} = \\dfrac{p_\\infty}{\\rho}$ 处处相等；内区 $r \\le a$ 有旋，单位质量机械能 $H(r) = \\dfrac{p_\\infty}{\\rho} - \\omega^2 a^2 + \\omega^2 r^2$ 随半径增大而增大，沿各同心圆流线恒定但跨流线不相等。若误把外区伯努利常数直接套入内区，会在 $r=0$ 算出 $p(0)=p_\\infty$ 的谬误（相当于把低压中心错算成高压中心）。\n3. **物理实现与空化限制**：该模型称为**兰金涡（Rankine vortex）**，兼顾了中心无速度奇点（克服理想点涡 $r\\to 0$ 时 $v\\to\\infty, p\\to -\\infty$ 的缺陷）与远场势流特征，常用于模拟龙卷风、浴缸旋涡及旋风分离器流场；为避免涡心出现负压或空化，需满足 $p_\\infty \\ge \\rho\\omega^2 a^2$。",
+          "explanation": "本题是理想流体与旋涡理论交汇的经典题（兰金涡）。最容易出错的地方在于对内区 $r \\le a$ 误用全局伯努利方程 $p + \\frac{1}{2}\\rho v^2 = p_\\infty$；切记内区有旋，必须先由欧拉方程积分再在 $r = a$ 处匹配压强连续。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q7",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "如图所示，轴对称回转体在静止流体（$\\rho = 10^3\\text{ kg/m}^3$）中运动，运动速度 $v = 36\\text{ km/h}$。已知 2-2 截面处流体的相对速度为物体运动速度的 2 倍，1-1 截面处压强为 $p_1 = 19.6 \\times 10^4\\text{ Pa}$。若不计摩擦阻力及重力，试求侧面 2-2 截面处的压强 $p_2$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_7_1.png",
+              "caption": "题 4-7 图"
+            }
+          ],
+          "referenceAnswer": "1. **参考系转换（化非定常为定常流）**：\n   回转体在静止流体中以恒定速度 $v$ 向左匀速运动，在固定坐标系中是非定常流动。将坐标系固连在匀速运动的回转体上（仍为惯性参考系），则转化为**流体从左向右以速度 $v_1 = v$ 绕流静止回转体的定常流动**。\n\n2. **单位换算与截面速度**：\n   $$v_1 = v = 36\\text{ km/h} = \\frac{36}{3.6}\\text{ m/s} = 10\\text{ m/s}$$\n   由题意，2-2 截面处流体的相对速度为：\n   $$v_2 = 2v = 2 \\times 10 = 20\\text{ m/s}$$\n\n3. **列理想流体定常伯努利方程求解 $p_2$**：\n   不计摩擦阻力及重力（质量力项为零），在随体坐标系中对同一条水平外流线上 1-1 与 2-2 截面列伯努利方程：\n   $$\\frac{p_1}{\\rho} + \\frac{v_1^2}{2} = \\frac{p_2}{\\rho} + \\frac{v_2^2}{2}$$\n   整理求解 $p_2$：\n   $$p_2 = p_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2)$$\n   代入 $\\rho = 10^3\\text{ kg/m}^3$、$p_1 = 19.6 \\times 10^4\\text{ Pa}$、$v_1 = 10\\text{ m/s}$、$v_2 = 20\\text{ m/s}$：\n   $$p_2 = 19.6 \\times 10^4 + \\frac{1}{2} \\times 10^3 \\times (10^2 - 20^2) = 19.6 \\times 10^4 - 15 \\times 10^4 = 4.6 \\times 10^4\\text{ Pa}\\ (\\text{即 } 46\\text{ kPa})$$",
+          "explanation": "本题考察惯性系变换（「运动物体绕流」与「静止物体定常来流」的等价性）与伯努利方程应用。若未切换至随回转体运动的参考系，在静止流体实验室系中流动是非定常的，不能直接略去 $\\partial\\varphi/\\partial t$ 套用定常伯努利方程；同时注意速度单位 $36\\text{ km/h} = 10\\text{ m/s}$ 的换算。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q8",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "测量流速的皮托管如图所示，设被测流体密度为 $\\rho$，测压管内液体密度为 $\\rho_1$，测压管中液面高差为 $h$。试证明所测流速\n$$v = \\sqrt{2hg(\\rho_1 - \\rho)/\\rho}$$",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_8_1.png",
+              "caption": "题 4-8 图"
+            }
+          ],
+          "referenceAnswer": "**证明：**\n\n1. **对皮托管外流场应用定常理想流体伯努利方程**：\n   如图所示，点 1 为皮托管正迎流前缘驻点，流体在此受阻滞速度为零（$v_1 = 0$），总压管测得驻点总压 $p_1$；点 2 为皮托管侧面壁面静压孔处，流线已基本恢复平行，此处流体流速等于未扰动来流速度 $v_2 = v$，静压为 $p_2$。\n   点 1 与点 2 处于同一水平高度（$z_1 = z_2$），忽略流动损失，沿流线 1–2 列理想流体伯努利方程：\n$$z_1 + \\frac{p_1}{\\rho g} + \\frac{v_1^2}{2g} = z_2 + \\frac{p_2}{\\rho g} + \\frac{v_2^2}{2g}$$\n   代入 $z_1 = z_2$、$v_1 = 0$、$v_2 = v$，得总压与静压之差：\n$$p_1 - p_2 = \\frac{1}{2}\\rho v^2 \\qquad (1)$$\n\n2. **对 U 形测压管列流体静力学等压面方程**：\n   U 形管左支接总压孔（压强 $p_1$ 较高，液面较低），右支接静压孔（压强 $p_2$ 较低，液面较高），两支测压液体（密度 $\\rho_1$）液面高差为 $h$，其上方管路内充满密度为 $\\rho$ 的静止被测流体。\n   设皮托管中心线（点 1、2 所在水平面）高出左支较低液面垂直距离为 $H$。过左支较低液面作水平等压辅助面，该水平面下方连通同一种静止测压液体 $\\rho_1$，左右两支在该水平面上的静压强相等：\n   - 左支压强：$p_{\\text{左}} = p_1 + \\rho g H$\n   - 右支压强：$p_{\\text{右}} = p_2 + \\rho g(H - h) + \\rho_1 g h$\n   由 $p_{\\text{左}} = p_{\\text{右}}$ 得：\n$$p_1 + \\rho g H = p_2 + \\rho g(H - h) + \\rho_1 g h \\implies p_1 - p_2 = (\\rho_1 - \\rho)gh \\qquad (2)$$\n\n3. **联立求解流速**：\n   将 (2) 式代入 (1) 式：\n$$\\frac{1}{2}\\rho v^2 = (\\rho_1 - \\rho)gh \\implies v = \\sqrt{\\frac{2hg(\\rho_1 - \\rho)}{\\rho}}$$\n   得证。",
+          "explanation": "皮托管测速的关键是将「外流场动压转总压（伯努利方程）」与「U 形压差计静压平衡（静力学方程）」结合。注意 U 形管内测压液上方充有密度为 $\\rho$ 的被测流体，因此压差项是 $(\\rho_1 - \\rho)gh$ 而不是 $\\rho_1 gh$（仅当被测流体为低密度气体 $\\rho \\ll \\rho_1$ 时才可近似为 $\\rho_1 gh$）。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q9",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "一水箱底部有一个小孔，射流的截面积为 $A(x)$，在小孔处 $x = 0$，截面积为 $A_0$，通过不断注水使水箱中水位 $h$ 保持常数，水箱横截面远比小孔大。设流体是理想不可压缩的，求射流截面积随 $x$ 变化的规律 $A(x)$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_9_1.png",
+              "caption": "题 4-9 图"
+            }
+          ],
+          "referenceAnswer": "1. **求小孔出口（$x = 0$）及射流任意位置 $x$ 处的流速**：\n   由于不断注水保持水箱水位 $h$ 恒定，流动为定常流动；且水箱横截面积远大于小孔面积，可认为箱内自由液面处流速 $v_{\\text{液}} \\approx 0$。\n   箱内自由液面与下方自由射流外围均暴露在大气中（压强均为大气压 $p_a$）。以小孔下方距离 $x$ 处（射流截面积为 $A(x)$）作为重力势能基准面 $z = 0$，则小孔出口（$x = 0$）高程为 $x$，水箱自由液面高程为 $h + x$。\n   - 对水箱自由液面至小孔出口（$x = 0$）列定常理想流体伯努利方程：\n$$h + x + \\frac{p_a}{\\rho g} + 0 = x + \\frac{p_a}{\\rho g} + \\frac{v_0^2}{2g} \\implies v_0 = \\sqrt{2gh}$$\n   - 对水箱自由液面至下方距离小孔 $x$ 处的射流断面列伯努利方程：\n$$h + x + \\frac{p_a}{\\rho g} + 0 = 0 + \\frac{p_a}{\\rho g} + \\frac{v(x)^2}{2g} \\implies v(x) = \\sqrt{2g(h + x)}$$\n\n2. **应用不可压缩连续性方程求 $A(x)$**：\n   沿自由下落射流，体积流量保持不变：\n$$Q = A_0 v_0 = A(x) v(x)$$\n   代入 $v_0$ 与 $v(x)$ 的表达式：\n$$A(x) = A_0 \\frac{v_0}{v(x)} = A_0 \\sqrt{\\frac{h}{h + x}} = \\frac{A_0}{\\sqrt{1 + \\dfrac{x}{h}}}$$\n   可见射流受重力加速而变细，截面积 $A(x)$ 随下落距离 $x$ 单调减小。",
+          "explanation": "水龙头流水或水箱底孔自由下落水柱越往下越细，正是本题结论 $A(x) = A_0\\sqrt{h/(h+x)}$ 的直观物理体现：由于自由射流周围压强恒为大气压，势能减小全部转化为动能使流速增大，为了维持定常质量守恒（体积流量 $A v$ 为常数），射流截面积必须相应收缩。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q10",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "一虹吸管放于水桶中（如图），水管出口离桶中液面高为 $h$，若水桶及虹吸管的截面积分别为 $A$ 和 $a$，且 $A \\gg a$，试计算虹吸管的流量。水看作理想不可压缩，且受重力作用，运动恒定。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_10_1.png",
+              "caption": "题 4-10 图"
+            }
+          ],
+          "referenceAnswer": "1. **选取控制断面与势能基准面**：\n   - 断面 1-1：取在桶内自由液面上，压强 $p_1 = p_a$（大气压），高程取为 $z_1 = h$（以虹吸管出口中心为基准面 $z_2 = 0$）。\n   - 断面 2-2：取在虹吸管出口断面处，射流直接排入大气，故压强 $p_2 = p_a$，高程 $z_2 = 0$，流速为 $v_2$。\n\n2. **联立连续性方程与伯努利方程**：\n   由不可压缩定常连续性方程：\n$$q_V = A v_1 = a v_2 \\implies v_1 = \\frac{a}{A}v_2$$\n   对 1-1 与 2-2 断面列重力场理想流体伯努利方程：\n$$z_1 + \\frac{p_1}{\\rho g} + \\frac{v_1^2}{2g} = z_2 + \\frac{p_2}{\\rho g} + \\frac{v_2^2}{2g}$$\n   代入 $z_1 = h$、$z_2 = 0$、$p_1 = p_2 = p_a$：\n$$h + \\frac{v_1^2}{2g} = \\frac{v_2^2}{2g} \\implies v_2^2\\left[1 - \\left(\\frac{a}{A}\\right)^2\\right] = 2gh$$\n   解得精确流速 $v_2 = \\sqrt{\\dfrac{2gh}{1 - (a/A)^2}}$。因已知 $A \\gg a$，$(a/A)^2 \\ll 1$ 可忽略不计（即 $v_1 \\approx 0$），故：\n$$v_2 \\approx \\sqrt{2gh}$$\n\n3. **计算虹吸管体积流量**：\n$$q_V = a v_2 = a\\sqrt{2gh}$$\n   （注：虹吸管正常连续工作的前提是最高点处绝对压强高于水的饱和蒸气压，否则会发生汽化断流。）",
+          "explanation": "本题考察虹吸管出流流量计算。即使虹吸管先向上越过桶沿再向下弯出，在无损失且不断流条件下，出口流速只由出口与上游自由液面的高差 $h$ 决定，而与虹吸管顶部弯曲高度无关。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q11",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "水沿着圆形扩大管自容器流出到大气中（压强为 $p_0$），设扩大管小端和大端直径分别为 $d_1$ 和 $d_2$，长为 $h_2$，问 $h_1$ 为多少时扩大管小端处的绝对压强为零？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_11_1.png",
+              "caption": "题 4-11 图"
+            }
+          ],
+          "referenceAnswer": "1. **建立高程基准并列容器液面至出口的伯努利方程**：\n   以大端出口断面 2-2（直径 $d_2$）为基准面（$z_2 = 0$），则小端断面 1-1（直径 $d_1$）高程为 $z_1 = h_2$，容器自由液面 0-0 高程为 $z_0 = h_1 + h_2$。\n   设容器横截面远大于扩大管截面，液面速度 $v_0 \\approx 0$；液面与出口均通大气，绝对压强 $p_{\\text{液}} = p_2 = p_0$。不计水头损失，对 0-0 与 2-2 列理想流体伯努利方程：\n$$h_1 + h_2 + \\frac{p_0}{\\rho g} + 0 = 0 + \\frac{p_0}{\\rho g} + \\frac{v_2^2}{2g} \\implies v_2 = \\sqrt{2g(h_1 + h_2)}$$\n\n2. **由连续性方程求小端流速 $v_1$**：\n$$A_1 v_1 = A_2 v_2 \\implies \\frac{\\pi d_1^2}{4}v_1 = \\frac{\\pi d_2^2}{4}v_2 \\implies v_1 = \\left(\\frac{d_2}{d_1}\\right)^2 v_2$$\n   因此小端速度水头为：\n$$\\frac{v_1^2}{2g} = \\left(\\frac{d_2}{d_1}\\right)^4 \\frac{v_2^2}{2g} = \\left(\\frac{d_2}{d_1}\\right)^4 (h_1 + h_2)$$\n\n3. **列 0-0 与 1-1 断面伯努利方程并令绝对压强 $p_1 = 0$**：\n$$h_1 + h_2 + \\frac{p_0}{\\rho g} = h_2 + \\frac{p_1}{\\rho g} + \\frac{v_1^2}{2g}$$\n   消去 $h_2$ 得小端绝对压强水头：\n$$\\frac{p_1}{\\rho g} = \\frac{p_0}{\\rho g} + h_1 - \\left(\\frac{d_2}{d_1}\\right)^4(h_1 + h_2)$$\n   令 $p_1 = 0$：\n$$\\left[\\left(\\frac{d_2}{d_1}\\right)^4 - 1\\right]h_1 = \\frac{p_0}{\\rho g} - \\left(\\frac{d_2}{d_1}\\right)^4 h_2$$\n   由于扩大管满足 $d_2 > d_1$，即 $\\left(\\dfrac{d_2}{d_1}\\right)^4 - 1 > 0$，解得：\n$$h_1 = \\frac{\\dfrac{p_0}{\\rho g} - \\left(\\dfrac{d_2}{d_1}\\right)^4 h_2}{\\left(\\dfrac{d_2}{d_1}\\right)^4 - 1} = \\frac{\\dfrac{p_0}{\\rho g}d_1^4 - h_2 d_2^4}{d_2^4 - d_1^4}$$\n   （物理说明：只有当 $\\dfrac{p_0}{\\rho g} > \\left(\\dfrac{d_2}{d_1}\\right)^4 h_2$ 时才存在正的临界液位 $h_1 > 0$；若 $\\dfrac{p_0}{\\rho g} \\le \\left(\\dfrac{d_2}{d_1}\\right)^4 h_2$，则无论 $h_1$ 取何非负值，扩大管扩压吸空作用均已使小端处绝对压强低于或等于零，实际流动中会发生空化/脱流。）",
+          "explanation": "渐扩管出口流速由总落差 $h_1 + h_2$ 决定，而小端流速因面积收缩放大为 $(d_2/d_1)^2 v_2$，导致动能水头按直径比的 4 次方放大。因此水深 $h_1$ 越大、出流越快，小端处压强反而越低，直至达到绝对零压（或饱和蒸气压空化极限）。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q12",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "如图所示，求重力作用下的理想不可压缩流体在开口等径曲管中振动的运动规律。设管中液柱长 $l$，$\\alpha$，$\\beta$ 为曲管两端与水平线之间的夹角，振动从平衡位置开始。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_12_1.png",
+              "caption": "题 4-12 图"
+            }
+          ],
+          "referenceAnswer": "1. **建立坐标与运动学关系**：\n   如图以静平衡时两自由液面所在的水平线（点划线）为高程基准 $z = 0$。设某时刻 $t$ 液柱沿管轴向右侧（$\\beta$ 端方向）偏离平衡位置的位移为 $s(t)$（假定振动幅度不大，液面始终保持在倾角分别为 $\\alpha$ 和 $\\beta$ 的直管段内）。\n   由于曲管等径且流体不可压缩，沿曲管全长各截面的瞬时流速大小相等，均为 $v(t) = \\dfrac{\\mathrm{d}s}{\\mathrm{d}t}$，加速度均为 $a(t) = \\dfrac{\\mathrm{d}^2 s}{\\mathrm{d}t^2}$。左端自由液面 1 的高程为 $z_1 = -s\\sin\\alpha$，右端自由液面 2 的高程为 $z_2 = +s\\sin\\beta$，两端压强均等于大气压 $p_1 = p_2 = p_0$。\n\n2. **应用一维非定常无旋流拉格朗日积分（或沿流线欧拉方程积分）**：\n   沿管轴中心流线（弧长坐标为 $\\sigma$，左液面 $\\sigma_1$ 至右液面 $\\sigma_2$，液柱总长 $\\sigma_2 - \\sigma_1 = l$），一维流速度势满足 $\\dfrac{\\partial\\varphi}{\\partial\\sigma} = v(t) = \\dot{s}$，积分得 $\\varphi(\\sigma,t) = \\dot{s}\\sigma + f(t)$，于是两端时间偏导数之差为：\n$$\\left.\\frac{\\partial\\varphi}{\\partial t}\\right|_2 - \\left.\\frac{\\partial\\varphi}{\\partial t}\\right|_1 = \\frac{\\mathrm{d}^2 s}{\\mathrm{d}t^2}(\\sigma_2 - \\sigma_1) = l\\frac{\\mathrm{d}^2 s}{\\mathrm{d}t^2}$$\n   在两自由液面 1、2 间列重力场拉格朗日积分：\n$$\\left(\\frac{\\partial\\varphi}{\\partial t} + \\frac{p}{\\rho} + \\frac{v^2}{2} + gz\\right)_2 - \\left(\\frac{\\partial\\varphi}{\\partial t} + \\frac{p}{\\rho} + \\frac{v^2}{2} + gz\\right)_1 = 0$$\n   因 $p_1 = p_2 = p_0$ 且等径管 $v_1 = v_2 = v(t)$，压强项与动能项相互抵消，得：\n$$l\\frac{\\mathrm{d}^2 s}{\\mathrm{d}t^2} + g(s\\sin\\beta - (-s\\sin\\alpha)) = 0 \\implies \\frac{\\mathrm{d}^2 s}{\\mathrm{d}t^2} + \\frac{g(\\sin\\alpha + \\sin\\beta)}{l}s = 0$$\n   （校核：用牛顿第二定律对总质量 $m = \\rho A l$ 的液柱列切向动力学方程 $\\rho A l\\ddot{s} = -\\rho A g(z_2 - z_1) = -\\rho A g s(\\sin\\alpha + \\sin\\beta)$，结果完全一致。）\n\n3. **求解简谐振动运动规律**：\n   令固有圆频率 $\\omega_n = \\sqrt{\\dfrac{g(\\sin\\alpha + \\sin\\beta)}{l}}$，则振动方程为 $\\ddot{s} + \\omega_n^2 s = 0$。通解为 $s(t) = C_1\\cos(\\omega_n t) + C_2\\sin(\\omega_n t)$。\n   题干给定振动从平衡位置开始，即初始条件为 $t = 0$ 时 $s(0) = 0$、初速度 $\\dot{s}(0) = v_0$（对应最大振幅 $s_{\\max} = \\dfrac{v_0}{\\omega_n}$），故得液柱振动运动规律：\n$$s(t) = \\frac{v_0}{\\omega_n}\\sin(\\omega_n t) = v_0\\sqrt{\\frac{l}{g(\\sin\\alpha + \\sin\\beta)}}\\sin\\left(\\sqrt{\\frac{g(\\sin\\alpha + \\sin\\beta)}{l}}\\,t\\right)$$\n   其振动周期为：\n$$T = \\frac{2\\pi}{\\omega_n} = 2\\pi\\sqrt{\\frac{l}{g(\\sin\\alpha + \\sin\\beta)}}$$",
+          "explanation": "本题是非定常理想流动拉格朗日积分（非定常伯努利方程）的典型应用。必须计入非定常惯性项 $\\int_1^2 \\frac{\\partial v}{\\partial t}\\mathrm{d}\\sigma = l\\ddot{s}$，而不能误用定常伯努利方程（否则速度项消去后会得到无意义的 $z_1 = z_2$）。当 $\\alpha = \\beta = 90^\\circ$ 时，退化为垂直 U 形管振荡周期 $T = 2\\pi\\sqrt{l/(2g)}$。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q13",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "水流过图示管路，已知 $p_1 = p_2$，$d_1 = 300\\text{ mm}$，$v_1 = 6\\text{ m/s}$，$h = 3\\text{ m}$。不计损失，求 $d_2$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_13_1.png",
+              "caption": "题 4-13 图"
+            }
+          ],
+          "referenceAnswer": "1. **分析流动方向与几何高程**：\n   由图可知，管路竖直放置，水流**自上而下**流过渐缩管，断面 1-1 在上、断面 2-2 在下，两测压断面之间的垂直高差为 $z_1 - z_2 = h = 3\\text{ m}$。\n\n2. **列伯努利方程求断面 2-2 流速 $v_2$**：\n   不计水头损失，对 1-1 与 2-2 断面列理想不可压缩定常流伯努利方程：\n$$z_1 + \\frac{p_1}{\\rho g} + \\frac{v_1^2}{2g} = z_2 + \\frac{p_2}{\\rho g} + \\frac{v_2^2}{2g}$$\n   因已知 $p_1 = p_2$ 且 $z_1 - z_2 = h$，化简得：\n$$\\frac{v_2^2}{2g} = \\frac{v_1^2}{2g} + h \\implies v_2 = \\sqrt{v_1^2 + 2gh}$$\n   取 $g = 9.81\\text{ m/s}^2$，代入 $v_1 = 6\\text{ m/s}$、$h = 3\\text{ m}$：\n$$v_2 = \\sqrt{6^2 + 2 \\times 9.81 \\times 3} = \\sqrt{36 + 58.86} = \\sqrt{94.86} \\approx 9.740\\text{ m/s}$$\n\n3. **由连续性方程求直径 $d_2$**：\n   由定常不可压缩连续性方程 $Q = A_1 v_1 = A_2 v_2$，即 $\\dfrac{\\pi d_1^2}{4}v_1 = \\dfrac{\\pi d_2^2}{4}v_2$：\n$$d_2 = d_1\\sqrt{\\frac{v_1}{v_2}} = 300 \\times \\sqrt{\\frac{6}{9.7396}} \\approx 235.5\\text{ mm}\\ (\\text{即 } 0.2355\\text{ m})$$\n   （注：若取 $g = 9.8\\text{ m/s}^2$，则 $v_2 \\approx 9.737\\text{ m/s}$，同样得 $d_2 \\approx 235.5\\text{ mm}$。）",
+          "explanation": "看图确定流动方向至关重要：图中箭头表明水流垂直向下流动（$z_1 > z_2$），重力势能减少转化为动能，所以 $v_2 > v_1$、$d_2 < d_1$。若未看图而误按水平管或向上流计算，则会错误得出 $d_2 = d_1$ 或 $v_2 < v_1$。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q14",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "图示真空吸水装置。在下述情况下：\n(1) $M$ 断面产生负压时；\n(2) $C$ 中的水被吸入时。\n试求断面积之比 $A/a$ 与水头的关系。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_14_1.png",
+              "caption": "题 4-14 图"
+            }
+          ],
+          "referenceAnswer": "设主管（含右端出流管）截面积为 $A$，喉部 $M$ 处截面积为 $a$。以喉部 $M$ 中心线为水平基准（$z_M = 0$），则高位大水箱自由液面（压强 $p_a$，流速 $\\approx 0$）高程为 $z_0 = h_1$，右端出流口高程为 $z_{\\text{出}} = h_1 - h$（自由出流至大气，$p_{\\text{出}} = p_a$，流速为 $v$），下方水箱 $C$ 液面高程为 $z_C = -h_2$（压强 $p_a$）。\n\n在 $C$ 中水尚未进入管路的临界工况以前，管内水量均来自高位水箱，忽略所有流动损失：\n1. **由高位水箱液面至右端出流口列伯努利方程**，求出口流速 $v$：\n$$h_1 + \\frac{p_a}{\\rho g} + 0 = (h_1 - h) + \\frac{p_a}{\\rho g} + \\frac{v^2}{2g} \\implies \\frac{v^2}{2g} = h\\quad (v = \\sqrt{2gh})$$\n2. **由连续性方程求喉部 $M$ 流速 $v_M$**：\n$$A v = a v_M \\implies v_M = \\frac{A}{a}v \\implies \\frac{v_M^2}{2g} = \\left(\\frac{A}{a}\\right)^2\\frac{v^2}{2g} = \\left(\\frac{A}{a}\\right)^2 h$$\n3. **由高位水箱液面至喉部 $M$ 列伯努利方程**，求 $M$ 断面相对压强（表压）水头：\n$$h_1 + \\frac{p_a}{\\rho g} + 0 = 0 + \\frac{p_M}{\\rho g} + \\frac{v_M^2}{2g} \\implies \\frac{p_M - p_a}{\\rho g} = h_1 - \\left(\\frac{A}{a}\\right)^2 h$$\n\n**分情况求解断面积比 $A/a$ 与水头的关系：**\n- **(1) $M$ 断面产生负压（真空）时**：即 $p_M < p_a$：\n$$h_1 - \\left(\\frac{A}{a}\\right)^2 h < 0 \\implies \\left(\\frac{A}{a}\\right)^2 > \\frac{h_1}{h} \\implies \\frac{A}{a} > \\sqrt{\\frac{h_1}{h}}$$\n- **(2) $C$ 中的水被吸入时**：$M$ 断面处的真空水头必须大于吸水管需提升的静水柱高度 $h_2$（即 $\\dfrac{p_a - p_M}{\\rho g} > h_2$，使 $p_M < p_a - \\rho g h_2$）：\n$$\\left(\\frac{A}{a}\\right)^2 h - h_1 > h_2 \\implies \\left(\\frac{A}{a}\\right)^2 > \\frac{h_1 + h_2}{h} \\implies \\frac{A}{a} > \\sqrt{\\frac{h_1 + h_2}{h}}$$\n  （物理限制说明：水箱 $C$ 依靠大气压压升，实际吸上高度 $h_2$ 不得超过当地大气压水头减水的饱和蒸气压水头，通常不超过 $10.33\\text{ m}$。）",
+          "explanation": "本题结合图形读数最容易出错之处是看清右端出流管位置：出流口距高位水箱液面的落差是 $h$（不是 $h_1$），它直接决定了主流流速 $v = \\sqrt{2gh}$；而喉部 $M$ 低于高位液面的高度是 $h_1$，水箱 $C$ 液面低于喉部 $M$ 的高度是 $h_2$。在「刚好开始吸水」的临界条件下管内只有单股水流动，因此可直接使用 $Av = av_M$。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q15",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "图示虹吸出流管直径 $D = 100\\text{ mm}$，喷嘴出口直径 $d = 30\\text{ mm}$。图示各部尺寸为 $h_1 = 4\\text{ m}$，$h_2 = 5\\text{ m}$，$h_3 = 1\\text{ m}$。不计损失，求管中 $A$，$B$，$C$ 各点的压强。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_15_1.png",
+              "caption": "题 4-15 图"
+            }
+          ],
+          "referenceAnswer": "题干未给定大气压强 $p_a$，故以当地大气压为零点计算**相对压强（表压）**（并注明真空度与绝对压强表达）。以水箱自由液面为基准面（$z_0 = 0$，相对压强 $p_0 = 0$，大水箱流速 $v_0 \\approx 0$），取 $g = 9.81\\text{ m/s}^2$、$\\rho = 1000\\text{ kg/m}^3$。\n\n1. **求喷嘴出口射流速度 $v_d$ 与直径 $D$ 管内流速 $v_D$**：\n   喷嘴出口位于自由液面以下 $h_2 = 5\\text{ m}$ 处（$z_{\\text{出}} = -h_2$），自由出流至大气（表压 $p_{\\text{出}} = 0$）。对液面至喷嘴出口列伯努利方程：\n$$0 + 0 + 0 = -h_2 + 0 + \\frac{v_d^2}{2g} \\implies v_d = \\sqrt{2g h_2} = \\sqrt{2 \\times 9.81 \\times 5} = \\sqrt{98.1} \\approx 9.905\\text{ m/s}$$\n   由连续性方程 $Q = \\dfrac{\\pi D^2}{4}v_D = \\dfrac{\\pi d^2}{4}v_d$，得直径 $D = 100\\text{ mm}$ 管道内的平均流速及动压：\n$$v_D = v_d\\left(\\frac{d}{D}\\right)^2 = 9.9045 \\times \\left(\\frac{30}{100}\\right)^2 = 0.09 \\times 9.9045 \\approx 0.8914\\text{ m/s}$$\n$$\\frac{1}{2}\\rho v_D^2 = \\rho g h_2\\left(\\frac{d}{D}\\right)^4 = 1000 \\times 9.81 \\times 5 \\times 0.09^2 = 397.3\\text{ Pa} \\approx 0.397\\text{ kPa}$$\n\n2. **求 $A$、$B$、$C$ 各点的压强**：\n   对水箱自由液面至管内任一点列伯努利方程：$0 = z + \\dfrac{p}{\\rho g} + \\dfrac{v^2}{2g} \\implies p = -\\rho g z - \\dfrac{1}{2}\\rho v^2$。\n   - **$A$ 点**（在左侧直径 $D$ 管内、与水箱自由液面等高，$z_A = 0$）：\n$$p_A = -\\frac{1}{2}\\rho v_D^2 = -397.3\\text{ Pa} \\approx -0.397\\text{ kPa}\\quad (\\text{真空度 } 397.3\\text{ Pa，绝对压强 } p_a - 0.397\\text{ kPa})$$\n   - **$B$ 点**（在顶部直径 $D$ 管内、高出自由液面 $h_3 = 1\\text{ m}$，$z_B = +h_3 = 1\\text{ m}$）：\n$$p_B = -\\rho g h_3 - \\frac{1}{2}\\rho v_D^2 = -1000 \\times 9.81 \\times 1 - 397.3 = -10207.3\\text{ Pa} \\approx -10.21\\text{ kPa}\\quad (\\text{真空度 } 10.21\\text{ kPa})$$\n   - **$C$ 点**：\n     - 按题干「求管中 $A, B, C$ 各点压强」，若 $C$ 指底部水平段**喷嘴收缩前直径 $D = 100\\text{ mm}$ 管内**位置（$z_C = -h_2 = -5\\text{ m}$）：\n$$p_C = \\rho g h_2 - \\frac{1}{2}\\rho v_D^2 = 1000 \\times 9.81 \\times 5 - 397.3 = 48652.7\\text{ Pa} \\approx 48.65\\text{ kPa}\\quad (\\text{表压})$$\n     - 注：若按图面标注位置将 $C$ 理解为**喷嘴出口断面**（直径 $d = 30\\text{ mm}$，直接通入大气的自由射流），则出口表压 $p_C = 0\\text{ Pa}$（绝对压强等于当地大气压 $p_a$）。\n   （若取 $g = 9.8\\text{ m/s}^2$，上述数值分别为 $p_A = -396.9\\text{ Pa}$、$p_B = -10.20\\text{ kPa}$、管内喷嘴前 $p_C = 48.60\\text{ kPa}$。）",
+          "explanation": "本题关键点有三：(1) 图中尺寸 $h_1 = 4\\text{ m}$ 仅标注虹吸管进口在池壁上的几何安装位置，不计损失时并不影响沿程总水头（决定出流速度的是液面与喷嘴高差 $h_2 = 5\\text{ m}$）；(2) 只要在直径 $D$ 管道内部，流速均满足 $v_D = (d/D)^2 v_d$，因而 $A$ 处与自由液面等高但压强略负（等于 $-\\frac{1}{2}\\rho v_D^2$）；(3) 图中符号 $C$ 紧邻喷嘴出口下方，需注意区分「喷嘴前 $D$ 管内断面（$48.65\\text{ kPa}$）」与「喷嘴出口自由大气断面（表压 $0$）」两种读图约定。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-15（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q16",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "图示射流装置，水位高 $h = 40\\text{ m}$，欲使二孔射流交点位于和水箱底同一水平面且相距水箱 $a = 20\\text{ m}$ 处，求二孔位置 $h_1$，$h_2$ 应为多高？不计流动损失。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_16_1.png",
+              "caption": "题 4-16 图"
+            }
+          ],
+          "referenceAnswer": "1. **建立小孔出流速度与平抛射程公式**：\n   设某小孔距水箱底面高度为 $y$（由图，$h_1 < h_2$ 均为孔口距水箱底面的高度），则该孔中心距自由液面的淹没水深为 $h - y$。水箱横截面远大于孔口面积，不计流动损失，由托里拆利公式得水平射出初速度：\n$$v = \\sqrt{2g(h - y)}$$\n   射流离开孔口后在重力作用下作平抛运动，下落高度 $y$ 到达水箱底同一水平面所需时间为：\n$$y = \\frac{1}{2}g t^2 \\implies t = \\sqrt{\\frac{2y}{g}}$$\n   由此得射流落至水箱底水平面时的水平射程：\n$$x = v t = \\sqrt{2g(h - y)}\\cdot\\sqrt{\\frac{2y}{g}} = 2\\sqrt{y(h - y)}$$\n\n2. **代入交点水平距离 $x = a = 20\\text{ m}$ 求解 $h_1, h_2$**：\n   令 $x = a$：\n$$2\\sqrt{y(h - y)} = a \\implies y(h - y) = \\frac{a^2}{4} \\implies y^2 - hy + \\frac{a^2}{4} = 0$$\n   代入 $h = 40\\text{ m}$、$a = 20\\text{ m}$：\n$$y^2 - 40y + \\frac{20^2}{4} = 0 \\implies y^2 - 40y + 100 = 0$$\n   由求根公式解得：\n$$y = \\frac{40 \\pm \\sqrt{40^2 - 4 \\times 100}}{2} = 20 \\pm \\sqrt{300} = 20 \\pm 10\\sqrt{3}\\text{ m}$$\n   对照图示 $h_1 < h_2$，得二孔距水箱底面的高度分别为：\n$$h_1 = 20 - 10\\sqrt{3} \\approx 2.68\\text{ m},\\qquad h_2 = 20 + 10\\sqrt{3} \\approx 37.32\\text{ m}$$",
+          "explanation": "平抛射程公式 $x = 2\\sqrt{y(h - y)}$ 对 $y$ 与 $h - y$ 具有对称性，因此只要射程 $a < h$（最大射程 $x_{\\max} = h$ 在 $y = h/2$ 处取得），就必然存在上下对称的两个孔口位置 $h_1 + h_2 = h$ 能够击中底面同一点；验证 $h_1 h_2 = (20 - 10\\sqrt{3})(20 + 10\\sqrt{3}) = 400 - 300 = 100 = a^2/4$，计算完全自洽。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-16（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q17",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "图示引风机入口喉部直径 $D = 300\\text{ mm}$，吸入空气相对密度 $d = 0.0013$，求当测压水柱高 $h = 300\\text{ mm}$ 时空气的流量为多少？",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_17_1.png",
+              "caption": "题 4-17 图"
+            }
+          ],
+          "referenceAnswer": "1. **已知参数与密度换算**：\n   喉部直径 $D = 300\\text{ mm} = 0.30\\text{ m}$，喉部截面积 $A = \\dfrac{\\pi D^2}{4} = \\dfrac{\\pi \\times 0.30^2}{4} \\approx 0.07069\\text{ m}^2$；\n   水的密度 $\\rho_{\\text{水}} = 1000\\text{ kg/m}^3$，空气相对密度 $d = 0.0013$，故空气密度 $\\rho_{\\text{空}} = d\\rho_{\\text{水}} = 1.3\\text{ kg/m}^3$；\n   测压水柱高度 $h = 300\\text{ mm} = 0.30\\text{ m}$，取 $g = 9.81\\text{ m/s}^2$。\n\n2. **求喉部真空压强与入口流速**：\n   测压管下端通向大气压水池水面，喉部吸气产生的真空度（表压下降值）等于水柱静压：\n$$p_a - p = \\rho_{\\text{水}} g h$$\n   选取无穷远静止大气（$v_0 \\approx 0$、$p_0 = p_a$）与引风机喉部断面，忽略空气自重及高程差与进气流动损失，由理想不可压缩伯努利方程：\n$$\\frac{p_a}{\\rho_{\\text{空}}} + 0 = \\frac{p}{\\rho_{\\text{空}}} + \\frac{v^2}{2}$$\n   解得喉部平均流速：\n$$v = \\sqrt{\\frac{2(p_a - p)}{\\rho_{\\text{空}}}} = \\sqrt{\\frac{2\\rho_{\\text{水}} g h}{\\rho_{\\text{空}}}} = \\sqrt{\\frac{2gh}{d}} = \\sqrt{\\frac{2 \\times 9.81 \\times 0.30}{0.0013}} \\approx 67.29\\text{ m/s}$$\n\n3. **计算空气体积流量与质量流量**：\n   - 体积流量：\n$$q_V = A v = \\frac{\\pi \\times 0.30^2}{4} \\times 67.288 \\approx 4.756\\text{ m}^3/\\text{s}\\ (\\text{即 } 1.71 \\times 10^4\\text{ m}^3/\\text{h})$$\n   - 质量流量：\n$$q_m = \\rho_{\\text{空}} q_V = 1.3 \\times 4.7563 \\approx 6.183\\text{ kg/s}$$\n   （注：马赫数 $Ma \\approx 67.3/340 \\approx 0.20 < 0.3$，按不可压缩模型处理合理；若取 $g = 9.8\\text{ m/s}^2$，则 $v \\approx 67.25\\text{ m/s}$，$q_V \\approx 4.754\\text{ m}^3/\\text{s}$。）",
+          "explanation": "本题注意两点：(1) 气流密度很小但不能忽略不计（水柱测量的是压差 $\\Delta p = \\rho_{\\text{水}} g h$，代入动压 $\\frac{1}{2}\\rho_{\\text{空}}v^2$ 时必须用空气密度 $\\rho_{\\text{空}}$ 而非水密度）；(2) 气体流动由于重度极小、高差仅几分米，通常略去位能项 $z$ 的变化，直接列 $\\Delta p = \\frac{1}{2}\\rho_{\\text{空}}v^2$。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-17（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q18",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "图示喷管出口直径 $d = 50\\text{ mm}$，喷出射流高度 $h_1 = 6\\text{ m}$，此处测压管水柱高 $h_2 = 9\\text{ m}$，试计算流量和喷管倾角 $\\alpha$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_18_1.png",
+              "caption": "题 4-18 图"
+            }
+          ],
+          "referenceAnswer": "1. **识图分析射流最高点测压管原理**：\n   观察图形可知，位于射流最高点（高出喷管出口 $h_1 = 6\\text{ m}$）处的测压管下端带有**水平迎向射流开口的直角弯头**，即一根**总压测速管（皮托管）**。\n   在射流抛物线最高点处，竖直速度分量为零（$v_{y,\\text{顶}} = 0$），流束仅保留水平速度分量 $v_x = v_0\\cos\\alpha$，且自由射流外围静压为大气压（表压 $p_{\\text{顶}} = 0$）。因此该总压管内水柱上升高度 $h_2 = 9\\text{ m}$ 正好等于最高点射流的**速度水头**：\n$$\\frac{v_x^2}{2g} = h_2 = 9\\text{ m} \\implies v_x = \\sqrt{2g h_2}$$\n\n2. **求喷管出口速度 $v_0$ 与体积流量 $q_V$**：\n   由抛体运动（或射流与大气环境间能量守恒），射流从出口上升至最大高度 $h_1 = 6\\text{ m}$ 时，出口竖直分速度 $v_y = v_0\\sin\\alpha$ 满足：\n$$\\frac{v_y^2}{2g} = h_1 = 6\\text{ m} \\implies v_y = \\sqrt{2g h_1}$$\n   取 $g = 9.81\\text{ m/s}^2$，合成喷管出口速度（亦可直接对喷口与最高点滞止点列伯努利方程 $\\dfrac{v_0^2}{2g} = h_1 + h_2$）：\n$$v_0 = \\sqrt{v_x^2 + v_y^2} = \\sqrt{2g(h_1 + h_2)} = \\sqrt{2 \\times 9.81 \\times (6 + 9)} = \\sqrt{294.3} \\approx 17.16\\text{ m/s}$$\n   已知喷管出口直径 $d = 50\\text{ mm} = 0.050\\text{ m}$，截面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi \\times 0.050^2}{4} \\approx 1.9635 \\times 10^{-3}\\text{ m}^2$，体积流量为：\n$$q_V = A v_0 = 1.9635 \\times 10^{-3} \\times 17.1552 \\approx 0.03368\\text{ m}^3/\\text{s}\\ (\\text{即 } 33.68\\text{ L/s})$$\n\n3. **求喷管倾角 $\\alpha$**：\n$$\\tan\\alpha = \\frac{v_y}{v_x} = \\sqrt{\\frac{h_1}{h_2}} = \\sqrt{\\frac{6}{9}} = \\sqrt{\\frac{2}{3}} \\approx 0.8165$$\n$$\\alpha = \\arctan\\sqrt{\\frac{2}{3}} \\approx 39.23^\\circ\\ (39^\\circ 14')$$",
+          "explanation": "本题必须仔细观察附图：若把最高点处「测压管」误解为静压测压管（自由射流在大气中静表压恒为 $0$，静压管根本不会出现 $9\\text{ m}$ 水柱），就会无法下手；看清图中直角折向迎流的测口，就能确认其测量的是最高点水平分速度的动压水头 $h_2 = v_x^2/(2g)$。此外，若取 $g = 9.8\\text{ m/s}^2$，则 $v_0 \\approx 17.15\\text{ m/s}$，$q_V \\approx 0.03367\\text{ m}^3/\\text{s}$，倾角 $\\alpha$ 与 $g$ 无关仍为 $39.23^\\circ$。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-18（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q19",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "图示两小孔出流装置，试证明不计流动损失时有关系式 $h_1 y_1 = h_2 y_2$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_4_19_1.png",
+              "caption": "题 4-19 图"
+            }
+          ],
+          "referenceAnswer": "**证明：**\n\n由图可知，上下两个侧壁小孔距水箱自由液面的深度分别为 $h_1$ 和 $h_2$，距下方水平地面的高度分别为 $y_1$ 和 $y_2$，两股水平射流落至同一水平地面上的同一点（设共同水平射程为 $x$）。\n\n1. **由理想流体伯努利方程求两孔水平出流速度**：\n   假定水箱横截面远大于小孔面积，自由液面下降速度可忽略，箱内液面与孔口出流射流均处于大气压 $p_a$ 中。不计流动损失，由托里拆利公式得上、下两孔的水平出流速度分别为：\n$$v_1 = \\sqrt{2g h_1}, \\qquad v_2 = \\sqrt{2g h_2}$$\n\n2. **由平抛运动求两射流在地面处的水平射程**：\n   两股射流在空气中作平抛运动，从高度 $y_1, y_2$ 下落至水平地面所需时间分别为：\n$$y_1 = \\frac{1}{2}g t_1^2 \\implies t_1 = \\sqrt{\\frac{2y_1}{g}}, \\qquad y_2 = \\frac{1}{2}g t_2^2 \\implies t_2 = \\sqrt{\\frac{2y_2}{g}}$$\n   因此两股射流落到地面时的水平射程分别为：\n$$x_1 = v_1 t_1 = \\sqrt{2g h_1}\\cdot\\sqrt{\\frac{2y_1}{g}} = 2\\sqrt{h_1 y_1}$$\n$$x_2 = v_2 t_2 = \\sqrt{2g h_2}\\cdot\\sqrt{\\frac{2y_2}{g}} = 2\\sqrt{h_2 y_2}$$\n\n3. **利用地面交汇条件 $x_1 = x_2$**：\n$$2\\sqrt{h_1 y_1} = 2\\sqrt{h_2 y_2} \\implies h_1 y_1 = h_2 y_2$$\n   得证。",
+          "explanation": "本题与习题 4-16 原理相通，注意符号差异：本题中 $h_1, h_2$ 表示孔口「距水面的水深」，$y_1, y_2$ 表示孔口「距地面的高度」（满足 $h_1 + y_1 = h_2 + y_2 = H$），代入 $h_1 y_1 = h_2 y_2$ 亦可进一步推知 $h_1 = y_2,\\ h_2 = y_1$。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-19（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch04-q20",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "若平原河流有弯曲段，试证明：河湾内侧岸边 $A$ 处的水流速度大于外侧岸边 $B$ 处的水流速度，而 $A$ 处水面低于 $B$ 处。认为流体理想不可压缩，且流动为二维恒定无旋。",
+          "referenceAnswer": "**证明：**\n\n设弯曲河段各流线近似为同心圆弧（或局部以流线曲率中心为圆心），径向坐标 $r$ 从弯道内侧凸岸 $A$（曲率半径 $r_A$）向外侧凹岸 $B$（曲率半径 $r_B$）递增，即 $r_A < r_B$，流线切向流速为 $v(r) > 0$（径向流速 $v_r = 0$）。\n\n1. **利用无旋条件证明 $v_A > v_B$**：\n   在平面极坐标（或自然流线坐标）中，因流动为**二维无旋**流动，旋转角速度 $\\omega_z = 0$：\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\mathrm{d}v}{\\mathrm{d}r} + \\frac{v}{r}\\right) = \\frac{1}{2r}\\frac{\\mathrm{d}(vr)}{\\mathrm{d}r} = 0$$\n   积分得自由涡（无旋环流）速度分布律：\n$$v\\cdot r = C\\ (\\text{常数} > 0) \\implies v(r) = \\frac{C}{r}$$\n   （亦可用斯托克斯定理证明：取半径分别为 $r_A, r_B$ 的两条流线与两条夹角 $\\Delta\\theta$ 的径向法线围成封闭回路；由无旋条件环量为零且径向段法线速度正交无贡献，得 $v_A r_A\\Delta\\theta - v_B r_B\\Delta\\theta = 0 \\implies v_A r_A = v_B r_B$。）\n   由于内岸曲率半径小于外岸曲率半径（$r_A < r_B$），故有：\n$$v_A = \\frac{C}{r_A} > \\frac{C}{r_B} = v_B$$\n   即内侧岸边 $A$ 处的水流速度大于外侧岸边 $B$ 处的水流速度。\n\n2. **利用无旋定常伯努利积分证明 $A$ 处水面低于 $B$ 处**：\n   流体为理想、不可压缩、恒定、无旋流动且处于重力场中，因此**伯努利常数在整个流场中处处相同**（可以跨流线比较 $A$ 与 $B$ 两点）。取 $A$、$B$ 处自由水面上的点，两者均与大气接触，压强相等（$p_A = p_B = p_a$）：\n$$z_A + \\frac{p_a}{\\rho g} + \\frac{v_A^2}{2g} = z_B + \\frac{p_a}{\\rho g} + \\frac{v_B^2}{2g}$$\n   消去 $\\dfrac{p_a}{\\rho g}$ 并移项：\n$$z_B - z_A = \\frac{v_A^2 - v_B^2}{2g}$$\n   因已证得 $v_A > v_B > 0$，故 $z_B - z_A > 0$，即 **$z_A < z_B$**——河湾内侧岸边 $A$ 处的水面低于外侧岸边 $B$ 处的水面（离心力使外侧凹岸水面雍高）。\n   得证。",
+          "explanation": "本题体现「无旋流动中伯努利常数全流场相等」的重要推论：因为 $A$ 和 $B$ 位于两岸不同的流线上，一般有旋流不能直接把两条流线的总水头划等号；正是由于题设给出了「二维恒定无旋」，才能一方面由无旋推出自由涡速度规律 $vr = \\text{const}$（内快外慢），另一方面跨流线应用伯努利方程得出内低外高的水面超高规律。",
+          "source": "《工程流体力学（第 3 版）》第 4 章 理想流体动力学基础 · 习题 4-20（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本题集完整收录《工程流体力学（第 3 版）》第 4 章「理想流体动力学基础」全部 20 道习题（4-1 至 4-20），按本平台《流体力学》章节体系映射至「第 5 章 理想流体流动」。",
+    "原教材习题未附参考答案；所有选择、推导与数值算例均由 AI 独立演算并以 SymPy / 数值积分核验（除题干另有说明外，默认取 g = 9.81 m/s²、水密度 1000 kg/m³）。",
+    "注：4-2 原题仅设 (a)/(b)/(c) 三个选项，已对应规范化为 A/B/C。"
+  ]
+}

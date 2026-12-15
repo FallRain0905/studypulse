@@ -1,0 +1,354 @@
+{
+  "paperId": "textbook-ch03",
+  "title": "《流体力学》教材第 3 章 流体运动学 · 习题",
+  "totalScore": 276,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "选择题",
+      "type": "mcq",
+      "each": 4,
+      "total": 16,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch03-q1",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "恒定流是指（　）：",
+          "options": {
+            "A": "流动随时间按一定规律变化",
+            "B": "流场中任意空间点上的运动要素不随时间变化",
+            "C": "各过流断面的速度分布相同"
+          },
+          "answer": "B",
+          "explanation": "B 正确：恒定流（定常流）是欧拉描述下的概念，定义为流场中任意固定空间点处的一切流动要素（速度、压强、密度等）均不随时间变化，即 $\\frac{\\partial}{\\partial t} = 0$。A 属于随时间变化的非恒定流（如周期性脉动流）；C 描述的是「均匀流」（沿流程各过流断面流速分布相同），与流动是否随时间变化无关。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q2",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "一维流动是指（　）：",
+          "options": {
+            "A": "圆管内流动",
+            "B": "速度分布按直线变化",
+            "C": "运动参数是一个空间坐标和时间变量的函数"
+          },
+          "answer": "C",
+          "explanation": "C 正确：流动维数取决于描述运动参数所需独立空间坐标的数目；一维流动中速度、压强等运动要素仅随一个空间坐标（以及时间 $t$）变化。A 错：圆管内真实粘性流体的速度随径向坐标 $r$ 呈抛物线变化，严格讲属二维轴对称流动（仅在采用断面平均流速作工程简化时才视作一维总流）；B 错：速度是否按直线分布反映的是剖面形状（如平面库埃特流），不能决定流动维数。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-2（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q3",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "流线与迹线重合的流动是（　）：",
+          "options": {
+            "A": "不可压缩流体流动",
+            "B": "非恒定流动",
+            "C": "恒定流动",
+            "D": "理想流体流动"
+          },
+          "answer": "C",
+          "explanation": "C 正确：在恒定（定常）流动中，流场各空间点的速度矢方向不随时间改变，流线的几何形态固定不变，流体质点每一步的切线运动方向始终沿着同一条固定流线，因此流线与迹线重合。A、D 分别只涉及压缩性与粘性假设，即使在不可压缩或理想流体流动中，只要是非恒定流（B），流线随时间变化，流线与迹线一般不重合。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q4",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "如图所示一变直径管，直径 $d_1 = 320\\ \\mathrm{mm}$，$d_2 = 160\\ \\mathrm{mm}$，流速 $v_1 = 1.5\\ \\mathrm{m/s}$，$v_2$ 为（　）：",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_3_4_1.png",
+              "caption": "题 3-4 图"
+            }
+          ],
+          "options": {
+            "A": "$3\\ \\mathrm{m/s}$",
+            "B": "$4\\ \\mathrm{m/s}$",
+            "C": "$6\\ \\mathrm{m/s}$",
+            "D": "$9\\ \\mathrm{m/s}$"
+          },
+          "answer": "C",
+          "explanation": "C 正确：按不可压缩恒定总流连续性方程 $q_V = v_1 A_1 = v_2 A_2$，有 $v_2 = v_1\\frac{A_1}{A_2} = v_1\\left(\\frac{d_1}{d_2}\\right)^2 = 1.5\\times\\left(\\frac{320}{160}\\right)^2 = 1.5\\times 4 = 6\\ \\mathrm{m/s}$。A 选项 $3\\ \\mathrm{m/s}$ 是常见错误——忘记截面积与直径的平方成正比，误按直径比 $d_1/d_2 = 2$ 计算；B、D 数值亦不满足面积平方反比关系。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-4（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    },
+    {
+      "id": "subjective",
+      "no": "二",
+      "name": "思考、推导与计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 260,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch03-q5",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "流动是流体质点在运动，但为什么在研究流体时不去注意流体质点，而去讨论空间点？",
+          "referenceAnswer": "研究流体运动通常采用以固定空间点为观测对象的**欧拉法**而非逐一追踪质点的**拉格朗日法**，主要有三方面原因：\n1. **流体质点数量庞大、运动极其复杂**：流体由极多质点构成且运动中发生剧烈的变形、旋转、掺混甚至湍流扩散，想对流场内所有质点编号并长期追踪其轨迹在数学上几乎不可行。\n2. **工程问题与实验测量均面向空间位置**：工程中关心的往往是流体流过固定位置或固体边壁时的物理效应（如机翼表面压力分布、管壁摩阻、泵与涡轮叶片受力、截面流量），而且流速仪、压力传感器等测试仪表也大多安装在固定空间点上。\n3. **便于建立场论微分方程与双向转换**：讨论固定空间点 $(x,y,z)$ 随时间 $t$ 的场分布 $\\vec{v}(x,y,z,t)$ 后，可直接写出连续性、动量等偏微分方程；一旦求得欧拉速度场，必要时仍可通过积分 $\\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d}t}=\\vec{v}(\\vec{r},t)$ 反求任意流体质点的迹线和加速度。",
+          "explanation": "本题考察拉格朗日法与欧拉法的方法论对比：流体的易变形与掺混特性决定了「盯住空间固定点看流场」（欧拉法）比「追着质点跑」（拉格朗日法）更贴近数学建模和工程测试需求。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-5（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q6",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "试区别恒定流动和非恒定流动、流线和迹线这两对概念，并举例说明之。",
+          "referenceAnswer": "1. **恒定流动与非恒定流动**（以空间固定点的运动要素是否随时间变化为判据）：\n   - **恒定流动（定常流）**：流场中任意固定空间点上的速度、压强、密度等一切运动要素均不随时间变化，即 $\\dfrac{\\partial\\vec{v}}{\\partial t} = \\vec{0}$、$\\dfrac{\\partial p}{\\partial t} = 0$。例如：水箱通过溢流管保持水位恒定，底孔稳定出流时的管道流动。\n   - **非恒定流动（非定常流）**：流场中至少存在某些空间点上的运动要素随时间变化，即 $\\dfrac{\\partial\\vec{v}}{\\partial t} \\neq \\vec{0}$。例如：水箱不补水持续放空过程（出口流速随水位下降而减小）、阀门突然启闭引起的水击波动。\n\n2. **流线与迹线**（同一瞬时流场几何分布 vs 同一质点时间轨迹）：\n   - **流线**：欧拉瞬时概念，指同一时刻流场中各空间点处流体速度矢量的切线所组成的空间曲线（满足 $\\dfrac{\\mathrm{d}x}{v_x}=\\dfrac{\\mathrm{d}y}{v_y}=\\dfrac{\\mathrm{d}z}{v_z}$），反映该瞬时流动方向分布；正常流场中同一时刻流线不能相交。\n   - **迹线**：拉格朗日时间历程概念，指同一个流体质点在一段连续时间内在空间运动所描绘出的轨迹曲线（满足 $\\dfrac{\\mathrm{d}\\vec{r}}{\\mathrm{d}t}=\\vec{v}$）；不同时刻质点可重新经过同一空间点，故迹线可以相交或打结。\n   - **联系与实例**：恒定流中流线形状固定，流线与迹线重合；非恒定流中两者一般不重合。例如：一阵阵风向不断随时间旋转的风场中，某一时刻地面各测风标箭头连成的切线是**流线**，而一片飘飞树叶全程飞过的路线则是**迹线**。",
+          "explanation": "分辨两对概念的关键在于抓准时间变量的角色：恒定/非恒定看固定空间点对 $t$ 的偏导数；流线把 $t$ 冻结在某一瞬时看全场的方向切线，迹线则让 $t$ 连续变化追踪单个质点。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q7",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设某不可压缩流体作二元流动时的速度分布为\n(1) $v_x = \\frac{m}{2\\pi}\\frac{x}{x^2 + y^2},\\; v_y = \\frac{m}{2\\pi}\\frac{y}{x^2 + y^2}$；\n(2) $v_x = \\frac{kt(y^2 - x^2)}{(x^2 + y^2)^2},\\; v_y = \\frac{2kt(xy)}{(x^2 + y^2)^2}$\n其中 $m, k$ 为常数。试求加速度。",
+          "referenceAnswer": "在欧拉描述下，二维流场加速度公式为：\n$$a_x = \\frac{\\partial v_x}{\\partial t} + v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y},\\qquad a_y = \\frac{\\partial v_y}{\\partial t} + v_x\\frac{\\partial v_y}{\\partial x} + v_y\\frac{\\partial v_y}{\\partial y}$$\n\n(1) **点源（汇）恒定流场**：\n   速度不显含时间，当地加速度 $\\dfrac{\\partial v_x}{\\partial t} = \\dfrac{\\partial v_y}{\\partial t} = 0$。计算空间偏导：\n$$\\frac{\\partial v_x}{\\partial x} = \\frac{m}{2\\pi}\\frac{y^2 - x^2}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_x}{\\partial y} = \\frac{m}{2\\pi}\\frac{-2xy}{(x^2 + y^2)^2}$$\n$$\\frac{\\partial v_y}{\\partial x} = \\frac{m}{2\\pi}\\frac{-2xy}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_y}{\\partial y} = \\frac{m}{2\\pi}\\frac{x^2 - y^2}{(x^2 + y^2)^2}$$\n   代入迁移加速度：\n$$a_x = \\frac{m^2}{4\\pi^2}\\frac{x(y^2 - x^2) - 2xy^2}{(x^2 + y^2)^3} = -\\frac{m^2}{4\\pi^2}\\frac{x(x^2 + y^2)}{(x^2 + y^2)^3} = -\\frac{m^2}{4\\pi^2}\\frac{x}{(x^2 + y^2)^2}$$\n$$a_y = \\frac{m^2}{4\\pi^2}\\frac{-2x^2 y + y(x^2 - y^2)}{(x^2 + y^2)^3} = -\\frac{m^2}{4\\pi^2}\\frac{y(x^2 + y^2)}{(x^2 + y^2)^3} = -\\frac{m^2}{4\\pi^2}\\frac{y}{(x^2 + y^2)^2}$$\n\n(2) **非恒定偶极子型流场（按教材给定 $+2kt(xy)$ 计算）**：\n   - 当地加速度：\n$$\\frac{\\partial v_x}{\\partial t} = \\frac{k(y^2 - x^2)}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_y}{\\partial t} = \\frac{2kxy}{(x^2 + y^2)^2}$$\n   - 空间偏导数：\n$$\\frac{\\partial v_x}{\\partial x} = \\frac{2ktx(x^2 - 3y^2)}{(x^2 + y^2)^3},\\qquad \\frac{\\partial v_x}{\\partial y} = \\frac{2kty(3x^2 - y^2)}{(x^2 + y^2)^3}$$\n$$\\frac{\\partial v_y}{\\partial x} = \\frac{2kty(y^2 - 3x^2)}{(x^2 + y^2)^3},\\qquad \\frac{\\partial v_y}{\\partial y} = \\frac{2ktx(x^2 - 3y^2)}{(x^2 + y^2)^3}$$\n   - 迁移加速度：\n$$a_{x,\\text{迁}} = v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y} = \\frac{2k^2 t^2 x\\left[(y^2 - x^2)(x^2 - 3y^2) + 2y^2(3x^2 - y^2)\\right]}{(x^2 + y^2)^5} = -\\frac{2k^2 t^2 x(x^4 - 10x^2 y^2 + 5y^4)}{(x^2 + y^2)^5}$$\n$$a_{y,\\text{迁}} = v_x\\frac{\\partial v_y}{\\partial x} + v_y\\frac{\\partial v_y}{\\partial y} = \\frac{2k^2 t^2 y\\left[(y^2 - x^2)(y^2 - 3x^2) + 2x^2(x^2 - 3y^2)\\right]}{(x^2 + y^2)^5} = \\frac{2k^2 t^2 y(5x^4 - 10x^2 y^2 + y^4)}{(x^2 + y^2)^5}$$\n   - 合成总加速度：\n$$a_x = \\frac{k(y^2 - x^2)}{(x^2 + y^2)^2} - \\frac{2k^2 t^2 x(x^4 - 10x^2 y^2 + 5y^4)}{(x^2 + y^2)^5}$$\n$$a_y = \\frac{2kxy}{(x^2 + y^2)^2} + \\frac{2k^2 t^2 y(5x^4 - 10x^2 y^2 + y^4)}{(x^2 + y^2)^5}$$",
+          "explanation": "第 (1) 问为二维恒定平面点源流场，虽 $\\partial\\vec{v}/\\partial t = 0$，但流体向外扩散减速故迁移加速度指向原点（负号）。特别注意第 (2) 问：原教材在 $v_y$ 中印为 $+2ktxy/(x^2+y^2)^2$（若按标准不可压缩无旋偶极子应带负号 $-2ktxy/(x^2+y^2)^2$，此时 $\\nabla\\cdot\\vec{v}=0$ 且迁移加速度简化为 $-\\frac{2k^2t^2(x,y)}{(x^2+y^2)^3}$）；按原题正号表达式用 SymPy 严格求导，迁移项为上述四次齐次多项式形式，不可擅自套用无旋势流公式。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q8",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知流体运动的速度场为\n$$v_x = 2yt + at^3, \\quad v_y = 2xt, \\quad v_z = 0$$\n式中 $a$ 为常数，试求 $t = 1$ 时，过 $(0, b)$ 点的流线方程。",
+          "referenceAnswer": "1. **冻结时刻 $t = 1$ 得该瞬时速度场**：\n   由于 $v_z = 0$，流动在平行于 $xOy$ 平面的二维平面内发生。当 $t = 1$ 时：\n$$v_x = 2y + a,\\qquad v_y = 2x$$\n2. **列写流线微分方程并积分**：\n$$\\frac{\\mathrm{d}x}{v_x} = \\frac{\\mathrm{d}y}{v_y} \\implies \\frac{\\mathrm{d}x}{2y + a} = \\frac{\\mathrm{d}y}{2x}$$\n   分离变量整理：\n$$2x\\,\\mathrm{d}x = (2y + a)\\,\\mathrm{d}y$$\n   两边积分得流线方程族：\n$$x^2 = y^2 + ay + C$$\n3. **代入定点 $(0, b)$ 确定常数 $C$**：\n$$0^2 = b^2 + ab + C \\implies C = -b^2 - ab$$\n   故 $t = 1$ 时过 $(0, b)$ 点的流线方程为：\n$$x^2 - y^2 - ay + b^2 + ab = 0\\quad \\left(\\text{或写为 } \\left(y + \\frac{a}{2}\\right)^2 - x^2 = \\left(b + \\frac{a}{2}\\right)^2\\right)$$",
+          "explanation": "求瞬时流线时，先将指定时刻 $t = 1$ 直接代回欧拉速度分量（即把时间 $t$ 冻结为常数），再代入流线微分方程 $\\mathrm{d}x/v_x = \\mathrm{d}y/v_y$ 积分定常数；该流线几何上为双曲线。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q9",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "证明下列二维流场是无旋的，并找出经过 $(1, 2)$ 点的流线方程式。\n$$v_x = x^2 - y^2 + x, \\quad v_y = -(2xy + y)$$",
+          "referenceAnswer": "1. **证明流场无旋**：\n   该流场为二维平面流动（$v_z = 0$ 且 $v_x, v_y$ 不含 $z$），因此旋转角速度分量 $\\omega_x = \\omega_y = 0$。计算 $z$ 方向旋转角速度分量 $\\omega_z$：\n$$\\frac{\\partial v_y}{\\partial x} = -2y,\\qquad \\frac{\\partial v_x}{\\partial y} = -2y$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = \\frac{1}{2}\\left[-2y - (-2y)\\right] = 0$$\n   三个旋转角速度分量均为零（$\\vec{\\omega} = \\vec{0}$），故该二维流场**是无旋流场**。\n\n2. **求经过 $(1, 2)$ 点的流线方程**：\n   由流线微分方程 $\\dfrac{\\mathrm{d}x}{v_x} = \\dfrac{\\mathrm{d}y}{v_y}$：\n$$\\frac{\\mathrm{d}x}{x^2 - y^2 + x} = \\frac{\\mathrm{d}y}{-(2xy + y)} \\implies (2xy + y)\\,\\mathrm{d}x + (x^2 - y^2 + x)\\,\\mathrm{d}y = 0$$\n   检验全微分条件（即流场不可压缩 $\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} = (2x+1)-(2x+1)=0$）：令 $P = 2xy+y,\\ Q = x^2-y^2+x$，有 $\\dfrac{\\partial P}{\\partial y} = 2x+1 = \\dfrac{\\partial Q}{\\partial x}$，恰好构成流函数 $\\psi$ 的全微分 $\\mathrm{d}\\psi = 0$：\n$$\\psi(x,y) = \\int (2xy + y)\\,\\mathrm{d}x + g(y) = x^2 y + xy + g(y)$$\n   由 $\\dfrac{\\partial\\psi}{\\partial y} = x^2 + x + g'(y) = x^2 - y^2 + x$，得 $g'(y) = -y^2 \\implies g(y) = -\\dfrac{1}{3}y^3$。\n   故一般流线方程族为：\n$$x^2 y + xy - \\frac{1}{3}y^3 = C$$\n   代入点 $(1, 2)$ 求常数：$C = 1^2\\times 2 + 1\\times 2 - \\dfrac{1}{3}\\times 2^3 = 4 - \\dfrac{8}{3} = \\dfrac{4}{3}$。\n   因此所求流线方程为：\n$$x^2 y + xy - \\frac{1}{3}y^3 = \\frac{4}{3}\\quad (\\text{即 } 3x^2 y + 3xy - y^3 = 4)$$",
+          "explanation": "二维不可压缩流场满足 $\\partial v_x/\\partial x + \\partial v_y/\\partial y = 0$，这与流线微分方程 $-v_y\\,\\mathrm{d}x + v_x\\,\\mathrm{d}y = 0$ 构成全微分（存在流函数 $\\psi$）的充要条件完全一致。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q10",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知二元不可压缩流体流动的流线方程如下，问哪一个是无旋的？\n(1) $2Axy = C$；\n(2) $Ax + By = C$；\n(3) $A\\ln(xy^2) = C$\n其中 $A, B, C$ 均为常数。",
+          "referenceAnswer": "在二元不可压缩流体流动中，流线方程由流函数 $\\psi(x, y) = C$ 给出，速度分量与流函数关系为 $v_x = \\dfrac{\\partial\\psi}{\\partial y}$、$v_y = -\\dfrac{\\partial\\psi}{\\partial x}$，从而旋转角速度：\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = -\\frac{1}{2}\\left(\\frac{\\partial^2\\psi}{\\partial x^2} + \\frac{\\partial^2\\psi}{\\partial y^2}\\right) = -\\frac{1}{2}\\nabla^2\\psi$$\n流动无旋的充要条件是流函数满足拉普拉斯方程 $\\nabla^2\\psi = 0$。\n\n分别检验三个方程（取方程左端为流函数 $\\psi$）：\n(1) **$\\psi = 2Axy$**：\n$$\\frac{\\partial^2\\psi}{\\partial x^2} = 0,\\qquad \\frac{\\partial^2\\psi}{\\partial y^2} = 0 \\implies \\nabla^2\\psi = 0$$\n   （对应速度 $v_x = 2Ax,\\ v_y = -2Ay$），故 **(1) 是无旋流动**。\n\n(2) **$\\psi = Ax + By$**：\n$$\\frac{\\partial^2\\psi}{\\partial x^2} = 0,\\qquad \\frac{\\partial^2\\psi}{\\partial y^2} = 0 \\implies \\nabla^2\\psi = 0$$\n   （对应速度 $v_x = B,\\ v_y = -A$，均匀直线平行流），故 **(2) 是无旋流动**。\n\n(3) **$\\psi = A\\ln(xy^2) = A(\\ln x + 2\\ln y)$**：\n$$\\frac{\\partial^2\\psi}{\\partial x^2} = -\\frac{A}{x^2},\\qquad \\frac{\\partial^2\\psi}{\\partial y^2} = -\\frac{2A}{y^2} \\implies \\nabla^2\\psi = -A\\left(\\frac{1}{x^2} + \\frac{2}{y^2}\\right) \\neq 0\\quad (A\\neq 0)$$\n   故 **(3) 是有旋流动**（不是无旋流动）。\n\n**结论**：**(1) 和 (2) 是无旋的**，(3) 是有旋的。",
+          "explanation": "补充严格性说明：教材此类题目默认把流线方程左端直接视作流函数 $\\psi(x,y)$，此时只需检验 $\\nabla^2\\psi = 0$。若从纯几何曲线角度讨论 $\\psi = g(u)$ 的任意单调变换，可以验证对于 (3) 的函数 $u = xy^2$，其比值 $\\frac{\\nabla^2 u}{|\\nabla u|^2} = \\frac{2x}{y^2(4x^2+y^2)}$ 无法写成 $u$ 的一元函数，因此第 (3) 族流线无论怎样重新参数化都不可能构成非平凡的无旋势流；而 (1) 与 (2) 则直接对应平面驻点流与均匀流两大经典无旋势流。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q11",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设有两个流动，速度分量为\n(1) $v_x = -ay,\\; v_y = ax,\\; v_z = 0$；\n(2) $v_x = -\\frac{cy}{x^2 + y^2},\\; v_y = \\frac{cx}{x^2 + y^2},\\; v_z = 0$\n式中 $a, c$ 为常数。试问：这两个流动中哪个是有旋的？哪个是无旋的？哪个有角变形？哪个无角变形？",
+          "referenceAnswer": "对二维平面流动（$v_z = 0$ 且不含 $z$），旋转角速度分量与剪切角变形速率分量分别为：\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right),\\qquad \\gamma_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} + \\frac{\\partial v_x}{\\partial y}\\right)$$\n且 $\\omega_x = \\omega_y = 0$，$\\gamma_x = \\gamma_y = 0$。\n\n(1) **对于流动 (1)**（刚体式同心圆旋转流）：\n$$\\frac{\\partial v_y}{\\partial x} = a,\\qquad \\frac{\\partial v_x}{\\partial y} = -a$$\n   - 旋转角速度：$\\omega_z = \\dfrac{1}{2}\\left[a - (-a)\\right] = a \\neq 0$（设 $a\\neq 0$）；\n   - 角变形速率：$\\gamma_z = \\dfrac{1}{2}\\left[a + (-a)\\right] = 0$（且线变形速率 $\\varepsilon_x = \\varepsilon_y = 0$）。\n   故**流动 (1) 是有旋流动，但无角变形**（微团像刚体一样绕自身轴线以角速度 $a$ 旋转而不产生形状畸变）。\n\n(2) **对于流动 (2)**（平面自由点涡，在 $(x,y) \\neq (0,0)$ 区域）：\n$$\\frac{\\partial v_y}{\\partial x} = \\frac{c(y^2 - x^2)}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_x}{\\partial y} = \\frac{c(y^2 - x^2)}{(x^2 + y^2)^2}$$\n   - 旋转角速度：$\\omega_z = \\dfrac{1}{2}\\left[\\dfrac{c(y^2 - x^2)}{(x^2 + y^2)^2} - \\dfrac{c(y^2 - x^2)}{(x^2 + y^2)^2}\\right] = 0$；\n   - 角变形速率：$\\gamma_z = \\dfrac{1}{2}\\left[\\dfrac{c(y^2 - x^2)}{(x^2 + y^2)^2} + \\dfrac{c(y^2 - x^2)}{(x^2 + y^2)^2}\\right] = \\dfrac{c(y^2 - x^2)}{(x^2 + y^2)^2}$（在流场中一般非零，仅在 $y = \\pm x$ 两直线上为零）。\n   故**流动 (2) 是无旋流动，但有角变形**（除了原点奇点外，流体微团沿圆周平动时自身仅产生剪切角变形而不绕自身中心自转）。",
+          "explanation": "本题是流体运动学最经典的对比案例：流线同样是以原点为圆心的同心圆，(1) 速度随半径线性增大（强迫涡），微团自转但不变形（有旋、无角变形）；(2) 速度随半径反比减小（自由涡），微团在除原点外处处不自转却不断拉扯畸变（无旋、有角变形）。由此说明「流线形状」与「流体微团是否有旋」没有必然对应关系。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q12",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "试确定下列流场是否有旋：\n(1) $v_x = x^2 y + y^2,\\; v_y = x^2 - xy^2$；\n(2) $v_x = x^3 \\sin y,\\; v_y = 3x^2 \\cos y$；\n(3) $v_x = k,\\; v_y = 0$；\n(4) $v_x = \\frac{x}{x^2 + y^2},\\; v_y = \\frac{y}{x^2 + y^2}$",
+          "referenceAnswer": "对二维流场（$v_z = 0$ 且不含 $z$），只需检验 $\\omega_z = \\dfrac{1}{2}\\left(\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y}\\right)$ 是否恒为零：\n\n(1) $v_x = x^2 y + y^2,\\; v_y = x^2 - xy^2$：\n$$\\omega_z = \\frac{1}{2}\\left[(2x - y^2) - (x^2 + 2y)\\right] = \\frac{1}{2}(2x - x^2 - y^2 - 2y) \\not\\equiv 0$$\n   故 **(1) 为有旋流场**。\n\n(2) $v_x = x^3\\sin y,\\; v_y = 3x^2\\cos y$：\n$$\\frac{\\partial v_y}{\\partial x} = 6x\\cos y,\\qquad \\frac{\\partial v_x}{\\partial y} = x^3\\cos y$$\n$$\\omega_z = \\frac{1}{2}(6x - x^3)\\cos y \\not\\equiv 0$$\n   故 **(2) 为有旋流场**。\n\n(3) $v_x = k,\\; v_y = 0$（常数 $k$）：\n$$\\omega_z = \\frac{1}{2}(0 - 0) = 0$$\n   故 **(3) 为无旋流场**。\n\n(4) $v_x = \\dfrac{x}{x^2 + y^2},\\; v_y = \\dfrac{y}{x^2 + y^2}$（$(x,y)\\neq(0,0)$）：\n$$\\frac{\\partial v_y}{\\partial x} = \\frac{-2xy}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_x}{\\partial y} = \\frac{-2xy}{(x^2 + y^2)^2}$$\n$$\\omega_z = \\frac{1}{2}\\left[\\frac{-2xy}{(x^2 + y^2)^2} - \\frac{-2xy}{(x^2 + y^2)^2}\\right] = 0$$\n   故 **(4) 为无旋流场**（点源/汇流场，除原点奇点外处处无旋）。",
+          "explanation": "特别留意第 (2) 题陷阱：若粗心误将 $\\partial(3x^2\\cos y)/\\partial x = 6x\\cos y$ 与 $\\partial(x^3\\sin y)/\\partial y = x^3\\cos y$ 看成相等（或混淆了势函数求导顺序），就会误判为无旋，务必分别对 $x$、$y$ 严谨求偏导。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q13",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设空间不可压缩流体的两个分速为\n(1) $v_x = ax^2 + by^2 + cz^2,\\; v_y = -dxy - eyz - fzx$；\n(2) $v_x = \\ln\\left(\\frac{y^2}{b^2} + \\frac{z^2}{c^2}\\right),\\; v_y = \\sin\\left(\\frac{x^2}{a^2} + \\frac{z^2}{c^2}\\right)$\n其中 $a, b, c, d, e, f$ 均为常数。试求第三个分速 $v_z$。已知当 $z = 0$ 时 $v_z = 0$。",
+          "referenceAnswer": "空间不可压缩流体的连续性微分方程为：\n$$\\frac{\\partial v_x}{\\partial x} + \\frac{\\partial v_y}{\\partial y} + \\frac{\\partial v_z}{\\partial z} = 0 \\implies \\frac{\\partial v_z}{\\partial z} = -\\left(\\frac{\\partial v_x}{\\partial x} + \\frac{\\partial v_y}{\\partial y}\\right)$$\n\n(1) **求偏导并积分**：\n$$\\frac{\\partial v_x}{\\partial x} = 2ax,\\qquad \\frac{\\partial v_y}{\\partial y} = -dx - ez$$\n$$\\frac{\\partial v_z}{\\partial z} = -(2ax - dx - ez) = (d - 2a)x + ez$$\n   对 $z$ 积分得：\n$$v_z = (d - 2a)xz + \\frac{1}{2}ez^2 + \\varphi(x, y)$$\n   代入边界条件 $z = 0$ 时 $v_z = 0$，得 $\\varphi(x, y) = 0$，因此：\n$$v_z = (d - 2a)xz + \\frac{1}{2}ez^2$$\n\n(2) **求偏导并积分**：\n   注意到 $v_x$ 中不含自变量 $x$，$v_y$ 中不含自变量 $y$，因此：\n$$\\frac{\\partial v_x}{\\partial x} = 0,\\qquad \\frac{\\partial v_y}{\\partial y} = 0$$\n   代入连续性方程得：\n$$\\frac{\\partial v_z}{\\partial z} = 0 \\implies v_z = \\psi(x, y)$$\n   代入边界条件 $z = 0$ 时 $v_z = 0$，得 $\\psi(x, y) = 0$，因此：\n$$v_z \\equiv 0$$",
+          "explanation": "第 (2) 小题是专门检验偏导数基本功的典型题：$v_x$ 仅是 $(y,z)$ 的函数、$v_y$ 仅是 $(x,z)$ 的函数，因此各自对 $x$、对 $y$ 的偏导数均为零，无需对复杂的 $\\ln$ 和 $\\sin$ 求导。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q14",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "有两个不可压缩连续流场：\n(1) $v_x = ax^2 + by,\\; v_z = 0$；\n(2) $v_x = e^{-x}\\operatorname{ch} y + 1,\\; v_z = 0$\n求 $v_y$（设 $y = 0$ 时，$v_y = 0$）。",
+          "referenceAnswer": "因 $v_z = 0$，不可压缩流体连续性方程退化为二维形式：\n$$\\frac{\\partial v_x}{\\partial x} + \\frac{\\partial v_y}{\\partial y} = 0 \\implies \\frac{\\partial v_y}{\\partial y} = -\\frac{\\partial v_x}{\\partial x}$$\n\n(1) **$v_x = ax^2 + by$**：\n$$\\frac{\\partial v_x}{\\partial x} = 2ax \\implies \\frac{\\partial v_y}{\\partial y} = -2ax$$\n   对 $y$ 积分得 $v_y = -2axy + \\varphi(x, t)$。由 $y = 0$ 时 $v_y = 0$，得 $\\varphi(x, t) = 0$，故：\n$$v_y = -2axy$$\n\n(2) **$v_x = e^{-x}\\operatorname{ch} y + 1$**（其中 $\\operatorname{ch} y = \\cosh y = \\dfrac{e^y + e^{-y}}{2}$）：\n$$\\frac{\\partial v_x}{\\partial x} = -e^{-x}\\operatorname{ch} y \\implies \\frac{\\partial v_y}{\\partial y} = e^{-x}\\operatorname{ch} y$$\n   对 $y$ 积分得（注意 $\\int\\operatorname{ch} y\\,\\mathrm{d}y = \\operatorname{sh} y = \\sinh y$）：\n$$v_y = e^{-x}\\operatorname{sh} y + \\psi(x, t)$$\n   代入条件 $y = 0$ 时 $v_y = 0$，因 $\\operatorname{sh} 0 = 0$，故 $\\psi(x, t) = 0$，解得：\n$$v_y = e^{-x}\\operatorname{sh} y\\quad (\\text{即 } e^{-x}\\sinh y)$$",
+          "explanation": "注意双曲函数的求导与积分法则：$\\frac{\\mathrm{d}}{\\mathrm{d}y}\\operatorname{sh} y = \\operatorname{ch} y$，且在 $y = 0$ 处 $\\operatorname{ch} 0 = 1$ 而 $\\operatorname{sh} 0 = 0$；对 $x$ 求偏导时常数项 $1$ 与双曲余弦 $\\operatorname{ch} y$ 均视为与 $x$ 无关。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q15",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知某流场速度分布为\n$$v_x = yz + t, \\quad v_y = xz + t, \\quad v_z = xy$$\n试求：\n(1) 在 $t = 2$ 时刻空间点 $(1, 2, 3)$ 处流体的加速度；\n(2) 判断流场是否有旋。",
+          "referenceAnswer": "(1) **求 $t = 2$ 时 $(1, 2, 3)$ 处的流体加速度**：\n   先在 $t = 2, x = 1, y = 2, z = 3$ 处求得速度分量：\n$$v_x = 2\\times 3 + 2 = 8,\\qquad v_y = 1\\times 3 + 2 = 5,\\qquad v_z = 1\\times 2 = 2$$\n   利用三维欧拉加速度公式 $a_i = \\dfrac{\\partial v_i}{\\partial t} + v_x\\dfrac{\\partial v_i}{\\partial x} + v_y\\dfrac{\\partial v_i}{\\partial y} + v_z\\dfrac{\\partial v_i}{\\partial z}$：\n   - $a_x = 1 + v_x(0) + v_y(z) + v_z(y) = 1 + 5\\times 3 + 2\\times 2 = 20$\n   - $a_y = 1 + v_x(z) + v_y(0) + v_z(x) = 1 + 8\\times 3 + 2\\times 1 = 27$\n   - $a_z = 0 + v_x(y) + v_y(x) + v_z(0) = 8\\times 2 + 5\\times 1 = 21$\n   故加速度矢量为 $\\vec{a} = 20\\vec{i} + 27\\vec{j} + 21\\vec{k}$，大小为：\n$$|\\vec{a}| = \\sqrt{20^2 + 27^2 + 21^2} = \\sqrt{400 + 729 + 441} = \\sqrt{1570} \\approx 39.62$$\n\n(2) **判断流场是否有旋**：\n   计算三维旋转角速度矢量 $\\vec{\\omega} = (\\omega_x, \\omega_y, \\omega_z)$：\n$$\\omega_x = \\frac{1}{2}\\left(\\frac{\\partial v_z}{\\partial y} - \\frac{\\partial v_y}{\\partial z}\\right) = \\frac{1}{2}(x - x) = 0$$\n$$\\omega_y = \\frac{1}{2}\\left(\\frac{\\partial v_x}{\\partial z} - \\frac{\\partial v_z}{\\partial x}\\right) = \\frac{1}{2}(y - y) = 0$$\n$$\\omega_z = \\frac{1}{2}\\left(\\frac{\\partial v_y}{\\partial x} - \\frac{\\partial v_x}{\\partial y}\\right) = \\frac{1}{2}(z - z) = 0$$\n   由于全流场处处 $\\vec{\\omega} = \\vec{0}$，因此该流场**是无旋流场**。",
+          "explanation": "本题流场是典型的三维非定常无旋流（速度势函数为 $\\phi = xyz + t(x+y)$）。求某时刻定点加速度时，既可先写出解析表达式再代值，也可先算好该点的速度与各偏导数值再相乘累加。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-15（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q16",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "某二维不可压缩恒定无旋流场中，若速度 $v_x = Kxy$，试求 $v_y$。",
+          "referenceAnswer": "1. **利用二维不可压缩连续性方程求 $v_y$ 的一般积分形式**：\n$$\\frac{\\partial v_x}{\\partial x} + \\frac{\\partial v_y}{\\partial y} = 0 \\implies \\frac{\\partial v_y}{\\partial y} = -\\frac{\\partial v_x}{\\partial x} = -Ky$$\n   对 $y$ 积分（因流场恒定，积分函数不显含时间 $t$）：\n$$v_y = -\\frac{1}{2}Ky^2 + f(x)$$\n2. **利用二维无旋条件确定 $f(x)$**：\n   由无旋条件 $\\omega_z = \\dfrac{1}{2}\\left(\\dfrac{\\partial v_y}{\\partial x} - \\dfrac{\\partial v_x}{\\partial y}\\right) = 0$：\n$$\\frac{\\partial v_y}{\\partial x} = \\frac{\\partial v_x}{\\partial y} = Kx$$\n   将 $v_y = -\\dfrac{1}{2}Ky^2 + f(x)$ 对 $x$ 求偏导并比较，得：\n$$f'(x) = Kx \\implies f(x) = \\frac{1}{2}Kx^2 + C$$\n   其中 $C$ 为任意常数。因此速度分量为：\n$$v_y = \\frac{1}{2}K(x^2 - y^2) + C$$",
+          "explanation": "如果只用连续性方程，只能得到含待定函数 $f(x)$ 的通式；题目同时给出了「恒定」与「无旋」两个条件，利用 $\\partial v_y/\\partial x = \\partial v_x/\\partial y$ 才能把 $f(x)$ 唯一确定到仅差一个常数 $C$。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-16（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q17",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "若流体质点迹线方程为 $x = 1 + 0.01t^{\\frac{5}{2}}$，$y = 2 + 0.01t^{\\frac{5}{2}}$，$z = 3$，试求点 $(10, 11, 13)$ 处的加速度。",
+          "referenceAnswer": "已知流体质点的迹线参数方程（拉格朗日轨迹方程）为：\n$$x = 1 + 0.01t^{\\frac{5}{2}},\\qquad y = 2 + 0.01t^{\\frac{5}{2}},\\qquad z = 3$$\n1. **说明并核对所求点坐标**：\n   由迹线方程知该质点始终在 $z \\equiv 3$ 的水平面内运动（$z$ 坐标恒为 $3$）。将 $x = 10$ 与 $y = 11$ 分别代入得：\n$$10 = 1 + 0.01t^{\\frac{5}{2}} \\implies 0.01t^{\\frac{5}{2}} = 9,\\qquad 11 = 2 + 0.01t^{\\frac{5}{2}} \\implies 0.01t^{\\frac{5}{2}} = 9$$\n   两者给出完全一致的时间参数，可见原题中「$(10, 11, 13)$」的竖坐标 $13$ 应为「$3$」的印刷笔误（即实际所求为质点经过 $(10, 11, 3)$ 时的加速度）。由 $t^{\\frac{5}{2}} = 900$ 解得对应时刻：\n$$t = 900^{\\frac{2}{5}} = 30^{\\frac{4}{5}} \\approx 15.195\\ \\mathrm{s}$$\n\n2. **在拉格朗日描述下直接对时间 $t$ 求二阶导数得加速度**：\n   - 速度分量：\n$$v_x = \\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0.025t^{\\frac{3}{2}},\\qquad v_y = \\frac{\\mathrm{d}y}{\\mathrm{d}t} = 0.025t^{\\frac{3}{2}},\\qquad v_z = \\frac{\\mathrm{d}z}{\\mathrm{d}t} = 0$$\n   - 加速度分量：\n$$a_x = \\frac{\\mathrm{d}^2 x}{\\mathrm{d}t^2} = 0.0375t^{\\frac{1}{2}},\\qquad a_y = \\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} = 0.0375t^{\\frac{1}{2}},\\qquad a_z = 0$$\n\n3. **代入 $t = 900^{\\frac{2}{5}}$ 求加速度数值**（注意到 $t^{\\frac{1}{2}} = \\left(900^{\\frac{2}{5}}\\right)^{\\frac{1}{2}} = 900^{\\frac{1}{5}} = 30^{\\frac{2}{5}} \\approx 3.8984$）：\n$$a_x = a_y = 0.0375\\times 900^{\\frac{1}{5}} \\approx 0.1462\\ \\mathrm{m/s^2},\\qquad a_z = 0$$\n   加速度大小为：\n$$|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2} = 0.0375\\sqrt{2}\\times 900^{\\frac{1}{5}} \\approx 0.2067\\ \\mathrm{m/s^2}$$\n   方向沿第一象限角平分线（与 $+x$ 轴成 $45^\\circ$）。",
+          "explanation": "原教材印刷将点 $(10, 11, 3)$ 误印为 $(10, 11, 13)$（因为 $x=10, y=11$ 严格对应同一个 $t=900^{2/5}$，而质点轨迹恒满足 $z=3$，若真取 $z=13$ 则该质点永远不会经过此空间点）。解题时需按拉格朗日迹线方程对 $t$ 连续求二阶导数，再利用 $x,y$ 反解对应时刻 $t$。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-17（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q18",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "某二维流场速度分布为\n$$v_x = x + t, \\quad v_y = y + t$$\n当 $t = 1$ 时刻流体质点位于 $(1, 2)$ 位置时，求迹线方程。",
+          "referenceAnswer": "1. **列写迹线微分方程组**：\n$$\\begin{cases} \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = x + t \\\\[6pt] \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = y + t \\end{cases}$$\n2. **求解一阶线性常微分方程**：\n   对 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} - x = t$，乘以积分因子 $e^{-t}$：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}(x e^{-t}) = t e^{-t} \\implies x e^{-t} = -(t + 1)e^{-t} + C_1 \\implies x(t) = C_1 e^t - t - 1$$\n   同理求得 $y(t)$ 通解：\n$$y(t) = C_2 e^t - t - 1$$\n3. **代入初始条件 $t = 1$ 时 $x = 1,\\ y = 2$ 定常数**：\n$$1 = C_1 e - 1 - 1 \\implies C_1 = 3e^{-1}$$\n$$2 = C_2 e - 1 - 1 \\implies C_2 = 4e^{-1}$$\n   得到迹线的参数方程：\n$$\\begin{cases} x = 3e^{t-1} - t - 1 \\\\ y = 4e^{t-1} - t - 1 \\end{cases}$$\n4. **消去参数 $t$ 得直角坐标形式迹线方程**：\n   两式相减得 $y - x = e^{t-1}$（故 $y > x$，且 $t - 1 = \\ln(y - x)$），代回 $x$ 式：\n$$x = 3(y - x) - [1 + \\ln(y - x)] - 1 \\implies 4x - 3y + \\ln(y - x) + 2 = 0$$",
+          "explanation": "本题两分量方程结构对称且恰好能把参数 $t$ 彻底消去：先算出差值 $y - x = e^{t-1}$ 即可避免求解超越方程直接得到显式直角坐标迹线方程；若对参数方程求导亦可轻松验证 $\\mathrm{d}x/\\mathrm{d}t = x+t$、$\\mathrm{d}y/\\mathrm{d}t = y+t$ 且 $t=1$ 时过 $(1,2)$。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-18（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q19",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知某流场速度分布为\n$$v_x = K_1 e^t - 3, \\quad v_y = K_2 e^t + 5$$\n试求：\n(1) $t = 0$ 时刻位于 $(1, 2)$ 点流体质点的迹线方程；\n(2) $t = 0$ 时刻过 $(3, 5)$ 点的流线方程。",
+          "referenceAnswer": "(1) **求 $t = 0$ 时刻位于 $(1, 2)$ 点质点的迹线方程**（$K_1, K_2$ 为流场常数）：\n   列写迹线微分方程组并直接对 $t$ 积分：\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = K_1 e^t - 3 \\implies x = K_1 e^t - 3t + C_1$$\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}t} = K_2 e^t + 5 \\implies y = K_2 e^t + 5t + C_2$$\n   代入初始条件 $t = 0$ 时 $x = 1,\\ y = 2$：\n$$1 = K_1 - 0 + C_1 \\implies C_1 = 1 - K_1$$\n$$2 = K_2 + 0 + C_2 \\implies C_2 = 2 - K_2$$\n   故迹线参数方程为：\n$$\\begin{cases} x = K_1(e^t - 1) - 3t + 1 \\\\ y = K_2(e^t - 1) + 5t + 2 \\end{cases}$$\n   消去指数项 $e^t - 1$ 亦可写成关系式：$K_2(x + 3t - 1) = K_1(y - 5t - 2)$。\n\n(2) **求 $t = 0$ 时刻过 $(3, 5)$ 点的流线方程**：\n   在 $t = 0$ 时刻，全场速度分量为空间常矢量：\n$$v_x = K_1 - 3,\\qquad v_y = K_2 + 5$$\n   代入流线微分方程 $\\dfrac{\\mathrm{d}x}{K_1 - 3} = \\dfrac{\\mathrm{d}y}{K_2 + 5}$ 积分并代入点 $(3, 5)$，得过 $(3, 5)$ 点的直线流线方程：\n$$(K_2 + 5)(x - 3) = (K_1 - 3)(y - 5)$$\n   （特例：若 $K_1 = 3$ 且 $K_2 \\neq -5$，流线为竖直线 $x = 3$；若 $K_2 = -5$ 且 $K_1 \\neq 3$，流线为水平线 $y = 5$。）",
+          "explanation": "本流场虽然速度是空间均匀的（不显含 $x, y$），但因为显含时间 $t$ 仍属于非恒定流动：任意瞬时的流线是一族平行直线，而质点迹线则随时间弯曲变化，两者并不重合。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-19（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q20",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "某不可压缩流体二维流动速度场为\n(1) $v_x = 1,\\; v_y = t$；\n(2) $v_x = 1 + y,\\; v_y = 1 + at$\n试求 $t = 0$ 时刻位于 $A(0, 0)$ 点的流体质点的流线方程，式中 $a$ 为常数。",
+          "referenceAnswer": "按标准运动学题意，求「$t = 0$ 时刻位于 $A(0, 0)$ 点的流体质点（在该时刻）的流线方程」，即求 $t = 0$ 瞬时经过空间点 $A(0, 0)$ 的流线方程：\n\n(1) **对于 $v_x = 1,\\; v_y = t$**：\n   在 $t = 0$ 时刻，$v_x = 1,\\; v_y = 0$。由流线微分方程 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\dfrac{v_y}{v_x} = 0$，得 $y = C$。\n   代入点 $A(0, 0)$，得 $C = 0$，故所求流线方程为：\n$$y = 0$$\n   （注：若追踪该质点运动至任意时刻 $t$，其迹线位置为 $x(t) = t,\\ y(t) = \\frac{1}{2}t^2$，则 $t$ 时刻过该质点瞬时位置的流线为 $y - \\frac{1}{2}t^2 = t(x - t)$，即 $y = tx - \\frac{1}{2}t^2$。）\n\n(2) **对于 $v_x = 1 + y,\\; v_y = 1 + at$**：\n   在 $t = 0$ 时刻，$v_x = 1 + y,\\; v_y = 1$。\n   代入流线微分方程：\n$$\\frac{\\mathrm{d}x}{1 + y} = \\frac{\\mathrm{d}y}{1} \\implies \\mathrm{d}x = (1 + y)\\,\\mathrm{d}y$$\n   积分得流线方程族：\n$$x = y + \\frac{1}{2}y^2 + C$$\n   代入点 $A(0, 0)$，得 $C = 0$，故所求流线方程为：\n$$x = y + \\frac{1}{2}y^2$$\n   （注：若追踪该质点至任意时刻 $t$，由 $\\frac{\\mathrm{d}y}{\\mathrm{d}t}=1+at$ 得 $y(t) = t + \\frac{a}{2}t^2$，$x(t) = t + \\frac{1}{2}t^2 + \\frac{a}{6}t^3$，此时刻过该质点的瞬时流线为 $(1+at)[x - x(t)] = y + \\frac{1}{2}y^2 - y(t) - \\frac{1}{2}y(t)^2$。）",
+          "explanation": "流线方程具有瞬时性：题目指定了 $t = 0$ 时刻质点所在位置 $A(0,0)$，先将 $t = 0$ 代入速度场冻结时间，再积分流线微分方程并过 $(0,0)$ 即可得到简洁结果；补充的任意时刻 $t$ 表达式亦可供延拓对照。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-20（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q21",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "若不可压缩流场速度分布为\n$$v_x = x + at, \\quad v_y = -y + at$$\n式中 $a$ 为常数。试求 $t = 1$ 时过点 $(1, 2)$ 的迹线和流线方程。",
+          "referenceAnswer": "1. **求 $t = 1$ 时过 $(1, 2)$ 点的迹线方程**：\n   列写迹线微分方程组：\n$$\\begin{cases} \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} - x = at \\\\[6pt] \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} + y = at \\end{cases}$$\n   分别乘以积分因子 $e^{-t}$ 和 $e^t$ 求解通解：\n$$x(t) = C_1 e^t - a(t + 1),\\qquad y(t) = C_2 e^{-t} + a(t - 1)$$\n   代入 $t = 1$ 时过点 $(1, 2)$ 的条件：\n$$x(1) = C_1 e - 2a = 1 \\implies C_1 = (1 + 2a)e^{-1}$$\n$$y(1) = C_2 e^{-1} + 0 = 2 \\implies C_2 = 2e$$\n   故所求迹线参数方程为：\n$$\\begin{cases} x = (1 + 2a)e^{t-1} - a(t + 1) \\\\ y = 2e^{1-t} + a(t - 1) \\end{cases}$$\n\n2. **求 $t = 1$ 时过 $(1, 2)$ 点的流线方程**：\n   冻结 $t = 1$ 得该瞬时速度场 $v_x = x + a,\\; v_y = -y + a$。\n   代入流线微分方程：\n$$\\frac{\\mathrm{d}x}{x + a} = \\frac{\\mathrm{d}y}{-(y - a)} \\implies \\frac{\\mathrm{d}(x+a)}{x+a} + \\frac{\\mathrm{d}(y-a)}{y-a} = 0$$\n   积分得一般流线方程族：\n$$(x + a)(y - a) = C$$\n   代入点 $(1, 2)$ 得 $C = (1 + a)(2 - a)$，故所求流线方程为：\n$$(x + a)(y - a) = (1 + a)(2 - a)$$",
+          "explanation": "将算得的参数方程代入原微分方程和条件 $t=1$ 即可自我验算：$\\mathrm{d}x/\\mathrm{d}t = (1+2a)e^{t-1}-a = x + at$，$\\mathrm{d}y/\\mathrm{d}t = -2e^{1-t}+a = -y+at$，且在 $t=1$ 处精确取 $(1,2)$；由于流动非定常（$a\\neq 0$），迹线与流线并不重合。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-21（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q22",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知某三维流场中两个速度分量为\n(1) $v_x = 7x,\\; v_y = -5y$；\n(2) $v_x = \\ln\\left(\\frac{y^2}{b^2} + \\frac{z^2}{c^2}\\right),\\; v_y = \\sin\\left(\\frac{x^2}{a^2} + \\frac{z^2}{c^2}\\right)$；\n(3) $v_x = x^2 + z^2 + 5,\\; v_y = y^2 + z^2$；\n(4) $v_x = xyzt,\\; v_y = -xyzt^2$\n式中 $a, b, c$ 为常数。设 $z = 0$ 处，$v_z = 0$，试求速度 $v_z$。",
+          "referenceAnswer": "由三维不可压缩流体连续性微分方程 $\\dfrac{\\partial v_x}{\\partial x} + \\dfrac{\\partial v_y}{\\partial y} + \\dfrac{\\partial v_z}{\\partial z} = 0$ 及边界条件 $v_z|_{z=0} = 0$，得：\n$$v_z = -\\int_0^z \\left(\\frac{\\partial v_x}{\\partial x} + \\frac{\\partial v_y}{\\partial y}\\right)\\mathrm{d}z$$\n\n(1) $\\dfrac{\\partial v_x}{\\partial x} = 7,\\ \\dfrac{\\partial v_y}{\\partial y} = -5 \\implies \\dfrac{\\partial v_z}{\\partial z} = -2 \\implies v_z = -2z$。\n\n(2) $v_x$ 不含 $x$ 且 $v_y$ 不含 $y$，故 $\\dfrac{\\partial v_x}{\\partial x} = 0,\\ \\dfrac{\\partial v_y}{\\partial y} = 0 \\implies \\dfrac{\\partial v_z}{\\partial z} = 0 \\implies v_z = 0$。\n\n(3) $\\dfrac{\\partial v_x}{\\partial x} = 2x,\\ \\dfrac{\\partial v_y}{\\partial y} = 2y \\implies \\dfrac{\\partial v_z}{\\partial z} = -2(x + y) \\implies v_z = -2(x + y)z$。\n\n(4) $\\dfrac{\\partial v_x}{\\partial x} = yzt,\\ \\dfrac{\\partial v_y}{\\partial y} = -xzt^2 \\implies \\dfrac{\\partial v_z}{\\partial z} = (xt^2 - yt)z$，对 $z$ 积分得：\n$$v_z = \\frac{1}{2}t(tx - y)z^2$$",
+          "explanation": "此类由已知两分速反求第三分速的题型均默认流体不可压缩（$\\nabla\\cdot\\vec{v}=0$）；第 (4) 小题中速度含 $t$，但连续性方程在非恒定不可压缩流场中形式不变，求偏导和积分时只需把 $x, y, t$ 视作与 $z$ 无关的参量即可。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-22（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q23",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设二维不可压缩流场速度分布为\n(1) $v_x = K\\left(\\frac{x}{x^2 + y^2}\\right),\\; v_y = K\\left(\\frac{y}{x^2 + y^2}\\right)$；\n(2) $v_x = Kt\\left[\\frac{y^2 - x^2}{(x^2 + y^2)^2}\\right],\\; v_y = 2Kt\\left[\\frac{xy}{(x^2 + y^2)^2}\\right]$\n式中 $K$ 为常数。试求加速度表达式。",
+          "referenceAnswer": "利用二维欧拉随体导数求加速度 $a_x = \\dfrac{\\partial v_x}{\\partial t} + v_x\\dfrac{\\partial v_x}{\\partial x} + v_y\\dfrac{\\partial v_x}{\\partial y}$，$a_y = \\dfrac{\\partial v_y}{\\partial t} + v_x\\dfrac{\\partial v_y}{\\partial x} + v_y\\dfrac{\\partial v_y}{\\partial y}$：\n\n(1) **恒定流场**（当地加速度为 $0$）：\n$$\\frac{\\partial v_x}{\\partial x} = K\\frac{y^2 - x^2}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_x}{\\partial y} = K\\frac{-2xy}{(x^2 + y^2)^2}$$\n$$\\frac{\\partial v_y}{\\partial x} = K\\frac{-2xy}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_y}{\\partial y} = K\\frac{x^2 - y^2}{(x^2 + y^2)^2}$$\n   代入计算得：\n$$a_x = K^2\\frac{x(y^2 - x^2) - 2xy^2}{(x^2 + y^2)^3} = -\\frac{K^2 x}{(x^2 + y^2)^2}$$\n$$a_y = K^2\\frac{-2x^2 y + y(x^2 - y^2)}{(x^2 + y^2)^3} = -\\frac{K^2 y}{(x^2 + y^2)^2}$$\n\n(2) **非恒定流场**（按题给 $+2Kt\\,\\dfrac{xy}{(x^2+y^2)^2}$ 展开计算）：\n   - 当地加速度：\n$$\\frac{\\partial v_x}{\\partial t} = \\frac{K(y^2 - x^2)}{(x^2 + y^2)^2},\\qquad \\frac{\\partial v_y}{\\partial t} = \\frac{2Kxy}{(x^2 + y^2)^2}$$\n   - 迁移加速度（经 SymPy 符号化简）：\n$$v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y} = -\\frac{2K^2 t^2 x(x^4 - 10x^2 y^2 + 5y^4)}{(x^2 + y^2)^5}$$\n$$v_x\\frac{\\partial v_y}{\\partial x} + v_y\\frac{\\partial v_y}{\\partial y} = \\frac{2K^2 t^2 y(5x^4 - 10x^2 y^2 + y^4)}{(x^2 + y^2)^5}$$\n   - 合成总加速度：\n$$a_x = \\frac{K(y^2 - x^2)}{(x^2 + y^2)^2} - \\frac{2K^2 t^2 x(x^4 - 10x^2 y^2 + 5y^4)}{(x^2 + y^2)^5}$$\n$$a_y = \\frac{2Kxy}{(x^2 + y^2)^2} + \\frac{2K^2 t^2 y(5x^4 - 10x^2 y^2 + y^4)}{(x^2 + y^2)^5}$$",
+          "explanation": "本题与习题 3-7 表达式结构相同（把常量 $\\frac{m}{2\\pi}$ 与 $k$ 统一记为 $K$）。同样需要注意第 (2) 问原题 $v_y$ 含正号 $+2Kt\\frac{xy}{(x^2+y^2)^2}$，并非严格不可压缩无旋偶极子（后者 $v_y$ 为负号，迁移项为 $-\\frac{2K^2 t^2 (x,y)}{(x^2+y^2)^3}$），解题时应按题面原始式严谨求导。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-23（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q24",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "设某二维流场速度分布为\n$$v_x = xyt, \\quad v_y = x + y + e^t + e^{-t}$$\n试确定迹线方程和加速度。",
+          "referenceAnswer": "1. **求加速度表达式**：\n   由二维欧拉随体导数直接求导：\n   - $x$ 方向加速度：\n$$a_x = \\frac{\\partial v_x}{\\partial t} + v_x\\frac{\\partial v_x}{\\partial x} + v_y\\frac{\\partial v_x}{\\partial y} = xy + (xyt)(yt) + (x + y + e^t + e^{-t})(xt)$$\n$$= xy + xy^2 t^2 + xt(x + y + e^t + e^{-t})$$\n   - $y$ 方向加速度：\n$$a_y = \\frac{\\partial v_y}{\\partial t} + v_x\\frac{\\partial v_y}{\\partial x} + v_y\\frac{\\partial v_y}{\\partial y} = (e^t - e^{-t}) + xyt(1) + (x + y + e^t + e^{-t})(1)$$\n$$= x + y + xyt + 2e^t$$\n\n2. **确定迹线方程**：\n   迹线由以下一阶耦合非线性常微分方程组（设初始时刻 $t = t_0$ 时质点位于 $(x_0, y_0)$）唯一确定：\n$$\\begin{cases} \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = xyt, & x(t_0) = x_0 \\\\[6pt] \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = x + y + e^t + e^{-t}, & y(t_0) = y_0 \\end{cases}$$\n   分别对两式用积分因子形式积分，可写为隐式耦合积分方程组：\n$$\\begin{cases} x(t) = x_0\\exp\\!\\left(\\displaystyle\\int_{t_0}^t \\tau y(\\tau)\\,\\mathrm{d}\\tau\\right) \\\\[10pt] y(t) = y_0 e^{t - t_0} + \\displaystyle\\int_{t_0}^t e^{t - \\tau}\\left[x(\\tau) + e^\\tau + e^{-\\tau}\\right]\\mathrm{d}\\tau \\end{cases}$$\n   **解析可解性说明**：\n   - 当 $x_0 = 0$ 时，由第一式得不变流线 $x(t) \\equiv 0$，代入第二式得精确封闭解（以 $t_0 = 0$ 为例）：$y(t) = \\left(y_0 + \\dfrac{1}{2}\\right)e^t + t e^t - \\dfrac{1}{2}e^{-t}$；\n   - 对一般初始点 $x_0 \\neq 0$，由于第一式包含乘积耦合项 $xyt$，消元后化为二阶非线性变系数微分方程，**不存在初等函数封闭解析解**，工程上需结合给定初值 $(x_0, y_0)$ 对上述微分方程组作数值积分（如 Runge-Kutta 法）求得迹线。",
+          "explanation": "本题中加速度的求取是完全初等且整洁的（尤其 $a_y$ 中 $e^{-t}$ 与 $-e^{-t}$ 恰好相消简化为 $2e^t$）；而迹线微分方程组 $\\dot{x}=xyt,\\ \\dot{y}=x+y+e^t+e^{-t}$ 在一般情形下属于强耦合非线性非自治系统，没有初等闭式解，应如实给出标准微分方程与积分表达并指明数值求解路径。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-24（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q25",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知某二维不可压缩流体恒定流场速度分量为\n$$v_x = ax^2 - bx + by$$\n试求速度分量 $v_y$。",
+          "referenceAnswer": "由二维不可压缩流体连续性微分方程：\n$$\\frac{\\partial v_x}{\\partial x} + \\frac{\\partial v_y}{\\partial y} = 0$$\n对已知速度分量 $v_x$ 求关于 $x$ 的偏导数（其中 $by$ 不含 $x$，偏导数为 $0$）：\n$$\\frac{\\partial v_x}{\\partial x} = 2ax - b$$\n代入连续性方程得：\n$$\\frac{\\partial v_y}{\\partial y} = -\\frac{\\partial v_x}{\\partial x} = b - 2ax$$\n对 $y$ 积分（因流场恒定，积分常数仅可为 $x$ 的任意函数 $f(x)$，不含时间 $t$）：\n$$v_y = (b - 2ax)y + f(x)$$",
+          "explanation": "注意两点：(1) 题干未给出 $y=0$ 处的边界值，因此积分后必须保留关于 $x$ 的任意函数 $f(x)$，不能擅自设为零；(2) 因题目明确是「恒定流场」，$f(x)$ 不应包含时间 $t$。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-25（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q26",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "由空气预热器经过两条管道送往锅炉喷燃器的空气的质量流量 $q_m = 8\\,000\\ \\mathrm{kg/h}$，气温 $400^\\circ\\mathrm{C}$，管道截面尺寸均为 $400 \\times 600\\ \\mathrm{mm^2}$。已知标准状态($0^\\circ\\mathrm{C}, 101\\,325\\ \\mathrm{Pa}$)下空气密度 $\\rho_0 = 1.29\\ \\mathrm{kg/m^3}$，求输气管道中空气的平均流速。",
+          "referenceAnswer": "1. **换算总质量流量与输气管道总截面积**：\n   两条并联相同矩形管道的总质量流量与总过流断面积分别为：\n$$q_m = \\frac{8000}{3600} = \\frac{20}{9} \\approx 2.222\\ \\mathrm{kg/s}$$\n$$A_{\\text{总}} = 2\\times(0.4\\times 0.6) = 0.48\\ \\mathrm{m^2}$$\n2. **计算 $400^\\circ\\mathrm{C}$ 下的空气密度 $\\rho$**（近常压输送，近似取 $p \\approx p_0 = 101\\,325\\ \\mathrm{Pa}$）：\n   由理想气体状态方程 $p = \\rho R T$，等压下密度与绝对温度成反比（$T_0 = 273.15\\ \\mathrm{K}$，$T = 400 + 273.15 = 673.15\\ \\mathrm{K}$）：\n$$\\rho = \\rho_0\\frac{T_0}{T} = 1.29\\times\\frac{273.15}{673.15} \\approx 0.5235\\ \\mathrm{kg/m^3}$$\n3. **计算体积流量与平均流速**：\n$$q_V = \\frac{q_m}{\\rho} = \\frac{2.2222}{0.52345} \\approx 4.245\\ \\mathrm{m^3/s}$$\n$$v = \\frac{q_V}{A_{\\text{总}}} = \\frac{4.2453}{0.48} \\approx 8.84\\ \\mathrm{m/s}$$\n（若取 $T = t + 273$ 计，则 $\\rho \\approx 0.5233\\ \\mathrm{kg/m^3}$，$v \\approx 8.85\\ \\mathrm{m/s}$；注：若将 $q_m$ 理解为单管质量流量，则单管流速为上述结果的 2 倍，即约 $17.69\\ \\mathrm{m/s}$。）",
+          "explanation": "本题考察可压缩气体在变温定常管道流动中的质量守恒（$q_m = \\rho q_V = \\rho v A$）。核心是先用热力学温度比 $\\frac{273.15}{400+273.15}$ 把标准态密度 $\\rho_0$ 换算到工作温度 $400^\\circ\\mathrm{C}$ 的密度，同时不要漏乘两条并联管道的系数 2。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-26（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q27",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "如图所示，流体穿过半径 $R = 0.5\\ \\mathrm{m}$ 的球面流出，球面上各点垂直于球面的流速分量为 $v = 2\\ \\mathrm{m/s}$，试求流量 $q_V$。并求经过 $10\\ \\mathrm{s}$ 流出的流体体积 $V$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_3_27_1.png",
+              "caption": "题 3-27 图"
+            }
+          ],
+          "referenceAnswer": "1. **计算半径 $R = 0.5\\ \\mathrm{m}$ 的球表面积**：\n$$A = 4\\pi R^2 = 4\\pi\\times 0.5^2 = \\pi \\approx 3.142\\ \\mathrm{m^2}$$\n2. **求穿过球面的体积流量 $q_V$**：\n   由于球面上各点流速均垂直于球面且大小相等（法向流速 $v_n = v = 2\\ \\mathrm{m/s}$），故：\n$$q_V = \\iint_A v_n\\,\\mathrm{d}A = v A = 2\\pi \\approx 6.283\\ \\mathrm{m^3/s}$$\n3. **求经过 $t = 10\\ \\mathrm{s}$ 流出的流体体积 $V$**：\n$$V = q_V\\cdot t = 2\\pi\\times 10 = 20\\pi \\approx 62.83\\ \\mathrm{m^3}$$",
+          "explanation": "体积流量定义为控制面上的法向速度通量 $q_V = \\iint_A \\vec{v}\\cdot\\mathrm{d}\\vec{A}$。本题球面就是正交过流曲面，直接用球面积 $4\\pi R^2$ 乘以法向流速即可。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-27（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q28",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "有油流从垂直安放的圆管口流出(如图)，如管径 $d_1 = 10\\ \\mathrm{cm}$，管口平均流速为 $V_1 = 1.4\\ \\mathrm{m/s}$，若管口下方 $h = 1.5\\ \\mathrm{m}$ 处的流速 $V_2 = 5.6\\ \\mathrm{m/s}$，求该处油柱的直径 $d_2$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_3_28_1.png",
+              "caption": "题 3-28 图"
+            }
+          ],
+          "referenceAnswer": "油液为不可压缩流体，在恒定自由射流过程中满足总流连续性方程：\n$$q_V = V_1 A_1 = V_2 A_2 \\implies V_1\\frac{\\pi d_1^2}{4} = V_2\\frac{\\pi d_2^2}{4}$$\n解得下方油柱直径 $d_2$：\n$$d_2 = d_1\\sqrt{\\frac{V_1}{V_2}} = 10\\times\\sqrt{\\frac{1.4}{5.6}} = 10\\times\\sqrt{\\frac{1}{4}} = 5\\ \\mathrm{cm} = 0.05\\ \\mathrm{m}$$",
+          "explanation": "自由下落油柱受重力加速后流速增大，由连续性方程必使横截面积缩小。注：题中所给下方 $h = 1.5\\ \\mathrm{m}$ 处流速 $V_2 = 5.6\\ \\mathrm{m/s}$ 与自由落体加速估算 $\\sqrt{V_1^2 + 2gh} = \\sqrt{1.4^2 + 2\\times 9.81\\times 1.5} \\approx 5.603\\ \\mathrm{m/s}$ 相吻合，求解 $d_2$ 时直接用已知 $V_2 = 5.6\\ \\mathrm{m/s}$ 即可。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-28（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q29",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "如图所示，直径为 $d = 46\\ \\mathrm{mm}$ 的柱塞在与它同心、直径为 $D = 50\\ \\mathrm{mm}$ 的油缸中移动，移动速度 $V_1 = 75\\ \\mathrm{mm/s}$。油缸内充满油液。求环形缝隙中油液的流速 $V_2$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_3_29_1.png",
+              "caption": "题 3-29 图"
+            }
+          ],
+          "referenceAnswer": "由题图知，柱塞以速度 $V_1$ 向上推入封闭顶端的油缸中，由于油液不可压缩，柱塞每单位时间排挤的油液体积必然全部通过柱塞与油缸之间的同心环形缝隙向下流出。\n\n1. **列写体积守恒（连续性）方程**：\n   柱塞排挤油液的体积流量等于环隙截面平均流速与环隙面积之积：\n$$V_1\\cdot\\frac{\\pi d^2}{4} = V_2\\cdot\\frac{\\pi(D^2 - d^2)}{4}$$\n2. **解出环形缝隙内油液的绝对平均流速 $V_2$**：\n$$V_2 = V_1\\frac{d^2}{D^2 - d^2} = 75\\times\\frac{46^2}{50^2 - 46^2} = 75\\times\\frac{2116}{384} = \\frac{158\\,700}{384} \\approx 413.28\\ \\mathrm{mm/s} \\approx 0.413\\ \\mathrm{m/s}$$\n   方向竖直向下（与柱塞移动方向相反）。\n   （注：若相对于运动柱塞本身观察，油液通过环隙的相对流速为 $V_{2,\\text{相对}} = V_2 + V_1 = V_1\\dfrac{D^2}{D^2 - d^2} \\approx 488.28\\ \\mathrm{mm/s}$。）",
+          "explanation": "对固定油缸作控制体（或以固定端为参考系），通过柱塞下端面进入缸筒的油柱流量为 $V_1 A_d$，通过外环隙流出的流量为 $V_2 A_{\\text{环}}$；若套用过流截面不变的简单管流思路而错用 $D^2$ 代替 $D^2-d^2$，或忘记减去柱塞截面积，都会算错。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-29（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch03-q30",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "如图所示水平放置水的分支管路，已知 $D = 100\\ \\mathrm{mm}$，$q_V = 15\\ \\mathrm{L/s}$，$d_1 = d_2 = 25\\ \\mathrm{mm}$，$d_3 = 50\\ \\mathrm{mm}$，$q_{V1} = 3q_{V3}$，$V_2 = 4\\ \\mathrm{m/s}$。求 $q_{V1}$，$q_{V2}$，$q_{V3}$，$V_1$，$V_3$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_3_30_1.png",
+              "caption": "题 3-30 图"
+            }
+          ],
+          "referenceAnswer": "统一换算为国际单位：$q_V = 15\\ \\mathrm{L/s} = 0.015\\ \\mathrm{m^3/s}$，$d_1 = d_2 = 0.025\\ \\mathrm{m}$，$d_3 = 0.050\\ \\mathrm{m}$。\n\n1. **求第 2 支管体积流量 $q_{V2}$**：\n$$A_2 = \\frac{\\pi d_2^2}{4} = \\frac{\\pi\\times 0.025^2}{4} \\approx 4.909\\times 10^{-4}\\ \\mathrm{m^2}$$\n$$q_{V2} = V_2 A_2 = 4\\times 4.9087\\times 10^{-4} \\approx 1.9635\\times 10^{-3}\\ \\mathrm{m^3/s} \\approx 1.963\\ \\mathrm{L/s}$$\n\n2. **由节点 $B$ 不可压缩连续性方程求 $q_{V1}$ 与 $q_{V3}$**：\n   主干管总流量等于三支管流量之和：$q_V = q_{V1} + q_{V2} + q_{V3}$。\n   代入 $q_{V1} = 3q_{V3}$：\n$$3q_{V3} + q_{V3} = q_V - q_{V2} = 15 - 1.9635 = 13.0365\\ \\mathrm{L/s}$$\n$$q_{V3} = \\frac{13.0365}{4} \\approx 3.259\\ \\mathrm{L/s}\\ (3.259\\times 10^{-3}\\ \\mathrm{m^3/s})$$\n$$q_{V1} = 3q_{V3} \\approx 9.777\\ \\mathrm{L/s}\\ (9.777\\times 10^{-3}\\ \\mathrm{m^3/s})$$\n\n3. **求支管 1 与支管 3 的平均流速 $V_1$、$V_3$**：\n   因 $d_1 = d_2 = 0.025\\ \\mathrm{m}$，则 $A_1 = A_2 \\approx 4.909\\times 10^{-4}\\ \\mathrm{m^2}$；支管 3 面积 $A_3 = \\dfrac{\\pi d_3^2}{4} = \\dfrac{\\pi\\times 0.050^2}{4} \\approx 1.9635\\times 10^{-3}\\ \\mathrm{m^2}$。\n$$V_1 = \\frac{q_{V1}}{A_1} = \\frac{9.7774\\times 10^{-3}}{4.9087\\times 10^{-4}} \\approx 19.92\\ \\mathrm{m/s}$$\n$$V_3 = \\frac{q_{V3}}{A_3} = \\frac{3.2591\\times 10^{-3}}{1.9635\\times 10^{-3}} \\approx 1.66\\ \\mathrm{m/s}$$",
+          "explanation": "分支管路满足节点质量守恒（不可压缩时即体积流量守恒 $q_V = q_{V1}+q_{V2}+q_{V3}$）。计算时务必把流量 $\\mathrm{L/s}$ 换算成 $\\mathrm{m^3/s}$（$1\\ \\mathrm{L/s} = 10^{-3}\\ \\mathrm{m^3/s}$）后再除以平方米截面积求流速，可校验 $q_{V1}+q_{V2}+q_{V3} = 9.777 + 1.963 + 3.259 = 14.999\\ \\mathrm{L/s} \\approx 15\\ \\mathrm{L/s}$。",
+          "source": "《工程流体力学（第 3 版）》第 3 章 流体运动学 · 习题 3-30（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本卷整理自《工程流体力学（第 3 版）》第 3 章 流体运动学课后全部 30 道习题（第 1–4 题为选择题，按每题 4 分估算；第 5–30 题为思考、推导与计算题，按每题 10 分估算，满分 276 分，建议用时 120 分钟）。",
+    "原教材未附习题参考答案，本卷全部解答、公式推导与数值结果均由 AI 独立演算并通过 Python（math/SymPy）程序核验，仅供参考；对原教材题面存在的个别印刷细节（如 3-7(2)/3-23(2) 偶极子符号、3-17 给定点竖坐标 13 与轨迹 z=3 的差异），均已按原题演算并在解析中明确说明。"
+  ]
+}

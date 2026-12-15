@@ -1,0 +1,190 @@
+/* 作业总包解析文档排版 */
+
+.hw-doc {
+  color: #3f3f46;
+  font-size: 14px;
+  line-height: 1.85;
+  word-break: break-word;
+}
+
+.dark .hw-doc {
+  color: #d4d4d8;
+}
+
+.hw-doc h1,
+.hw-doc h2,
+.hw-doc h3,
+.hw-doc h4 {
+  color: #18181b;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 1.4em 0 0.55em;
+}
+
+.dark .hw-doc h1,
+.dark .hw-doc h2,
+.dark .hw-doc h3,
+.dark .hw-doc h4 {
+  color: #f4f4f5;
+}
+
+.hw-doc h1 {
+  font-size: 1.55rem;
+  margin-top: 0.2em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid rgba(113, 113, 122, 0.2);
+}
+
+.hw-doc h2 {
+  font-size: 1.22rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid rgba(113, 113, 122, 0.14);
+}
+
+.hw-doc h3 {
+  font-size: 1.05rem;
+  color: #0f766e;
+}
+
+.dark .hw-doc h3 {
+  color: #5eead4;
+}
+
+.hw-doc h4 {
+  font-size: 0.95rem;
+}
+
+.hw-doc p {
+  margin: 0.65em 0;
+}
+
+.hw-doc strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.dark .hw-doc strong {
+  color: #fafafa;
+}
+
+.hw-doc a {
+  color: #0d9488;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hw-doc ul,
+.hw-doc ol {
+  margin: 0.6em 0;
+  padding-left: 1.4em;
+}
+
+.hw-doc li {
+  margin: 0.22em 0;
+}
+
+.hw-doc li::marker {
+  color: #d97706;
+}
+
+.hw-doc blockquote {
+  margin: 0.8em 0;
+  padding: 0.55em 0.9em;
+  border-left: 3px solid rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.07);
+  border-radius: 0 8px 8px 0;
+  color: #52525b;
+}
+
+.dark .hw-doc blockquote {
+  background: rgba(245, 158, 11, 0.08);
+  color: #d4d4d8;
+}
+
+.hw-doc blockquote p {
+  margin: 0.25em 0;
+}
+
+.hw-doc hr {
+  border: 0;
+  border-top: 1px solid rgba(113, 113, 122, 0.2);
+  margin: 1.4em 0;
+}
+
+.hw-doc pre {
+  margin: 0.8em 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  border: 1px solid rgba(113, 113, 122, 0.16);
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.dark .hw-doc pre {
+  background: #0e0e11;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+}
+
+.hw-doc pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+}
+
+.hw-doc code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(113, 113, 122, 0.14);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  color: #9a3412;
+}
+
+.dark .hw-doc code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fcd34d;
+}
+
+.hw-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  font-size: 12.5px;
+}
+
+.hw-doc thead th {
+  background: rgba(113, 113, 122, 0.12);
+  color: #27272a;
+  font-weight: 700;
+  text-align: left;
+}
+
+.dark .hw-doc thead th {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+}
+
+.hw-doc th,
+.hw-doc td {
+  border: 1px solid rgba(113, 113, 122, 0.22);
+  padding: 6px 10px;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.hw-doc td {
+  white-space: normal;
+}
+
+.hw-doc svg {
+  display: none;
+}

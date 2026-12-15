@@ -1,0 +1,644 @@
+{
+  "chapter": 6,
+  "title": "第 6 章 粘性流体动力学基础",
+  "subtitle": "层流与湍流及雷诺数 / 广义牛顿内摩擦定律 / N-S 方程 / 平板与圆管层流解析解 / 圆管湍流理论",
+  "estimatedMinutes": 130,
+  "learningGoals": [
+    "说清理想流体与粘性流体的力学和能量守恒差异，掌握雷诺实验现象、三种流态特征与双对数阻-速规律",
+    "区分上、下临界流速及临界雷诺数，能从惯性力与粘性力之比推导雷诺数 $\\text{Re}=\\frac{\\rho d v}{\\mu}$ 并判别圆管流态",
+    "理解斯托克斯三项假定，掌握广义牛顿内摩擦定律的切向应力互等关系与水动压强 $p^*$ 推导，辨析四种压力概念",
+    "能由柯西运动方程代入广义本构推导出 Navier-Stokes 方程，理解各项物理意义及向欧拉运动/平衡方程的退化",
+    "能从 N-S 方程与无滑移边界条件独立求解平板纯剪切流、平板泊肃叶流、平板库特流（含 $u_0\\ge 4u_{\\max}^*$ 极值讨论）和圆管泊肃叶流（含直角坐标、柱坐标与微元受力分析法及倾斜管道推广）",
+    "理解湍流时均与脉动分解、雷诺方程推导与雷诺应力 $-\\rho\\overline{u_x'u_y'}$ 的微观动量交换本质，掌握普朗特混合长度、三层流速分布与水力光滑/粗糙管判定"
+  ],
+  "intro": "前面第 5 章讨论的是忽略粘性的理想流体，能量方程不含摩阻项。进入第 6 章后，我们正式把粘性剪切应力请回动量微分方程，建立粘性流体动力学的基础框架：先通过雷诺实验认识层流、过渡流与湍流，用雷诺数把流态判别定量化；再借助斯托克斯假定将柯西运动方程中的 9 个应力转化为 3 个速度和 1 个水动压强 $p^*$，得到流体力学的核心控制方程——Navier-Stokes 方程；随后求取平板纯剪切、平板泊肃叶、平板库特与圆管泊肃叶四类经典层流解析解；最后用时均法打开湍流的大门，推导出雷诺方程、雷诺应力与近壁粘性底层概念，为第 7 章沿程阻力与管路水力计算铺平道路。特别说明：本章章节总目录还列有「§6.6 量纲分析和相似理论*」，但本次提供的课堂打印件仅收录了 §6.1 至 §6.5 的幻灯片（未包含 §6.6 讲义内容），故本教案只严格围绕 §6.1–§6.5 展开，不虚构未提供的 §6.6 内容。",
+  "sections": [
+    {
+      "id": "fluid-ch06-s1",
+      "title": "§6.1 两种流态与转化标准：雷诺实验与雷诺数",
+      "concept": "粘性是流体的固有性质，牛顿内摩擦定律给出切应力与速度梯度的关系 $\\tau = \\mu\\frac{du}{dy}$，其中动力粘度 $\\mu$ 的国际单位为 $\\mathrm{Pa\\cdot s}$，物理单位制为泊（$\\mathrm{P}$）与厘泊（$\\mathrm{cP}$）：$1\\,\\mathrm{Pa\\cdot s} = 10\\,\\mathrm{P} = 1000\\,\\mathrm{cP}$。理想流体忽略全部切应力，伯努利方程机械能守恒；实际粘性流体因存在动能修正、沿程摩阻和局部损失，伯努利方程必须计入能量损失 $\\Delta h_{\\text{损失}}$。1883 年雷诺（Reynolds）通过圆管染色液示踪实验发现流态随流速变化分为三阶段：（1）流速较小时呈清晰平直的染色脉线，流体分层互不掺混，阻力仅来自质点间粘性摩擦，即层流；（2）缓慢增大流速，脉线变粗并出现波动抖动且断断续续，即过渡流；（3）继续增大流速，脉线破碎成大量涡旋并弥漫全管，阻力来自粘性摩擦与质点碰撞掺混，即湍流。在双对数坐标系中，层流流动阻力与流速呈线性关系（$\\Delta h_{\\text{损失}}\\sim v$，斜率 $k=1$，倾角 $\\theta_1=45^\\circ$），而湍流呈幂指数关系（$\\Delta h_{\\text{损失}}\\sim \\alpha v + \\beta v^2 \\sim v^m$，$1<m<2$，倾角 $\\theta_2\\approx 60^\\circ 15'\\sim 63^\\circ 26'$），转捩段存在回滞环（增流速经上临界点 $B$ 跃迁，降流速经下临界点 $D$ 返回）。注意与文丘里管对比：文丘里管截面积变化导致两点流速不同，压降主要源于动能与压能转换；雷诺实验为等径圆管，两点平均流速相同，压降 $\\Delta h_{\\text{损失}}=(p_1-p_2)/\\rho$ 纯粹消耗于粘性阻力。由静止增大流速转湍流的上临界流速 $v_c'$ 受扰动影响大且不稳定（对应上临界雷诺数 $\\text{Re}_c'\\approx 5000\\sim 40000$）；从湍流降速回层流的下临界流速 $v_c$ 比较稳定，工程上统一用下临界流速对应的下临界雷诺数 $\\text{Re}_c=\\frac{\\rho d v_c}{\\mu}$ 作为判别基准（圆管 $\\text{Re}_c\\approx 2000\\sim 2300$，通常取 $\\text{Re}<2300$ 为层流、$\\text{Re}>2300$ 为湍流，注意不同截面形状管道的临界雷诺数不同）。",
+      "syntaxCard": {
+        "title": "雷诺数与阻-速幂律核心式",
+        "syntax": "$\\text{Re}=\\dfrac{\\rho d v}{\\mu}=\\dfrac{v d}{\\nu}$；$\\ln(\\Delta h_{\\text{损失}})=k\\ln(v)+C$；$\\dfrac{F}{T}\\sim\\dfrac{\\rho v^2\\,dl^2}{\\mu\\frac{v}{d}\\,dl^2}=\\text{Re}$",
+        "breakdown": [
+          {
+            "part": "$\\text{Re}=\\dfrac{\\rho d v}{\\mu}=\\dfrac{vd}{\\nu}$",
+            "meaning": "无量纲雷诺数：$d$ 为圆管内径，$v$ 为断面平均流速，$\\nu=\\mu/\\rho$ 为运动粘度"
+          },
+          {
+            "part": "$k=1$（层流）vs $1<k=m<2$（湍流）",
+            "meaning": "双对数直线斜率：层流阻力正比于 $v^1$，湍流正比于 $v^m$（兼含摩擦与质点碰撞）"
+          },
+          {
+            "part": "$F\\sim\\rho v^2\\,dydz$ 与 $T\\sim\\mu\\frac{v}{d}\\,dxdz$",
+            "meaning": "分别由稳定流控制体动量方程与牛顿内摩擦定律估计的惯性力与粘性力量级"
+          },
+          {
+            "part": "$\\text{Re}_c\\approx 2000\\sim 2300$",
+            "meaning": "圆管下临界雷诺数（稳定判据）；上临界雷诺数 $\\text{Re}_c'\\approx 5000\\sim 40000$ 不稳定"
+          }
+        ]
+      },
+      "keyRules": [
+        "粘度换算：$1\\,\\mathrm{Pa\\cdot s} = 10\\,\\mathrm{P} = 1000\\,\\mathrm{cP} = 1000\\,\\mathrm{mPa\\cdot s}$；运动粘度 $\\nu=\\mu/\\rho$，单位 $\\mathrm{m^2/s}$。",
+        "层流阻力 $\\Delta h_{\\text{损失}}\\propto v$（斜率 $45^\\circ$）；湍流阻力 $\\Delta h_{\\text{损失}}\\propto \\alpha v+\\beta v^2\\propto v^m$（$1<m<2$）。",
+        "仅靠临界流速 $v_c$ 无法推广：不同流体（$\\rho,\\mu$）或不同管径（$d$）的 $v_c$ 均不同，必须无量纲化为 $\\text{Re}$。",
+        "下临界流速（湍 $\\to$ 层）比上临界流速（层 $\\to$ 湍）稳定得多，工程上以圆管下临界雷诺数 $\\text{Re}_c=2000\\sim 2300$（常以 $2300$ 为界）判别流态。",
+        "力学本质：$\\text{Re}$ 是流动惯性力 $F$ 与粘性力 $T$ 之比。$\\text{Re}$ 小则粘性力主导（层流），$\\text{Re}$ 大则惯性力主导（湍流）。"
+      ],
+      "codeDemo": {
+        "title": "由微元力学量级推导雷诺数（惯性力 / 粘性力）",
+        "code": "取边长为 $dx=dy=dz=dl$（特征尺度 $d$）的流体微元控制体：\n1. 惯性力量级（来自定常动量方程 $\\int_{CS}\\vec{u}\\rho\\vec{u}\\cdot d\\vec{A}=\\sum\\vec{F}$）：\n$$F \\sim \\rho v^2\\,dydz = \\rho v^2\\,dl^2$$\n2. 粘性力量级（来自牛顿内摩擦定律 $T=\\tau A=\\mu\\frac{du}{dy}\\,dxdz$）：\n$$T \\sim \\mu\\frac{v}{d}\\,dxdz = \\mu\\frac{v}{d}\\,dl^2$$\n3. 求比值并消去 $dl^2$ 与一次幂 $v$：\n$$\\frac{F}{T} \\sim \\frac{\\rho v^2\\,dl^2}{\\mu\\frac{v}{d}\\,dl^2} = \\frac{\\rho d v}{\\mu} = \\text{Re}$$",
+        "expectedOutput": "惯性力与粘性力之比恰好无量纲化简为 Re = ρdv/μ",
+        "lineByLine": [
+          "定常动量方程表明动量通量量级为密度×速度平方×过流面积，故惯性力 $F\\sim\\rho v^2 dl^2$。",
+          "速度梯度以特征速度与特征管径之比 $v/d$ 估计，故粘性力 $T\\sim\\mu(v/d)dl^2$。",
+          "两式相除，$dl^2$ 消去且分子分母约去一个 $v$，得到纯粹表征动力学相对强弱的无量纲数 $\\text{Re}$。"
+        ]
+      },
+      "cautionBox": {
+        "title": "混淆上下临界流速及双对数坐标轴记号",
+        "wrongCode": "把上临界流速当作流态转化标准；或混用左侧 $\\lg(\\Delta h_{\\text{损失}})$ 与右侧 $\\ln(v)$ 计算斜率 $k$",
+        "rightCode": "工程上采用稳定的下临界流速（圆管 $\\text{Re}_c=2000\\sim 2300$）；双对数方程两端必须同底对数 $\\ln(\\Delta h_{\\text{损失}})=k\\ln(v)+C$",
+        "why": "上临界点受入口光滑度与外界振动影响极大（$\\text{Re}_c'$ 可在 $5000\\sim 40000$ 波动），只有从湍流降速回层流的下临界值稳定；另外原课件 `[104-BL]` 曾把左端 $\\ln$ 错印为 $\\lg$（已由手写涂改修正），同底对数时斜率才严格等于指数 $k$。"
+      }
+    },
+    {
+      "id": "fluid-ch06-s2",
+      "title": "§6.2 广义牛顿内摩擦定律与水动压强推导",
+      "concept": "回顾柯西运动方程 $\\frac{du_x}{dt}=f_x+\\frac{1}{\\rho}\\left(\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}\\right)$（及 $y,z$ 分量），角标约定「第一个角标为平面法线方向，第二个角标为受力方向」。方程共含 9 个应力、3 个速度与 1 个密度共 13 个未知数，必须引入本构方程才能封闭。斯托克斯（Stokes）为牛顿流体提出三项假定：（1）流体连续，应力张量是应变变化率的线性函数；（2）流体各向同性，物理性质与方向无关，仅是坐标位置的函数；（3）方程同时适用于运动和静止状态。先看切向应力：一维流动中 $\\tau=\\mu\\frac{du}{dy}=\\mu\\frac{d\\theta}{dt}$；推广到二维与三维流动，微元两边角增量满足 $d\\alpha\\approx\\frac{\\partial u_y}{\\partial x}dt$、$d\\beta\\approx\\frac{\\partial u_x}{\\partial y}dt$，总角变形速率 $\\frac{d\\theta_{xy}}{dt}=\\frac{\\partial u_x}{\\partial y}+\\frac{\\partial u_y}{\\partial x}=2\\gamma_z$（其中纯剪切微元面积在变形前后一阶守恒）。在三维六面体微元上列绕中心 $M$ 的力矩平衡 $M_1-M_2=0$（各面 $\\pm\\frac{1}{2}\\frac{\\partial\\tau}{\\partial x}dx$ 偏导项成对抵消），立得切应力互等 $\\tau_{ij}=\\tau_{ji}$，从而 6 个切向应力统一表示为 3 个速度偏导组合，未知数降为 3 个轴向应力 + 3 个速度 + 1 个密度。再看轴向应力：静止与理想流体各向压强相等（$\\sigma_{xx}=\\sigma_{yy}=\\sigma_{zz}=-p$），但运动粘性流体中三个轴向应力是否相等？在 $xy$ 平面以对角面切出半个六面体（直角三棱柱），利用斜角 $\\theta$ 旋转坐标系 $x^*y^*$ 并比较切应力本构式与 $x^*$ 方向表面力平衡（体积力为三阶无穷小可略去），可证得 $\\sigma_{xx}-\\sigma_{yy}=2\\mu\\left(\\frac{\\partial u_x}{\\partial x}-\\frac{\\partial u_y}{\\partial y}\\right)$，即三个方向存在共同不变量——水动压强 $p^*=p_{xx}+2\\mu\\frac{\\partial u_x}{\\partial x}=p_{yy}+2\\mu\\frac{\\partial u_y}{\\partial y}=p_{zz}+2\\mu\\frac{\\partial u_z}{\\partial z}$。对不可压缩流体（线变形速率之和 $\\nabla\\cdot\\vec{u}=0$）三式相加，恰有 $p^*=\\frac{p_{xx}+p_{yy}+p_{zz}}{3}$。至此 3 个轴向正应力也转化为 3 个速度梯度与 1 个水动压强 $p^*$。",
+      "syntaxCard": {
+        "title": "广义牛顿内摩擦定律完整本构关系（不可压缩）",
+        "syntax": "$\\tau_{ij}=\\tau_{ji}=\\mu\\left(\\dfrac{\\partial u_i}{\\partial x_j}+\\dfrac{\\partial u_j}{\\partial x_i}\\right)$；$\\sigma_{ii}=2\\mu\\dfrac{\\partial u_i}{\\partial x_i}-p^*$；$p^*=\\dfrac{p_{xx}+p_{yy}+p_{zz}}{3}$",
+        "breakdown": [
+          {
+            "part": "$\\tau_{xy}=\\tau_{yx}=\\mu\\left(\\dfrac{\\partial u_x}{\\partial y}+\\dfrac{\\partial u_y}{\\partial x}\\right)$",
+            "meaning": "切向应力与总角变形速率 $2\\gamma_z$ 成正比，力矩平衡保证切应力互等（其余 $xz,yz$ 类似）"
+          },
+          {
+            "part": "$\\sigma_{xx}=2\\mu\\dfrac{\\partial u_x}{\\partial x}-p^*$",
+            "meaning": "粘性流体轴向应力不相等，等于负水动压强 $-p^*$ 加上与线变形速率成正比的粘性附加正应力"
+          },
+          {
+            "part": "静压强 $p$ / 静水压强 $\\rho gh$ / 动压 $\\frac{1}{2}\\rho u^2$ / 水动压强 $p^*$",
+            "meaning": "静压强各向同性（欧拉平衡）；静水压强与重力相关；动压表征动能；水动压强为三向平均压应力（N-S 方程）"
+          }
+        ]
+      },
+      "keyRules": [
+        "应力双角标规则：第一个角标表示作用面法线方向，第二个角标表示受力方向。",
+        "六面体微元绕中心力矩平衡推得切应力互等：$\\tau_{xy}=\\tau_{yx}$、$\\tau_{xz}=\\tau_{zx}$、$\\tau_{yz}=\\tau_{zy}$。",
+        "斯托克斯三假定：连续流体且应力与应变率呈线性、流体各向同性、规律同时适用于静止和运动状态。",
+        "三棱柱推导步骤两步走：（1）旋转坐标 $x^*y^*$ 求 $\\tau^*$ 本构式；（2）沿 $x^*$ 方向列二阶表面力平衡式（斜向法向应力 $\\sigma_{nn}$ 垂直于 $x^*$ 故不进入方程），对比系数即得 $\\sigma_{xx}-\\sigma_{yy}$。",
+        "不可压缩流体由于 $\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$，三向水动压强恒等式相加直接给出 $p^*=\\frac{p_{xx}+p_{yy}+p_{zz}}{3}$。"
+      ],
+      "codeDemo": {
+        "title": "三棱柱微元推导轴向应力与水动压强 p* 关键步",
+        "code": "1. 坐标系旋转角 $\\theta$（$x$ 向右、$y$ 向下，$x^*$ 沿斜面向上偏 $\\theta$）：\n$$\\begin{cases}u_x^*=\\cos\\theta\\,u_x-\\sin\\theta\\,u_y\\\\u_y^*=\\sin\\theta\\,u_x+\\cos\\theta\\,u_y\\end{cases}\\qquad\\begin{cases}x=\\cos\\theta\\,x^*+\\sin\\theta\\,y^*\\\\y=-\\sin\\theta\\,x^*+\\cos\\theta\\,y^*\\end{cases}$$\n2. 链式法则代入 $\\tau^*=\\mu\\left(\\frac{\\partial u_x^*}{\\partial y^*}+\\frac{\\partial u_y^*}{\\partial x^*}\\right)$，化简得：\n$$\\tau^*=(\\cos^2\\theta-\\sin^2\\theta)\\tau+2\\sin\\theta\\cos\\theta\\,\\mu\\left(\\frac{\\partial u_x}{\\partial x}-\\frac{\\partial u_y}{\\partial y}\\right)$$\n3. 沿 $x^*$ 方向列三棱柱受力平衡（略去高阶质量力和惯性力，$\\frac{dydz}{S}=\\sin\\theta,\\frac{dxdz}{S}=\\cos\\theta$）：\n$$-\\tau^* S-\\tau_{xy}\\,dydz\\sin\\theta+\\tau_{yx}\\,dxdz\\cos\\theta+\\sigma_{xx}\\,dydz\\cos\\theta-\\sigma_{yy}\\,dxdz\\sin\\theta=0$$\n除以 $S$ 并利用 $\\tau_{xy}=\\tau_{yx}=\\tau$：\n$$\\tau^*=(\\cos^2\\theta-\\sin^2\\theta)\\tau+(\\sigma_{xx}-\\sigma_{yy})\\sin\\theta\\cos\\theta$$\n4. 对比两式右端第二项系数：\n$$\\sigma_{xx}-\\sigma_{yy}=2\\mu\\left(\\frac{\\partial u_x}{\\partial x}-\\frac{\\partial u_y}{\\partial y}\\right)\\implies p_{xx}+2\\mu\\frac{\\partial u_x}{\\partial x}=p_{yy}+2\\mu\\frac{\\partial u_y}{\\partial y}=p_{zz}+2\\mu\\frac{\\partial u_z}{\\partial z}=p^*$$",
+        "expectedOutput": "证明运动粘性流体三个轴向应力不相等，且 σ_ii = 2μ(∂u_i/∂x_i) - p*",
+        "lineByLine": [
+          "第一步：利用 $x^*y^*$ 下流体各向同性，写出新坐标系下本构关系并按多元复合函数偏导展开（注：课件 `[110-BL]` 略去的展开项已核验无误）。",
+          "第二步：体积力与体积 $dl^3$ 成正比，表面力与面积 $dl^2$ 成正比，微元趋于零时仅表面力主导；且 $\\sigma_{nn}$ 沿 $y^*$ 负方向，在 $x^*$ 轴投影为零。",
+          "第三步：令两式对同一斜面上切应力 $\\tau^*$ 的表达式恒等，立即分离出轴向应力差 $\\sigma_{xx}-\\sigma_{yy}$ 与线变形率差的关系。",
+          "第四步：设公共常值为水动压强 $p^*$（定义 $\\sigma_{ii}=-p_{ii}$），对不可压缩流体将 $x,y,z$ 三式相加并代入 $\\nabla\\cdot\\vec{u}=0$，即得 $p^*=(p_{xx}+p_{yy}+p_{zz})/3$。"
+        ]
+      },
+      "cautionBox": {
+        "title": "误以为运动粘性流体各向轴向应力仍相等",
+        "wrongCode": "运动粘性流体依然有 $\\sigma_{xx}=\\sigma_{yy}=\\sigma_{zz}=-p$；或把课件 `[111-BL]` 错印的“6 个轴向应力”当成 6 个独立分量",
+        "rightCode": "粘性流动中一般 $\\sigma_{xx}\\ne\\sigma_{yy}\\ne\\sigma_{zz}$，均需减去水动压强 $p^*$ 后加上 $2\\mu\\frac{\\partial u_i}{\\partial x_i}$；应力张量主对角线上只有 3 个轴向正应力（与 6 个切应力合称 9 个应力）",
+        "why": "只有在静止状态或无粘理想流体（$\\mu=0$）以及流体无任何线变形速率时，附加粘性正应力 $2\\mu\\frac{\\partial u_i}{\\partial x_i}$ 才为零；此外课件 `[111-BL]` 右侧文字“6个轴向应力”系印刷笔误，大括号内实际只有 $\\sigma_{xx},\\sigma_{yy},\\sigma_{zz}$ 3 个分量。"
+      }
+    },
+    {
+      "id": "fluid-ch06-s3",
+      "title": "§6.3 Navier-Stokes 方程的推导与退化",
+      "concept": "将广义牛顿内摩擦定律中的 3 个轴向正应力 $\\sigma_{ii}=2\\mu\\frac{\\partial u_i}{\\partial x_i}-p$（以下把水动压强 $p^*$ 简记为 $p$）和 6 个切向应力 $\\tau_{ij}=\\mu\\left(\\frac{\\partial u_i}{\\partial x_j}+\\frac{\\partial u_j}{\\partial x_i}\\right)$ 代入柯西运动方程，就得到完全以速度和水动压强表示的粘性流体运动微分方程——Navier-Stokes（N-S）方程（先驱贡献者涵盖 Euler、Navier、Cauchy、Stokes 与 Reynolds）。以 $x$ 方向为例，对表面力散度项按乘积展开（假设 $\\mu$ 为常数）：$\\frac{\\partial\\sigma_{xx}}{\\partial x}+\\frac{\\partial\\tau_{yx}}{\\partial y}+\\frac{\\partial\\tau_{zx}}{\\partial z}=-\\frac{\\partial p}{\\partial x}+\\mu\\left(\\frac{\\partial^2 u_x}{\\partial x^2}+\\frac{\\partial^2 u_x}{\\partial y^2}+\\frac{\\partial^2 u_x}{\\partial z^2}\\right)+\\mu\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}\\right)$。对于不可压缩流体，连续性方程给出速度散度 $\\nabla\\cdot\\vec{u}=\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}=0$，括号末项自动消去，于是得到不可压缩流体 N-S 方程的经典三分量形式与紧凑矢量形式 $\\vec{a}=\\vec{f}-\\frac{1}{\\rho}\\vec{\\nabla}p+\\frac{\\mu}{\\rho}\\nabla^2\\vec{u}$。其中 $\\vec{\\nabla}$ 为哈密顿算子，$\\nabla^2$ 为拉普拉斯算子，物理意义非常直观：**单位质量流体的加速度（惯性力）= 单位质量力 − 水动压强梯度力 + 粘性力**。方程组未知数已缩减为 4 个（$p^*,u_x,u_y,u_z$），与连续性方程联立共 4 个方程，构成封闭可解系统（一般可压缩流动需保留散度修正项并配合状态方程与能量方程；按授课分类，该矢量式聚焦不可压流体，同时涵盖稳态/非稳态及层流/湍流瞬时规律）。N-S 方程是更普适的控制方程：令粘度 $\\mu=0$（无粘理想流体）即退化为第 5 章的欧拉运动方程；令速度 $\\vec{u}=0$（静止流体）即退化为第 2 章的欧拉平衡微分方程。",
+      "syntaxCard": {
+        "title": "不可压缩流体 Navier-Stokes 方程（分量式与矢量式）",
+        "syntax": "$\\dfrac{du_i}{dt}=f_i-\\dfrac{1}{\\rho}\\dfrac{\\partial p}{\\partial x_i}+\\nu\\left(\\dfrac{\\partial^2 u_i}{\\partial x^2}+\\dfrac{\\partial^2 u_i}{\\partial y^2}+\\dfrac{\\partial^2 u_i}{\\partial z^2}\\right)$；$\\vec{a}=\\vec{f}-\\dfrac{1}{\\rho}\\vec{\\nabla}p+\\dfrac{\\mu}{\\rho}\\nabla^2\\vec{u}$",
+        "breakdown": [
+          {
+            "part": "$\\dfrac{du_i}{dt}=\\dfrac{\\partial u_i}{\\partial t}+u_x\\dfrac{\\partial u_i}{\\partial x}+u_y\\dfrac{\\partial u_i}{\\partial y}+u_z\\dfrac{\\partial u_i}{\\partial z}$",
+            "meaning": "随体导数（局部加速度 + 迁移加速度），反映单位质量流体的惯性力"
+          },
+          {
+            "part": "$f_i-\\dfrac{1}{\\rho}\\dfrac{\\partial p}{\\partial x_i}$",
+            "meaning": "单位质量质量力与水动压强 $p^*$ 梯度的合力（压强由高向低驱动流动）"
+          },
+          {
+            "part": "$\\dfrac{\\mu}{\\rho}\\nabla^2\\vec{u}=\\nu\\nabla^2\\vec{u}$",
+            "meaning": "单位质量粘性力项，其中 $\\nu=\\mu/\\rho$ 为运动粘度，$\\nabla^2$ 为拉普拉斯算子"
+          },
+          {
+            "part": "可压缩散度修正项 $\\dfrac{\\mu}{\\rho}\\dfrac{\\partial}{\\partial x}(\\nabla\\cdot\\vec{u})$",
+            "meaning": "不可压缩流动因连续性方程 $\\nabla\\cdot\\vec{u}=0$ 而为零；可压缩流动需保留"
+          }
+        ]
+      },
+      "keyRules": [
+        "物理平衡含义：单位质量惯性力（加速度）= 单位质量力 − 水动压强梯度力 + 粘性力。",
+        "闭合性：不可压缩牛顿流体含 4 个未知数（$u_x,u_y,u_z,p^*$），3 个 N-S 分量方程 + 1 个连续性方程组成闭合方程组。",
+        "微分形式基本方程总览（关联 §4.4）：1 个质量守恒 + 3 个动量守恒（N-S）+ 1 个能量守恒。",
+        "两个经典退化特例：当 $\\mu=0$ 时，N-S 方程退化为理想流体欧拉运动方程；当 $\\vec{u}=0$（或 $\\vec{a}=0$ 且无速度梯度）时，退化为流体静力学欧拉平衡方程。",
+        "书写提醒：课件 `[112-TR]` 与 `[112-BL]` 在展开偏导时曾把偏微分算符 $\\frac{\\partial}{\\partial x}$ 简化印刷作 $\\frac{1}{\\partial x}$，作答时务必规范书写为 $\\frac{\\partial^2 u_x}{\\partial x^2}$ 与 $\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial u_y}{\\partial y}\\right)$。"
+      ],
+      "codeDemo": {
+        "title": "N-S 方程 x 分量代入展开与向欧拉方程退化",
+        "code": "1. 将 $\\sigma_{xx}=2\\mu\\frac{\\partial u_x}{\\partial x}-p$ 与 $\\tau_{yx}=\\mu\\left(\\frac{\\partial u_x}{\\partial y}+\\frac{\\partial u_y}{\\partial x}\\right)$、$\\tau_{zx}=\\mu\\left(\\frac{\\partial u_x}{\\partial z}+\\frac{\\partial u_z}{\\partial x}\\right)$ 代入柯西 $x$ 方程：\n$$\\frac{du_x}{dt}=f_x-\\frac{1}{\\rho}\\frac{\\partial p}{\\partial x}+\\frac{\\mu}{\\rho}\\left[2\\frac{\\partial^2 u_x}{\\partial x^2}+\\left(\\frac{\\partial^2 u_x}{\\partial y^2}+\\frac{\\partial^2 u_y}{\\partial x\\partial y}\\right)+\\left(\\frac{\\partial^2 u_x}{\\partial z^2}+\\frac{\\partial^2 u_z}{\\partial x\\partial z}\\right)\\right]$$\n2. 重组二阶偏导，分离出拉普拉斯项与连续性散度项：\n$$\\frac{du_x}{dt}=f_x-\\frac{1}{\\rho}\\frac{\\partial p}{\\partial x}+\\frac{\\mu}{\\rho}\\left(\\frac{\\partial^2 u_x}{\\partial x^2}+\\frac{\\partial^2 u_x}{\\partial y^2}+\\frac{\\partial^2 u_x}{\\partial z^2}\\right)+\\frac{\\mu}{\\rho}\\frac{\\partial}{\\partial x}\\underbrace{\\left(\\frac{\\partial u_x}{\\partial x}+\\frac{\\partial u_y}{\\partial y}+\\frac{\\partial u_z}{\\partial z}\\right)}_{\\text{不可压缩}=0}$$\n3. 退化检验：\n   - 令 $\\mu=0$：得 $\\frac{du_x}{dt}=f_x-\\frac{1}{\\rho}\\frac{\\partial p}{\\partial x}$（理想流体欧拉运动方程）。\n   - 令 $\\vec{u}=0$：得 $0=f_x-\\frac{1}{\\rho}\\frac{\\partial p}{\\partial x}$（流体静力学欧拉平衡方程）。",
+        "expectedOutput": "不可压假设消去散度项，N-S 方程可自然退化为欧拉运动与静力平衡方程",
+        "lineByLine": [
+          "把 $2\\frac{\\partial^2 u_x}{\\partial x^2}$ 拆成两个 $\\frac{\\partial^2 u_x}{\\partial x^2}$，一个归入 $\\nabla^2 u_x$，另一个与 $\\frac{\\partial^2 u_y}{\\partial x\\partial y}$、$\\frac{\\partial^2 u_z}{\\partial x\\partial z}$ 合并。",
+          "假定二阶混合偏导可交换求导次序，并提取 $\\frac{\\partial}{\\partial x}$ 后，括号内恰好是速度散度 $\\nabla\\cdot\\vec{u}$。",
+          "不可压缩流体恒有 $\\nabla\\cdot\\vec{u}=0$，粘性项最终化为简洁的 $\\nu\\nabla^2 u_x$。"
+        ]
+      },
+      "cautionBox": {
+        "title": "误认为 N-S 方程只适用于不可压流或静止/理想退化只需零全部应力",
+        "wrongCode": "N-S 方程不适用于可压缩流体；或将柯西方程的所有应力取零就能得到欧拉运动方程",
+        "rightCode": "完整 N-S 方程保留散度修正项后同样适用于可压缩流体（教材重点展示不可压简化式）；由柯西方程推欧拉方程须令切向应力为 0 且轴向应力等于 $-p$",
+        "why": "N-S 方程的限制在于「牛顿流体（线性粘性本构）」，而非不可压缩性；另外若柯西方程把轴向正应力也置零，压强梯度项 $-\\frac{1}{\\rho}\\nabla p$ 会一起消失，无法导出欧拉运动方程。"
+      }
+    },
+    {
+      "id": "fluid-ch06-s4",
+      "title": "§6.4 平行平板间三类典型层流解析解",
+      "concept": "平板与圆管层流解析解是本章求解 N-S 方程的核心示范，标准解题五步曲为：（1）建立坐标系（原点在下壁面或轴线，$x$ 沿流向）；（2）梳理题设条件（牛顿流体、一维层流 $u_y=u_z=0$、不可压 $\\rho=\\text{const}$、定常 $\\partial/\\partial t=0$、无穷大平板 $\\partial/\\partial z=0$、质量力方向）；（3）代入连续性方程得 $\\frac{\\partial u_x}{\\partial x}=0$，进而推出 $a_x=\\frac{du_x}{dt}=0$（匀速运动）；（4）代入 $x$ 向 N-S 方程并借助 $\\frac{\\partial p}{\\partial x}=-\\frac{\\Delta p}{L}$ 化简常微分方程；（5）二次积分并代入壁面无滑移边界条件求解分布与特征量。本节前三种平板流动依次递进：**[1] 纯剪切流**（无压差、下板固定、上板以 $u_0$ 运动）：直接由 $\\tau=\\mu\\frac{du_x}{dy}=\\text{const}$ 积分，结合 $u_x(0)=0,u_x(h)=u_0$ 得线性速度分布 $u_x=u_0\\frac{y}{h}$、$u_{x\\text{-max}}=u_0$、断面平均速度 $v=\\frac{u_0}{2}$、壁面切应力 $\\tau=\\frac{\\mu u_0}{h}$。**[2] 平行平板泊肃叶流**（上下板均固定，靠压差 $\\Delta p/L$ 驱动）：化简 N-S 得 $\\frac{d^2 u_x}{dy^2}=-\\frac{\\Delta p}{\\mu L}$，结合 $u_x(0)=u_x(h)=0$ 得抛物线分布 $u_x=\\frac{\\Delta p}{2\\mu L}(hy-y^2)$；$y=h/2$ 处取最大速度 $u_{x\\text{-max}}=\\frac{\\Delta p h^2}{8\\mu L}$；单位宽度或宽 $w$ 的体积流量 $Q=\\frac{\\Delta p\\,w h^3}{12\\mu L}$，平均速度 $v=\\frac{\\Delta p h^2}{12\\mu L}=\\frac{2}{3}u_{x\\text{-max}}$；切应力呈线性分布 $\\tau=\\mu\\frac{du_x}{dy}=\\frac{\\Delta p}{L}(\\frac{h}{2}-y)$，中心面 $\\tau=0$、壁面切应力大小 $|\\tau_0|=\\frac{\\Delta p h}{2L}$，整体控制体受力满足压差动力 $F=\\Delta p\\cdot hw$ 与两壁总阻力 $|T|=2|\\tau_0|Lw=\\Delta p\\cdot hw$ 等大反向。**[3] 平行平板库特流**（下板固定、上板以 $u_0$ 运动且叠加压差 $\\Delta p/L$）：控制方程为线性常微分方程，故速度分布恰好等于纯剪切流与泊肃叶流的叠加：$u_x=\\frac{u_0}{h}y+\\frac{\\Delta p}{2\\mu L}(hy-y^2)$，平均速度 $v=\\frac{u_0}{2}+\\frac{\\Delta p h^2}{12\\mu L}=\\frac{1}{2}u_0+\\frac{2}{3}u_{\\max}^*$（其中 $u_{\\max}^*=\\frac{\\Delta p h^2}{8\\mu L}$）。当 $u_0 < 4u_{\\max}^*$ 时，最大速度在板间偏上处 $h_{\\max}=\\frac{h}{2}+\\frac{u_0}{u_{\\max}^*}\\frac{h}{8}<h$，值为 $\\frac{u_0}{2}(1+\\frac{u_0}{8u_{\\max}^*})+u_{\\max}^*$；当 $u_0\\ge 4u_{\\max}^*$ 时，流场速度沿 $y$ 单调递增，最大速度就出现在上平板 $y=h$ 处且 $u_{x\\text{-max}}=u_0$。特别注意修正原课件两处常见印刷笔误：（1）边界条件处多处把速度符号 $u_x$ 错印成了粘度符号 $\\mu_x$（如 `[114-BL]`、`[115-TL]`、`[117-TR]`）；（2）`[118-TR]` 库特流平均速度表达式中 $\\frac{\\Delta p}{\\mu L}\\cdot\\frac{h}{12}$ 漏印了平方，正确应为 $\\frac{\\Delta p}{\\mu L}\\cdot\\frac{h^2}{12}$。",
+      "syntaxCard": {
+        "title": "平板层流三类解析解速查对比",
+        "syntax": "纯剪切：$u_x=u_0\\dfrac{y}{h}$；平板泊肃叶：$u_x=\\dfrac{\\Delta p}{2\\mu L}(hy-y^2)$；库特流：$u_x=\\dfrac{u_0}{h}y+\\dfrac{\\Delta p}{2\\mu L}(hy-y^2)$",
+        "breakdown": [
+          {
+            "part": "纯剪切流 $[1]$",
+            "meaning": "$u_{x\\text{-max}}=u_0$，$v=\\frac{1}{2}u_0$，$\\tau=\\frac{\\mu u_0}{h}$（全断面切应力处处相等）"
+          },
+          {
+            "part": "平板泊肃叶流 $[2]$",
+            "meaning": "$u_{x\\text{-max}}=\\frac{\\Delta p h^2}{8\\mu L}$（位于 $y=h/2$），$v=\\frac{\\Delta p h^2}{12\\mu L}=\\frac{2}{3}u_{x\\text{-max}}$，$Q=\\frac{\\Delta p\\,wh^3}{12\\mu L}$"
+          },
+          {
+            "part": "平板泊肃叶切应力",
+            "meaning": "$\\tau=\\frac{\\Delta p}{L}\\left(\\frac{h}{2}-y\\right)$：上半部 $y>h/2$ 为负，下半部 $y<h/2$ 为正，壁面 $|\\tau_0|=\\frac{\\Delta p h}{2L}$"
+          },
+          {
+            "part": "平板库特流 $[3]$",
+            "meaning": "$v=\\frac{1}{2}u_0+\\frac{\\Delta p h^2}{12\\mu L}=\\frac{1}{2}u_0+\\frac{2}{3}u_{\\max}^*$；$u_0<4u_{\\max}^*$ 时极值在板内，$u_0\\ge 4u_{\\max}^*$ 时在 $y=h$"
+          }
+        ]
+      },
+      "keyRules": [
+        "线性叠加原理：由于平板定常一维层流的 N-S 方程 $\\frac{d^2 u_x}{dy^2}=-\\frac{\\Delta p}{\\mu L}$ 是二阶线性常微分方程，库特流解等于纯剪切解（齐次方程满足非齐次边界）与泊肃叶解（非齐次方程满足齐次边界）之和。",
+        "极值位置判别：在库特流中务必先检验临界条件 $u_0$ 与 $4u_{\\max}^*$ 的大小，当 $u_0\\ge 4u_{\\max}^*$ 时不可机械套用内部极值公式。",
+        "平板泊肃叶流平均流速与最大流速之比为 $v/u_{\\max}=2/3$（注意与后面圆管泊肃叶流的 $1/2$ 严格区分）。",
+        "符号勘误提醒：课件 `[114-BL/BR]`、`[115-TL]`、`[116-TL]`、`[117-TR]` 边界条件中将速度 $u_x$ 误印作 $\\mu_x$；`[118-TR]` 库特流平均速度 $\\frac{\\Delta p}{\\mu L}\\frac{h}{12}$ 漏印平方，应修正为 $\\frac{\\Delta p}{\\mu L}\\frac{h^2}{12}$；`[117-TL]` 下壁面切应力坐标符号应为 $+\\frac{\\Delta p h}{2L}$（上壁面为 $-\\frac{\\Delta p h}{2L}$），课件图中两壁均标了负号。"
+      ],
+      "codeDemo": {
+        "title": "平板泊肃叶流积分、积分流量与切应力平衡演算",
+        "code": "1. 由定常一维水平平板 N-S 方程得：$\\frac{d^2 u_x}{dy^2}=-\\frac{\\Delta p}{\\mu L}$。\n2. 积分两次：$u_x=-\\frac{\\Delta p}{2\\mu L}y^2+C_1 y+C_2$。\n3. 代入无滑移条件 $u_x(0)=0\\implies C_2=0$；$u_x(h)=0\\implies C_1=\\frac{\\Delta p h}{2\\mu L}$：\n$$u_x=\\frac{\\Delta p}{2\\mu L}(hy-y^2)$$\n4. 极值与平均速度（设板宽 $w$，截面积 $A=wh$）：\n$$\\frac{du_x}{dy}=0\\implies y=\\frac{h}{2},\\quad u_{x\\text{-max}}=\\frac{\\Delta p h^2}{8\\mu L}$$\n$$Q=w\\int_0^h u_x\\,dy=\\frac{\\Delta p\\,w}{2\\mu L}\\left[\\frac{h y^2}{2}-\\frac{y^3}{3}\\right]_0^h=\\frac{\\Delta p\\,w h^3}{12\\mu L},\\quad v=\\frac{Q}{wh}=\\frac{\\Delta p h^2}{12\\mu L}=\\frac{2}{3}u_{x\\text{-max}}$$\n5. 切应力分布与整体力平衡：\n$$\\tau=\\mu\\frac{du_x}{dy}=\\frac{\\Delta p}{L}\\left(\\frac{h}{2}-y\\right)\\implies |\\tau_0|=\\frac{\\Delta p h}{2L},\\quad T_{\\text{总阻力}}=-2|\\tau_0|Lw=-\\Delta p\\cdot hw=-F_{\\text{压差}}$$",
+        "expectedOutput": "平板泊肃叶流平均速度 v = 2/3 u_max，切应力随 y 线性变化且上下壁面合力平衡压差",
+        "lineByLine": [
+          "因为连续性方程保证 $a_x=0$ 且 $f_x=0$、$\\partial^2 u_x/\\partial z^2=0$，N-S 方程退化为二阶常微分方程。",
+          "由 $\\left.\\frac{du_x}{dy}\\right|_{y=h/2}=0$ 求得中心最大速度，比值 $(1/12)/(1/8)=2/3$。",
+          "整个液块受左端高压与右端低压净推力 $\\Delta p\\cdot hw$，恰好被上下两块面积均为 $Lw$ 的壁面粘性阻力完全抵消。"
+        ]
+      },
+      "cautionBox": {
+        "title": "库特流漏判 u₀ ≥ 4u_max* 或漏写 h²",
+        "wrongCode": "不论 $u_0$ 多大，都用 $h_{\\max}=\\frac{h}{2}+\\frac{u_0}{u_{\\max}^*}\\frac{h}{8}$ 计算最大速度；或将平板平均流速写成 $\\frac{\\Delta p h}{12\\mu L}$",
+        "rightCode": "先判别 $u_0$ 与 $4u_{\\max}^*$：若 $u_0\\ge 4u_{\\max}^*$，极值点在区域外，$y\\in[0,h]$ 上最大速度在 $y=h$ 且 $u_{x\\text{-max}}=u_0$；平板平均流速量纲必含 $h^2$（即 $\\frac{\\Delta p h^2}{12\\mu L}$）",
+        "why": "由 $\\frac{du_x}{dy}=\\frac{u_0}{h}+\\frac{\\Delta p}{\\mu L}(\\frac{h}{2}-y)$ 可知，当 $u_0>4u_{\\max}^*$ 时连上壁面 $y=h$ 处斜率也严格大于零，抛物线顶点跑到了 $y>h$ 的平板外部，真实流体域内只能在上板取到最大值；量纲检查 $\\frac{[\\mathrm{Pa}][\\mathrm{m^2}]}{[\\mathrm{Pa\\cdot s}][\\mathrm{m}]}=\\mathrm{m/s}$ 亦可瞬间查出缺少 $h^2$ 的笔误。"
+      }
+    },
+    {
+      "id": "fluid-ch06-s5",
+      "title": "§6.4 圆管内泊肃叶流、微元分析与流动发展段",
+      "concept": "**[4] 圆管内泊肃叶流**是管道水力计算与毛细管测粘的理论基石，课件给出三种等价思路：（1）**直角坐标 N-S 化简法**：水平圆管 $x$ 轴沿中心轴线，一维定常不可压流满足 $\\frac{\\partial u_x}{\\partial x}=0\\implies a_x=0$，课件利用 $yoz$ 轴对称性写成 $\\frac{\\partial^2 u_x}{\\partial y^2}=\\frac{\\partial^2 u_x}{\\partial z^2}=\\frac{d^2 u_x}{dr^2}$ 从而 $\\frac{d^2 u_x}{dr^2}=-\\frac{\\Delta p}{2\\mu L}$；（2）**柱坐标 N-S 方程法**（`[120-BR]` 课后作业要求）：由柱坐标轴向动量方程 $0=-\\frac{1}{\\rho}\\frac{dp}{dx}+\\frac{\\mu}{\\rho}\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{du_x}{dr}\\right)$ 严格积分（无需强行假定 $y,z$ 二阶偏导相等，且仅用一般几何对称性即可自然得到系数 $4\\mu L$）；（3）**圆柱微元受力分析法**（`[121-TL/TR]`）：在管内取同轴圆柱微元（半径 $r$、长 $dx$），轴向压力差 $-\\frac{dp}{dx}dx\\cdot\\pi r^2=\\frac{\\Delta p}{L}dx\\cdot\\pi r^2$ 与侧面粘性阻力 $(-\\tau)\\cdot 2\\pi r\\,dx$ 平衡，直接推出切应力线性规律 $\\tau=-\\frac{\\Delta p}{2L}r$，再积分一次、仅需一个壁面无滑移边界条件 $u_x(R)=0$ 即可求解。三种方法均得到旋转抛物面速度分布 $u_x=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$、轴线最大流速 $u_{x\\text{-max}}=\\frac{\\Delta p R^2}{4\\mu L}$、断面平均流速 $v=\\frac{\\Delta p R^2}{8\\mu L}=\\frac{1}{2}u_{x\\text{-max}}$，以及**哈根-泊肃叶（Hagen-Poiseuille）定律** $Q=\\frac{\\pi\\Delta p R^4}{8\\mu L}=\\frac{\\pi\\Delta p D^4}{128\\mu L}$（毛细管粘度计测定粘度的原理式 $\\mu=\\frac{\\pi\\Delta p D^4}{128QL}$，且反解得层流压降 $\\Delta p\\propto v$，正好解答 §6.1 留下的层流阻力线性之谜）。切应力方面，$\\tau=\\mu\\frac{du_x}{dr}=-\\frac{\\Delta p}{2L}r=\\frac{r}{R}\\tau_{\\max}$，管中心轴线 $r=0$ 处切应力严格为 $0$，管壁 $r=R$ 处切应力绝对值最大（$|\\tau_0|=\\frac{\\Delta p R}{2L}$）。最后需厘清**入口起始段与充分发展段**的区别（`[121-BR]`–`[122-TL]`）：以上解析解均令迁移加速度 $u_x\\frac{\\partial u_x}{\\partial x}=0$（仅存在压力与粘性力平衡），这只适用于流速剖面不再沿程改变的**充分发展段**（Poiseuille flow）；在管道**入口起始段**（inlet flow），速度剖面由均匀流向抛物面重整，中心加速存在迁移加速度，压降需同时克服惯性加速与粘性摩擦（压力 = 惯性力 + 粘性力）。",
+      "syntaxCard": {
+        "title": "圆管泊肃叶流核心公式与哈根-泊肃叶定律",
+        "syntax": "$u_x=\\dfrac{\\Delta p}{4\\mu L}(R^2-r^2)$；$Q=\\dfrac{\\pi\\Delta p R^4}{8\\mu L}=\\dfrac{\\pi\\Delta p D^4}{128\\mu L}$；$v=\\dfrac{1}{2}u_{x\\text{-max}}$；$\\tau=-\\dfrac{\\Delta p}{2L}r$",
+        "breakdown": [
+          {
+            "part": "$u_x=\\dfrac{\\Delta p}{4\\mu L}(R^2-r^2)$",
+            "meaning": "旋转抛物面速度剖面，$r=0$ 轴线速度最大 $u_{x\\text{-max}}=\\frac{\\Delta p R^2}{4\\mu L}$，$r=R$ 管壁无滑移为零"
+          },
+          {
+            "part": "$Q=\\dfrac{\\pi\\Delta p D^4}{128\\mu L}$",
+            "meaning": "哈根-泊肃叶定律：层流流量与管径四次方成正比、与压降一次方成正比（$\\Delta p\\propto v^1$）"
+          },
+          {
+            "part": "$v=\\dfrac{\\Delta p R^2}{8\\mu L}=\\dfrac{1}{2}u_{x\\text{-max}}$",
+            "meaning": "圆管层流断面平均速度恰好为管轴最大速度的一半"
+          },
+          {
+            "part": "$\\tau=-\\dfrac{\\Delta p}{2L}r=\\dfrac{r}{R}\\tau_{\\max}$",
+            "meaning": "切应力沿半径线性增大，轴线处 $\\tau=0$，管壁处绝对值最大 $|\\tau_0|=\\frac{\\Delta p R}{2L}$"
+          }
+        ]
+      },
+      "keyRules": [
+        "面积微元与积分：圆管横断面取圆环微元 $dA=2\\pi r\\,dr$，$Q=\\int_0^R u_x(r)\\cdot 2\\pi r\\,dr=\\frac{\\pi\\Delta p R^4}{8\\mu L}$。",
+        "三种推导法对比：直角坐标 N-S 借助对称性（精确形式应为柱坐标拉普拉斯项 $\\frac{1}{r}\\frac{d}{dr}(r\\frac{du_x}{dr})$）；柱坐标 N-S 无需近似最为严谨；圆柱微元受力平衡只需积分 1 次、用 1 个边界条件（$u_x(R)=0$），最快最省算力。",
+        "圆管层流 $v=\\frac{1}{2}u_{x\\text{-max}}$，而平行平板层流 $v=\\frac{2}{3}u_{x\\text{-max}}$，二者系数切忌混淆。",
+        "切应力与流速分布相反：轴线处流速最大、切应力为零（不是“最小但不为零”）；管壁处流速为零、切应力最大。",
+        "发展段物理机制：起始段存在迁移加速度（压力 = 惯性力 + 粘性力）；充分发展段迁移加速度为零（压力 = 粘性力），泊肃叶公式严格成立。"
+      ],
+      "codeDemo": {
+        "title": "圆柱微元受力平衡法快速推导圆管速度与流量",
+        "code": "1. 取半径 $r$、长 $dx$ 的同轴圆柱体流体微元（底面积 $\\pi r^2$，侧面积 $2\\pi r\\,dx$）：\n   轴向压力合力 $F_p=-\\frac{dp}{dx}dx\\cdot\\pi r^2=\\frac{\\Delta p}{L}dx\\cdot\\pi r^2$（沿流向 $+x$）；\n   柱面粘性切向力 $T=\\tau\\cdot 2\\pi r\\,dx$（其中 $\\tau=\\mu\\frac{du_x}{dr}<0$，阻力方向为 $-x$）。\n2. 匀速流动合力为零（$F_p+T=0$）：\n$$\\frac{\\Delta p}{L}\\pi r^2\\,dx + \\mu\\frac{du_x}{dr}\\cdot 2\\pi r\\,dx = 0 \\implies \\frac{du_x}{dr}=-\\frac{\\Delta p}{2\\mu L}r$$\n3. 仅积分 1 次并代入 1 个边界条件 $u_x|_{r=R}=0$：\n$$u_x=-\\frac{\\Delta p}{4\\mu L}r^2+C \\xrightarrow{u_x(R)=0} u_x=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$$\n4. 积分求流量与平均流速：\n$$Q=\\int_0^R \\frac{\\Delta p}{4\\mu L}(R^2-r^2)\\cdot 2\\pi r\\,dr=\\frac{\\pi\\Delta p}{2\\mu L}\\left[\\frac{R^2 r^2}{2}-\\frac{r^4}{4}\\right]_0^R=\\frac{\\pi\\Delta p R^4}{8\\mu L},\\quad v=\\frac{Q}{\\pi R^2}=\\frac{\\Delta p R^2}{8\\mu L}$$",
+        "expectedOutput": "仅用 1 次积分与 1 个边界条件即得完整旋转抛物面分布和哈根-泊肃叶定律",
+        "lineByLine": [
+          "因为流动沿 $+x$ 加速时受到的切向阻力沿 $-x$ 方向，且 $\\frac{du_x}{dr}<0$，故严格带符号列式 $F_p+\\tau\\cdot 2\\pi r\\,dx=0$ 自带负号（注：课件 `[121-TR]` 中间步曾略写负号，代入边界条件后仍还原为正负正确的抛物面公式）。",
+          "由平衡式立即同步看清切应力与半径成正比 $\\tau=-\\frac{\\Delta p}{2L}r$，中心为零、管壁最大。",
+          "把 $R=D/2$ 代入 $\\frac{\\pi\\Delta p R^4}{8\\mu L}$，即得管径四次方形式 $\\frac{\\pi\\Delta p D^4}{128\\mu L}$。"
+        ]
+      },
+      "cautionBox": {
+        "title": "误以为轴线处切应力非零，或忽视柱坐标 N-S 与微元法负号",
+        "wrongCode": "轴线处流速最大，切应力最小但不为零；或写圆柱平衡式时漏掉 $du_x/dr<0$ 导致速度随 $r$ 增大而增大",
+        "rightCode": "轴线处因对称性必有 $\\left.\\frac{du_x}{dr}\\right|_{r=0}=0$，故切应力严格为零；$\\tau=\\mu\\frac{du_x}{dr}=-\\frac{\\Delta p}{2L}r$ 方向沿 $-x$ 与压差平衡",
+        "why": "旋转抛物面顶点在轴线处水平切线斜率为零，因而轴线切应力绝对等于零；另外若在微元平衡里用正号写阻力大小 $|T|=\\frac{\\Delta p}{L}\\pi r^2\\,dx$，必须记住作用在微元侧面上的阻力向后（与 $du_x/dr<0$ 同号），切忌得出中心速度比管壁还小的反物理结果。"
+      }
+    },
+    {
+      "id": "fluid-ch06-s6",
+      "title": "§6.5 圆管湍流理论分析：雷诺方程、雷诺应力与混合长度",
+      "concept": "湍流具有四大基本特征：**随机、三维 $(x,y,z)$、非定常 $(t)$、有旋**，流体质点相互掺混碰撞（正如海森堡名言所言，湍流是经典物理中最棘手的难题，目前仍靠理论与实验结合）。为了对湍流进行理论分析，雷诺提出**时均分解法**：将瞬时速度拆成时均速度与脉动速度之和 $u=\\overline{u}+u'$，其中时均速度 $\\overline{u}=\\frac{1}{T}\\int_0^T u\\,dt$，脉动速度 $u'=u-\\overline{u}$ 有正有负但时均值为零（$\\overline{u'}=0$）。若流场**时均参数不随时间变化**，称为定常/稳定湍流。利用平均与求导可交换的性质（$\\frac{\\partial\\overline{\\eta}}{\\partial x}=\\overline{\\frac{\\partial\\eta}{\\partial x}}$）对不可压连续性方程取平均，立得时均速度与脉动速度各自均满足连续性方程：$\\nabla\\cdot\\overline{\\vec{u}}=0$ 与 $\\nabla\\cdot\\vec{u}'=0$。进一步对瞬时 N-S 方程各向取时间平均，其中一次脉动项时均全为零，但对流加速中的**非线性二次脉动乘积项 $\\overline{u_y'\\frac{\\partial u_x'}{\\partial y}}$ 不为零**！借助复合求导恒等式 $u_y'\\frac{\\partial u_x'}{\\partial y}=\\frac{\\partial(u_x'u_y')}{\\partial y}-u_x'\\frac{\\partial u_y'}{\\partial y}$ 及脉动连续性方程 $\\nabla\\cdot\\vec{u}'=0$，将多余梯度项移至方程右端并乘回 $\\rho$，即得到**湍流雷诺方程（Reynolds N-S equation）**：左侧与右端前两项形式上与层流 N-S 方程完全相同（只是换成时均量 $\\overline{u_i},\\overline{p}$），而右端多出 9 个由脉动速度协方差构成的附加应力项——**雷诺应力**（注意课件 `[125-TL]` 括号中将“脉动速度”误印为“脉冲速度”）。对无限大平板或平行流一维定常湍流，$x$ 向雷诺方程简化为 $\\frac{\\partial\\overline{p}}{\\partial x}=\\mu\\frac{\\partial^2\\overline{u_x}}{\\partial y^2}+\\frac{\\partial(-\\rho\\overline{u_x'u_y'})}{\\partial y}$。为什么雷诺切应力 $\\tau'=-\\rho\\overline{u_x'u_y'}$ 为正值？从微观动量交换看：当慢层微团向上跃迁到快层（$u_y'>0$），它携带较低流向动量使快层减速，表现出 $u_x'<0$；当快层微团向下跃迁到慢层（$u_y'<0$），它携带较高动量使慢层加速，表现出 $u_x'>0$。两种过程均有 $u_x'u_y'<0$，故时均 $\\overline{u_x'u_y'}<0$，从而附加雷诺切应力 $\\tau'=-\\rho\\overline{u_x'u_y'}>0$！总湍流切应力 $\\tau_{\\text{turb}}=\\tau+\\tau'=\\mu\\frac{\\partial\\overline{u_x}}{\\partial y}+(-\\rho\\overline{u_x'u_y'})$；近壁 $y\\to 0$ 时脉动衰减为零（$u_x',u_y'\\to 0$），积分得总应力分布 $|\\tau_0|-\\frac{\\Delta\\overline{p}}{L}y=\\tau+\\tau'$。为封闭雷诺应力，普朗特提出混合长度理论（$l=ky$）：$\\tau'=\\rho l^2\\left(\\frac{\\partial\\overline{u_x}}{\\partial y}\\right)^2=\\mu'\\frac{\\partial\\overline{u_x}}{\\partial y}$，其中 $\\mu'=\\rho l^2\\frac{\\partial\\overline{u_x}}{\\partial y}$ 为**湍动粘度**（涡粘系数，非流体固有物性而取决于流态），表观总粘度 $\\mu_{\\text{turb}}=\\mu+\\mu'$。",
+      "syntaxCard": {
+        "title": "雷诺分解、雷诺应力与普朗特混合长度公式",
+        "syntax": "$u=\\overline{u}+u'(\\overline{u'}=0)$；$\\tau_{\\text{turb}}=\\mu\\dfrac{\\partial\\overline{u_x}}{\\partial y}+\\left(-\\rho\\overline{u_x'u_y'}\\right)$；$\\tau'=\\rho l^2\\left(\\dfrac{\\partial\\overline{u_x}}{\\partial y}\\right)^2=\\mu'\\dfrac{\\partial\\overline{u_x}}{\\partial y}$",
+        "breakdown": [
+          {
+            "part": "$\\nabla\\cdot\\overline{\\vec{u}}=0$ 与 $\\nabla\\cdot\\vec{u}'=0$",
+            "meaning": "不可压稳定湍流中，时均流场与脉动流场分别各自满足连续性方程"
+          },
+          {
+            "part": "$-\\dfrac{1}{\\rho}\\left(\\dfrac{\\partial(\\rho\\overline{u_x'u_x'})}{\\partial x}+\\dfrac{\\partial(\\rho\\overline{u_x'u_y'})}{\\partial y}+\\dfrac{\\partial(\\rho\\overline{u_x'u_z'})}{\\partial z}\\right)$",
+            "meaning": "雷诺方程 $x$ 分量右端的雷诺应力散度附加项（导致湍流产生额外阻力）"
+          },
+          {
+            "part": "$\\tau'=-\\rho\\overline{u_x'u_y'}>0$",
+            "meaning": "微观动量交换必然使 $\\overline{u_x'u_y'}<0$，故雷诺切应力为正并与分子粘性应力叠加"
+          },
+          {
+            "part": "$\\mu'=\\rho l^2\\dfrac{\\partial\\overline{u_x}}{\\partial y}$，$l=ky$",
+            "meaning": "普朗特混合长度与湍动粘度 $\\mu'$（$\\mu_{\\text{turb}}=\\mu+\\mu'$）"
+          }
+        ]
+      },
+      "keyRules": [
+        "湍流四大特征：随机、三维、非定常、有旋；即使「定常湍流」也只是时均参数不随时间变化，瞬时速度仍在剧烈脉动。",
+        "时均分解运算律：$\\overline{u'}=0$、$\\overline{\\overline{u}\\,u'}=0$，但一般 $\\overline{u_x'u_y'}\\ne 0$；平均与微分可交换次序。",
+        "雷诺应力的物理来源：它是对流加速度项（惯性力）取时间平均后的非线性脉动协方差，实质是流体微团宏观掺混造成的动量交换，不是新的分子力。",
+        "微观符号判据：$\\frac{\\partial\\overline{u_x}}{\\partial y}>0$ 时，无论慢层向上（$u_y'>0,u_x'<0$）还是快层向下（$u_y'<0,u_x'>0$），乘积 $u_x'u_y'$ 恒负，故 $-\\rho\\overline{u_x'u_y'}>0$。",
+        "湍动粘度 $\\mu'$ 与分子动力粘度 $\\mu$ 本质不同：$\\mu$ 是流体物性参数，仅取决于流体种类与温压；$\\mu'$ 是流动特性参数，随位置和速度梯度变化，且湍流核心区 $\\mu'\\gg\\mu$。"
+      ],
+      "codeDemo": {
+        "title": "雷诺方程对流项取平均与雷诺应力导出全步骤",
+        "code": "以定常不可压湍流 $x$ 方向 N-S 方程为例，对对流项取时均（利用 $\\frac{\\partial\\overline{u_x}}{\\partial t}=0$）：\n1. 展开 $y$ 方向对流项（将 $u=\\overline{u}+u'$ 代入）：\n$$\\overline{u_y\\frac{\\partial u_x}{\\partial y}}=\\overline{(\\overline{u_y}+u_y')\\frac{\\partial(\\overline{u_x}+u_x')}{\\partial y}}=\\overline{u_y}\\frac{\\partial\\overline{u_x}}{\\partial y}+\\underbrace{\\overline{\\overline{u_y}\\frac{\\partial u_x'}{\\partial y}}}_{=0}+\\underbrace{\\overline{u_y'\\frac{\\partial\\overline{u_x}}{\\partial y}}}_{=0}+\\overline{u_y'\\frac{\\partial u_x'}{\\partial y}}$$\n2. 借助复合求导把末项改写：\n$$\\overline{u_y'\\frac{\\partial u_x'}{\\partial y}}=\\overline{\\frac{\\partial(u_x'u_y')}{\\partial y}}-\\overline{u_x'\\frac{\\partial u_y'}{\\partial y}}$$\n3. 对 $x,z$ 方向同理展开并相加，合并被减去的散度项：\n$$-\\overline{u_x'\\underbrace{\\left(\\frac{\\partial u_x'}{\\partial x}+\\frac{\\partial u_y'}{\\partial y}+\\frac{\\partial u_z'}{\\partial z}\\right)}_{\\text{脉动连续性方程}=0}}=0$$\n4. 移至方程右端并写为应力梯度形式（以一维平板/圆管顺流方向简化）：\n$$\\frac{\\partial\\overline{p}}{\\partial x}=\\mu\\frac{\\partial^2\\overline{u_x}}{\\partial y^2}+\\frac{\\partial(-\\rho\\overline{u_x'u_y'})}{\\partial y}$$",
+        "expectedOutput": "对流项平均后分离出非零协方差项，移项后表现为附加雷诺应力 τ' = -ρ(u_x' u_y')_avg",
+        "lineByLine": [
+          "含单一脉动量的混合平均项（如 $\\overline{\\overline{u_y}\\frac{\\partial u_x'}{\\partial y}}$）因 $\\overline{u'}=0$ 与微商交换性而严格为零。",
+          "复合求导将乘积拆出一项全散度和一项含 $\\nabla\\cdot\\vec{u}'$ 的余项；三个坐标方向相加后，余项恰好因脉动连续性方程为零而消去。",
+          "保留下来的 $\\frac{\\partial\\overline{u_x'u_y'}}{\\partial y}$ 移到方程右端时变号，写成 $\\frac{1}{\\rho}\\frac{\\partial(-\\rho\\overline{u_x'u_y'})}{\\partial y}$ 便自然具备切应力导数的量纲与物理形式。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把「定常湍流」等同于「瞬时速度不变」或混淆 μ' 与 μ",
+        "wrongCode": "定常湍流中任意时刻瞬时速度不随时间变化；或认为湍动粘度 $\\mu'$ 同 $\\mu$ 一样只取决于流体性质",
+        "rightCode": "定常湍流是指「时均参数不随时间变化」，瞬时速度仍存在剧烈随机脉动；$\\mu'=\\rho l^2\\frac{\\partial\\overline{u_x}}{\\partial y}$ 由流态与位置决定，并非物性常数",
+        "why": "若瞬时速度不变化则 $u'=0$，流动退化为层流而不再是湍流；同理 $\\mu'$ 是普朗特把脉动动量交换等效为粘性的半经验模型参数，在壁面处为零、在湍流核心区可比分子粘度 $\\mu$ 大几个数量级。"
+      }
+    },
+    {
+      "id": "fluid-ch06-s7",
+      "title": "§6.5 圆管湍流流速分布与水力光滑/粗糙管",
+      "concept": "在相同壁面切应力下，湍流时均流速分布与层流抛物面截然不同：由于湍流核心区质点剧烈掺混把中心高动量不断输向近壁，**湍流核心区流速分布更扁平饱满**，而在**紧靠管壁处速度梯度 $\\left.\\frac{\\partial\\overline{u}}{\\partial y}\\right|_{y=0}$ 极大**（壁面阻力显著高于同流量层流）。依据分子粘性应力 $\\tau_{\\text{lam}}=\\mu\\frac{\\partial\\overline{u_x}}{\\partial y}$ 与湍流切应力 $\\tau_{\\text{turb}}=\\rho l^2\\left(\\frac{\\partial\\overline{u_x}}{\\partial y}\\right)^2=\\mu'\\frac{\\partial\\overline{u_x}}{\\partial y}$ 的相对主次，管内湍流断面自壁面向中心划分为三个区域：（1）**粘性层流底层**（简称粘性底层，紧贴壁面厚度为 $\\delta$ 的极薄流体层）：此处受壁面约束脉动受抑，粘性力起主导作用，忽略湍流应力，$\\tau=\\tau_{\\text{lam}}=\\mu\\frac{\\partial\\overline{u_x}}{\\partial y}$；（2）**过渡区**：分子粘性力与湍流应力数量级相当，必须同时计入，$\\tau=\\tau_{\\text{lam}}+\\tau_{\\text{turb}}=(\\mu+\\mu')\\frac{\\partial\\overline{u_x}}{\\partial y}$；（3）**湍流核心区**（占管截面绝大部分）：湍流掺混应力占绝对主导，分子粘性可略去，$\\tau=\\tau_{\\text{turb}}=\\mu'\\frac{\\partial\\overline{u_x}}{\\partial y}$。粘性底层厚度由半经验公式给出：$\\delta=\\frac{32.8\\,d}{\\text{Re}\\sqrt{\\lambda}}$（可见 $\\delta$ 与管径 $d$、雷诺数 $\\text{Re}$（含流速与粘度）及沿程阻力系数 $\\lambda$ 相关，流速或 $\\text{Re}$ 越大，粘性底层越薄）。把管壁微观凹凸不平的平均高度定义为**绝对粗糙度 $\\Delta$**，比较 $\\delta$ 与 $\\Delta$ 的大小可定义三种水力状态：① **水力光滑管**（$\\delta>\\Delta$）：粗糙峰完全淹没在粘性底层内，对外部湍流几乎无影响；② **临近/过渡粗糙状态**（$\\delta\\approx\\Delta$）：粗糙度影响开始显露但未完全主导；③ **水力粗糙管**（$\\delta<\\Delta$）：粗糙峰刺破粘性底层伸入湍流核心，直接激起涡旋脱落并对流动阻力产生决定性影响。因此，**几何粗糙度 $\\Delta$ 是管道本身的物理几何属性，而水力光滑或水力粗糙取决于 $\\delta$ 与 $\\Delta$ 的相对大小，既取决于管壁又强烈依赖流体性质与流速**——同一根管道在不同流体或不同流速下可以分别处于水力光滑区或水力粗糙区！",
+      "syntaxCard": {
+        "title": "湍流三层分区与水力光滑/粗糙判据",
+        "syntax": "粘性底层：$\\tau=\\mu\\dfrac{\\partial\\overline{u_x}}{\\partial y}$；核心区：$\\tau=\\mu'\\dfrac{\\partial\\overline{u_x}}{\\partial y}$；粘性底层厚度：$\\delta=\\dfrac{32.8\\,d}{\\text{Re}\\sqrt{\\lambda}}$",
+        "breakdown": [
+          {
+            "part": "粘性底层（$\\tau=\\tau_{\\text{lam}}$）",
+            "meaning": "紧靠壁面厚度 $\\delta$ 的薄层，粘性力主导、忽略湍流脉动应力"
+          },
+          {
+            "part": "过渡区（$\\tau=\\tau_{\\text{lam}}+\\tau_{\\text{turb}}$）",
+            "meaning": "粘性力与湍流应力相当，$\\tau=(\\mu+\\mu')\\frac{\\partial\\overline{u_x}}{\\partial y}$"
+          },
+          {
+            "part": "湍流核心区（$\\tau=\\tau_{\\text{turb}}$）",
+            "meaning": "远离壁面区域，湍流应力主导、忽略分子粘性，时均流速分布扁平饱满"
+          },
+          {
+            "part": "$\\delta>\\Delta$ vs $\\delta\\approx\\Delta$ vs $\\delta<\\Delta$",
+            "meaning": "依次对应水力光滑管（粗糙峰被粘性底层包住）、临近状态、水力粗糙管（粗糙峰刺破粘性底层）"
+          }
+        ]
+      },
+      "keyRules": [
+        "湍流剖面特征：相比层流抛物线，湍流时均剖面在中心区域更均匀饱满，但紧贴壁面处速度梯度 $\\left.\\frac{\\partial\\overline{u}}{\\partial y}\\right|_{y=0}$ 更陡峭。",
+        "湍流三层切应力公式：粘性底层仅 $\\mu$；过渡区 $(\\mu+\\mu')$；核心区仅 $\\mu'$。",
+        "粘性底层厚度公式：$\\delta=\\frac{32.8\\,d}{\\text{Re}\\sqrt{\\lambda}}$。雷诺数越大（流速越高或粘度越小），$\\delta$ 越薄。",
+        "水力光滑与粗糙判定：$\\delta>\\Delta$ 为水力光滑管，$\\delta\\approx\\Delta$ 为临近/过渡状态，$\\delta<\\Delta$ 为水力粗糙管。",
+        "核心辨析：几何绝对粗糙度 $\\Delta$ 固定不变，但 $\\delta$ 随流体与流速而变，因此「几何粗糙的管在低雷诺数下可以表现为水力光滑」，同一根管对不同工况也可从水力光滑转为水力粗糙。"
+      ],
+      "codeDemo": {
+        "title": "比较同一管道在低速与高速下的水力光滑/粗糙转化逻辑",
+        "code": "设某固定圆管内径 $d$、绝对粗糙度 $\\Delta$ 保持不变，输送同一流体（$\\rho,\\mu$ 不变）：\n1. 写出粘性底层厚度公式：\n$$\\delta=\\frac{32.8\\,d}{\\text{Re}\\sqrt{\\lambda}}$$\n2. 比较粘性底层厚度 $\\delta$ 与壁面粗糙凸起高度 $\\Delta$：\n   - 低流速湍流（$\\text{Re}$ 较小）：$\\delta$ 较厚，若 $\\delta>\\Delta$，粗糙峰全部淹没在层流性质的粘性底层之中 $\\implies$ **水力光滑管**；\n   - 过渡流速：$\\delta$ 随 $\\text{Re}$ 增大而减薄，当 $\\delta\\approx\\Delta$ 时 $\\implies$ **临近（过渡）状态**；\n   - 高流速湍流（$\\text{Re}$ 较大）：$\\delta$ 变得极薄，当 $\\delta<\\Delta$ 时，粗糙峰穿出粘性底层并扰乱湍流核心 $\\implies$ **水力粗糙管**。",
+        "expectedOutput": "同一根管道因 δ 随 Re 增大而减薄，可由水力光滑管转变为水力粗糙管",
+        "lineByLine": [
+          "$\\Delta$ 仅由管壁材料和加工工艺决定，不会因为流体或流速改变而改变。",
+          "$\\delta$ 反比于 $\\text{Re}\\sqrt{\\lambda}$，流速升高使 $\\text{Re}$ 变大、粘性底层被“压薄”。",
+          "当被压薄的 $\\delta$ 降到小于 $\\Delta$ 时，原本隐藏在底层里的壁面粗糙峰便“露头”直接参与耗能，这正是第 7 章莫迪图中水力光滑线向完全粗糙水平线分叉的物理原因。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把「水力光滑」等同于「几何表面绝对光滑」",
+        "wrongCode": "只有内壁绝对粗糙度 $\\Delta=0$ 的管道才是水力光滑管；且一根管道出厂后要么永远是水力光滑管，要么永远是水力粗糙管",
+        "rightCode": "水力光滑管只要求 $\\delta>\\Delta$（不需要 $\\Delta=0$）；同一管道对不同流体或不同流速，既可能是水力光滑管，也可能是水力粗糙管",
+        "why": "几何光滑是管壁自身的固有特征，而「水力」光滑是流动边界层（$\\delta$）与管壁几何（$\\Delta$）博弈的结果。只要 $\\text{Re}$ 足够小使得 $\\delta$ 厚于粗糙峰高度 $\\Delta$，粗糙管道同样可以按水力光滑管规律流动。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "fluid-ch06-we1",
+      "title": "例题 1：圆管中水与油的流态判别（含三问全解与数据核验）",
+      "difficulty": "入门",
+      "source": "第 6 章 粘性流体动力学基础 · 课堂例题 1（第 3 问及笔误校核由 AI 补全）",
+      "problemStatement": "水在 $d=100\\,\\mathrm{mm}$ 内径管中流动，流速 $v=0.5\\,\\mathrm{m/s}$，水的运动粘度为 $10^{-6}\\,\\mathrm{m^2/s}$。（1）问水在管中呈何种流态？（2）如果管中流动的是油，流速不变，但运动粘度为 $30\\times 10^{-6}\\,\\mathrm{m^2/s}$，则油在管中呈何种流态？（3）如果油在 $d=200\\,\\mathrm{mm}$ 内径管中流动，此时在管中呈何种流态？",
+      "thinkingSteps": [
+        "考点：利用运动粘度形式的雷诺数公式 $\\text{Re}=\\frac{vd}{\\nu}$ 与圆管临界雷诺数（$\\text{Re}_c=2000\\sim 2300$）判别流态。",
+        "先统一国际单位：$d_1=100\\,\\mathrm{mm}=0.1\\,\\mathrm{m}$，$d_2=200\\,\\mathrm{mm}=0.2\\,\\mathrm{m}$，$v=0.5\\,\\mathrm{m/s}$。",
+        "核对第（2）问原课件印刷细节：题干给油运动粘度 $30\\times 10^{-6}\\,\\mathrm{m^2/s}$，但原课件解答分母误印作 $31\\times 10^{-6}$，计算时应以题干 $30\\times 10^{-6}$ 为准（并附对照说明）。",
+        "补全第（3）问：管径加倍而流速与运动粘度不变，雷诺数直接翻倍，看其是否跨过临界雷诺数 $2300$。"
+      ],
+      "code": "已知 $v=0.5\\,\\mathrm{m/s}$，圆管下临界雷诺数取 $\\text{Re}_c=2000\\sim 2300$。\n\n（1）水（$d=100\\,\\mathrm{mm}=0.1\\,\\mathrm{m}$，$\\nu_{\\text{水}}=1\\times 10^{-6}\\,\\mathrm{m^2/s}$）：\n$$\\text{Re}_1=\\frac{vd}{\\nu_{\\text{水}}}=\\frac{0.5\\times 0.1}{1\\times 10^{-6}}=50000>2300 \\quad\\Longrightarrow\\quad \\text{湍流}$$\n\n（2）油（$d=100\\,\\mathrm{mm}=0.1\\,\\mathrm{m}$，按题干 $\\nu_{\\text{油}}=30\\times 10^{-6}\\,\\mathrm{m^2/s}$）：\n$$\\text{Re}_2=\\frac{vd}{\\nu_{\\text{油}}}=\\frac{0.5\\times 0.1}{30\\times 10^{-6}}=\\frac{5000}{3}\\approx 1667<2000 \\quad\\Longrightarrow\\quad \\text{层流}$$\n（勘误说明：原课件 `[107-TR]` 算式分母误印为 $31\\times 10^{-6}$，算出 $\\frac{0.5\\times 0.1}{31\\times 10^{-6}}\\approx 1613<2000$，虽仍为层流，但考试应以题干所给 $30\\times 10^{-6}$ 算出精确值 $1667$。）\n\n（3）油在更大管径中流动（$d=200\\,\\mathrm{mm}=0.2\\,\\mathrm{m}$，$\\nu_{\\text{油}}=30\\times 10^{-6}\\,\\mathrm{m^2/s}$）：\n$$\\text{Re}_3=\\frac{vd}{\\nu_{\\text{油}}}=\\frac{0.5\\times 0.2}{30\\times 10^{-6}}=\\frac{10000}{3}\\approx 3333>2300 \\quad\\Longrightarrow\\quad \\text{湍流}$$\n（注：即便按原课件误印的 $31\\times 10^{-6}$ 计算，$\\text{Re}_3'\\approx 3226>2300$，同样已转化为湍流。）",
+      "sampleOutput": "（1）水：Re = 50000（湍流）；（2）d=100mm 油：Re ≈ 1667（层流，原课件分母误印 31 得 1613）；（3）d=200mm 油：Re ≈ 3333（湍流）",
+      "codeWalkthrough": [
+        {
+          "lines": "第（1）问水流动",
+          "explanation": "水的运动粘度极小（$10^{-6}\\,\\mathrm{m^2/s}$），即使仅以 $0.5\\,\\mathrm{m/s}$ 在 $0.1\\,\\mathrm{m}$ 管中流动，雷诺数已高达 $5\\times 10^4$，远大于 $2300$，属于典型湍流。"
+        },
+        {
+          "lines": "第（2）问 $d=100\\,\\mathrm{mm}$ 油",
+          "explanation": "油粘度是水的 30 倍，同管径同流速下 $\\text{Re}_2=50000/30\\approx 1666.7$，低于下临界雷诺数 $2000\\sim 2300$，流动受粘性主导而保持层流；同时指出原课件算式分母把 30 错印成 31（算出 1613）。"
+        },
+        {
+          "lines": "第（3）问 $d=200\\,\\mathrm{mm}$ 油",
+          "explanation": "原课件未印出本问解答。管径由 $0.1\\,\\mathrm{m}$ 翻倍至 $0.2\\,\\mathrm{m}$，流速与粘度不变则 $\\text{Re}_3=2\\text{Re}_2\\approx 3333.3>2300$，已跨过临界雷诺数，流态由层流转化为湍流。"
+        }
+      ],
+      "commonMistakes": [
+        "忘记把管径 $100\\,\\mathrm{mm}$、$200\\,\\mathrm{mm}$ 换算为米（$0.1\\,\\mathrm{m}$、$0.2\\,\\mathrm{m}$），导致结果扩大 1000 倍，误把第（2）问判成湍流。",
+        "直接沿用原课件分母误印的 $31\\times 10^{-6}$ 而没有核对题干给定的 $30\\times 10^{-6}$。",
+        "误以为「凡是原油或高粘油流动就一定是层流」，忽视管径 $d$ 增大或流速 $v$ 增大同样会把 $\\text{Re}$ 推过 $2300$。"
+      ],
+      "variationTip": "若保持 $d=200\\,\\mathrm{mm}$ 且油粘度 $30\\times 10^{-6}\\,\\mathrm{m^2/s}$ 不变，使油流保持层流的最高下临界流速为 $v_c=\\frac{2300\\times 30\\times 10^{-6}}{0.2}=0.345\\,\\mathrm{m/s}$（取 $\\text{Re}_c=2000$ 则为 $0.30\\,\\mathrm{m/s}$）。"
+    },
+    {
+      "id": "fluid-ch06-we2",
+      "title": "例题 2：柯西运动方程与 N-S 方程概念辨析（课堂双选刷题）",
+      "difficulty": "入门",
+      "source": "第 6 章 粘性流体动力学基础 · 课堂练习（结合手写批注答案 C 逐项剖析）",
+      "problemStatement": "【题 1】关于柯西运动方程，以下说法错误的是（  ）\nA. 柯西运动方程是以应力表示的实际流体运动微分方程\nB. 柯西运动方程推导的基础是牛顿第二定律\nC. 柯西运动方程中应力项取零，则可导出欧拉运动方程\nD. 柯西运动方程的 9 个应力，实际上 6 个是未知数\n\n【题 2】关于 N-S 方程及其推导过程，以下说法错误的是（  ）\nA. N-S 方程是以速度表示的实际流体运动微分方程\nB. N-S 方程反映了质量力、动压强、粘性力和惯性力的关系\nC. N-S 方程不适用于可压缩流体\nD. N-S 方程不适用于非牛顿流体\nE. N-S 方程是封闭的方程组",
+      "thinkingSteps": [
+        "考点：柯西运动方程与 Navier-Stokes 方程的推导基础、未知数缩减、适用条件及退化条件。",
+        "第 1 题重点辨析：理想流体不是「所有表面应力都为零」，而是「切向应力为零、各向法向压应力均等于 $-p$」。",
+        "第 2 题重点辨析：N-S 方程对流体本构关系有限制（只限牛顿流体，不限不可压缩），可压缩流体只是多出散度修正项且需配状态/能量方程。"
+      ],
+      "code": "【题 1】答案：C（对应课件 `[113-TR]` 手写答案 C）\n- A 正确：柯西方程保留正应力 $\\sigma_{ii}$ 与切应力 $\\tau_{ij}$，尚未代入本构关系，故以应力表示实际粘性流体运动规律。\n- B 正确：方程通过对微元六面体列牛顿第二定律（惯性力 = 质量力 + 表面力）导出。\n- C 错误：若将柯西方程中的「全部」应力项取零，压强梯度项 $-\\frac{1}{\\rho}\\nabla p$ 也会一并消失，得不到欧拉运动方程！必须仅令**切向应力项** $\\tau_{ij}=0$，且令轴向正应力 $\\sigma_{xx}=\\sigma_{yy}=\\sigma_{zz}=-p$，才能导出欧拉运动方程。\n- D 正确：由微元力矩平衡得出切应力互等（$\\tau_{xy}=\\tau_{yx},\\tau_{xz}=\\tau_{zx},\\tau_{yz}=\\tau_{zy}$），9 个应力分量缩减为 3 个轴向正应力 + 3 个独立切应力 = 6 个独立未知数。\n\n【题 2】答案：C（对应课件 `[113-BL]` 手写答案 C）\n- A 正确：把广义牛顿内摩擦定律代入柯西方程消去全部应力后，N-S 方程完全以速度 $\\vec{u}$ 和水动压强 $p^*$ 表示。\n- B 正确：矢量式 $\\vec{a}=\\vec{f}-\\frac{1}{\\rho}\\vec{\\nabla}p+\\frac{\\mu}{\\rho}\\nabla^2\\vec{u}$ 分别刻画了惯性力、质量力、水动压强梯度力与粘性力。\n- C 错误：N-S 方程**既适用于不可压缩流体，也适用于可压缩流体**！课堂重点书写的无散度简化式仅利用了 $\\nabla\\cdot\\vec{u}=0$，而保留散度项 $\\frac{\\mu}{\\rho}\\frac{\\partial}{\\partial x}(\\nabla\\cdot\\vec{u})$（及可压缩体积粘性形式）的通用 N-S 方程同样适用于可压缩牛顿流体。\n- D 正确：推导采用斯托克斯线性应力-应变率假定（广义牛顿内摩擦定律），故只适用于牛顿流体，不适用于非牛顿流体。\n- E 正确：对不可压牛顿流体，结合 1 个连续性方程共有 4 个方程、4 个未知数（$u_x,u_y,u_z,p^*$），构成闭合方程组。",
+      "sampleOutput": "【题 1】选 C（应为切向应力项取零）；【题 2】选 C（N-S 方程同样适用于可压缩流体）",
+      "codeWalkthrough": [
+        {
+          "lines": "题 1 选项 C（手写圈改「切向」）",
+          "explanation": "原题干漏掉「切向」二字而写成「应力项取零」。理想流体只是没有剪切摩擦（$\\tau_{ij}=0$），但法向静压强依然存在（$\\sigma_{ii}=-p$），这样才会在欧拉方程中留下 $-\\frac{1}{\\rho}\\nabla p$。"
+        },
+        {
+          "lines": "题 1 选项 D（9 变 6）",
+          "explanation": "力矩平衡消去 3 个对称切应力，故 9 个应力只有 6 个独立未知量；到引入广义牛顿本构时再进一步转化为 3 个速度和 1 个水动压强 $p^*$。"
+        },
+        {
+          "lines": "题 2 选项 C 与 D 对比",
+          "explanation": "很多人会把 N-S 方程的「牛顿流体前提」和「不可压简化前提」混在一起：非牛顿流体违反线性本构（D 对），但可压缩流体只是不满足 $\\nabla\\cdot\\vec{u}=0$（C 错）。"
+        }
+      ],
+      "commonMistakes": [
+        "把题 1 选项 D 误判为错误，混淆了「柯西方程靠力矩平衡得 6 个独立应力」与「代入本构后剩 1 个 $p^*$」。",
+        "把题 2 选项 E 当成错误：虽然单靠 3 个 N-S 方程无法独自封闭 4 个未知数，但在本课程表述中，N-S 方程将应力未知数转化为速度和水动压强后与连续性方程联立形成封闭方程组，故 E 在本题中判为正确。"
+      ],
+      "variationTip": "若题目改为「不可压缩 N-S 方程不适用于非定常流动」则是错误的——由 `[112-BL]` 批注可知，不可压 N-S 方程既适用于定常流也适用于非定常流，既适用于层流也适用于湍流瞬时场。"
+    },
+    {
+      "id": "fluid-ch06-we3",
+      "title": "例题 3：平行平板库特流求解及最大速度位置临界条件（附纯剪切与泊肃叶对照）",
+      "difficulty": "常考",
+      "source": "第 6 章 粘性流体动力学基础 · 例题 1、例题 2 与例题 3（含 [118-TL] 思考追问完整解答）",
+      "problemStatement": "两平行平板间距为 $h$ 且无穷大，板间充满不可压缩牛顿流体，下板不动，上板以速度 $u_0$ 做水平方向匀速运动，同时流体在 $x$ 方向压力梯度 $dp/dx=-\\Delta p/L<0$ 的作用下做一维定常层流。求流动稳定时流体在平板间的速度分布、最大速度（含 $u_0<4u_{\\max}^*$ 与 $u_0\\ge 4u_{\\max}^*$ 讨论）及断面平均速度，并与纯剪切流（$\\Delta p=0$）和平板泊肃叶流（$u_0=0$）对照。",
+      "thinkingSteps": [
+        "考点：N-S 方程化简、非齐次边界条件积分（或线性叠加原理）、边界极值与内部极值的分界条件 $u_0=4u_{\\max}^*$。",
+        "先由连续性方程与无穷大平板一维条件导出控制方程 $\\frac{d^2 u_x}{dy^2}=-\\frac{\\Delta p}{\\mu L}$。",
+        "代入下板无滑移 $u_x(0)=0$、上板无滑移 $u_x(h)=u_0$ 确定常数 $C_1,C_2$（修正原课件把 $u_x$ 错印为 $\\mu_x$）。",
+        "令 $\\frac{du_x}{dy}=0$ 求驻点 $h_{\\max}$，并检验 $h_{\\max}$ 是否落在物理域 $[0,h]$ 内，从而回答 $u_0>4u_{\\max}^*$ 时最大速度在哪里的问题。"
+      ],
+      "code": "1. 控制方程与通解（已由连续性方程推得 $a_x=0$，无穷大平板 $\\partial^2 u_x/\\partial z^2=0$）：\n$$\\frac{d^2 u_x}{dy^2}=-\\frac{\\Delta p}{\\mu L} \\implies u_x=-\\frac{\\Delta p}{2\\mu L}y^2+C_1 y+C_2$$\n2. 代入无滑移边界条件（注意为速度 $u_x$，非 $\\mu_x$）：\n$$\\begin{cases}u_x\\big|_{y=0}=0 \\implies C_2=0\\\\u_x\\big|_{y=h}=u_0 \\implies C_1=\\dfrac{u_0}{h}+\\dfrac{\\Delta p h}{2\\mu L}\\end{cases}$$\n得库特流速度分布（可见为**纯剪切流**与**平板泊肃叶流**的线性叠加）：\n$$u_x=\\underbrace{\\frac{u_0}{h}y}_{\\text{纯剪切流}}+\\underbrace{\\left(-\\frac{\\Delta p}{\\mu L}\\frac{y^2}{2}+\\frac{\\Delta p}{\\mu L}\\frac{h}{2}y\\right)}_{\\text{平板泊肃叶流}}$$\n3. 极值分析与 $u_0\\ge 4u_{\\max}^*$ 思考追问解答：\n令 $u_{\\max}^*=\\frac{\\Delta p h^2}{8\\mu L}$（即纯平板泊肃叶流中心最大速度），对 $u_x(y)$ 求导：\n$$\\frac{du_x}{dy}=\\frac{u_0}{h}-\\frac{\\Delta p}{\\mu L}y+\\frac{\\Delta p}{\\mu L}\\frac{h}{2}=0 \\implies h_{\\max}=\\frac{h}{2}+\\frac{\\mu L u_0}{\\Delta p h}=\\frac{h}{2}+\\frac{u_0}{u_{\\max}^*}\\frac{h}{8}$$\n- **情况 A（$0<u_0<4u_{\\max}^*$）**：$\\frac{h}{2}<h_{\\max}<h$，驻点落在板间流场内部（偏向运动上板），最大速度为\n$$u_{x\\text{-max}}=\\frac{u_0}{2}\\left(1+\\frac{u_0}{8u_{\\max}^*}\\right)+u_{\\max}^*$$\n- **情况 B（$u_0=4u_{\\max}^*$）**：$h_{\\max}=h$，抛物线顶点恰落在上平板处，$u_{x\\text{-max}}=u_0$。\n- **情况 C（$u_0>4u_{\\max}^*$，补全 `[118-TL]` 追问）**：此时驻点 $h_{\\max}>h$ 落在上平板之外！在物理区间 $y\\in[0,h]$ 内，上平板处导数 $\\left.\\frac{du_x}{dy}\\right|_{y=h}=\\frac{u_0-4u_{\\max}^*}{h}>0$，即整个流道内 $u_x(y)$ 随 $y$ 严格单调递增，因此**最大速度位置就在上平板 $y=h$ 处，最大速度即为 $u_{x\\text{-max}}=u_0$**！\n4. 平均速度（修正 `[118-TR]` 漏印平方的笔误，由 $h$ 修正为 $h^2$）：\n$$v=\\frac{1}{h}\\int_0^h u_x\\,dy=\\frac{u_0}{2}+\\frac{\\Delta p h^2}{12\\mu L}=\\frac{1}{2}u_0+\\frac{2}{3}u_{\\max}^*$$\n（特例检验：取 $\\Delta p=0$ 即退化为 `[1]` 纯剪切流 $u_x=u_0\\frac{y}{h},v=\\frac{u_0}{2}$；取 $u_0=0$ 即退化为 `[2]` 平板泊肃叶流 $u_x=\\frac{\\Delta p}{2\\mu L}(hy-y^2),v=\\frac{2}{3}u_{\\max}^*$。）",
+      "sampleOutput": "u_x = (u₀/h)y + (Δp/2μL)(hy - y²)；v = u₀/2 + Δp·h²/(12μL)；当 u₀ < 4u_max* 时最大速度在板内 h_max = h/2 + (u₀/u_max*)(h/8)，当 u₀ ≥ 4u_max* 时最大速度在上板 y = h 且等于 u₀",
+      "codeWalkthrough": [
+        {
+          "lines": "叠加结构",
+          "explanation": "把通解中的线性部分 $\\frac{u_0}{h}y$ 和二次部分 $\\frac{\\Delta p}{2\\mu L}(hy-y^2)$ 拆开，正好是无压差纯剪切流和静止平板泊肃叶流各自解析解的直接相加。"
+        },
+        {
+          "lines": "临界条件 $u_0=4u_{\\max}^*$",
+          "explanation": "令 $h_{\\max}=\\frac{h}{2}+\\frac{u_0}{u_{\\max}^*}\\frac{h}{8}=h$，解得 $\\frac{u_0}{8u_{\\max}^*}=\\frac{1}{2}\\implies u_0=4u_{\\max}^*$。"
+        },
+        {
+          "lines": "$u_0>4u_{\\max}^*$ 物理区间边界取极值",
+          "explanation": "这是原课件留给学生的追问：二次函数在有限区间 $[0,h]$ 上的最大值，当对称轴超过右端点 $h$ 时，函数在 $[0,h]$ 单调增，最大值只能取右端点值 $u_x(h)=u_0$，此时流体已全断面单调被上板“拖着走”。"
+        },
+        {
+          "lines": "平均速度勘误校验",
+          "explanation": "积分 $\\frac{1}{h}\\int_0^h \\frac{\\Delta p}{2\\mu L}(hy-y^2)\\,dy$ 得 $\\frac{\\Delta p h^2}{12\\mu L}$，$h$ 必为二次方，不可写成 `[118-TR]` 误印的 $\\frac{\\Delta p h}{12\\mu L}$。"
+        }
+      ],
+      "commonMistakes": [
+        "当 $u_0>4u_{\\max}^*$ 时仍盲目套用 $u_{x\\text{-max}}=\\frac{u_0}{2}(1+\\frac{u_0}{8u_{\\max}^*})+u_{\\max}^*$，算出比 $u_0$ 还大、位于平板外的虚幻极大值。",
+        "把边界条件中的速度符号 $u_x$ 按课件印刷错误写成 $\\mu_x$，或把平均速度泊肃叶项漏写平方 $h^2$。",
+        "逆压梯度（$\\frac{dp}{dx}>0$，即 $\\Delta p<0$）与正向剪切叠加时未注意可能出现近下板回流（$u_x<0$）。"
+      ],
+      "variationTip": "若改用上下板反向运动（下板 $-u_0$、上板 $+u_0$）或仅改变压差方向，同样只要解同一常微分方程并换掉两个无滑移边界条件，叠加结构依然成立。"
+    },
+    {
+      "id": "fluid-ch06-we4",
+      "title": "例题 4：圆管内泊肃叶流三种求解法（含柱坐标 N-S 与微元法对比）",
+      "difficulty": "综合压轴",
+      "source": "第 6 章 粘性流体动力学基础 · 例题 4 及 [120-BR] 柱坐标 N-S 课后作业推导",
+      "problemStatement": "半径为 $R$ 的水平圆管内充满不可压缩牛顿流体，流体在轴向压力梯度 $dp/dx=-\\Delta p/L$ 的作用下做一维定常层流。分别采用（1）直角坐标 N-S 化简法、（2）柱坐标 N-S 方程法（`[120-BR]` 课后作业）、（3）圆柱微元受力分析法推导圆管内的速度分布、最大速度、体积流量（哈根-泊肃叶定律）、平均速度和切应力分布。（注：原题干末尾「在平板间的速度分布」系沿用前例模板笔误，应为圆管内。）",
+      "thinkingSteps": [
+        "考点：同一物理问题在直角坐标 N-S、柱坐标 N-S 与微元受力平衡三种框架下的严格求解与相互印证。",
+        "直角坐标法：由连续性方程得 $\\frac{\\partial u_x}{\\partial x}=0,a_x=0$，利用课件对称代换 $\\frac{\\partial^2 u_x}{\\partial y^2}=\\frac{\\partial^2 u_x}{\\partial z^2}=\\frac{d^2 u_x}{dr^2}$ 化简。",
+        "柱坐标法（严谨推荐）：代入 `[120-BR]` 柱坐标轴向方程，保留径向柱坐标项 $\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{du_x}{dr}\\right)$ 积分两次，利用 $r=0$ 轴对称（有限值）与 $r=R$ 无滑移定常数。",
+        "微元法：对半径 $r$、长 $dx$ 圆柱微元列压差推力与侧面切向阻力平衡，只需一次积分与一个边界条件即可直达结果。"
+      ],
+      "code": "方法一：直角坐标 N-S 化简法（课件主讲路径）\n1. 由一维定常不可压连续性方程得 $\\frac{\\partial u_x}{\\partial x}=0 \\implies a_x=0$。\n2. 水平管 $f_x=0$，$x$ 向 N-S 方程化简为：$\\frac{1}{\\rho}\\frac{dp}{dx}=\\frac{\\mu}{\\rho}\\left(\\frac{\\partial^2 u_x}{\\partial y^2}+\\frac{\\partial^2 u_x}{\\partial z^2}\\right)$。\n3. 课件利用轴对称写成 $\\frac{\\partial^2 u_x}{\\partial y^2}=\\frac{\\partial^2 u_x}{\\partial z^2}=\\frac{d^2 u_x}{dr^2}$，得 $2\\frac{d^2 u_x}{dr^2}=-\\frac{\\Delta p}{\\mu L} \\implies u_x=-\\frac{\\Delta p}{4\\mu L}r^2+C_1 r+C_2$。\n4. 代入 $\\left.\\frac{du_x}{dr}\\right|_{r=0}=0\\implies C_1=0$ 与 $u_x|_{r=R}=0\\implies C_2=\\frac{\\Delta p R^2}{4\\mu L}$，得 $u_x=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$。\n\n方法二：柱坐标 N-S 方程严谨推导（补全 `[120-BR]` 课后作业）\n1. 取轴向坐标 $z$（即流向 $x$），由一维（$v_r=v_\\theta=0$）、定常（$\\partial/\\partial t=0$）、轴对称（$\\partial/\\partial\\theta=0$）与柱坐标连续性方程（$\\partial v_z/\\partial z=0$），`[120-BR]` 柱坐标第 3 式化为：\n$$0=-\\frac{1}{\\rho}\\frac{dp}{dz}+\\frac{\\mu}{\\rho}\\cdot\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{dv_z}{dr}\\right) \\implies \\frac{d}{dr}\\left(r\\frac{dv_z}{dr}\\right)=-\\frac{\\Delta p}{\\mu L}r$$\n2. 第一次积分并除以 $r$：$r\\frac{dv_z}{dr}=-\\frac{\\Delta p}{2\\mu L}r^2+C_1 \\implies \\frac{dv_z}{dr}=-\\frac{\\Delta p}{2\\mu L}r+\\frac{C_1}{r}$。\n3. 由轴线 $r=0$ 速度梯度有限（或对称性 $\\left.\\frac{dv_z}{dr}\\right|_{r=0}=0$）必有 $C_1=0$（避免 $\\ln r$ 在 $r=0$ 奇异）。\n4. 第二次积分并代入 $v_z|_{r=R}=0$：得完全一致的 $v_z(r)=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$。\n\n方法三：圆柱微元受力平衡法（`[121-TL/TR]`）\n1. 对半径 $r$、长 $dx$ 同轴圆柱微元列轴向力平衡：\n$$\\frac{\\Delta p}{L}\\pi r^2\\,dx + \\mu\\frac{du_x}{dr}\\cdot 2\\pi r\\,dx = 0 \\implies \\frac{du_x}{dr}=-\\frac{\\Delta p}{2\\mu L}r$$\n2. 仅积分一次并由 $u_x(R)=0$ 定常数，直接得到 $u_x=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$。\n\n统一结果汇总：\n- 最大流速：$u_{x\\text{-max}}=u_x(0)=\\frac{\\Delta p R^2}{4\\mu L}$\n- 体积流量：$Q=\\int_0^R u_x\\cdot 2\\pi r\\,dr=\\frac{\\pi\\Delta p R^4}{8\\mu L}=\\frac{\\pi\\Delta p D^4}{128\\mu L}$（哈根-泊肃叶定律）\n- 平均流速：$v=\\frac{Q}{\\pi R^2}=\\frac{\\Delta p R^2}{8\\mu L}=\\frac{1}{2}u_{x\\text{-max}}$\n- 切应力分布：$\\tau=\\mu\\frac{du_x}{dr}=-\\frac{\\Delta p}{2L}r=\\frac{r}{R}\\tau_{\\max}$，管壁处 $|\\tau_0|=\\frac{\\Delta p R}{2L}$，轴线处 $\\tau(0)=0$。",
+      "sampleOutput": "三种方法一致给出 u_x = (Δp/4μL)(R² - r²)，u_max = Δp·R²/(4μL)，v = u_max/2，Q = πΔp·D⁴/(128μL)，τ = -(Δp/2L)r",
+      "codeWalkthrough": [
+        {
+          "lines": "方法一 vs 方法二（为什么柱坐标更严谨）",
+          "explanation": "严格来讲二维柱面拉普拉斯算子是 $\\frac{d^2 u_x}{dr^2}+\\frac{1}{r}\\frac{du_x}{dr}$；恰巧对于二次抛物面 $u_x\\propto (R^2-r^2)$，$\\frac{d^2 u_x}{dr^2}$ 与 $\\frac{1}{r}\\frac{du_x}{dr}$ 在任意 $r$ 处刚好都等于 $-\\frac{\\Delta p}{2\\mu L}$，所以直角坐标对称步也能算出准确结果，而柱坐标法从一开始就无需依赖抛物面先验性质。"
+        },
+        {
+          "lines": "方法二中的 $C_1=0$ 条件",
+          "explanation": "柱坐标积分会产生 $C_1\\ln r$ 对数项，由于物理流速在圆心 $r=0$ 必须有限且连续可导，必然要求 $C_1=0$。"
+        },
+        {
+          "lines": "方法三（微元受力分析）优势",
+          "explanation": "跳过二阶偏微分方程直接对控制面列力平衡，天然少掉一阶积分，只需无滑移条件 $u_x(R)=0$ 就能封解，同时附送 $\\tau\\propto r$ 关系。"
+        }
+      ],
+      "commonMistakes": [
+        "求体积流量时错把圆环微元面积写成 $dA=\\pi r^2\\,dr$ 或 $dr$，漏掉周长因子 $2\\pi r$。",
+        "把直径形式 $Q=\\frac{\\pi\\Delta p D^4}{128\\mu L}$ 的分母误记为 $64$ 或 $32$（$R=D/2 \\implies R^4=D^4/16$，$8\\times 16=128$）。",
+        "记错圆管层流平均速度与最大速度比例，写成平板泊肃叶流的 $2/3$。"
+      ],
+      "variationTip": "由哈根-泊肃叶定律反解阻力压降 $\\Delta p=\\frac{32\\mu L v}{D^2}$，除以 $\\rho$ 即得第 7 章著名的层流沿程水头损失公式，且可进一步写成达西公式 $\\lambda=\\frac{64}{\\text{Re}}$。"
+    },
+    {
+      "id": "fluid-ch06-we5",
+      "title": "例题 5：圆管层流流速与切应力分布课堂练习（单选辨析）",
+      "difficulty": "入门",
+      "source": "第 6 章 粘性流体动力学基础 · [121-BL] 课堂练习（解答由 AI 补全）",
+      "problemStatement": "关于圆管层流流动，以下说法错误的是（  ）\nA. 过流断面上的速度分布为旋转抛物面\nB. 最大流速是平均流速的两倍\nC. 轴线处的流速最大\nD. 轴线处的切应力最小但不为零",
+      "thinkingSteps": [
+        "考点：圆管泊肃叶层流的流速剖面几何形状、最大与平均流速比例、切应力分布极值。",
+        "对照解析解 $u_x(r)=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$ 与 $\\tau(r)=-\\frac{\\Delta p}{2L}r$ 逐项验证。"
+      ],
+      "code": "答案：D\n\n逐项解析：\n- A 正确：由 $u_x(r)=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$ 可知，$u_x$ 是半径 $r$ 的二次减函数且沿周向对称，三维速度曲面为旋转抛物面。\n- B 正确：$u_{x\\text{-max}}=\\frac{\\Delta p R^2}{4\\mu L}$，而平均流速 $v=\\frac{\\Delta p R^2}{8\\mu L}$，故 $u_{x\\text{-max}}=2v$。\n- C 正确：二次函数 $R^2-r^2$ 在管中心轴线 $r=0$ 处取得最大值。\n- D 错误（本题选 D）：由牛顿内摩擦定律与圆柱微元平衡得 $\\tau(r)=\\mu\\frac{du_x}{dr}=-\\frac{\\Delta p}{2L}r$。当 $r=0$（圆管轴线处）时，切应力**最小且严格等于零**（$\\tau(0)=0$），而不是“最小但不为零”；切应力绝对值沿半径线性递增，在管壁 $r=R$ 处达到最大值 $|\\tau_0|=\\frac{\\Delta p R}{2L}$。",
+      "sampleOutput": "选 D（轴线 r=0 处速度梯度为零，故切应力严格为零而非“不为零”）",
+      "codeWalkthrough": [
+        {
+          "lines": "流速与切应力的反相极值特征",
+          "explanation": "轴线处速度取极大值（极值点导数为零），而切应力正比于速度梯度 $\\mu\\frac{du_x}{dr}$，因此「速度最大的地方，切应力恰恰为零」；壁面处速度为零，速度梯度最陡，切应力最大。"
+        },
+        {
+          "lines": "审题陷阱",
+          "explanation": "原课件仅列出选项未印出答案；选项 D 前半句「轴线处的切应力最小」是对的，错误全在后半句「但不为零」四个字。"
+        }
+      ],
+      "commonMistakes": [
+        "把管中心的高流速误以为伴随着非零切应力，误选 A 或 B。",
+        "将切应力零点与速度零点混淆（管壁流速为零、轴线切应力为零）。"
+      ],
+      "variationTip": "对于两固定平行平板间的泊肃叶层流，对称中心面 $y=h/2$ 处同样满足「流速最大、切应力严格为零」，壁面 $y=0,h$ 处流速为零而切应力最大。"
+    },
+    {
+      "id": "fluid-ch06-we6",
+      "title": "例题 6：水力光滑管与水力粗糙管概念辨析",
+      "difficulty": "入门",
+      "source": "第 6 章 粘性流体动力学基础 · [128-TL] 课堂辨析题",
+      "problemStatement": "下列对于水力光滑与水力粗糙说法错误的是（  ）\n① 几何光滑与水力光滑有关系，但不完全等同；\n② 绝对粗糙度是管道物理属性，而水力粗糙与流体流动相关；\n③ 同样的管道对于不同流体、不同流速，可以为水力光滑管，也可以为水力粗糙管。",
+      "thinkingSteps": [
+        "考点：区分几何概念（绝对粗糙度 $\\Delta$）与水动力概念（粘性底层厚度 $\\delta=\\frac{32.8 d}{\\text{Re}\\sqrt{\\lambda}}$）。",
+        "判定公式：$\\delta>\\Delta$ 为水力光滑管，$\\delta\\approx\\Delta$ 为过渡状态，$\\delta<\\Delta$ 为水力粗糙管。"
+      ],
+      "code": "答案：以上三条说法**都是对的**（无错误说法，原课件 `[128-TL]` 明确给出“都是对的！”）。\n\n逐条物理依据：\n1. 「几何光滑与水力光滑有关系，但不完全等同」——正确。水力光滑看的是 $\\delta$ 与 $\\Delta$ 的相对比值（$\\delta>\\Delta$）。几何粗糙度 $\\Delta$ 越小确实越容易满足 $\\delta>\\Delta$，但即使 $\\Delta>0$（几何上并非绝对光滑），只要 $\\delta$ 足够厚能覆盖住粗糙峰，水力学上依然按光滑管处理。\n2. 「绝对粗糙度是管道物理属性，而水力粗糙与流体流动相关」——正确。$\\Delta$ 仅反映管壁凹凸不平的几何平均尺寸；而水力粗糙度判定依赖粘性底层厚度 $\\delta=\\frac{32.8\\,d}{\\text{Re}\\sqrt{\\lambda}}$，其中 $\\text{Re}=\\frac{\\rho d v}{\\mu}$ 与 $\\lambda$ 都随流速、流体密度和粘度而变。\n3. 「同样的管道对于不同流体、不同流速，可以为水力光滑管，也可以为水力粗糙管」——正确。固定管道的 $d$ 与 $\\Delta$ 不变：当输送高粘度油品或低流速时，$\\text{Re}$ 较小、$\\delta$ 较厚（$\\delta>\\Delta$），表现为水力光滑管；当输送低粘度水或高流速时，$\\text{Re}$ 剧增、$\\delta$ 变薄（$\\delta<\\Delta$），同一管道即转变为水力粗糙管。",
+      "sampleOutput": "三条说法全对（水力光滑/粗糙由粘性底层厚度 δ 与绝对粗糙度 Δ 的相对大小决定）",
+      "codeWalkthrough": [
+        {
+          "lines": "反直觉命题设计",
+          "explanation": "原课件故意设问「说法错误的是」，随后揭示「都是对的！」，意在破除「把几何粗糙直接当水力粗糙」的思维定势。"
+        },
+        {
+          "lines": "公式支撑",
+          "explanation": "紧盯 $\\delta=\\frac{32.8\\,d}{\\text{Re}\\sqrt{\\lambda}}$ 即可串联全部三条：分子含管径、分母含雷诺数（流体与流速），$\\Delta$ 只是静止管道的标尺。"
+        }
+      ],
+      "commonMistakes": [
+        "习惯性在三条中强行挑错，误认为「同一管道的水力粗糙性质固定不变」。",
+        "把 $\\delta>\\Delta$（水力光滑）和 $\\delta<\\Delta$（水力粗糙）的不等号方向记反——记住「粘性底层 $\\delta$ 要比凹凸凸起 $\\Delta$ 厚才能盖住它，所以光滑对应 $\\delta>\\Delta$」。"
+      ],
+      "variationTip": "把 $\\Delta$ 无量纲化为相对粗糙度 $\\Delta/d$，再与 $\\delta/d=\\frac{32.8}{\\text{Re}\\sqrt{\\lambda}}$ 对比：莫迪图（第 7 章）中不同 $\\Delta/d$ 曲线先共同贴合水力光滑线、随后按高 $\\text{Re}$ 依次水平分叉进入完全粗糙区，本质就是随着 $\\text{Re}$ 增大 $\\delta/d$ 跌破 $\\Delta/d$。"
+    },
+    {
+      "id": "fluid-ch06-we7",
+      "title": "例题 7：倾斜平板与倾斜圆管泊肃叶流完整推导（补充作业 2-EX 与 4-EX）",
+      "difficulty": "综合压轴",
+      "source": "第 6 章 粘性流体动力学基础 · [128-TR] 课后补充作业（解答由 AI 补全）",
+      "problemStatement": "【例题 2-EX】两无限大平行平板间距为 $h$，上下板固定不动，平板与水平方向夹角为 $\\alpha$，板间充满不可压缩牛顿流体并在沿流向 $l$ 的压力梯度 $dp/dl$ 作用下一维定常层流。求速度分布、最大速度与平均速度。\n【例题 4-EX】半径为 $R$ 的圆管与水平方向夹角为 $\\alpha$，管内充满不可压缩牛顿流体并在沿流向 $l$ 的压力梯度 $dp/dl$ 作用下一维定常层流。求圆管内的速度分布、最大速度与平均速度。（注：原题干末尾误印为「在平板间的速度分布」，实为圆管内。）",
+      "thinkingSteps": [
+        "考点：倾斜流动中质量力沿流向分量的引入、测压管压强 $P^*=p+\\rho g z$ 的统一处理，以及解答 `[120-TR]` 思考题「倾斜管道速度分布特征」。",
+        "明确倾斜角度定义：本补充题给出的是「与水平方向夹角 $\\alpha$」，故垂直方向高程变化率为 $\\frac{dz}{dl}=\\pm\\sin\\alpha$（斜向上流取 $+$，$f_l=-g\\sin\\alpha$；斜向下流取 $-$，$f_l=+g\\sin\\alpha$）。注意与 `[119-BL]` 中以竖直方向为基准夹角时写作 $f_x=-g\\cos\\alpha$ 相区分！",
+        "对平板直接从直角坐标 N-S 方程出发，对圆管从柱坐标轴向 N-S 方程出发，均保持水平解的无滑移与对称边界条件不变。"
+      ],
+      "code": "设流向坐标为 $l$（沿流道向上为 $+l$ 时，高程 $z$ 满足 $\\frac{dz}{dl}=+\\sin\\alpha$，故沿流向质量力分量 $f_l=-g\\sin\\alpha$；若沿斜面向下流动，只需将下式中 $+\\rho g\\sin\\alpha$ 改为 $-\\rho g\\sin\\alpha$，或直接写成测压管压强梯度 $\\frac{dP^*}{dl}=\\frac{d(p+\\rho gz)}{dl}$）。\n\n一、【例题 2-EX】倾斜平行平板泊肃叶流（斜向上流为例）\n1. 化简 $l$ 方向 N-S 方程（连续性给出 $\\frac{\\partial u_l}{\\partial l}=0,a_l=0$，无限大板 $\\frac{\\partial^2 u_l}{\\partial z_{\\perp}^2}=0$）：\n$$0=-g\\sin\\alpha-\\frac{1}{\\rho}\\frac{dp}{dl}+\\frac{\\mu}{\\rho}\\frac{d^2 u_l}{dy^2} \\implies \\frac{d^2 u_l}{dy^2}=\\frac{1}{\\mu}\\left(\\frac{dp}{dl}+\\rho g\\sin\\alpha\\right)=\\frac{1}{\\mu}\\frac{d(p+\\rho gz)}{dl}=-\\frac{\\Delta P^*}{\\mu L}$$\n其中 $\\Delta P^*=(p_1+\\rho gz_1)-(p_2+\\rho gz_2)=\\Delta p-\\rho gL\\sin\\alpha$ 为有效驱动（测压管）压差（若斜向下流，则 $\\Delta P^*=\\Delta p+\\rho gL\\sin\\alpha$）。\n2. 积分两次并代入上下板无滑移条件 $u_l(0)=0,u_l(h)=0$：\n$$u_l(y)=-\\frac{1}{2\\mu}\\left(\\frac{dp}{dl}+\\rho g\\sin\\alpha\\right)(hy-y^2)=\\frac{\\Delta P^*}{2\\mu L}(hy-y^2)$$\n3. 特征量：\n$$u_{l\\text{-max}}=\\frac{\\Delta P^* h^2}{8\\mu L}\\quad(y=h/2),\\qquad v=\\frac{\\Delta P^* h^2}{12\\mu L}=\\frac{2}{3}u_{l\\text{-max}}$$\n\n二、【例题 4-EX】倾斜圆管泊肃叶流（斜向上流为例）\n1. 由柱坐标轴向 N-S 方程化简（一维、定常、轴对称、不可压 $\\frac{\\partial u_l}{\\partial l}=0$）：\n$$0=-g\\sin\\alpha-\\frac{1}{\\rho}\\frac{dp}{dl}+\\frac{\\mu}{\\rho}\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{du_l}{dr}\\right) \\implies \\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{du_l}{dr}\\right)=\\frac{1}{\\mu}\\left(\\frac{dp}{dl}+\\rho g\\sin\\alpha\\right)=-\\frac{\\Delta P^*}{\\mu L}$$\n2. 积分一次并由轴线处 $\\left.\\frac{du_l}{dr}\\right|_{r=0}=0$ 得常数 $C_1=0$；再积分并代入管壁 $u_l(R)=0$：\n$$u_l(r)=-\\frac{1}{4\\mu}\\left(\\frac{dp}{dl}+\\rho g\\sin\\alpha\\right)(R^2-r^2)=\\frac{\\Delta P^*}{4\\mu L}(R^2-r^2)$$\n3. 特征量：\n$$u_{l\\text{-max}}=\\frac{\\Delta P^* R^2}{4\\mu L}\\quad(r=0),\\qquad v=\\frac{\\Delta P^* R^2}{8\\mu L}=\\frac{1}{2}u_{l\\text{-max}},\\qquad Q=\\frac{\\pi\\Delta P^* R^4}{8\\mu L}=\\frac{\\pi\\Delta P^* D^4}{128\\mu L}$$",
+      "sampleOutput": "只需把水平泊肃叶公式中的压差 Δp 替换为测压管压差 ΔP* = Δ(p+ρgz)（向上流 Δp - ρgLsinα，向下流 Δp + ρgLsinα），抛物线/旋转抛物面剖面形状和 2/3、1/2 比例关系完全不变",
+      "codeWalkthrough": [
+        {
+          "lines": "回答 `[120-TR]` 思考：倾斜管道速度分布特征",
+          "explanation": "重力在截面内均匀分布（仅作为恒定常数项加在轴向压力梯度上），不会破坏旋转对称性！因此倾斜圆管内速度依然保持标准旋转抛物面分布，$v/u_{\\max}=1/2$ 不变，只是驱动力变成了静压差与重力分量之代数和（即测压管压差 $\\Delta P^*$）。"
+        },
+        {
+          "lines": "斜向上 vs 斜向下符号统一法",
+          "explanation": "用测压管压强 $P^*=p+\\rho g z$ 统领方向：$P^*$ 在静止流体中处处相等，因此驱动流体沿 $l$ 流动的净动力永远取决于两端测压管压强差 $\\Delta P^*$（须 $\\Delta P^*>0$ 才能沿 $+l$ 向前流）。"
+        },
+        {
+          "lines": "水平夹角 $\\sin\\alpha$ 与竖直夹角 $\\cos\\alpha$ 辨析",
+          "explanation": "`[128-TR]` 明确定义「与水平方向夹角 $\\alpha$」，所以沿流向重力分量为 $\\mp g\\sin\\alpha$（$\\alpha=0$ 时退化为水平管 $f_l=0$）；若遇到以竖直方向为基准的倾角，则对应 $\\cos\\alpha$（正如 `[119-BL]` 提示垂直管流情形）。"
+        }
+      ],
+      "commonMistakes": [
+        "在倾斜管中丢掉重力分量 $-\\rho g\\sin\\alpha$（误将倾斜流当成只有静压差 $\\Delta p$ 驱动），或者斜向上流时把克服重力的负号错写为正号。",
+        "误以为倾斜管道受重力影响会导致速度剖面上下不对称、抛物线顶点偏离管道中心轴线（实际上重力在满管单相流中沿截面均匀作用，仅偏移等压面而不偏置流速剖面）。",
+        "忽略题设「与水平方向夹角 $\\alpha$」，直接照抄 `[119-BL]` 的 $\\cos\\alpha$ 而未检查 $\\alpha=0$ 时是否能退化为水平流。"
+      ],
+      "variationTip": "若平板或圆管为斜向下流且两端均通大气（$dp/dl=0$），此时 $\\Delta P^*/L=\\rho g\\sin\\alpha$，流体仅靠自身重力驱动向下流动，速度分布为 $u_l=\\frac{\\rho g\\sin\\alpha}{2\\mu}(hy-y^2)$（平板）或 $\\frac{\\rho g\\sin\\alpha}{4\\mu}(R^2-r^2)$（圆管）。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "流态判据与雷诺数",
+      "snippet": "$\\text{Re}=\\frac{\\rho d v}{\\mu}=\\frac{v d}{\\nu}$，圆管下临界 $\\text{Re}_c\\approx 2000\\sim 2300$",
+      "note": "Re 表征惯性力/粘性力；工程取 Re<2300 层流、Re>2300 湍流；阻力双对数斜率：层流 1、湍流 m∈(1,2)"
+    },
+    {
+      "label": "广义牛顿内摩擦定律",
+      "snippet": "$\\tau_{ij}=\\tau_{ji}=\\mu(\\frac{\\partial u_i}{\\partial x_j}+\\frac{\\partial u_j}{\\partial x_i})$，$\\sigma_{ii}=2\\mu\\frac{\\partial u_i}{\\partial x_i}-p^*$",
+      "note": "斯托克斯三假定；切应力互等来自力矩平衡；不可压水动压强 p*=(p_xx+p_yy+p_zz)/3"
+    },
+    {
+      "label": "不可压缩 N-S 方程",
+      "snippet": "$\\vec{a}=\\vec{f}-\\frac{1}{\\rho}\\vec{\\nabla}p+\\frac{\\mu}{\\rho}\\nabla^2\\vec{u}$",
+      "note": "惯性力=质量力−水动压强梯度+粘性力；μ=0 退化为欧拉运动方程，u=0 退化为静力学平衡方程"
+    },
+    {
+      "label": "平行平板三类层流",
+      "snippet": "纯剪切 $v=\\frac{u_0}{2}$；泊肃叶 $u_{\\max}^*=\\frac{\\Delta p h^2}{8\\mu L},v=\\frac{2}{3}u_{\\max}^*$",
+      "note": "库特流是两者叠加；v=u₀/2+Δp·h²/(12μL)；u₀≥4u_max* 时最大速度在上板 y=h 处且为 u₀"
+    },
+    {
+      "label": "圆管泊肃叶流与公式",
+      "snippet": "$u_x=\\frac{\\Delta p}{4\\mu L}(R^2-r^2)$，$Q=\\frac{\\pi\\Delta p D^4}{128\\mu L}$，$v=\\frac{1}{2}u_{x\\text{-max}}$",
+      "note": "τ=-(Δp/2L)r，轴线处 τ=0、壁面处 |τ₀| 最大；起始段压力=惯性力+粘性力，充分发展段压力=粘性力"
+    },
+    {
+      "label": "倾斜层流统一代换",
+      "snippet": "$\\Delta p \\longrightarrow \\Delta P^*=\\Delta(p+\\rho gz)=\\Delta p\\mp\\rho gL\\sin\\alpha$",
+      "note": "向上流取减号、向下流取加号（α 为与水平面夹角）；速度剖面仍保持对称抛物线/抛物面"
+    },
+    {
+      "label": "雷诺方程与混合长度",
+      "snippet": "$\\tau_{\\text{turb}}=\\mu\\frac{\\partial\\overline{u_x}}{\\partial y}+(-\\rho\\overline{u_x'u_y'})$，$\\mu'=\\rho l^2\\frac{\\partial\\overline{u_x}}{\\partial y}$",
+      "note": "湍流特征：随机、三维、非定常、有旋；微观动量交换使 (u_x'u_y')_avg<0 故雷诺切应力 τ'>0"
+    },
+    {
+      "label": "湍流三区与水力光滑",
+      "snippet": "$\\delta=\\frac{32.8\\,d}{\\text{Re}\\sqrt{\\lambda}}$；$\\delta>\\Delta$ 光滑、$\\delta\\approx\\Delta$ 过渡、$\\delta<\\Delta$ 粗糙",
+      "note": "三层：粘性底层(仅μ)→过渡区(μ+μ')→核心区(仅μ')；水力光滑/粗糙取决于流态与管壁 Δ 的相对比值"
+    },
+    {
+      "label": "教材课后习题索引（[128-TR]）",
+      "snippet": "《工程流体力学》袁恩熙（石油工业出版社）：4-2，4-10*，4-11",
+      "note": "配套另有《工程流体力学》陈卓如（高等教育出版社）：9-10，9-11，以及补充推导例题 2-EX 与 4-EX（见例题 7）"
+    }
+  ]
+}

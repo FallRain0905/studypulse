@@ -1,0 +1,366 @@
+{
+  "chapter": 9,
+  "title": "第 9 章 复合传热",
+  "subtitle": "总传热系数 / 圆筒壁热阻网络 / 管道保温 / 辐射与对流复合 / 蒸汽干度",
+  "estimatedMinutes": 95,
+  "learningGoals": [
+    "写出总传热系数与热阻网络的关系",
+    "会画圆筒壁“对流—导热—对流”热阻网络",
+    "会算管道保温后的散热损失和保温层温度",
+    "会把辐射换热并入对流换热做复合计算",
+    "会由散热损失算蒸汽管道沿程干度变化"
+  ],
+  "intro": "工程上的传热往往是几种方式串联：热流体对流、管壁导热、保温层导热、外表面与空气的对流和辐射。本章用热阻网络把它们串起来，先讲总传热系数，再讲圆筒壁、保温层和辐射复合，最后算蒸汽管道沿程凝结和干度变化。",
+  "sections": [
+    {
+      "id": "regong-ch09-s1",
+      "title": "复合传热与总传热系数",
+      "concept": "复合传热是导热、对流、辐射共同作用的过程。把各环节的热阻串联起来，总热流量写成 Φ=KAΔt，其中 K 为总传热系数，1/(KA) 等于各环节热阻之和。热阻网络与电路串联完全类似，热阻大的环节控制总传热。",
+      "syntaxCard": {
+        "title": "总传热系数",
+        "syntax": "$\\Phi=KA\\Delta t,\\qquad \\frac{1}{KA}=\\sum_iR_i,\\qquad K=\\frac{1}{A\\sum_iR_i}$",
+        "breakdown": [
+          {
+            "part": "$K$",
+            "meaning": "总传热系数，W/(m²·K)"
+          },
+          {
+            "part": "$A$",
+            "meaning": "参考面积，m²"
+          },
+          {
+            "part": "$\\Delta t$",
+            "meaning": "冷热流体的总温差，K"
+          },
+          {
+            "part": "$\\sum R_i$",
+            "meaning": "各环节热阻之和"
+          }
+        ]
+      },
+      "keyRules": [
+        "复合传热的总热阻等于各环节热阻之和。",
+        "热阻最大的环节是控制环节，强化传热要先减小它。",
+        "总传热系数 K 与参考面积有关，必须说明按哪个面积计。",
+        "圆筒壁各环节面积不同，不能简单把 K 相加。",
+        "污垢热阻也应计入总热阻。"
+      ],
+      "codeDemo": {
+        "title": "两层热阻串联",
+        "code": "某传热过程由两个热阻串联：$R_1=0.02\\ \\mathrm{K/W}$，$R_2=0.08\\ \\mathrm{K/W}$，总温差 $50\\ \\mathrm{K}$。\n$$R=0.10\\ \\mathrm{K/W},\\qquad \\Phi=\\frac{50}{0.10}=500\\ \\mathrm{W}$$\n$R_2$ 占总热阻 80%，是控制环节。",
+        "expectedOutput": "$\\Phi=500\\ \\mathrm{W}$；$R_2$ 是控制环节",
+        "lineByLine": [
+          "串联热阻相加。",
+          "总温差除以总热阻。",
+          "热阻占比大的环节控制总传热。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch09-s2",
+      "title": "圆筒壁热阻网络",
+      "concept": "管道传热的热阻网络通常包括：管内流体与内壁的对流热阻 1/(2πr1h1)、管壁导热热阻 ln(r2/r1)/(2πλp)、保温层导热热阻 ln(r3/r2)/(2πλi)、外壁与空气的对流热阻 1/(2πr3h2)。单位管长总热阻为各项之和，热流量 ql=Δt/Rl。",
+      "syntaxCard": {
+        "title": "圆筒壁单位管长热阻",
+        "syntax": "$R_l=\\frac{1}{2\\pi r_1h_1}+\\frac{\\ln(r_2/r_1)}{2\\pi\\lambda_p}+\\frac{\\ln(r_3/r_2)}{2\\pi\\lambda_i}+\\frac{1}{2\\pi r_3h_2}$",
+        "breakdown": [
+          {
+            "part": "第一项",
+            "meaning": "管内对流热阻"
+          },
+          {
+            "part": "第二项",
+            "meaning": "管壁导热热阻"
+          },
+          {
+            "part": "第三项",
+            "meaning": "保温层导热热阻"
+          },
+          {
+            "part": "第四项",
+            "meaning": "外表面对流热阻"
+          }
+        ]
+      },
+      "keyRules": [
+        "单位管长热阻中每一项都带 $2\\pi$。",
+        "管内对流热阻用内半径，外表面对流热阻用外半径。",
+        "管壁导热热阻通常很小，保温层热阻通常最大。",
+        "忽略辐射时，外表面只计对流热阻。",
+        "有保温层时，保温层外表面温度由外表面热阻分配。"
+      ],
+      "codeDemo": {
+        "title": "蒸汽管道的单位管长热损",
+        "code": "管道 $r_1=0.1$、$r_2=0.106$、$r_3=0.126\\ \\mathrm{m}$，$\\lambda_p=45$、$\\lambda_i=0.1\\ \\mathrm{W/(m\\cdot K)}$，$h_1=100$、$h_2=10\\ \\mathrm{W/(m^2\\cdot K)}$，蒸汽 $180\\ \\mathrm{^\\circ C}$，空气 $5\\ \\mathrm{^\\circ C}$。\n$$R_l=0.0159+0.0002+0.2751+0.1263=0.4176\\ \\mathrm{K\\cdot m/W}$$\n$$q_l=\\frac{175}{0.4176}=419\\ \\mathrm{W/m}$$",
+        "expectedOutput": "$q_l=419\\ \\mathrm{W/m}$",
+        "lineByLine": [
+          "逐项算对流和导热热阻。",
+          "四项相加得 0.4176 K·m/W。",
+          "温差 175 K 除以总热阻得 419 W/m。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch09-s3",
+      "title": "管道保温与临界绝热层",
+      "concept": "保温层越厚，导热热阻越大，但外径增大又使外表面热阻减小。圆管存在临界半径 rc=λ/h：外半径小于 rc 时，加保温层反而使热损失增大；超过 rc 后，加厚保温层才有效。工程上还要考虑经济厚度，不是越厚越好。",
+      "syntaxCard": {
+        "title": "临界绝热层与经济厚度",
+        "syntax": "$r_c=\\frac{\\lambda}{h},\\qquad \\delta_c=r_c-r_o$",
+        "breakdown": [
+          {
+            "part": "$r_c$",
+            "meaning": "临界绝热层半径，m"
+          },
+          {
+            "part": "$\\lambda$",
+            "meaning": "保温材料导热系数，W/(m·K)"
+          },
+          {
+            "part": "$h$",
+            "meaning": "外表面复合换热系数，W/(m²·K)"
+          },
+          {
+            "part": "经济厚度",
+            "meaning": "综合考虑热损失费用和保温投资后的最优厚度"
+          }
+        ]
+      },
+      "keyRules": [
+        "临界半径只对圆筒壁存在，平壁没有。",
+        "$r_o<r_c$ 时，薄保温层可能增大热损失。",
+        "保温材料导热系数越小，临界半径越小，越容易避免临界问题。",
+        "外表面换热系数越大，临界半径越小。",
+        "工程保温厚度还要考虑经济性、施工和防水。"
+      ],
+      "codeDemo": {
+        "title": "保温层是否处于临界区",
+        "code": "管道外半径 $r_o=0.05\\ \\mathrm{m}$，保温材料 $\\lambda=0.04\\ \\mathrm{W/(m\\cdot K)}$，外表面 $h=12\\ \\mathrm{W/(m^2\\cdot K)}$。\n$$r_c=\\frac{0.04}{12}=0.0033\\ \\mathrm{m}=3.3\\ \\mathrm{mm}$$\n$r_o=50\\ \\mathrm{mm}>r_c$，加保温层总是减小热损失，不存在临界问题。",
+        "expectedOutput": "$r_c=3.3\\ \\mathrm{mm}<r_o$，加保温层有效",
+        "lineByLine": [
+          "算临界半径 λ/h=3.3 mm。",
+          "与管道外半径 50 mm 比较。",
+          "外半径已大于临界半径，保温层越厚热损失越小。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch09-s4",
+      "title": "辐射与对流复合",
+      "concept": "外表面与空气之间同时有对流和辐射。总散热量等于对流散热量加辐射散热量：q=h(tw-tf)+εσ(Tw^4-Tsur^4)。工程上常把辐射折合成辐射换热系数 hr，写成 q=(h+hr)(tw-tf)，便于和对流一起计算。",
+      "syntaxCard": {
+        "title": "对流与辐射复合",
+        "syntax": "$q=h(t_w-t_f)+\\varepsilon\\sigma(T_w^4-T_{sur}^4),\\qquad h_r=\\varepsilon\\sigma(T_w+T_{sur})(T_w^2+T_{sur}^2)$",
+        "breakdown": [
+          {
+            "part": "$h(t_w-t_f)$",
+            "meaning": "对流换热部分"
+          },
+          {
+            "part": "$\\varepsilon\\sigma(T_w^4-T_{sur}^4)$",
+            "meaning": "辐射换热部分"
+          },
+          {
+            "part": "$h_r$",
+            "meaning": "辐射换热系数，折合到温差上"
+          },
+          {
+            "part": "$T_{sur}$",
+            "meaning": "环境表面温度，K"
+          }
+        ]
+      },
+      "keyRules": [
+        "辐射项的温度必须用 K。",
+        "环境面积远大于物体面积时，辐射公式用 εσ(Tw^4-Tsur^4)。",
+        "对流和辐射是并联的，散热量相加。",
+        "辐射换热系数 hr 随温度升高而增大。",
+        "忽略辐射会低估高温表面的散热。"
+      ],
+      "codeDemo": {
+        "title": "保温层外表面的辐射散热",
+        "code": "外表面 $T_w=276.5\\ \\mathrm{K}$，环境 $T_{sur}=268.15\\ \\mathrm{K}$，$\\varepsilon=0.4$，面积 $0.785\\ \\mathrm{m^2/m}$。\n$$q_{rad}=\\varepsilon\\sigma(T_w^4-T_{sur}^4)=0.4\\times5.67\\times10^{-8}\\times(276.5^4-268.15^4)=15.4\\ \\mathrm{W/m^2}$$\n$$\\Phi_{rad}=15.4\\times0.785=12.1\\ \\mathrm{W/m}$$",
+        "expectedOutput": "$\\Phi_{rad}=12.1\\ \\mathrm{W/m}$",
+        "lineByLine": [
+          "先把温度换成 K。",
+          "算四次方之差，乘 εσ。",
+          "再乘单位管长外表面积。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch09-s5",
+      "title": "蒸汽管道干度计算",
+      "concept": "湿蒸汽在管道中流动时，散热损失使部分蒸汽凝结，干度沿程降低。压力不变时，汽化潜热近似为常数，能量平衡给出 qlL=m r(x1-x2)。已知散热损失、流量、潜热和允许干度，可求管道最大长度。",
+      "syntaxCard": {
+        "title": "干度沿程变化",
+        "syntax": "$q_lL=\\dot m r(x_1-x_2),\\qquad x_2=x_1-\\frac{q_lL}{\\dot m r}$",
+        "breakdown": [
+          {
+            "part": "$q_l$",
+            "meaning": "单位管长散热损失，W/m"
+          },
+          {
+            "part": "$L$",
+            "meaning": "管道长度，m"
+          },
+          {
+            "part": "$\\dot m$",
+            "meaning": "蒸汽质量流量，kg/s"
+          },
+          {
+            "part": "$r$",
+            "meaning": "汽化潜热，J/kg"
+          },
+          {
+            "part": "$x_1,x_2$",
+            "meaning": "进口、出口干度"
+          }
+        ]
+      },
+      "keyRules": [
+        "压力不变时，饱和温度和汽化潜热近似不变。",
+        "散热损失全部用于凝结蒸汽，忽略过冷和散热分布。",
+        "干度降低量等于散热量除以质量流量和汽化潜热。",
+        "出口干度不能低于允许值，否则汽轮机末级带水过多。",
+        "计算时注意 kJ 与 J、t/h 与 kg/s 的单位换算。"
+      ],
+      "codeDemo": {
+        "title": "蒸汽管道最大长度",
+        "code": "$q_l=419\\ \\mathrm{W/m}$，$\\dot m=0.5\\ \\mathrm{kg/s}$，$r=2015\\ \\mathrm{kJ/kg}$，$x_1=0.9$，$x_2\\ge0.3$。\n$$L_{\\max}=\\frac{\\dot m r(x_1-x_2)}{q_l}=\\frac{0.5\\times2015\\times10^3\\times0.6}{419}=1442\\ \\mathrm{m}$$",
+        "expectedOutput": "$L_{\\max}=1442\\ \\mathrm{m}$",
+        "lineByLine": [
+          "允许凝结量对应干度差 0.6。",
+          "乘流量和潜热得允许散热量。",
+          "除以单位管长散热损失得长度。"
+        ]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "regong-ch09-we1",
+      "title": "例题 1：供热管道的保温层温度与辐射损失",
+      "difficulty": "综合压轴",
+      "source": "第 9 章 复合传热 · 计算题 1（AI 作答，非原卷答案；习题课本章见第 12–15 页）",
+      "problemStatement": "供热管道内径 $180\\ \\mathrm{mm}$、外径 $200\\ \\mathrm{mm}$，外包 $25\\ \\mathrm{mm}$ 聚氨酯保温层，管道材料 $\\lambda_p=40\\ \\mathrm{W/(m\\cdot K)}$，保温层 $\\lambda_i=0.02\\ \\mathrm{W/(m\\cdot K)}$。环境空气 $-5\\ \\mathrm{^\\circ C}$，外表面 $h=10\\ \\mathrm{W/(m^2\\cdot K)}$，保温层最高允许温度 $120\\ \\mathrm{^\\circ C}$。忽略辐射时求极限工况下管道内壁最高温度和保温层外壁温度；再求保温层外壁为该温度、发射率 $0.4$ 时的单位管长辐射损失。",
+      "thinkingSteps": [
+        "算半径：r1=0.09、r2=0.10、r3=0.125 m。",
+        "极限工况：保温层内表面温度达到 120 ℃。",
+        "由保温层导热热阻和外表面对流热阻求热损失。",
+        "由热损失求管道内壁温度和外表面温度。",
+        "辐射损失按 εσA(T^4-Ta^4) 算。"
+      ],
+      "code": "$$R_i=\\frac{\\ln(0.125/0.10)}{2\\pi\\times0.02}=1.776\\ \\mathrm{K\\cdot m/W},\\qquad R_o=\\frac{1}{2\\pi\\times0.125\\times10}=0.1273\\ \\mathrm{K\\cdot m/W}$$\n$$q_l=\\frac{120-(-5)}{1.776+0.1273}=65.7\\ \\mathrm{W/m}$$\n$$R_p=\\frac{\\ln(0.10/0.09)}{2\\pi\\times40}=0.00042\\ \\mathrm{K\\cdot m/W}$$\n$$t_1=120+65.7\\times0.00042=120.03\\ \\mathrm{^\\circ C}$$\n$$t_3=-5+65.7\\times0.1273=3.36\\ \\mathrm{^\\circ C}$$\n辐射：\n$$\\Phi_{rad}=\\varepsilon\\sigma(2\\pi r_3)(T_3^4-T_a^4)=0.4\\times5.67\\times10^{-8}\\times0.7854\\times(276.5^4-268.15^4)=12.1\\ \\mathrm{W/m}$$",
+      "sampleOutput": "$t_{1,\\max}\\approx120.0\\ \\mathrm{^\\circ C}$，保温层外壁 $t_3\\approx3.36\\ \\mathrm{^\\circ C}$，辐射损失约 $12.1\\ \\mathrm{W/m}$",
+      "codeWalkthrough": [
+        {
+          "lines": "热阻",
+          "explanation": "保温层热阻 1.776，外表面对流热阻 0.1273，管壁热阻仅 0.00042。"
+        },
+        {
+          "lines": "热损失",
+          "explanation": "极限时保温层内表面 120 ℃，温差 125 K，除以 1.903 得 65.7 W/m。"
+        },
+        {
+          "lines": "温度",
+          "explanation": "管道内壁只比 120 ℃ 高 0.03 ℃；外表面由对流热阻分配得 3.36 ℃。"
+        },
+        {
+          "lines": "辐射",
+          "explanation": "外表面 276.5 K，环境 268.15 K，四次方之差乘 εσ 和面积。"
+        }
+      ],
+      "commonMistakes": [
+        "把保温层最高温度当成外表面温度，直接用 120 ℃ 算对流。",
+        "忘记管壁导热热阻，虽然它很小，但写网络时应列出。",
+        "辐射公式中用摄氏度。",
+        "单位管长面积忘记乘 2πr3。"
+      ],
+      "variationTip": "若考虑辐射，外表面温度会略低于 3.36 ℃，需要把辐射折合成 hr 与 h 并联后迭代求解。"
+    },
+    {
+      "id": "regong-ch09-we2",
+      "title": "例题 2：蒸汽管道散热与最大输送长度",
+      "difficulty": "综合压轴",
+      "source": "第 9 章 复合传热 · 计算题 2（AI 作答，非原卷答案；习题课本章见第 12–15 页）",
+      "problemStatement": "水蒸气输送管道内径 $200\\ \\mathrm{mm}$、壁厚 $6\\ \\mathrm{mm}$，外包 $20\\ \\mathrm{mm}$ 保温层。钢材 $\\lambda_p=45\\ \\mathrm{W/(m\\cdot K)}$，保温层 $\\lambda_i=0.1\\ \\mathrm{W/(m\\cdot K)}$，空气 $5\\ \\mathrm{^\\circ C}$，管内 $h_1=100\\ \\mathrm{W/(m^2\\cdot K)}$，管外 $h_2=10\\ \\mathrm{W/(m^2\\cdot K)}$，忽略辐射。饱和蒸汽 $180\\ \\mathrm{^\\circ C}$，质量流量 $0.5\\ \\mathrm{kg/s}$，进口干度 $0.9$，汽化潜热 $2015\\ \\mathrm{kJ/kg}$，要求出口干度不低于 $0.3$。求单位管长散热损失和管道最大长度。",
+      "thinkingSteps": [
+        "算半径：r1=0.1、r2=0.106、r3=0.126 m。",
+        "算管内对流、管壁导热、保温层导热、管外对流四项热阻。",
+        "求单位管长热损失。",
+        "由干度差求允许散热量，再求长度。"
+      ],
+      "code": "$$R_{l1}=\\frac{1}{2\\pi\\times0.1\\times100}=0.0159,\\qquad R_{p}=\\frac{\\ln(0.106/0.1)}{2\\pi\\times45}=0.00021$$\n$$R_i=\\frac{\\ln(0.126/0.106)}{2\\pi\\times0.1}=0.2751,\\qquad R_{l2}=\\frac{1}{2\\pi\\times0.126\\times10}=0.1263$$\n$$R_l=0.4176\\ \\mathrm{K\\cdot m/W},\\qquad q_l=\\frac{180-5}{0.4176}=419\\ \\mathrm{W/m}$$\n$$L_{\\max}=\\frac{0.5\\times2015\\times10^3\\times(0.9-0.3)}{419}=1442\\ \\mathrm{m}$$",
+      "sampleOutput": "$q_l=419\\ \\mathrm{W/m}$；$L_{\\max}=1442\\ \\mathrm{m}$",
+      "codeWalkthrough": [
+        {
+          "lines": "热阻",
+          "explanation": "管内对流 0.0159，管壁 0.00021，保温层 0.2751，管外对流 0.1263。"
+        },
+        {
+          "lines": "热损",
+          "explanation": "总温差 175 K，总热阻 0.4176，得 419 W/m。"
+        },
+        {
+          "lines": "长度",
+          "explanation": "允许凝结量对应干度差 0.6，乘流量和潜热得 604.5 kW，除以 419 W/m 得 1442 m。"
+        }
+      ],
+      "commonMistakes": [
+        "管内半径用外径 0.1+0.006 算错。",
+        "保温层外半径忘记加管壁厚度。",
+        "干度差用 0.9-0.3 时把百分数当成 90-30。",
+        "潜热 2015 kJ/kg 没有换成 J/kg。"
+      ],
+      "variationTip": "若考虑辐射，把外表面辐射折合成 hr 加到 h2 上，重算外表面热阻和 ql，再求长度。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "总传热系数",
+      "snippet": "$\\Phi=KA\\Delta t$",
+      "note": "$1/(KA)=sum R$"
+    },
+    {
+      "label": "圆筒壁热阻",
+      "snippet": "$R_l=\\frac{\\ln(r_2/r_1)}{2\\pi\\lambda}$",
+      "note": "单位管长"
+    },
+    {
+      "label": "管内对流热阻",
+      "snippet": "$R_{l1}=\\frac{1}{2\\pi r_1h_1}$",
+      "note": "用内半径"
+    },
+    {
+      "label": "管外对流热阻",
+      "snippet": "$R_{l2}=\\frac{1}{2\\pi r_3h_2}$",
+      "note": "用外半径"
+    },
+    {
+      "label": "临界半径",
+      "snippet": "$r_c=\\frac{\\lambda}{h}$",
+      "note": "细管加保温可能增大热损"
+    },
+    {
+      "label": "辐射散热",
+      "snippet": "$q_{rad}=\\varepsilon\\sigma(T_w^4-T_{sur}^4)$",
+      "note": "温度用 K"
+    },
+    {
+      "label": "复合散热",
+      "snippet": "$q=q_{conv}+q_{rad}$",
+      "note": "对流与辐射并联"
+    },
+    {
+      "label": "干度变化",
+      "snippet": "$q_lL=\\dot m r(x_1-x_2)$",
+      "note": "压力不变时 r 近似常数"
+    },
+    {
+      "label": "最大长度",
+      "snippet": "$L_{\\max}=\\frac{\\dot m r(x_1-x_2)}{q_l}$",
+      "note": "按允许最低干度算"
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "chapter": 3,
+  "title": "第 3 章 理想气体",
+  "subtitle": "状态方程 / 比热与迈耶公式 / 内能与焓 / 四种基本热力过程 / 熵变",
+  "estimatedMinutes": 90,
+  "learningGoals": [
+    "会用 pV=mRgT 和 pv=RgT 计算气体状态参数",
+    "记住迈耶公式 cp-cv=Rg，会由摩尔质量求气体常数",
+    "掌握理想气体内能、焓只随温度变化的结论",
+    "会算定容、定压、定温、绝热四种过程的功、热量、内能、焓与熵变",
+    "了解多变过程和压气机的耗功计算"
+  ],
+  "intro": "理想气体是实际气体在低压、高温下的抽象：分子本身不占体积，分子间没有作用力。这个近似让状态方程、比热、内能、焓和熵变都有简单形式。本章把状态方程、迈耶公式和四种基本热力过程串起来，最后推广到多变过程和压气机。",
+  "sections": [
+    {
+      "id": "regong-ch03-s1",
+      "title": "理想气体状态方程",
+      "concept": "理想气体状态方程有总质量形式和比参数形式：pV=mRgT、pv=RgT。气体常数 Rg 由通用气体常数 R=8314 J/(kmol·K) 除以摩尔质量 M 得到，单位 J/(kg·K)。实际气体在高压、低温下偏离理想气体，用压缩因子 Z=pv/(RgT) 修正，Z=1 为理想气体。",
+      "syntaxCard": {
+        "title": "理想气体状态方程",
+        "syntax": "$pV=mR_gT,\\qquad pv=R_gT,\\qquad R_g=\\frac{R}{M}=\\frac{8314}{M}\\ \\mathrm{J/(kg\\cdot K)}$",
+        "breakdown": [
+          {
+            "part": "$p$",
+            "meaning": "绝对压力，Pa；表压要加大气压"
+          },
+          {
+            "part": "$V$",
+            "meaning": "总体积，m³；$v$ 为比体积，m³/kg"
+          },
+          {
+            "part": "$T$",
+            "meaning": "热力学温度，K；$T=t+273.15$"
+          },
+          {
+            "part": "$R_g$",
+            "meaning": "气体常数，J/(kg·K)，随气体种类而变"
+          },
+          {
+            "part": "$Z$",
+            "meaning": "压缩因子，实际气体 $pv=ZR_gT$"
+          }
+        ]
+      },
+      "keyRules": [
+        "状态方程中的压力必须是绝对压力，表压要加上当地大气压。",
+        "温度必须用热力学温度 K，不能直接代入摄氏度。",
+        "气体常数 $R_g=R/M$，空气取 287 J/(kg·K)，氧气取 259.8 J/(kg·K)。",
+        "标准状态一般指 0 ℃、101.325 kPa，此时 1 kmol 气体体积约 22.4 m³。",
+        "实际气体用压缩因子修正，$Z$ 离 1 越远，理想气体假设越差。"
+      ],
+      "codeDemo": {
+        "title": "求空气的比体积",
+        "code": "空气 $R_g=287\\ \\mathrm{J/(kg\\cdot K)}$，$p=0.1\\ \\mathrm{MPa}$，$T=300\\ \\mathrm{K}$。\n$$v=\\frac{R_gT}{p}=\\frac{287\\times300}{0.1\\times10^6}=0.861\\ \\mathrm{m^3/kg}$$",
+        "expectedOutput": "$v=0.861\\ \\mathrm{m^3/kg}$",
+        "lineByLine": [
+          "把压力换成 Pa：0.1 MPa=1×10^5 Pa。",
+          "温度用 K。",
+          "代入 v=RgT/p，得 0.861 m³/kg。"
+        ]
+      },
+      "cautionBox": {
+        "title": "表压与绝对压力",
+        "wrongCode": "氧气瓶表压 5 bar，直接把 5 bar 代入状态方程",
+        "rightCode": "绝对压力 = 表压 + 大气压 = 5 + 1 = 6 bar",
+        "why": "状态方程用的是绝对压力。表压只表示高出大气压的部分，少加一个大气压会让质量算小约 17%。"
+      }
+    },
+    {
+      "id": "regong-ch03-s2",
+      "title": "比热容与迈耶公式",
+      "concept": "比热容是单位质量工质温度升高 1 K 所需的热量，与过程有关。定容比热 cv 和定压比热 cp 是最常用的两个。理想气体的 cp 与 cv 之差等于气体常数：cp-cv=Rg，称为迈耶公式。比值 γ=cp/cv 称为绝热指数，双原子气体约 1.4。",
+      "syntaxCard": {
+        "title": "迈耶公式与绝热指数",
+        "syntax": "$c_p-c_v=R_g,\\qquad \\gamma=\\frac{c_p}{c_v},\\qquad c_v=\\frac{R_g}{\\gamma-1},\\quad c_p=\\frac{\\gamma R_g}{\\gamma-1}$",
+        "breakdown": [
+          {
+            "part": "$c_v$",
+            "meaning": "比定容热容，J/(kg·K)"
+          },
+          {
+            "part": "$c_p$",
+            "meaning": "比定压热容，J/(kg·K)"
+          },
+          {
+            "part": "$R_g$",
+            "meaning": "气体常数，J/(kg·K)"
+          },
+          {
+            "part": "$\\gamma$",
+            "meaning": "绝热指数，双原子气体约 1.4"
+          }
+        ]
+      },
+      "keyRules": [
+        "迈耶公式 $c_p-c_v=R_g$ 对理想气体成立。",
+        "定压比热总大于定容比热，因为定压加热还要对外做膨胀功。",
+        "空气取 $c_p=1.004 mathrm{kJ/(kgcdot K)}$、$c_v=0.717 mathrm{kJ/(kgcdot K)}$、$R_g=0.287 mathrm{kJ/(kgcdot K)}$。",
+        "温度变化范围大时比热随温度变化，不能当常数；范围小或题目说明定值时可按常数算。",
+        "摩尔热容 $C_m=Mc$，单位 J/(kmol·K)。"
+      ],
+      "codeDemo": {
+        "title": "用迈耶公式检查空气的比热",
+        "code": "空气 $c_p=1.004$、$c_v=0.717\\ \\mathrm{kJ/(kg\\cdot K)}$：\n$$c_p-c_v=1.004-0.717=0.287\\ \\mathrm{kJ/(kg\\cdot K)}=R_g$$\n$$\\gamma=\\frac{1.004}{0.717}=1.40$$",
+        "expectedOutput": "$c_p-c_v=0.287\\ \\mathrm{kJ/(kg\\cdot K)}$，与 $R_g$ 一致；$\\gamma=1.40$",
+        "lineByLine": [
+          "直接把 cp、cv 相减。",
+          "结果等于空气的气体常数 0.287 kJ/(kg·K)。",
+          "再用 cp/cv 求绝热指数。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch03-s3",
+      "title": "内能、焓与熵变",
+      "concept": "理想气体的热力学能和焓只随温度变化：u=u(T)、h=h(T)。定值比热时 Δu=cvΔT、Δh=cpΔT。熵是状态参数，理想气体从状态 1 到状态 2 的比熵变为 Δs=cv ln(T2/T1)+Rg ln(v2/v1)，也可写成 Δs=cp ln(T2/T1)-Rg ln(p2/p1)。",
+      "syntaxCard": {
+        "title": "理想气体的内能、焓与熵变",
+        "syntax": "$\\Delta u=c_v\\Delta T,\\qquad \\Delta h=c_p\\Delta T,\\qquad \\Delta s=c_v\\ln\\frac{T_2}{T_1}+R_g\\ln\\frac{v_2}{v_1}=c_p\\ln\\frac{T_2}{T_1}-R_g\\ln\\frac{p_2}{p_1}$",
+        "breakdown": [
+          {
+            "part": "$\\Delta u=c_v\\Delta T$",
+            "meaning": "理想气体热力学能变化，只与温度有关"
+          },
+          {
+            "part": "$\\Delta h=c_p\\Delta T$",
+            "meaning": "理想气体焓变化，只与温度有关"
+          },
+          {
+            "part": "熵变第一式",
+            "meaning": "用温度和比体积计算"
+          },
+          {
+            "part": "熵变第二式",
+            "meaning": "用温度和压力计算，二者等价"
+          }
+        ]
+      },
+      "keyRules": [
+        "理想气体的 $u$、$h$ 只随温度变化，与压力、比体积无关。",
+        "定值比热时 $Delta u=c_vDelta T$、$Delta h=c_pDelta T$。",
+        "熵变公式中的对数比值必须用热力学温度 K。",
+        "可逆绝热过程熵变为零，称为等熵过程。",
+        "不可逆绝热过程熵变大于零，出口熵高于进口熵。"
+      ],
+      "codeDemo": {
+        "title": "定压加热的熵变",
+        "code": "空气从 $T_1=300\\ \\mathrm{K}$ 定压加热到 $T_2=400\\ \\mathrm{K}$，$c_p=1.004\\ \\mathrm{kJ/(kg\\cdot K)}$。\n$$\\Delta s=c_p\\ln\\frac{T_2}{T_1}=1.004\\times\\ln\\frac{400}{300}=1.004\\times0.2877=0.289\\ \\mathrm{kJ/(kg\\cdot K)}$$",
+        "expectedOutput": "$\\Delta s=0.289\\ \\mathrm{kJ/(kg\\cdot K)}$",
+        "lineByLine": [
+          "定压过程用含 cp 的熵变公式。",
+          "温度比 400/300=1.3333，ln=0.2877。",
+          "乘 1.004 得 0.289 kJ/(kg·K)。"
+        ]
+      },
+      "cautionBox": {
+        "title": "熵变公式里不能用摄氏度",
+        "wrongCode": "$\\Delta s=c_p\\ln(400/300)$ 中直接代入 400 ℃、300 ℃",
+        "rightCode": "先换成 673.15 K、573.15 K，再求比值",
+        "why": "对数里的温度比必须用热力学温度。用摄氏度会得到完全不同的比值，熵变算错。"
+      }
+    },
+    {
+      "id": "regong-ch03-s4",
+      "title": "四种基本热力过程",
+      "concept": "理想气体的基本热力过程可用 pvn=常数 统一表示：n=0 为定压，n=1 为定温，n=k 为绝热，n=∞ 为定容。四种过程的功、技术功、热量和内能变化各不相同，但都用第一定律 Q=ΔU+W 串起来。",
+      "syntaxCard": {
+        "title": "四种基本过程",
+        "syntax": "$pv^n=\\text{const}:\\quad n=0\\ \\text{定压},\\quad n=1\\ \\text{定温},\\quad n=k\\ \\text{绝热},\\quad n=\\infty\\ \\text{定容}$",
+        "breakdown": [
+          {
+            "part": "定容",
+            "meaning": "v 不变，w=0，q=Δu"
+          },
+          {
+            "part": "定压",
+            "meaning": "p 不变，w=pΔv，q=Δh"
+          },
+          {
+            "part": "定温",
+            "meaning": "T 不变，Δu=Δh=0，q=w"
+          },
+          {
+            "part": "绝热",
+            "meaning": "q=0，w=-Δu，$pv^k$=常数"
+          }
+        ]
+      },
+      "keyRules": [
+        "定容过程：$w=0$，$w_t=v(p_1-p_2)$，$q=Delta u=c_vDelta T$。",
+        "定压过程：$w=p(v_2-v_1)$，$w_t=0$，$q=Delta h=c_pDelta T$。",
+        "定温过程：$Delta u=Delta h=0$，$w=w_t=R_gTln(v_2/v_1)=R_gTln(p_1/p_2)$，$q=w$。",
+        "绝热过程：$q=0$，$pv^k=\text{const}$，$w=(p_1v_1-p_2v_2)/(k-1)=c_v(T_1-T_2)$，$w_t=kw$。",
+        "定温线在 p-v 图上比绝热线平缓。"
+      ],
+      "codeDemo": {
+        "title": "定温膨胀的功与热量",
+        "code": "1 kg 空气在 300 K 下定温膨胀，压力从 0.1 MPa 降到 0.05 MPa。\n$$w=R_gT\\ln\\frac{p_1}{p_2}=0.287\\times300\\times\\ln2=59.7\\ \\mathrm{kJ/kg}$$\n$$\\Delta u=0,\\qquad q=w=59.7\\ \\mathrm{kJ/kg}$$",
+        "expectedOutput": "$w=q=59.7\\ \\mathrm{kJ/kg}$，$\\Delta u=0$",
+        "lineByLine": [
+          "定温过程理想气体 Δu=0、Δh=0。",
+          "膨胀功 w=RgT ln(p1/p2)。",
+          "由第一定律 q=Δu+w=w。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch03-s5",
+      "title": "多变过程与压气机",
+      "concept": "实际过程往往既不是绝热也不是定温，而介于两者之间，用 pvn=常数 描述，n 称为多变指数。多变过程的功 w=(p1v1-p2v2)/(n-1)，热量 q=cnΔT，其中 cn=cv(n-k)/(n-1)。压气机的压缩过程常用多变过程近似，n 越接近 1 越接近定温压缩，耗功越小。",
+      "syntaxCard": {
+        "title": "多变过程",
+        "syntax": "$pv^n=\\text{const},\\qquad w=\\frac{p_1v_1-p_2v_2}{n-1},\\qquad q=c_n\\Delta T,\\quad c_n=c_v\\frac{n-k}{n-1}$",
+        "breakdown": [
+          {
+            "part": "$n$",
+            "meaning": "多变指数，由实际过程确定"
+          },
+          {
+            "part": "$w$",
+            "meaning": "多变过程的膨胀功"
+          },
+          {
+            "part": "$c_n$",
+            "meaning": "多变比热，可为正、负或零"
+          },
+          {
+            "part": "$n\\to1$",
+            "meaning": "趋近定温过程，压缩耗功最小"
+          }
+        ]
+      },
+      "keyRules": [
+        "多变过程是 pvn=常数 的一般化，n=0、1、k、∞ 分别对应四种基本过程。",
+        "压缩过程 n 越接近 1，耗功越小，所以压气机常采用冷却。",
+        "多变功公式在 n=1 时失效，要退回定温公式 $w=R_gTln(v_2/v_1)$。",
+        "压气机轴功为负值，比较耗功时取绝对值。",
+        "实际压气机用等熵效率或等温效率修正理想耗功。"
+      ],
+      "codeDemo": {
+        "title": "多变压缩的耗功",
+        "code": "1 kg 空气从 $p_1=0.1\\ \\mathrm{MPa}$、$v_1=0.8\\ \\mathrm{m^3/kg}$ 多变压缩到 $p_2=0.8\\ \\mathrm{MPa}$，$n=1.3$。\n$$v_2=v_1\\left(\\frac{p_1}{p_2}\\right)^{1/n}=0.8\\times0.125^{0.769}=0.162\\ \\mathrm{m^3/kg}$$\n$$w=\\frac{p_1v_1-p_2v_2}{n-1}=\\frac{0.1\\times10^6\\times0.8-0.8\\times10^6\\times0.162}{0.3}=-165\\ \\mathrm{kJ/kg}$$",
+        "expectedOutput": "$w\\approx-165\\ \\mathrm{kJ/kg}$，即耗功约 $165\\ \\mathrm{kJ/kg}$",
+        "lineByLine": [
+          "先由 pvn=常数 求 v2。",
+          "代入多变功公式。",
+          "结果为负，表示外界对气体做功，耗功取绝对值。"
+        ]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "regong-ch03-we1",
+      "title": "例题 1：氧气瓶的储气质量",
+      "difficulty": "入门",
+      "source": "习题课 第 7 页 · 作业题 3-2（AI 作答，非原卷答案；原页数据按题意整理）",
+      "problemStatement": "氧气瓶容积 $V=0.06\\ \\mathrm{m^3}$，瓶上压力表读数为 $5\\ \\mathrm{bar}$，当地大气压为 $1\\ \\mathrm{bar}$，瓶内温度 $t=20\\ \\mathrm{^\\circ C}$。氧气摩尔质量 $M=32\\ \\mathrm{kg/kmol}$。求瓶内氧气质量。",
+      "thinkingSteps": [
+        "把表压换成绝对压力。",
+        "由 M 求氧气的气体常数。",
+        "温度换成 K。",
+        "用 pV=mRgT 求质量。"
+      ],
+      "code": "$$p=p_g+p_b=5+1=6\\ \\mathrm{bar}=6\\times10^5\\ \\mathrm{Pa}$$\n$$R_g=\\frac{8314}{32}=259.8\\ \\mathrm{J/(kg\\cdot K)},\\qquad T=20+273.15=293.15\\ \\mathrm{K}$$\n$$m=\\frac{pV}{R_gT}=\\frac{6\\times10^5\\times0.06}{259.8\\times293.15}=0.473\\ \\mathrm{kg}$$",
+      "sampleOutput": "$m=0.473\\ \\mathrm{kg}$",
+      "codeWalkthrough": [
+        {
+          "lines": "压力",
+          "explanation": "表压 5 bar 是高出大气压的部分，绝对压力为 6 bar。"
+        },
+        {
+          "lines": "气体常数",
+          "explanation": "Rg=8314/32=259.8 J/(kg·K)。"
+        },
+        {
+          "lines": "质量",
+          "explanation": "pV/(RgT)=36000/76166=0.473 kg。"
+        }
+      ],
+      "commonMistakes": [
+        "直接把表压 5 bar 代入，质量算成 0.394 kg。",
+        "温度用 20 而不是 293.15 K。",
+        "把摩尔质量 32 g/mol 直接当成 Rg。"
+      ],
+      "variationTip": "若给出的是标准状态下的体积，可先用 $p_0V_0/T_0=pV/T$ 换算，再求质量。"
+    },
+    {
+      "id": "regong-ch03-we2",
+      "title": "例题 2：空气涡轮的焓变、熵变与轴功",
+      "difficulty": "常考",
+      "source": "第 3 章 理想气体 · 计算题 1（AI 作答，非原卷答案；习题课本章见第 7–10 页）",
+      "problemStatement": "空气（理想气体）流过涡轮，入口温度 $950\\ \\mathrm{^\\circ C}$、压力 $0.5\\ \\mathrm{MPa}$，经不可逆绝热膨胀到出口压力 $0.05\\ \\mathrm{MPa}$、温度 $600\\ \\mathrm{^\\circ C}$。$R_g=287\\ \\mathrm{J/(kg\\cdot K)}$，$c_p=1.004\\ \\mathrm{kJ/(kg\\cdot K)}$，$c_v=0.717\\ \\mathrm{kJ/(kg\\cdot K)}$，动能和势能变化忽略。求比焓变化、比熵变化和每千克空气输出的轴功。",
+      "thinkingSteps": [
+        "温度换成 K。",
+        "用 Δh=cpΔT 求比焓变化。",
+        "用含 cp 和压力的熵变公式求 Δs。",
+        "绝热 q=0，由稳定流动能量方程求 ws。"
+      ],
+      "code": "$$T_1=950+273.15=1223.15\\ \\mathrm{K},\\qquad T_2=600+273.15=873.15\\ \\mathrm{K}$$\n$$\\Delta h=c_p(T_2-T_1)=1.004\\times(873.15-1223.15)=-351.4\\ \\mathrm{kJ/kg}$$\n$$\\Delta s=c_p\\ln\\frac{T_2}{T_1}-R_g\\ln\\frac{p_2}{p_1}\n=1.004\\ln\\frac{873.15}{1223.15}-0.287\\ln\\frac{0.05}{0.5}=0.322\\ \\mathrm{kJ/(kg\\cdot K)}$$\n$$q=\\Delta h+w_s,\\quad q=0\\ \\Rightarrow\\ w_s=-\\Delta h=351.4\\ \\mathrm{kJ/kg}$$",
+      "sampleOutput": "$\\Delta h=-351.4\\ \\mathrm{kJ/kg}$，$\\Delta s=+0.322\\ \\mathrm{kJ/(kg\\cdot K)}$，$w_s=351.4\\ \\mathrm{kJ/kg}$",
+      "codeWalkthrough": [
+        {
+          "lines": "焓变",
+          "explanation": "cp 乘温度差，负号表示焓降低。"
+        },
+        {
+          "lines": "熵变",
+          "explanation": "第一项为负，第二项因压力降低为正，合计 +0.322 kJ/(kg·K)，说明过程不可逆。"
+        },
+        {
+          "lines": "轴功",
+          "explanation": "绝热 q=0，ws=-Δh=351.4 kJ/kg。"
+        }
+      ],
+      "commonMistakes": [
+        "熵变公式中压力比写反，得到负的熵变。",
+        "温度用摄氏度直接取对数。",
+        "把不可逆绝热当成等熵，错误地令 Δs=0。"
+      ],
+      "variationTip": "若涡轮等熵效率为 ηs，实际轴功为 $w_s=eta_s(h_1-h_{2s})$，其中 $h_{2s}$ 由等熵关系 $T_{2s}=T_1(p_2/p_1)^{(k-1)/k}$ 求得。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "状态方程",
+      "snippet": "$pV=mR_gT$",
+      "note": "压力用绝对压力，温度用 K"
+    },
+    {
+      "label": "气体常数",
+      "snippet": "$R_g=8314/M$",
+      "note": "空气 287，氧气 259.8"
+    },
+    {
+      "label": "迈耶公式",
+      "snippet": "$c_p-c_v=R_g$",
+      "note": "理想气体"
+    },
+    {
+      "label": "内能与焓",
+      "snippet": "$\\Delta u=c_v\\Delta T,\\ \\Delta h=c_p\\Delta T$",
+      "note": "理想气体只随温度变化"
+    },
+    {
+      "label": "熵变",
+      "snippet": "$\\Delta s=c_p\\ln\\frac{T_2}{T_1}-R_g\\ln\\frac{p_2}{p_1}$",
+      "note": "也可用温度和比体积"
+    },
+    {
+      "label": "定温过程",
+      "snippet": "$w=R_gT\\ln\\frac{p_1}{p_2}$",
+      "note": "Δu=0，q=w"
+    },
+    {
+      "label": "绝热过程",
+      "snippet": "$pv^k=\\text{const}$",
+      "note": "q=0，w=cv(T1-T2)"
+    },
+    {
+      "label": "多变过程",
+      "snippet": "$pv^n=\\text{const}$",
+      "note": "n=0/1/k/∞ 对应四种基本过程"
+    },
+    {
+      "label": "压气机",
+      "snippet": "$w_s=h_2-h_1$",
+      "note": "耗功取正，冷却可减小耗功"
+    }
+  ]
+}

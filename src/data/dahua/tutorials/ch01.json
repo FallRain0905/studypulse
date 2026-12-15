@@ -1,0 +1,508 @@
+{
+  "chapter": 1,
+  "title": "第 1 章 化学热力学基础与化学平衡",
+  "subtitle": "可逆反应与平衡特征 / 标准平衡常数 / 多重平衡 / 等温式与反应商 / 平衡计算 / 平衡移动 / 范特霍夫方程",
+  "estimatedMinutes": 90,
+  "learningGoals": [
+    "说清化学平衡的「定、动、变」三个特征，知道平衡的热力学标志是 $\\Delta_rG_m=0$",
+    "会按化学计量方程式写出标准平衡常数 $K^\\theta$，处理纯固体、纯液体与稀溶液溶剂",
+    "会用多重平衡规则由已知反应的 $K^\\theta$ 求组合反应的 $K^\\theta$",
+    "会用化学反应等温式写出反应商 $J$，并用 $J$ 与 $K^\\theta$ 的大小判断反应方向",
+    "会用三段式算平衡组成与转化率，会由 $\\Delta_rG_m^\\theta$ 反算 $K^\\theta$",
+    "会判断浓度、总压、惰性气体、温度改变时平衡移动的方向，会用范特霍夫方程算不同温度下的 $K^\\theta$"
+  ],
+  "intro": "本章课件收录的是第一章的第三部分：§1.4 化学平衡，加上「第一章小结」与 10 道复习思考题。热力学第一、第二定律在前面几讲展开，课件只在小结里以提纲形式列出，所以这一章的重心落在「平衡」上：先由可逆反应引出平衡的三个特征，再把平衡状态定量成标准平衡常数 $K^\\theta$，用反应商 $J$ 判断任意状态下反应往哪边走，最后用三段式算平衡组成、用范特霍夫方程算温度对 $K^\\theta$ 的影响。这一章的结论是后面三章的通用工具：酸碱解离、溶度积、电极电势都是把某类平衡写成 $K^\\theta$，再看 $J$ 与 $K^\\theta$ 的关系。",
+  "sections": [
+    {
+      "id": "dahua-ch01-s1",
+      "title": "可逆反应与化学平衡的三个特征",
+      "concept": "在同一条件下既能正向进行、又能逆向进行的反应叫可逆反应，一般用双半箭头表示，从左向右叫正反应，从右向左叫逆反应。可逆反应有三条特征：可逆性普遍存在；反应物不能全部转化为产物；正、逆反应同时进行，最终必然导致两个方向的速率相等。正、逆反应速率相等、反应物与生成物的浓度或压力不再随时间变化的状态就是化学平衡。平衡有三个特征：定——$v_正=v_逆$，各物质的量不再随时间改变，热力学上 $\\Delta_rG_m(T)=0$；动——$v_正=v_逆\\ne 0$，反应并未停止，只是两个方向的影响相互抵消，是动态平衡；变——平衡是有条件、相对、暂时的，外界条件一变平衡就被破坏，并在新条件下建立新平衡。课件还从 $G$ 随反应进度变化的曲线上说明平衡点对应 $G$ 的极小值，这一部分标注为「了解」。",
+      "syntaxCard": {
+        "title": "平衡的三个标志",
+        "syntax": "$v_正=v_逆\\ne 0$；$\\Delta_rG_m(T)=0$；$J=K^\\theta$",
+        "breakdown": [
+          { "part": "$v_正=v_逆\\ne 0$", "meaning": "动力学标志：两个方向速率相等但不为零，是动平衡" },
+          { "part": "$\\Delta_rG_m(T)=0$", "meaning": "热力学标志：恒温恒压下做非体积功为零时，反应吉布斯函数变在平衡点为零" },
+          { "part": "$J=K^\\theta$", "meaning": "定量标志：任意状态的相对分压（浓度）商等于标准平衡常数" }
+        ]
+      },
+      "keyRules": [
+        "可逆反应：同一条件下正、逆反应都能进行，反应物不能全部转化为产物。",
+        "化学平衡：正、逆反应速率相等，浓度或压力不随时间变化的状态。",
+        "平衡三特征：定（$v_正=v_逆$，量不变）、动（速率不为零）、变（条件变则平衡变）。",
+        "平衡点对应 $\\Delta_rG_m(T)=0$，是 $G$ 随反应进度变化的极小值点。",
+        "平衡是有条件的、相对的、暂时的，改变温度、压力或浓度都会使平衡移动。"
+      ],
+      "codeDemo": {
+        "title": "用 J 与 Kθ 判断某时刻是否已达平衡",
+        "code": "某温度下反应 $\\mathrm{N_2}(g)+3\\mathrm{H_2}(g)\\rightleftharpoons2\\mathrm{NH_3}(g)$ 的 $K^\\theta=0.50$。\n测得某时刻 $p(\\mathrm{N_2})=200\\ \\mathrm{kPa}$，$p(\\mathrm{H_2})=600\\ \\mathrm{kPa}$，$p(\\mathrm{NH_3})=300\\ \\mathrm{kPa}$。\n$$J=\\frac{(300/100)^2}{(200/100)(600/100)^3}=\\frac{9}{2\\times216}=2.1\\times10^{-2}$$\n$J=2.1\\times10^{-2}<K^\\theta=0.50$，此时正反应速率大于逆反应速率，反应未达平衡，正向进行。",
+        "expectedOutput": "J=2.1×10⁻² < Kθ，未达平衡，平衡向正反应方向移动",
+        "lineByLine": [
+          "先把三个分压都除以 $p^\\theta=100\\ \\mathrm{kPa}$，得到相对分压 3、2、6。",
+          "按方程式 $\\mathrm{N_2}+3\\mathrm{H_2}\\rightleftharpoons2\\mathrm{NH_3}$ 写反应商：产物在分子、方次为 2，反应物在分母、方次分别为 1 和 3。",
+          "算出 $J=2.1\\times10^{-2}$，与 $K^\\theta=0.50$ 比较。",
+          "因为 $J<K^\\theta$，体系还会继续生成 $\\mathrm{NH_3}$，直到 $J$ 升到 0.50 为止。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把「平衡」理解成「反应停止」",
+        "wrongCode": "达到化学平衡时正、逆反应都停止了，所以各物质的量不再变化",
+        "rightCode": "达到化学平衡时 $v_正=v_逆\\ne 0$，反应仍在进行，只是两个方向的效果相互抵消",
+        "why": "平衡是动态平衡。若反应真的停止，改变浓度或温度后就不会再有「平衡移动」这回事。"
+      }
+    },
+    {
+      "id": "dahua-ch01-s2",
+      "title": "实验平衡常数与标准平衡常数 Kθ",
+      "concept": "实验表明，一定温度下化学反应达到平衡时，以各化学计量数绝对值为方次的产物与反应物的分压（或浓度）乘积之比是一个常数，这就是实验平衡常数。课件进一步引入标准平衡常数：气相反应用相对分压 $p(B)/p^\\theta$，溶液中反应用相对浓度 $c(B)/c^\\theta$，$p^\\theta=100\\ \\mathrm{kPa}$、$c^\\theta=1\\ \\mathrm{mol\\cdot L^{-1}}$。$K^\\theta$ 是反应进行程度的标志，数值越大正反应进行得越完全；影响因素只有反应的本性和温度，与浓度、压力、催化剂无关。使用时有四条规则：分子写产物、分母写反应物，位置不能颠倒；方次等于计量系数的绝对值；纯固体、纯液体和稀溶液的溶剂视为 1，不写进表达式；$K^\\theta$ 的表达式必须与所写的化学计量方程式匹配。",
+      "syntaxCard": {
+        "title": "气相反应的标准平衡常数",
+        "syntax": "$a\\mathrm{A}(g)+b\\mathrm{B}(g)\\rightleftharpoons g\\mathrm{G}(g)+h\\mathrm{H}(g)$，$K^\\theta=\\dfrac{\\{p^{eq}(\\mathrm{G})/p^\\theta\\}^g\\{p^{eq}(\\mathrm{H})/p^\\theta\\}^h}{\\{p^{eq}(\\mathrm{A})/p^\\theta\\}^a\\{p^{eq}(\\mathrm{B})/p^\\theta\\}^b}$",
+        "breakdown": [
+          { "part": "$p^{eq}(B)$", "meaning": "平衡时气态物质 B 的分压" },
+          { "part": "$p^{eq}(B)/p^\\theta$", "meaning": "相对分压，$p^\\theta=100\\ \\mathrm{kPa}$，所以 $K^\\theta$ 无量纲" },
+          { "part": "方次 $g$、$h$、$a$、$b$", "meaning": "方程式中各物质的化学计量数绝对值" },
+          { "part": "溶液中", "meaning": "把相对分压换成相对浓度 $c^{eq}(B)/c^\\theta$，$c^\\theta=1\\ \\mathrm{mol\\cdot L^{-1}}$" }
+        ]
+      },
+      "keyRules": [
+        "标准平衡常数用相对分压、相对浓度定义，因此 $K^\\theta$ 没有单位。",
+        "产物在分子、反应物在分母，方次取计量系数的绝对值，位置与方次都不能颠倒。",
+        "纯固体、纯液体、稀溶液的溶剂记作 1，不写进 $K^\\theta$。",
+        "$K^\\theta$ 只与反应本性和温度有关，与浓度、压力、催化剂无关。",
+        "同一反应写成不同计量形式，$K^\\theta$ 的数值不同，必须与方程式配套使用。",
+        "复相反应只写气体（或溶质）的分压（浓度），例如 $\\mathrm{CaCO_3}(s)\\rightleftharpoons\\mathrm{CaO}(s)+\\mathrm{CO_2}(g)$ 的 $K^\\theta=p^{eq}(\\mathrm{CO_2})/p^\\theta$。"
+      ],
+      "codeDemo": {
+        "title": "同一反应写成不同系数时的 Kθ",
+        "code": "已知 $\\mathrm{N_2}(g)+3\\mathrm{H_2}(g)\\rightleftharpoons2\\mathrm{NH_3}(g)$ 在某温度下 $K_1^\\theta=6.0\\times10^5$。\n(1) $\\tfrac12\\mathrm{N_2}(g)+\\tfrac32\\mathrm{H_2}(g)\\rightleftharpoons\\mathrm{NH_3}(g)$：系数全部除以 2，$K_2^\\theta=(K_1^\\theta)^{1/2}=\\sqrt{6.0\\times10^5}=7.7\\times10^2$\n(2) $2\\mathrm{NH_3}(g)\\rightleftharpoons\\mathrm{N_2}(g)+3\\mathrm{H_2}(g)$：方向相反，$K_3^\\theta=1/K_1^\\theta=1.7\\times10^{-6}$",
+        "expectedOutput": "K₂θ=7.7×10²，K₃θ=1.7×10⁻⁶",
+        "lineByLine": [
+          "第 (1) 式是第 (1) 式整体乘 1/2，$K^\\theta$ 要开平方，不是除以 2。",
+          "开平方后 7.7×10² 仍然大于 1，说明这个写法下正反应仍以生成 $\\mathrm{NH_3}$ 为主。",
+          "第 (2) 式把反应反过来写，$K^\\theta$ 取倒数，数值由 6.0×10⁵ 变成 1.7×10⁻⁶。",
+          "三个 $K^\\theta$ 描述的是同一个平衡，只是配套的方程式不同。"
+        ]
+      },
+      "cautionBox": {
+        "title": "计量系数减半，Kθ 也减半",
+        "wrongCode": "$\\tfrac12\\mathrm{N_2}+\\tfrac32\\mathrm{H_2}\\rightleftharpoons\\mathrm{NH_3}$ 的 $K^\\theta=K_1^\\theta/2$",
+        "rightCode": "$K^\\theta=(K_1^\\theta)^{1/2}$",
+        "why": "$K^\\theta$ 是乘积之比，系数出现在指数上。系数乘 $n$，$K^\\theta$ 变成原来的 $n$ 次方，所以减半对应开平方。"
+      }
+    },
+    {
+      "id": "dahua-ch01-s3",
+      "title": "多重平衡规则",
+      "concept": "同一个体系中几个反应同时达到平衡时，可以把它们的方程式相加或相减得到一个新反应，新反应的 $K^\\theta$ 与原来的 $K^\\theta$ 有固定的换算关系，这就是多重平衡规则。四条用法：两个反应相加得到新反应，$K^\\theta$ 等于两者之积；两反应相减得到新反应，$K^\\theta$ 等于两者之商；一个反应乘以系数 $n$，$K^\\theta$ 变成原来的 $n$ 次方；正反应的 $K^\\theta$ 为 $K_正^\\theta$ 时，逆反应的 $K^\\theta=1/K_正^\\theta$。用这条规则时先写清楚目标反应是已知反应的什么线性组合，再按「相加相乘、相减相除」换算，最后代数值。课件例 1-15 就是三个已知平衡常数求一个组合反应的 $K^\\theta$。",
+      "syntaxCard": {
+        "title": "多重平衡的四条换算",
+        "syntax": "Ⅲ=Ⅰ+Ⅱ：$K_3^\\theta=K_1^\\theta K_2^\\theta$；Ⅲ=Ⅰ−Ⅱ：$K_3^\\theta=K_1^\\theta/K_2^\\theta$；Ⅲ=$n$Ⅰ：$K_3^\\theta=(K_1^\\theta)^n$；逆向：$K_逆^\\theta=1/K_正^\\theta$",
+        "breakdown": [
+          { "part": "相加", "meaning": "方程式相加，$K^\\theta$ 相乘" },
+          { "part": "相减", "meaning": "方程式相减，$K^\\theta$ 相除，注意谁除谁" },
+          { "part": "乘系数 $n$", "meaning": "$K^\\theta$ 的 $n$ 次方" },
+          { "part": "取逆", "meaning": "$K^\\theta$ 取倒数" }
+        ]
+      },
+      "keyRules": [
+        "先把目标反应写成已知反应的线性组合，再动数值，不要凭感觉拼凑。",
+        "相加 → 相乘；相减 → 相除；乘 $n$ → $n$ 次方；反向 → 倒数。",
+        "相减时被减去的反应要整体取逆，$K^\\theta$ 相应变成倒数，再与另一个相乘。",
+        "多重平衡规则对 $K^\\theta$ 成立的前提是各反应在同一温度下。"
+      ],
+      "codeDemo": {
+        "title": "三个已知 Kθ 求组合反应的 Kθ（例 1-15 的骨架）",
+        "code": "已知 1200 K 时：\n① $\\mathrm{H_2O}(g)\\rightleftharpoons\\mathrm{H_2}(g)+\\tfrac12\\mathrm{O_2}(g)$，$K_1^\\theta=1.28\\times10^{-3}$\n② $\\mathrm{SO_2}(g)\\rightleftharpoons\\mathrm{S}(g)+\\mathrm{O_2}(g)$，$K_2^\\theta=1.12\\times10^{-12}$\n③ $\\mathrm{H_2S}(g)\\rightleftharpoons\\mathrm{S}(g)+\\mathrm{H_2}(g)$，$K_3^\\theta=4.35\\times10^{-2}$\n目标 $3\\mathrm{H_2}(g)+\\mathrm{SO_2}(g)\\rightleftharpoons2\\mathrm{H_2O}(g)+\\mathrm{H_2S}(g)=-2\\times①+②-③$\n$$K^\\theta=\\frac{K_2^\\theta}{(K_1^\\theta)^2K_3^\\theta}=\\frac{1.12\\times10^{-12}}{(1.28\\times10^{-3})^2\\times4.35\\times10^{-2}}=1.57\\times10^{-5}$$",
+        "expectedOutput": "Kθ ≈ 1.57×10⁻⁵",
+        "lineByLine": [
+          "先配系数：目标式左边 3 个 $\\mathrm{H_2}$，只能由 ① 提供，而 ① 只给 1 个 $\\mathrm{H_2}$，所以 ① 要乘 −2（即取逆再乘 2）。",
+          "② 提供 $\\mathrm{SO_2}$ 在左边的效果，取正向乘 1；③ 的 $\\mathrm{H_2S}$ 在右边，取逆乘 −1。",
+          "按「乘 −2 → 平方后取倒数、乘 1 → 不变、乘 −1 → 取倒数」换算成 $K_2^\\theta/((K_1^\\theta)^2K_3^\\theta)$。",
+          "代入三个数值，分母 7.13×10⁻⁸，结果 1.57×10⁻⁵。"
+        ]
+      },
+      "cautionBox": {
+        "title": "相减时把商写成积",
+        "wrongCode": "目标 $=2\\times①+②-③$ 时，$K^\\theta=(K_1^\\theta)^2K_2^\\theta K_3^\\theta$",
+        "rightCode": "$K^\\theta=(K_1^\\theta)^2K_2^\\theta/K_3^\\theta$",
+        "why": "减号对应除法：减去一个反应等于乘以它的逆反应的 $K^\\theta$，也就是除以它原来的 $K^\\theta$。"
+      }
+    },
+    {
+      "id": "dahua-ch01-s4",
+      "title": "化学势与化学反应等温式",
+      "concept": "多组分均相系统中组分 B 的偏摩尔吉布斯函数叫 B 的化学势，$\\mu_B=(\\partial G/\\partial n_B)_{T,p,n_{C\\ne B}}$。组成不变的封闭系统 $\\mathrm{d}G=-S\\mathrm{d}T+V\\mathrm{d}p$；组成可变时多出一项 $\\sum_B\\mu_B\\mathrm{d}n_B$，适用于不做非体积功的均相系统。理想气体的化学势 $\\mu(T)=\\mu^\\theta(g,T)+RT\\ln(p/p^\\theta)$，理想气体混合物中组分 B 的化学势 $\\mu_B(T)=\\mu_B^\\theta(g,T)+RT\\ln(p_B/p^\\theta)$。把各组分化学势代入反应系统，就得到化学反应等温式（范特霍夫等温式）：$\\Delta_rG_m=\\Delta_rG_m^\\theta+RT\\ln J$，其中 $J$ 叫反应商，形式与 $K^\\theta$ 完全相同、书写规则也相同，区别只在于 $J$ 用任意状态的分压（浓度），$K^\\theta$ 用平衡状态的分压（浓度）。等温等压不做非体积功时，用 $J$ 与 $K^\\theta$ 比较就能判断方向：$J<K^\\theta$ 正向自发，$J>K^\\theta$ 逆向自发，$J=K^\\theta$ 处于平衡。",
+      "syntaxCard": {
+        "title": "化学反应等温式与反应商判据",
+        "syntax": "$\\Delta_rG_m=\\Delta_rG_m^\\theta+RT\\ln J$，$J=\\dfrac{\\{p(\\mathrm{G})/p^\\theta\\}^g\\{p(\\mathrm{H})/p^\\theta\\}^h}{\\{p(\\mathrm{A})/p^\\theta\\}^a\\{p(\\mathrm{B})/p^\\theta\\}^b}$",
+        "breakdown": [
+          { "part": "$\\Delta_rG_m^\\theta$", "meaning": "标准摩尔反应吉布斯函数变，只与温度和反应本性有关" },
+          { "part": "$RT\\ln J$", "meaning": "任意状态与标准态的偏离项" },
+          { "part": "$J$", "meaning": "反应商，用任意状态的分压或浓度，形式同 $K^\\theta$" },
+          { "part": "$J<K^\\theta$", "meaning": "$\\Delta_rG_m<0$，正向自发；$J>K^\\theta$ 则逆向自发；$J=K^\\theta$ 平衡" }
+        ]
+      },
+      "keyRules": [
+        "化学势是偏摩尔吉布斯函数，$\\mu_B=(\\partial G/\\partial n_B)_{T,p,n_{C\\ne B}}$。",
+        "理想气体 $\\mu=\\mu^\\theta+RT\\ln(p/p^\\theta)$，混合物中组分 B 用分压 $p_B$。",
+        "等温式：$\\Delta_rG_m=\\Delta_rG_m^\\theta+RT\\ln J$。",
+        "$J$ 与 $K^\\theta$ 表达式形式相同，区别只在状态：$J$ 用任意状态，$K^\\theta$ 用平衡状态。",
+        "判据：$J<K^\\theta$ 正向自发，$J>K^\\theta$ 逆向自发，$J=K^\\theta$ 平衡。",
+        "把 $\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$ 代入等温式，就得到 $\\Delta_rG_m=RT\\ln(J/K^\\theta)$。"
+      ],
+      "codeDemo": {
+        "title": "合成氨塔入口条件下判断方向（例 1-16）",
+        "code": "12.0 MPa、673 K，入口气体体积分数 $\\varphi(\\mathrm{H_2})=72.0\\%$、$\\varphi(\\mathrm{N_2})=24.0\\%$、$\\varphi(\\mathrm{NH_3})=3.00\\%$、$\\varphi(\\mathrm{Ar})=1.00\\%$。\n各组分分压：$p(\\mathrm{N_2})=2.88\\ \\mathrm{MPa}$，$p(\\mathrm{H_2})=8.64\\ \\mathrm{MPa}$，$p(\\mathrm{NH_3})=0.36\\ \\mathrm{MPa}$。\n$$J=\\frac{(0.36/0.1)^2}{(2.88/0.1)(8.64/0.1)^3}=\\frac{3.6^2}{28.8\\times86.4^3}=6.98\\times10^{-7}$$\n已知 673 K 时 $\\Delta_rG_m^\\theta=40.94\\ \\mathrm{kJ\\cdot mol^{-1}}$，$K^\\theta=\\exp\\left[-\\frac{40.94\\times10^3}{8.314\\times673}\\right]=6.6\\times10^{-4}$。\n$J<K^\\theta$，正向自发。",
+        "expectedOutput": "J=6.98×10⁻⁷，Kθ=6.6×10⁻⁴，J<Kθ，反应在 12.0 MPa、673 K 下能自发进行",
+        "lineByLine": [
+          "体积分数就是摩尔分数，分压等于摩尔分数乘总压。",
+          "除以 $p^\\theta=0.1\\ \\mathrm{MPa}$ 换成相对分压：3.6、28.8、86.4。",
+          "代入反应商表达式，注意 $\\mathrm{NH_3}$ 的方次是 2、$\\mathrm{H_2}$ 的方次是 3。",
+          "由 $\\Delta_rG_m^\\theta$ 算 $K^\\theta$，与 $J$ 比较得 $J<K^\\theta$，说明离平衡还很远，正向进行。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把 J 当成平衡常数",
+        "wrongCode": "用 $J$ 与 1 比较大小来判断方向：$J<1$ 就正向自发",
+        "rightCode": "必须用 $J$ 与同温度下的 $K^\\theta$ 比较",
+        "why": "$J$ 是任意状态的反应商，没有「大于 1 就怎样」的含义。同一状态下 $K^\\theta$ 不同，方向就可能不同。"
+      }
+    },
+    {
+      "id": "dahua-ch01-s5",
+      "title": "标准平衡常数的理论计算与 ΔrGmθ 的粗略判据",
+      "concept": "平衡时 $\\Delta_rG_m=0$，等温式变成 $0=\\Delta_rG_m^\\theta+RT\\ln K^\\theta$，于是 $\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$，反过来 $K^\\theta=\\exp(-\\Delta_rG_m^\\theta/RT)$。这就是由热力学数据算标准平衡常数的基本公式：先用 $\\Delta_rG_m^\\theta=\\sum_B\\nu_B\\Delta_fG_m^\\theta(B)$ 或 $\\Delta_rG_m^\\theta=\\Delta_rH_m^\\theta-T\\Delta_rS_m^\\theta$ 求出 $\\Delta_rG_m^\\theta$，再代入上式。课件给出一组经验判据：$\\Delta_rG_m^\\theta<-40\\ \\mathrm{kJ\\cdot mol^{-1}}$，即 $K^\\theta>10^7$，认为反应能进行到底；$\\Delta_rG_m^\\theta>40\\ \\mathrm{kJ\\cdot mol^{-1}}$，即 $K^\\theta<10^{-7}$，认为反应不能发生；在 −40～40 kJ·mol⁻¹ 之间（$10^{-7}<K^\\theta<10^7$）是典型的可逆反应。这组界限只是常温附近的粗略估计，不能代替 $J$ 与 $K^\\theta$ 的严格判据。",
+      "syntaxCard": {
+        "title": "ΔrGmθ 与 Kθ 的互换",
+        "syntax": "$\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$，$K^\\theta=\\exp\\left(-\\dfrac{\\Delta_rG_m^\\theta}{RT}\\right)$",
+        "breakdown": [
+          { "part": "$R$", "meaning": "8.314 J·K⁻¹·mol⁻¹，与 $\\Delta_rG_m^\\theta$ 的单位要配套" },
+          { "part": "$T$", "meaning": "热力学温度，单位 K，不能代摄氏度" },
+          { "part": "$\\Delta_rG_m^\\theta$", "meaning": "标准摩尔反应吉布斯函数变，用 J·mol⁻¹ 代入" },
+          { "part": "40 kJ·mol⁻¹", "meaning": "粗略界限：低于 −40 视为进行到底，高于 40 视为不能发生" }
+        ]
+      },
+      "keyRules": [
+        "$\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$，$K^\\theta$ 只由 $\\Delta_rG_m^\\theta$ 与温度决定。",
+        "$\\Delta_rG_m^\\theta$ 可由生成吉布斯函数求和，也可由 $\\Delta_rH_m^\\theta-T\\Delta_rS_m^\\theta$ 计算。",
+        "粗略判据：$\\Delta_rG_m^\\theta<-40\\ \\mathrm{kJ\\cdot mol^{-1}}$ 反应进行到底；$>40\\ \\mathrm{kJ\\cdot mol^{-1}}$ 不能发生；两者之间为典型可逆反应。",
+        "粗略判据只是数量级估计，判断具体条件下的方向仍要用 $J$ 与 $K^\\theta$。",
+        "温度改变时 $\\Delta_rG_m^\\theta$ 与 $K^\\theta$ 同时改变，不能拿 298 K 的 $K^\\theta$ 去算其他温度。"
+      ],
+      "codeDemo": {
+        "title": "由 ΔrGmθ 算 673 K 的 Kθ",
+        "code": "$\\mathrm{N_2}(g)+3\\mathrm{H_2}(g)\\rightleftharpoons2\\mathrm{NH_3}(g)$，673 K 时 $\\Delta_rG_m^\\theta=40.94\\ \\mathrm{kJ\\cdot mol^{-1}}$。\n$$\\ln K^\\theta=-\\frac{40.94\\times10^3}{8.314\\times673}=-\\frac{40940}{5595}=-7.318$$\n$$K^\\theta=e^{-7.318}=6.6\\times10^{-4}$$\n$K^\\theta\\ll1$，说明 673 K、标准态下平衡偏向反应物一侧，合成氨需要加压把 $J$ 压下来。",
+        "expectedOutput": "Kθ=6.6×10⁻⁴，标准态下平衡偏向反应物",
+        "lineByLine": [
+          "$\\Delta_rG_m^\\theta$ 是正值，$\\ln K^\\theta$ 为负，$K^\\theta$ 小于 1。",
+          "40.94 kJ·mol⁻¹ 换成 40940 J·mol⁻¹，与 $R$ 的单位配套。",
+          "$RT=8.314\\times673=5595\\ \\mathrm{J\\cdot mol^{-1}}$，两者相除得 7.318。",
+          "取指数得 $K^\\theta=6.6\\times10^{-4}$；再与例 1-16 的 $J=6.98\\times10^{-7}$ 比较即可判方向。"
+        ]
+      },
+      "cautionBox": {
+        "title": "拿 40 kJ·mol⁻¹ 的界限当判据用",
+        "wrongCode": "$\\Delta_rG_m^\\theta=-45\\ \\mathrm{kJ\\cdot mol^{-1}}$，所以这个反应在任何条件下都进行到底",
+        "rightCode": "$\\Delta_rG_m^\\theta=-45\\ \\mathrm{kJ\\cdot mol^{-1}}$ 只说明标准态下 $K^\\theta>10^7$，实际方向还要看 $J$",
+        "why": "判据比较的是 $J$ 与 $K^\\theta$。$K^\\theta$ 很大时若人为把产物浓度压得极低，$J$ 仍可能大于 $K^\\theta$，反应就会逆向进行。"
+      }
+    },
+    {
+      "id": "dahua-ch01-s6",
+      "title": "平衡组成与转化率的计算（三段式）",
+      "concept": "平衡计算的标准做法是列三段式：第一行写起始量，第二行写变化量（按计量数成比例），第三行写平衡量，再由平衡量求分压或浓度、代入 $K^\\theta$；若已知 $K^\\theta$，则设变化量为未知数解方程。气相反应的分压等于平衡时的摩尔分数乘总压，恒容反应也可用浓度。转化率是平衡时某反应物已转化的量占初始量的百分比，$\\alpha=\\dfrac{\\text{已转化量}}{\\text{初始量}}\\times100\\%$，它是在一定条件下理论上能达到的最大转化程度。课件例 1-18 是由平衡组成求 $K^\\theta$，例 1-19、1-20 是由 $K^\\theta$ 求组成与转化率、再看改变投料后的转化率变化。",
+      "syntaxCard": {
+        "title": "平衡转化率",
+        "syntax": "$\\alpha_B=\\dfrac{n_{B,0}-n_B^{eq}}{n_{B,0}}\\times100\\%$",
+        "breakdown": [
+          { "part": "$n_{B,0}$", "meaning": "反应物 B 的初始量" },
+          { "part": "$n_B^{eq}$", "meaning": "平衡时 B 的剩余量" },
+          { "part": "$n_{B,0}-n_B^{eq}$", "meaning": "已转化的量，按计量数与其他物质的变化量关联" },
+          { "part": "$\\alpha$", "meaning": "平衡转化率，是一定条件下的最大转化程度，不是速率" }
+        ]
+      },
+      "keyRules": [
+        "三段式：起始、变化、平衡三行，变化量按计量数成比例。",
+        "气相反应代入 $K^\\theta$ 的是相对分压 $p_B/p^\\theta$，$p_B=$ 摩尔分数 × 总压。",
+        "恒容反应可以整体用浓度代替分压（因为体积相同），但代入的是相对浓度。",
+        "转化率只对反应物定义，等于已转化量除以初始量。",
+        "解出未知数后要检验：变化量不能超过初始量，否则该根不合理。"
+      ],
+      "codeDemo": {
+        "title": "由平衡组成求 Kθ（例 1-18）",
+        "code": "1000 K 时把 1.00 mol $\\mathrm{SO_2}$ 与 1.00 mol $\\mathrm{O_2}$ 充入 5.00 L 容器，平衡时有 0.85 mol $\\mathrm{SO_3}$。\n$2\\mathrm{SO_2}(g)+\\mathrm{O_2}(g)\\rightleftharpoons2\\mathrm{SO_3}(g)$\n起始/mol：1.00，1.00，0\n变化/mol：−0.85，−0.425，+0.85\n平衡/mol：0.15，0.575，0.85\n$p_B=n_BRT/V$，$RT/V=8.314\\times1000/0.00500=1.66\\times10^6\\ \\mathrm{Pa\\cdot mol^{-1}}$\n$p(\\mathrm{SO_3})=1.41\\times10^3\\ \\mathrm{kPa}$，$p(\\mathrm{SO_2})=2.49\\times10^2\\ \\mathrm{kPa}$，$p(\\mathrm{O_2})=9.56\\times10^2\\ \\mathrm{kPa}$\n$$K^\\theta=\\frac{(14.13)^2}{(2.494)^2\\times9.561}=3.36$$",
+        "expectedOutput": "Kθ = 3.36",
+        "lineByLine": [
+          "$\\mathrm{SO_3}$ 生成 0.85 mol，按 2:2 的关系 $\\mathrm{SO_2}$ 消耗 0.85 mol，按 2:1 的关系 $\\mathrm{O_2}$ 消耗 0.425 mol。",
+          "平衡量分别是 0.15、0.575、0.85 mol。",
+          "用 $p=nRT/V$ 求各分压，再除以 $p^\\theta=100\\ \\mathrm{kPa}$ 得相对分压 14.13、2.494、9.561。",
+          "代入 $K^\\theta$ 表达式，注意 $\\mathrm{SO_2}$ 的方次是 2、$\\mathrm{O_2}$ 是 1。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把物质的量直接代进 Kθ",
+        "wrongCode": "$K^\\theta=\\dfrac{(0.85)^2}{(0.15)^2\\times0.575}=55.8$",
+        "rightCode": "先算分压（或相对浓度）再代入，$K^\\theta=3.36$",
+        "why": "$K^\\theta$ 的定义用的是相对分压或相对浓度，不是物质的量。本题 $\\Delta\\nu=-1$，直接用物质的量相当于漏掉了体积与总压的换算。"
+      }
+    },
+    {
+      "id": "dahua-ch01-s7",
+      "title": "浓度、总压与惰性气体对平衡移动的影响",
+      "concept": "因外界条件变化使反应从一种平衡状态转变到另一种平衡状态的过程叫化学平衡移动。浓度改变时 $K^\\theta$ 不变而 $J$ 变：增大反应物浓度或减小产物浓度使 $J<K^\\theta$，平衡右移；反之左移。对气体反应，一定温度下增大系统总压，平衡向气体分子数减少的方向移动，因为各组分的相对分压都乘了同一个倍数 $x$，$J$ 变成 $x^{\\sum\\nu_B(g)}K^\\theta$：$\\sum\\nu_B(g)<0$ 时 $J$ 变小、平衡正向移动，$\\sum\\nu_B(g)>0$ 时 $J$ 变大、平衡逆向移动，$\\sum\\nu_B(g)=0$ 时总压不影响平衡。惰性气体要分两种情况：等温等容下加入，各组分分压不变，平衡不移动；等温等压下加入，总体积增大、各组分分压减小，平衡向气体分子数增加的方向移动，工业上乙烷裂解通入过量水蒸气就是利用这一点。所有这些都可以归纳为吕查德里原理：改变平衡系统的条件之一，平衡就向削弱这种改变的方向移动。",
+      "syntaxCard": {
+        "title": "总压改变后的反应商",
+        "syntax": "$J'=x^{\\sum\\nu_B(g)}K^\\theta$（总压增大到 $x$ 倍）",
+        "breakdown": [
+          { "part": "$x$", "meaning": "总压增大的倍数，各组分分压同乘 $x$" },
+          { "part": "$\\sum\\nu_B(g)$", "meaning": "气态产物计量数之和减气态反应物计量数之和" },
+          { "part": "$\\sum\\nu_B(g)<0$", "meaning": "$J'<K^\\theta$，平衡向气体分子数减少的方向移动（正向）" },
+          { "part": "$\\sum\\nu_B(g)=0$", "meaning": "总压不改变 $J$，平衡不移动" }
+        ]
+      },
+      "keyRules": [
+        "浓度、总压、惰性气体只改变 $J$，不改变 $K^\\theta$；温度才改变 $K^\\theta$。",
+        "增大总压，平衡向气体分子数减少的方向移动。",
+        "等温等容加惰性气体：各组分分压不变，平衡不移动。",
+        "等温等压加惰性气体：体积增大、分压降低，平衡向气体分子数增加的方向移动。",
+        "吕查德里原理：平衡向削弱外界改变的方向移动。"
+      ],
+      "codeDemo": {
+        "title": "总压由 10⁵ Pa 增至 10⁶ Pa 时 N₂O₄ 的转化率（例 1-21）",
+        "code": "$\\mathrm{N_2O_4}(g)\\rightleftharpoons2\\mathrm{NO_2}(g)$，温度 T，$10^5\\ \\mathrm{Pa}$ 时转化率 50%。\n$10^5\\ \\mathrm{Pa}$：起始 $n$，平衡 $0.5n$ 与 $n$，总摩尔数 $1.5n$\n$x(\\mathrm{NO_2})=\\frac{2}{3}$，$x(\\mathrm{N_2O_4})=\\frac{1}{3}$，$p/ p^\\theta=1$\n$$K^\\theta=\\frac{(2/3)^2}{1/3}=1.33$$\n$10^6\\ \\mathrm{Pa}$ 时设转化率为 $x$：平衡 $n(1-x)$ 与 $2nx$，总摩尔数 $n(1+x)$，$p/p^\\theta=10$\n$$K^\\theta=\\frac{\\left(\\frac{2x}{1+x}\\times10\\right)^2}{\\frac{1-x}{1+x}\\times10}=\\frac{4x^2}{1-x^2}\\times10=1.33$$\n$$x^2=\\frac{1.33}{41.33}=0.0322,\\quad x=0.18$$",
+        "expectedOutput": "总压增大 10 倍后 N₂O₄ 的转化率由 50% 降到约 18%",
+        "lineByLine": [
+          "先用 $10^5\\ \\mathrm{Pa}$ 下 50% 的平衡组成算出 $K^\\theta=1.33$（$\\Delta\\nu=1>0$，这个反应加压时 $J$ 变大）。",
+          "$10^6\\ \\mathrm{Pa}$ 时设转化率 $x$，平衡时总摩尔数为 $n(1+x)$，各组分摩尔分数都带 $1+x$ 的分母。",
+          "代入 $K^\\theta$ 时各分压还要乘总压 10 倍（相对分压 10）。",
+          "解出 $x=0.18$，与「加压向气体分子数减少方向移动」的结论一致。"
+        ]
+      },
+      "cautionBox": {
+        "title": "等温等容充入惰性气体，也认为平衡移动",
+        "wrongCode": "恒容容器中充入 Ar 使总压升高，平衡向气体分子数减少的方向移动",
+        "rightCode": "等温等容充入惰性气体，各组分分压不变、$J$ 不变，平衡不移动",
+        "why": "改变的是总压，不是各反应组分的分压。$J$ 里用的是各组分的分压，总压升高本身不影响 $J$。"
+      }
+    },
+    {
+      "id": "dahua-ch01-s8",
+      "title": "温度对平衡的影响与范特霍夫方程",
+      "concept": "浓度和压力只改变 $J$，温度则改变 $K^\\theta$ 本身。把 $\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$ 对温度求导并代入吉布斯-亥姆霍兹关系，得到化学反应等压方程式（范特霍夫方程）$\\dfrac{\\mathrm{d}\\ln K^\\theta}{\\mathrm{d}T}=\\dfrac{\\Delta_rH_m^\\theta}{RT^2}$。方程表明温度对 $K^\\theta$ 的影响方向由反应的标准摩尔焓变决定：吸热反应 $\\Delta_rH_m^\\theta>0$，升温 $K^\\theta$ 增大、$J<K^\\theta$、平衡右移；放热反应相反。在 $\\Delta_rH_m^\\theta$ 可视为常数（即 $\\Delta C_{p,m}=0$）的温度区间内积分，得 $\\ln\\dfrac{K_2^\\theta}{K_1^\\theta}=\\dfrac{\\Delta_rH_m^\\theta}{R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right)$，这就是不同温度之间换算 $K^\\theta$ 的常用式。",
+      "syntaxCard": {
+        "title": "范特霍夫方程",
+        "syntax": "$\\dfrac{\\mathrm{d}\\ln K^\\theta}{\\mathrm{d}T}=\\dfrac{\\Delta_rH_m^\\theta}{RT^2}$；$\\ln\\dfrac{K_2^\\theta}{K_1^\\theta}=\\dfrac{\\Delta_rH_m^\\theta}{R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right)$",
+        "breakdown": [
+          { "part": "$\\Delta_rH_m^\\theta$", "meaning": "标准摩尔反应焓变，吸热为正、放热为负" },
+          { "part": "$\\mathrm{d}\\ln K^\\theta/\\mathrm{d}T$", "meaning": "$K^\\theta$ 随温度变化的速率，符号与 $\\Delta_rH_m^\\theta$ 相同" },
+          { "part": "$1/T_1-1/T_2$", "meaning": "$T_2>T_1$ 时为正，所以吸热反应的 $\\ln(K_2/K_1)>0$" },
+          { "part": "积分条件", "meaning": "$\\Delta C_{p,m}=0$，即把 $\\Delta_rH_m^\\theta$ 当作与温度无关的常数" }
+        ]
+      },
+      "keyRules": [
+        "升温，平衡向吸热方向移动；降温，平衡向放热方向移动。",
+        "吸热反应 $\\Delta_rH_m^\\theta>0$，升温 $K^\\theta$ 增大；放热反应升温 $K^\\theta$ 减小。",
+        "积分式 $\\ln(K_2^\\theta/K_1^\\theta)=\\frac{\\Delta_rH_m^\\theta}{R}(1/T_1-1/T_2)$ 的使用条件是 $\\Delta C_{p,m}=0$。",
+        "温度用热力学温度 K，$\\Delta_rH_m^\\theta$ 用 J·mol⁻¹，与 $R=8.314$ 配套。",
+        "温度改变 $K^\\theta$ 与 $J$ 都可能变，判断移动要重新比较 $J$ 与 $K^\\theta$。"
+      ],
+      "codeDemo": {
+        "title": "由 298 K 的分解压力算 308 K 的分解压力（例 1-22）",
+        "code": "$\\mathrm{NH_4HS}(s)\\rightleftharpoons\\mathrm{H_2S}(g)+\\mathrm{NH_3}(g)$，$\\Delta_rH_m^\\theta=294\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta C_p=0$。\n298 K 分解压力 66.66 kPa，两种气体等量，各 33.33 kPa：\n$$K_1^\\theta=\\left(\\frac{33.33}{100}\\right)^2=0.111$$\n$$\\ln\\frac{K_2^\\theta}{K_1^\\theta}=\\frac{294\\times10^3}{8.314}\\left(\\frac{1}{298}-\\frac{1}{308}\\right)=3.85$$\n$$K_2^\\theta=0.111\\times e^{3.85}=0.111\\times47.1=5.24$$\n设 308 K 分解压力为 $p$，各气体 $p/2$：$K_2^\\theta=\\left(\\frac{p/2}{100}\\right)^2$，$p=2\\sqrt{K_2^\\theta}\\times100=458\\ \\mathrm{kPa}$。",
+        "expectedOutput": "308 K 时分解压力约 4.6×10² kPa（458 kPa），比 298 K 的 66.66 kPa 大得多",
+        "lineByLine": [
+          "分解压力是两种气体分压之和，所以每种气体各占一半，代入 $K^\\theta$ 的是 $p/2$ 除以 $p^\\theta$。",
+          "吸热反应，$\\Delta_rH_m^\\theta>0$，$T_2>T_1$，$\\ln(K_2/K_1)$ 为正，$K^\\theta$ 增大。",
+          "$\\Delta_rH_m^\\theta$ 用 J·mol⁻¹，294000 与 8.314 配套。",
+          "由 $K_2^\\theta$ 反解总分压：$p=2\\sqrt{K_2^\\theta}\\times p^\\theta$。"
+        ]
+      },
+      "cautionBox": {
+        "title": "认为升高温度一定使 Kθ 增大",
+        "wrongCode": "只要升温，$K^\\theta$ 就变大，平衡一定右移",
+        "rightCode": "吸热反应升温 $K^\\theta$ 增大；放热反应升温 $K^\\theta$ 减小",
+        "why": "范特霍夫方程中 $\\mathrm{d}\\ln K^\\theta/\\mathrm{d}T$ 的符号由 $\\Delta_rH_m^\\theta$ 决定，放热反应的 $\\Delta_rH_m^\\theta<0$，导数为负。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "dahua-ch01-we1",
+      "title": "例题 1：由三个反应的 Kθ 求组合反应的 Kθ",
+      "difficulty": "入门",
+      "source": "AI 作答，依据课件 第1章 p13 例 1-15",
+      "problemStatement": "已知 1200 K 时下列三个反应的平衡常数：① $\\mathrm{H_2O}(g)\\rightleftharpoons\\mathrm{H_2}(g)+\\tfrac12\\mathrm{O_2}(g)$，$K_1^\\theta=1.28\\times10^{-3}$；② $\\mathrm{SO_2}(g)\\rightleftharpoons\\mathrm{S}(g)+\\mathrm{O_2}(g)$，$K_2^\\theta=1.12\\times10^{-12}$；③ $\\mathrm{H_2S}(g)\\rightleftharpoons\\mathrm{S}(g)+\\mathrm{H_2}(g)$，$K_3^\\theta=4.35\\times10^{-2}$。求相同温度下 $3\\mathrm{H_2}(g)+\\mathrm{SO_2}(g)\\rightleftharpoons2\\mathrm{H_2O}(g)+\\mathrm{H_2S}(g)$ 的 $K^\\theta$。",
+      "thinkingSteps": [
+        "考点：多重平衡规则，目标反应要写成已知反应的线性组合。",
+        "先看目标式两边的物质：左边有 3 个 $\\mathrm{H_2}$，只有 ① 含 $\\mathrm{H_2}$ 且它在右边，所以 ① 要取逆并乘 2。",
+        "$\\mathrm{SO_2}$ 在目标式左边、在 ② 左边，② 取正向即可。",
+        "$\\mathrm{H_2S}$ 在目标式右边、在 ③ 左边，③ 取逆。",
+        "组合系数确定后按「相加相乘、乘 n 次方、取逆倒数」换算，再代数值。"
+      ],
+      "code": "目标 $=(-2)\\times①+②+(-1)\\times③$\n$$K^\\theta=\\frac{K_2^\\theta}{(K_1^\\theta)^2K_3^\\theta}$$\n分母：$(1.28\\times10^{-3})^2=1.638\\times10^{-6}$，乘 $4.35\\times10^{-2}$ 得 $7.13\\times10^{-8}$\n$$K^\\theta=\\frac{1.12\\times10^{-12}}{7.13\\times10^{-8}}=1.57\\times10^{-5}$$",
+      "sampleOutput": "Kθ ≈ 1.57×10⁻⁵",
+      "codeWalkthrough": [
+        { "lines": "配系数", "explanation": "目标式左边 3 个 $\\mathrm{H_2}$ 里有 2 个来自 ① 取逆乘 2，第 3 个来自 ③ 取逆；② 提供 $\\mathrm{SO_2}$ 与 $\\mathrm{O_2}$。" },
+        { "lines": "$(K_1^\\theta)^2$", "explanation": "① 取逆乘 2，$K^\\theta$ 先平方再取倒数，所以在分母上。" },
+        { "lines": "$K_2^\\theta$", "explanation": "② 正向乘 1，$K^\\theta$ 不变，在分子上。" },
+        { "lines": "$K_3^\\theta$", "explanation": "③ 取逆乘 1，$K^\\theta$ 取倒数，落在分母上。" },
+        { "lines": "代数值", "explanation": "分母 7.13×10⁻⁸，分子 1.12×10⁻¹²，结果 1.57×10⁻⁵，小于 1，说明 1200 K 下这个反应进行程度有限。" }
+      ],
+      "commonMistakes": [
+        "把 ② 也取逆，得到 $K_1^2K_3/K_2$，方向完全反了。",
+        "把 $(K_1^\\theta)^2$ 算成 $2K_1^\\theta$，$K^\\theta$ 的系数在指数上，不能当倍数。",
+        "只考虑 ① 的逆而漏掉乘 2，$\\mathrm{H_2}$ 的个数对不上。",
+        "把三个 $K^\\theta$ 直接相乘，没有看方向。"
+      ],
+      "variationTip": "如果把 ① 写成 $2\\mathrm{H_2O}\\rightleftharpoons2\\mathrm{H_2}+\\mathrm{O_2}$，它的 $K^\\theta$ 就是 $(K_1^\\theta)^2$，此时目标 = $-①'+②-③$，结果同样是 $K_2^\\theta/(K_1'^\\theta K_3^\\theta)=1.57\\times10^{-5}$。"
+    },
+    {
+      "id": "dahua-ch01-we2",
+      "title": "例题 2：用反应商判断合成氨塔入口条件下能否自发",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第1章 p20 例 1-16",
+      "problemStatement": "某合成氨塔入口气体体积分数为 $\\varphi(\\mathrm{H_2})=72.0\\%$、$\\varphi(\\mathrm{N_2})=24.0\\%$、$\\varphi(\\mathrm{NH_3})=3.00\\%$、$\\varphi(\\mathrm{Ar})=1.00\\%$，反应在 12.0 MPa、673 K 下进行。已知 673 K 时 $\\Delta_rG_m^\\theta=40.94\\ \\mathrm{kJ\\cdot mol^{-1}}$，判断反应在该条件下能否自发进行。",
+      "thinkingSteps": [
+        "考点：等温式与反应商判据。",
+        "体积分数等于摩尔分数，分压 = 摩尔分数 × 总压；Ar 不参与反应，不写进 $J$。",
+        "先用 $\\Delta_rG_m^\\theta$ 算 673 K 的 $K^\\theta$，再算 $J$，比较两者。",
+        "$J$ 与 $K^\\theta$ 都是无量纲的相对量，分压要先除以 $p^\\theta=100\\ \\mathrm{kPa}=0.1\\ \\mathrm{MPa}$。"
+      ],
+      "code": "$p(\\mathrm{N_2})=0.240\\times12.0=2.88\\ \\mathrm{MPa}$，$p(\\mathrm{H_2})=0.720\\times12.0=8.64\\ \\mathrm{MPa}$，$p(\\mathrm{NH_3})=0.0300\\times12.0=0.36\\ \\mathrm{MPa}$\n$$K^\\theta=\\exp\\left(-\\frac{40.94\\times10^3}{8.314\\times673}\\right)=6.6\\times10^{-4}$$\n$$J=\\frac{(0.36/0.1)^2}{(2.88/0.1)(8.64/0.1)^3}=\\frac{3.6^2}{28.8\\times86.4^3}=6.98\\times10^{-7}$$\n$J<K^\\theta$，$\\Delta_rG_m<0$，正向自发。",
+      "sampleOutput": "J=6.98×10⁻⁷ < Kθ=6.6×10⁻⁴，反应能自发进行",
+      "codeWalkthrough": [
+        { "lines": "分压", "explanation": "体积分数在数值上等于摩尔分数，乘总压 12.0 MPa 得各组分分压。" },
+        { "lines": "Kθ", "explanation": "由 $\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$ 反算，40.94 kJ·mol⁻¹ 换成 40940 J·mol⁻¹。" },
+        { "lines": "J", "explanation": "按 $\\mathrm{N_2}+3\\mathrm{H_2}\\rightleftharpoons2\\mathrm{NH_3}$ 写：$\\mathrm{NH_3}$ 的方次 2，$\\mathrm{N_2}$ 为 1，$\\mathrm{H_2}$ 为 3；Ar 不出现。" },
+        { "lines": "比较", "explanation": "$6.98\\times10^{-7}$ 比 $6.6\\times10^{-4}$ 小三个数量级，说明离平衡很远，正向进行。" }
+      ],
+      "commonMistakes": [
+        "直接用 MPa 数值代入，没有除以 $p^\\theta$，$J$ 的数量级完全错。",
+        "把 Ar 的 1.00% 也写进反应商（它不参与反应）。",
+        "用 298 K 的 $K^\\theta$ 或直接用 $\\Delta_rG_m^\\theta$ 的符号判断，忽略了 $J$。",
+        "$\\mathrm{H_2}$ 的方次写成 1，忘记系数 3。"
+      ],
+      "variationTip": "若总压降到 1.2 MPa，各分压同比例下降 10 倍，$J$ 变成原来的 100 倍（$J\\propto p^{-2}$），正向趋势减弱；若升温，放热反应的 $K^\\theta$ 减小，可能出现 $J>K^\\theta$。"
+    },
+    {
+      "id": "dahua-ch01-we3",
+      "title": "例题 3：由平衡组成求 1000 K 下的 Kθ",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第1章 p24 例 1-18",
+      "problemStatement": "1000 K 时将 1.00 mol $\\mathrm{SO_2}$ 与 1.00 mol $\\mathrm{O_2}$ 充入容积为 5.00 L 的密闭容器，平衡时有 0.85 mol $\\mathrm{SO_3}$ 生成。计算反应 $2\\mathrm{SO_2}(g)+\\mathrm{O_2}(g)\\rightleftharpoons2\\mathrm{SO_3}(g)$ 在 1000 K 时的 $K^\\theta$。",
+      "thinkingSteps": [
+        "考点：三段式 + 分压换算 + $K^\\theta$ 表达式。",
+        "先按计量关系求出三种物质平衡时的物质的量。",
+        "用 $p=nRT/V$ 求分压，再除以 $p^\\theta=100\\ \\mathrm{kPa}$ 得相对分压。",
+        "$\\mathrm{SO_3}$ 的方次是 2，$\\mathrm{SO_2}$ 是 2，$\\mathrm{O_2}$ 是 1。"
+      ],
+      "code": "$2\\mathrm{SO_2}(g)+\\mathrm{O_2}(g)\\rightleftharpoons2\\mathrm{SO_3}(g)$\n起始/mol：1.00，1.00，0\n变化/mol：−0.85，−0.425，+0.85\n平衡/mol：0.15，0.575，0.85\n$$\\frac{RT}{V}=\\frac{8.314\\times1000}{0.00500}=1.66\\times10^6\\ \\mathrm{Pa\\cdot mol^{-1}}$$\n$p(\\mathrm{SO_2})=2.49\\times10^5\\ \\mathrm{Pa}$，$p(\\mathrm{O_2})=9.56\\times10^5\\ \\mathrm{Pa}$，$p(\\mathrm{SO_3})=1.41\\times10^6\\ \\mathrm{Pa}$\n相对分压：2.49，9.56，14.13\n$$K^\\theta=\\frac{(14.13)^2}{(2.49)^2\\times9.56}=3.36$$",
+      "sampleOutput": "Kθ = 3.36",
+      "codeWalkthrough": [
+        { "lines": "变化量", "explanation": "$\\mathrm{SO_3}$ 生成 0.85 mol，$\\mathrm{SO_2}$ 按 2:2 消耗 0.85 mol，$\\mathrm{O_2}$ 按 2:1 消耗 0.425 mol。" },
+        { "lines": "平衡量", "explanation": "1.00−0.85=0.15，1.00−0.425=0.575，生成 0.85。" },
+        { "lines": "分压", "explanation": "由 $p=nRT/V$ 逐个求，体积换成 0.00500 m³。" },
+        { "lines": "相对分压", "explanation": "除以 $p^\\theta=100\\ \\mathrm{kPa}=1.0\\times10^5\\ \\mathrm{Pa}$，得 2.49、9.56、14.13。" },
+        { "lines": "Kθ", "explanation": "分子 $(14.13)^2=199.7$，分母 $6.20\\times9.56=59.3$，商 3.36。" }
+      ],
+      "commonMistakes": [
+        "把平衡时的物质的量直接代进 $K^\\theta$，忽略分压换算。",
+        "$\\mathrm{SO_2}$ 的消耗量按 2:1 算成 0.425 mol，与 $\\mathrm{SO_3}$ 的生成量对不上。",
+        "体积 5.00 L 当成 5.00 m³，分压差 1000 倍。",
+        "把 $\\mathrm{SO_2}$ 的方次写成 1。"
+      ],
+      "variationTip": "若把容器体积压缩到 2.50 L，$\\Delta\\nu=-1<0$，平衡向生成 $\\mathrm{SO_3}$ 的方向移动，$\\mathrm{SO_3}$ 的平衡量增大；但 $K^\\theta$ 只与温度有关，1000 K 下仍是 3.36。"
+    },
+    {
+      "id": "dahua-ch01-we4",
+      "title": "例题 4：由 Kθ 求转化率，再看改变投料后的转化率",
+      "difficulty": "综合压轴",
+      "source": "AI 作答，依据课件 第1章 p25、p27 例 1-19 与例 1-20",
+      "problemStatement": "713.15 K 恒容下 $\\mathrm{H_2}(g)+\\mathrm{I_2}(g)\\rightleftharpoons2\\mathrm{HI}(g)$ 的 $K^\\theta=49.0$，开始时 $\\mathrm{H_2}$ 和 $\\mathrm{I_2}$ 的物质的量均为 1.0 mol。(1) 求平衡时三种物质的量与 $\\mathrm{I_2}$ 的转化率；(2) 达平衡后保持其他条件不变再加入 2.0 mol $\\mathrm{H_2}$，求新平衡时 $\\mathrm{I_2}$ 的转化率；(3) 若开始时加入 3.0 mol $\\mathrm{H_2}$ 和 1.0 mol $\\mathrm{I_2}$，求 $\\mathrm{I_2}$ 的转化率。",
+      "thinkingSteps": [
+        "考点：三段式解二次方程，以及改变投料对转化率的影响。",
+        "本题 $\\Delta\\nu=0$，恒容下各物质的浓度比等于物质的量比，$K^\\theta$ 中体积可以约掉，直接用物质的量列式。",
+        "设转化掉的 $\\mathrm{I_2}$ 为 $x$，则 $\\mathrm{H_2}$ 也减少 $x$、$\\mathrm{HI}$ 增加 $2x$。",
+        "解出的根必须小于 1.0 mol，否则超过初始量。",
+        "第 (2) 问的「再加入 2 mol」是在原平衡量上加，起始量变成 2.222 mol，不是 2.0 mol。"
+      ],
+      "code": "(1) $\\mathrm{H_2}+\\mathrm{I_2}\\rightleftharpoons2\\mathrm{HI}$\n起始/mol：1.0，1.0，0\n平衡/mol：$1.0-x$，$1.0-x$，$2x$\n$$K^\\theta=\\frac{(2x)^2}{(1.0-x)^2}=49.0\\ \\Rightarrow\\ \\frac{2x}{1.0-x}=7.0$$\n$x=0.778$，平衡量：$\\mathrm{H_2}$ 0.222，$\\mathrm{I_2}$ 0.222，$\\mathrm{HI}$ 1.556 mol；$\\alpha(\\mathrm{I_2})=77.8\\%$\n(2) 新起始：$\\mathrm{H_2}$ 2.222，$\\mathrm{I_2}$ 0.222，$\\mathrm{HI}$ 1.556 mol；设又转化 $y$\n$$\\frac{(1.556+2y)^2}{(2.222-y)(0.222-y)}=49.0\\ \\Rightarrow\\ 45y^2-126.0y+21.75=0$$\n$y=0.185$，$\\alpha(\\mathrm{I_2})=\\frac{0.185}{0.222}=83.3\\%$\n(3) 起始 3.0 与 1.0 mol，设转化 $z$\n$$\\frac{(2z)^2}{(3.0-z)(1.0-z)}=49.0\\ \\Rightarrow\\ 45z^2-196z+147=0$$\n$z=0.963$，$\\alpha(\\mathrm{I_2})=96.3\\%$",
+      "sampleOutput": "77.8%；加 2.0 mol H₂ 后 83.3%；3.0 mol H₂ 配 1.0 mol I₂ 时 96.3%",
+      "codeWalkthrough": [
+        { "lines": "(1) 化简", "explanation": "$K^\\theta$ 是平方之比，开方得 $2x/(1-x)=7.0$，解一元一次方程即可。" },
+        { "lines": "(1) 平衡量", "explanation": "$x=0.778$，$\\mathrm{H_2}$、$\\mathrm{I_2}$ 各剩 0.222 mol，$\\mathrm{HI}$ 为 1.556 mol，三者之和 2.0 mol，与 $\\Delta\\nu=0$ 一致。" },
+        { "lines": "(2) 新起始", "explanation": "原平衡的 0.222 mol $\\mathrm{H_2}$ 加上新加的 2.0 mol，得 2.222 mol；$\\mathrm{HI}$ 仍为 1.556 mol。" },
+        { "lines": "(2) 解方程", "explanation": "展开整理得 $45y^2-126.0y+21.75=0$，取小于 0.222 的根 $y=0.185$。" },
+        { "lines": "(3) 解方程", "explanation": "起始 3.0 与 1.0 mol 时得 $45z^2-196z+147=0$，取小于 1.0 的根 $z=0.963$。" }
+      ],
+      "commonMistakes": [
+        "第 (2) 问把 $\\mathrm{H_2}$ 的起始量写成 2.0 mol，忘了原来的平衡量 0.222 mol。",
+        "解二次方程时不检验根的合理性，取了大于初始量的根。",
+        "认为「增大 $\\mathrm{H_2}$ 的量，$\\mathrm{H_2}$ 自身的转化率也升高」；实际上 $\\mathrm{H_2}$ 自身的转化率下降（按新平衡的起始量算，由 77.8% 降到约 8.3%）。",
+        "把 $K^\\theta$ 写成 $\\frac{2x}{(1-x)}$，忘记平方。"
+      ],
+      "variationTip": "把 $\\mathrm{H_2}$ 过量投入能提高 $\\mathrm{I_2}$ 的转化率，这是工业上让廉价原料过量的依据；若改成恒定总压而不是恒容，$\\Delta\\nu=0$ 的反应仍不受总压影响。"
+    },
+    {
+      "id": "dahua-ch01-we5",
+      "title": "例题 5：用范特霍夫方程算不同温度下的分解压力",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第1章 p35 例 1-22",
+      "problemStatement": "反应 $\\mathrm{NH_4HS}(s)\\rightleftharpoons\\mathrm{H_2S}(g)+\\mathrm{NH_3}(g)$ 的 $\\Delta_rH_m^\\theta=294\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta C_p=0$。298 K 时分解压力为 66.66 kPa。计算 308 K 下 $\\mathrm{NH_4HS}(s)$ 在抽空容器中分解达平衡时容器内的压力。",
+      "thinkingSteps": [
+        "考点：范特霍夫方程的积分式。",
+        "分解压力是两种气体分压之和，两者等量，所以每种气体各占一半。",
+        "先由 298 K 的分解压力求 $K_1^\\theta$，再用积分式求 $K_2^\\theta$。",
+        "吸热反应升温 $K^\\theta$ 增大，308 K 的分解压力应明显大于 66.66 kPa。"
+      ],
+      "code": "298 K：$p(\\mathrm{H_2S})=p(\\mathrm{NH_3})=33.33\\ \\mathrm{kPa}$\n$$K_1^\\theta=\\left(\\frac{33.33}{100}\\right)^2=0.111$$\n$$\\ln\\frac{K_2^\\theta}{K_1^\\theta}=\\frac{294\\times10^3}{8.314}\\left(\\frac{1}{298}-\\frac{1}{308}\\right)=3.85$$\n$$K_2^\\theta=0.111\\times e^{3.85}=5.24$$\n308 K 设总压为 $p$，各气体 $p/2$：$\\left(\\frac{p/2}{100}\\right)^2=5.24$\n$$p=2\\times\\sqrt{5.24}\\times100=458\\ \\mathrm{kPa}$$",
+      "sampleOutput": "308 K 时容器内压力约 4.58×10² kPa",
+      "codeWalkthrough": [
+        { "lines": "K₁θ", "explanation": "分解压力 66.66 kPa 由两种气体平分，各 33.33 kPa，相对分压 0.3333，平方得 0.111。" },
+        { "lines": "积分式", "explanation": "$\\Delta_rH_m^\\theta$ 用 294000 J·mol⁻¹，两个温度用 298 K 与 308 K。" },
+        { "lines": "$K_2^\\theta$", "explanation": "$e^{3.85}=47.1$，乘 0.111 得 5.24，说明升温 10 K $K^\\theta$ 增大近 50 倍。" },
+        { "lines": "总压", "explanation": "由 $K_2^\\theta=(p/2p^\\theta)^2$ 反解，$p=2p^\\theta\\sqrt{K_2^\\theta}$。" }
+      ],
+      "commonMistakes": [
+        "把分解压力 66.66 kPa 直接当作 $K_1^\\theta$，漏掉平分与除以 $p^\\theta$。",
+        "求出一种气体的分压就当作总压，答案小一半。",
+        "温度用摄氏度代入积分式。",
+        "$\\Delta_rH_m^\\theta$ 用 kJ 而 $R$ 用 J，差 1000 倍。"
+      ],
+      "variationTip": "如果 $\\Delta_rH_m^\\theta<0$（放热分解），升温 $K^\\theta$ 减小，308 K 的分解压力会低于 66.66 kPa；若两种气体的量不等（例如预先加入 $\\mathrm{NH_3}$），分压不再平分，$K^\\theta$ 的写法要改成两个分压相乘。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "平衡的标志",
+      "snippet": "$v_正=v_逆\\ne 0$；$\\Delta_rG_m=0$；$J=K^\\theta$",
+      "note": "定、动、变三条特征"
+    },
+    {
+      "label": "Kθ 的书写",
+      "snippet": "产物相对分压的计量数次方之积 ÷ 反应物相对分压的计量数次方之积",
+      "note": "纯固体、纯液体、稀溶液溶剂记 1；$p^\\theta=100\\ \\mathrm{kPa}$，$c^\\theta=1\\ \\mathrm{mol\\cdot L^{-1}}$"
+    },
+    {
+      "label": "多重平衡",
+      "snippet": "相加相乘、相减相除、乘 $n$ 取 $n$ 次方、逆向取倒数",
+      "note": "同一温度下才成立"
+    },
+    {
+      "label": "等温式与判据",
+      "snippet": "$\\Delta_rG_m=\\Delta_rG_m^\\theta+RT\\ln J$，$K^\\theta=e^{-\\Delta_rG_m^\\theta/RT}$",
+      "note": "$J<K^\\theta$ 正向；$J>K^\\theta$ 逆向"
+    },
+    {
+      "label": "转化率",
+      "snippet": "$\\alpha=(n_0-n^{eq})/n_0\\times100\\%$",
+      "note": "三段式；气相代相对分压，恒容可代相对浓度"
+    },
+    {
+      "label": "平衡移动",
+      "snippet": "浓度、总压改 $J$；温度改 $K^\\theta$",
+      "note": "加压向气体分子数减少方向移动；等温等容加惰性气体不移动；范特霍夫方程判温度影响"
+    }
+  ]
+}

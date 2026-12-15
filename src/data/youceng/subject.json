@@ -1,0 +1,20 @@
+{
+  "id": "youceng",
+  "name": "油层物理",
+  "shortName": "油层物理",
+  "accent": "amber",
+  "icon": "FlaskConical",
+  "idPrefix": "youceng-",
+  "formula": "latex",
+  "modules": {
+    "chapters": true,
+    "scope": true,
+    "tutorials": true,
+    "mcq": false,
+    "flashcards": false,
+    "papers": true,
+    "knowledge": false
+  },
+  "storageKey": "studypulse_youceng_progress_v1",
+  "source": "资料/油层物理"
+}

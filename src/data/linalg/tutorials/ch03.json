@@ -1,0 +1,938 @@
+{
+  "chapter": 3,
+  "title": "第 3 章 线性方程组与向量组",
+  "subtitle": "线性相关 · 极大无关组 · 线性表示 · 解的结构 · 含参讨论",
+  "estimatedMinutes": 120,
+  "learningGoals": [
+    "会判断向量组的线性相关性并求秩与极大无关组",
+    "能读懂行最简形，写出其余向量的表示式",
+    "掌握齐次与非齐次方程组解的结构与判据",
+    "能对含参数方程组按临界值完整讨论"
+  ],
+  "intro": "这一章是线代考试的大头：A2、A4、A6 三组共十八道大题，加上三道证明题，全部围绕「秩」这一个概念。判断相关、求极大无关组、讨论含参方程组、判断线性表示，做法其实是同一件事——把向量按列拼成矩阵，做行变换，数主元、读系数。把这一套动作练熟，比背十几条结论有用。",
+  "sections": [
+    {
+      "id": "linalg-ch03-s1",
+      "title": "线性相关与线性无关",
+      "concept": "向量组 $\\alpha_1,\\dots,\\alpha_s$ 线性相关，是指存在不全为零的 $k_1,\\dots,k_s$ 使 $k_1\\alpha_1+\\cdots+k_s\\alpha_s=0$；否则线性无关。判断方法：把向量按列拼成矩阵，做初等行变换化行最简形，秩小于向量个数就相关。几条常用结论：含零向量的组一定相关；向量个数大于维数一定相关；部分组相关则整体相关；整体无关则部分组无关。证明无关的标准写法是「设组合为零，由某矩阵可逆或某组无关推出系数全为零」。",
+      "keyRules": [
+        "含零向量的向量组线性相关。",
+        "向量个数大于维数时一定线性相关。",
+        "部分组相关 $\\Rightarrow$ 整体相关；整体无关 $\\Rightarrow$ 部分组无关。",
+        "两个向量相关 $\\iff$ 成比例。",
+        "证明无关：设组合为零，用矩阵可逆或已知无关推出系数全为零。"
+      ],
+      "codeDemo": {
+        "title": "判断三个向量是否相关",
+        "code": "$\\alpha_1=(1,1,1)^T$，$\\alpha_2=(1,2,3)^T$，$\\alpha_3=(1,4,9)^T$。按列拼矩阵：\n$$A=\\begin{pmatrix}1&1&1\\\\1&2&4\\\\1&3&9\\end{pmatrix}\\to\\begin{pmatrix}1&1&1\\\\0&1&3\\\\0&2&8\\end{pmatrix}\\to\\begin{pmatrix}1&1&1\\\\0&1&3\\\\0&0&2\\end{pmatrix}$$\n$R(A)=3$，等于向量个数，故线性无关。",
+        "expectedOutput": "线性无关",
+        "lineByLine": [
+          "按列拼矩阵后只做行变换。",
+          "化行阶梯形，非零行数为 3。",
+          "秩等于向量个数，所以无关。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "相关的定义",
+        "syntax": "$k_1\\alpha_1+\\cdots+k_s\\alpha_s=0$ 有非零解 $\\iff$ 向量组线性相关",
+        "breakdown": [
+          {
+            "part": "$k_i$",
+            "meaning": "组合系数，全为零时是平凡解"
+          },
+          {
+            "part": "秩 $r$",
+            "meaning": "向量组的秩小于 $s$ 时相关，等于 $s$ 时无关"
+          },
+          {
+            "part": "$s>n$",
+            "meaning": "$n$ 维空间中多于 $n$ 个向量一定相关"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "用列变换求极大无关组",
+        "wrongCode": "对按列拼成的矩阵做列变换找主元列",
+        "rightCode": "只能做初等行变换；主元列对应的原向量才是极大无关组",
+        "why": "列变换会改变列之间的线性关系，主元列会被破坏。"
+      }
+    },
+    {
+      "id": "linalg-ch03-s2",
+      "title": "极大无关组与秩",
+      "concept": "向量组的极大无关组是「个数最多且线性无关」的部分组，所含向量个数就是秩。求法固定：把向量按列拼成矩阵，只做初等行变换化行最简形，主元所在的列对应的原向量构成一个极大无关组；其余列用主元列表示，系数直接读行最简形的对应列。注意两点：必须用原来的向量，不是变换后的列；只能用行变换。含参数的向量组先算行列式找临界值，再逐个代回讨论秩。",
+      "keyRules": [
+        "极大无关组不唯一，但所含向量个数（秩）唯一。",
+        "求极大无关组只能做行变换，不能做列变换。",
+        "其余向量的表示系数直接从行最简形读。",
+        "含参数时先令行列式为 0 找临界值，再逐个代回。",
+        "$R(\\alpha_1,\\dots,\\alpha_s)=s$ 时整组就是极大无关组。"
+      ],
+      "codeDemo": {
+        "title": "读表示系数",
+        "code": "设 $(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)\\to\\begin{pmatrix}1&0&3&0\\\\0&1&1&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$。\n主元在第 1、2、4 列，极大无关组是 $\\alpha_1,\\alpha_2,\\alpha_4$。\n第 3 列是 $(3,1,0,0)^T$，所以 $\\alpha_3=3\\alpha_1+\\alpha_2$。",
+        "expectedOutput": "极大无关组 $\\alpha_1,\\alpha_2,\\alpha_4$；$\\alpha_3=3\\alpha_1+\\alpha_2$",
+        "lineByLine": [
+          "主元列是 1、2、4，对应原来的 $\\alpha_1,\\alpha_2,\\alpha_4$。",
+          "非主元列第 3 列的元素 $(3,1,0)$ 就是表示系数。",
+          "写成 $\\alpha_3=3\\alpha_1+1\\cdot\\alpha_2+0\\cdot\\alpha_4$。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "极大无关组",
+        "syntax": "按列拼矩阵 $\\to$ 只做行变换 $\\to$ 行最简形 $\\to$ 主元列对应原向量",
+        "breakdown": [
+          {
+            "part": "主元列",
+            "meaning": "行最简形中每行第一个非零元所在的列"
+          },
+          {
+            "part": "表示系数",
+            "meaning": "行最简形中非主元列的元素，就是其余向量用主元列表示的系数"
+          },
+          {
+            "part": "秩",
+            "meaning": "主元列的个数，等于行最简形非零行数"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "用行最简形直接写表示式",
+        "wrongCode": "$\\alpha_3=(3,1,0,0)$ 的转置",
+        "rightCode": "$\\alpha_3=3\\alpha_1+\\alpha_2$",
+        "why": "行最简形的列向量是「坐标」，不是原向量本身；要写成原向量的组合。"
+      }
+    },
+    {
+      "id": "linalg-ch03-s3",
+      "title": "线性方程组解的结构",
+      "concept": "齐次方程组 $Ax=0$：有非零解 $\\iff R(A)<n$，基础解系含 $n-R(A)$ 个向量，通解是它们的任意线性组合。非齐次 $Ax=b$：有解 $\\iff R(A)=R(A\\mid b)$；有解时通解 $=$ 一个特解 $+$ 齐次通解。两个特解之差是齐次解，两个特解的中点也是特解。列满秩时 $Ax=b$ 唯一解或无解，绝不可能有无穷多解。这些结论是选择题的高频考点。",
+      "keyRules": [
+        "$Ax=0$ 的基础解系含 $n-R(A)$ 个线性无关解。",
+        "$Ax=b$ 有解 $\\iff R(A)=R(A\\mid b)$。",
+        "$Ax=b$ 的通解 = 特解 + 齐次通解。",
+        "$R(A)=n$（列满秩）时 $Ax=b$ 唯一解或无解，不可能无穷多解。",
+        "两特解之差、两特解的中点（若 $b$ 相同）都是齐次解。"
+      ],
+      "codeDemo": {
+        "title": "由两个解构造通解",
+        "code": "设 $\\beta_1,\\beta_2$ 是 $Ax=b$ 的两个不同解，$\\alpha_1,\\alpha_2$ 是 $Ax=0$ 的基础解系。\n$A(\\beta_1-\\beta_2)=b-b=0$，所以 $\\beta_1-\\beta_2$ 是齐次解。\n$A\\left(\\frac{\\beta_1+\\beta_2}{2}\\right)=b$，所以中点是特解。\n通解可写为 $x=\\frac{\\beta_1+\\beta_2}{2}+k_1\\alpha_1+k_2\\alpha_2$。",
+        "expectedOutput": "$x=\\frac{\\beta_1+\\beta_2}{2}+k_1\\alpha_1+k_2\\alpha_2$",
+        "lineByLine": [
+          "两个特解之差是齐次解。",
+          "两个特解的中点是新的特解。",
+          "特解加齐次通解就是全部解。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "解的结构",
+        "syntax": "$x=\\eta^*+k_1\\xi_1+\\cdots+k_{n-r}\\xi_{n-r}$；基础解系个数 $n-R(A)$",
+        "breakdown": [
+          {
+            "part": "$\\eta^*$",
+            "meaning": "非齐次方程组的一个特解"
+          },
+          {
+            "part": "$\\xi_i$",
+            "meaning": "齐次方程组的基础解系"
+          },
+          {
+            "part": "$n-R(A)$",
+            "meaning": "基础解系所含向量个数"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "把 $\\beta_1-\\beta_2$ 当特解",
+        "wrongCode": "$x=\\frac{\\beta_1-\\beta_2}{2}+k_1\\alpha_1+k_2\\alpha_2$",
+        "rightCode": "$x=\\frac{\\beta_1+\\beta_2}{2}+k_1\\alpha_1+k_2\\alpha_2$",
+        "why": "$\\beta_1-\\beta_2$ 满足 $A(\\beta_1-\\beta_2)=0$，是齐次解，不是特解。"
+      }
+    },
+    {
+      "id": "linalg-ch03-s4",
+      "title": "含参方程组的讨论与线性表示",
+      "concept": "含参数方程组的标准流程：先看方程个数与未知数个数。若系数矩阵是方阵，算 $|A|$，令 $|A|=0$ 求临界值；对每个临界值代回增广矩阵，比较 $R(A)$ 与 $R(A\\mid b)$。若方程个数多于未知数（如 4 个方程 3 个未知数），不能只用 $|A|$，要直接化增广矩阵的行阶梯形。线性表示问题等价于 $Ax=b$ 的解：表示式唯一 $\\iff R(A)=R(A\\mid b)=n$；无穷多表示 $\\iff R(A)=R(A\\mid b)<n$；不能表示 $\\iff R(A)<R(A\\mid b)$。",
+      "keyRules": [
+        "方阵先算 $|A|$，令 $|A|=0$ 找临界值。",
+        "方程个数多于未知数时直接化增广矩阵，不能只看 $|A|$。",
+        "每个临界值都要代回，不能只算一个根。",
+        "无穷多解时最后写「$k$ 为任意常数」。",
+        "线性表示的唯一性由 $R(A)=R(A\\mid b)=n$ 判断。"
+      ],
+      "codeDemo": {
+        "title": "两个临界值的讨论",
+        "code": "设 $A=\\begin{pmatrix}1&1&1\\\\1&2&a\\\\1&4&a^2\\end{pmatrix}$，$|A|=(a-1)(a-2)$。\n$a\\ne1,2$：$R(A)=3$，唯一解。\n$a=1$：$R(A)=2$，代回增广矩阵看是否相容。\n$a=2$：$R(A)=2$ 或 $3$，同样代回判断。",
+        "expectedOutput": "临界值是 $a=1$ 与 $a=2$，两个都要代回",
+        "lineByLine": [
+          "先算出行列式的根。",
+          "每个根代回增广矩阵，比较两个秩。",
+          "根据秩的关系判断无解、唯一解或无穷多解。"
+        ]
+      },
+      "syntaxCard": {
+        "title": "判别表",
+        "syntax": "$R(A)=R(A\\mid b)=n$ 唯一；$R(A)=R(A\\mid b)<n$ 无穷多；$R(A)<R(A\\mid b)$ 无解",
+        "breakdown": [
+          {
+            "part": "$n$",
+            "meaning": "未知数个数，也是向量组中向量的个数"
+          },
+          {
+            "part": "$R(A)=n$",
+            "meaning": "系数矩阵列满秩，表示式唯一"
+          },
+          {
+            "part": "$R(A)<R(A\\mid b)$",
+            "meaning": "增广矩阵秩更大，方程组不相容"
+          }
+        ]
+      },
+      "cautionBox": {
+        "title": "只讨论一个临界值",
+        "wrongCode": "$|A|=0$ 解出 $a=1$ 就结束",
+        "rightCode": "$|A|=0$ 可能解出多个根，逐个代回增广矩阵",
+        "why": "漏掉一个根通常直接扣一半分，评分标准里单列了这一步。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "linalg-ch03-we1",
+      "title": "例题 1：极大无关组（2021 四）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2021 四 · 10 分",
+      "problemStatement": "求向量组 $\\alpha_1=(1,-1,2,4)^T$，$\\alpha_2=(0,3,1,2)^T$，$\\alpha_3=(3,0,7,14)^T$，$\\alpha_4=(1,-2,2,0)^T$ 的一个极大线性无关组，并将其余向量用该极大无关组线性表示。",
+      "thinkingSteps": [
+        "按列拼矩阵，只做行变换化行最简形。",
+        "主元列 1、2、4 对应 $\\alpha_1,\\alpha_2,\\alpha_4$。",
+        "第 3 列的元素就是 $\\alpha_3$ 的表示系数。"
+      ],
+      "code": "$$(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)\\to\\begin{pmatrix}1&0&3&0\\\\0&1&1&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$$\n主元在第 1、2、4 列，极大无关组为 $\\alpha_1,\\alpha_2,\\alpha_4$；第 3 列为 $(3,1,0)^T$，故\n$$\\alpha_3=3\\alpha_1+\\alpha_2$$",
+      "sampleOutput": "极大无关组 $\\alpha_1,\\alpha_2,\\alpha_4$；$\\alpha_3=3\\alpha_1+\\alpha_2$",
+      "codeWalkthrough": [
+        {
+          "lines": "拼矩阵",
+          "explanation": "四个四维向量按列拼成 $4\\times4$ 矩阵。"
+        },
+        {
+          "lines": "行最简形",
+          "explanation": "主元列是 1、2、4，秩为 3。"
+        },
+        {
+          "lines": "读系数",
+          "explanation": "第 3 列 $(3,1,0)$ 对应 $\\alpha_3=3\\alpha_1+\\alpha_2$。"
+        }
+      ],
+      "commonMistakes": [
+        "做了列变换，主元列被打乱。",
+        "把行最简形的第 3 列直接当成 $\\alpha_3$。"
+      ],
+      "variationTip": "极大无关组也可以取 $\\alpha_1,\\alpha_3,\\alpha_4$，此时 $\\alpha_2=-\\frac13\\alpha_1+\\frac13\\alpha_3$。"
+    },
+    {
+      "id": "linalg-ch03-we2",
+      "title": "例题 2：五个向量的极大无关组（2019 三）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2019 三 · 12 分",
+      "problemStatement": "求向量组 $\\alpha_1=(1,3,5,-1)^T$，$\\alpha_2=(2,-1,-3,4)^T$，$\\alpha_3=(6,4,4,6)^T$，$\\alpha_4=(7,7,9,1)^T$，$\\alpha_5=(3,2,2,3)^T$ 的最大无关组，并用最大无关组表示其他向量。",
+      "thinkingSteps": [
+        "按列拼成 $4\\times5$ 矩阵，化行最简形。",
+        "主元列 1、2、4，最大无关组为 $\\alpha_1,\\alpha_2,\\alpha_4$。",
+        "第 3 列 $(2,2,0)$、第 5 列 $(1,1,0)$ 给出两个表示式。"
+      ],
+      "code": "$$(\\alpha_1,\\dots,\\alpha_5)\\to\\begin{pmatrix}1&0&2&0&1\\\\0&1&2&0&1\\\\0&0&0&1&0\\\\0&0&0&0&0\\end{pmatrix}$$\n$$\\alpha_3=2\\alpha_1+2\\alpha_2,\\qquad\\alpha_5=\\alpha_1+\\alpha_2$$",
+      "sampleOutput": "最大无关组 $\\alpha_1,\\alpha_2,\\alpha_4$；$\\alpha_3=2\\alpha_1+2\\alpha_2$，$\\alpha_5=\\alpha_1+\\alpha_2$",
+      "codeWalkthrough": [
+        {
+          "lines": "行最简形",
+          "explanation": "非零行有 3 行，秩为 3。"
+        },
+        {
+          "lines": "主元列",
+          "explanation": "第 1、2、4 列是主元列。"
+        },
+        {
+          "lines": "表示式",
+          "explanation": "第 3 列与第 5 列分别读出系数。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $\\alpha_3$ 的系数读成行最简形的行而不是列。",
+        "把 $\\alpha_5$ 漏掉，只表示一个向量。"
+      ],
+      "variationTip": "若把向量按行拼成矩阵，就必须做列变换找主元行，结论等价但写法不同，考试中统一用按列拼 + 行变换。"
+    },
+    {
+      "id": "linalg-ch03-we3",
+      "title": "例题 3：四维向量的极大无关组（2014 三 / 2012 六）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2014 三、2012 六 · 10~12 分",
+      "problemStatement": "已知 $\\alpha_1=(10,2,-3,1)^T$，$\\alpha_2=(8,1,-2,3)^T$，$\\alpha_3=(2,1,-1,-2)^T$，$\\alpha_4=(6,4,-1,2)^T$，求该组向量的最大无关组，并将不在最大无关组中的向量用最大无关组表示。",
+      "thinkingSteps": [
+        "按列拼矩阵化行最简形。",
+        "主元列 1、2、4，最大无关组为 $\\alpha_1,\\alpha_2,\\alpha_4$。",
+        "第 3 列 $(1,-1,0)$ 给出 $\\alpha_3=\\alpha_1-\\alpha_2$。"
+      ],
+      "code": "$$(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)\\to\\begin{pmatrix}1&0&1&0\\\\0&1&-1&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$$\n$$\\alpha_3=\\alpha_1-\\alpha_2$$",
+      "sampleOutput": "最大无关组 $\\alpha_1,\\alpha_2,\\alpha_4$；$\\alpha_3=\\alpha_1-\\alpha_2$",
+      "codeWalkthrough": [
+        {
+          "lines": "拼矩阵",
+          "explanation": "四个四维向量按列拼。"
+        },
+        {
+          "lines": "行最简形",
+          "explanation": "秩为 3，主元列 1、2、4。"
+        },
+        {
+          "lines": "读系数",
+          "explanation": "第 3 列 $(1,-1,0)$。"
+        }
+      ],
+      "commonMistakes": [
+        "误把 $\\alpha_3$ 当成无关向量。",
+        "表示式符号写反，写成 $\\alpha_3=\\alpha_2-\\alpha_1$。"
+      ],
+      "variationTip": "2011 五的同类题数据为 $(5,2,-3,1)$ 等，结论相同，说明这类题的数据只是换个数。"
+    },
+    {
+      "id": "linalg-ch03-we4",
+      "title": "例题 4：同一向量组的另一组数据（2011 五）",
+      "difficulty": "入门",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2011 五 · 10 分",
+      "problemStatement": "已知 $\\alpha_1=(5,2,-3,1)^T$，$\\alpha_2=(4,1,-2,3)^T$，$\\alpha_3=(1,1,-1,-2)^T$，$\\alpha_4=(3,4,-1,2)^T$，求最大无关组并表示其余向量。",
+      "thinkingSteps": [
+        "按列拼矩阵，化行最简形。",
+        "主元列 1、2、4。",
+        "第 3 列 $(1,-1,0)$。"
+      ],
+      "code": "$$(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)\\to\\begin{pmatrix}1&0&1&0\\\\0&1&-1&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$$\n$$\\alpha_3=\\alpha_1-\\alpha_2$$",
+      "sampleOutput": "最大无关组 $\\alpha_1,\\alpha_2,\\alpha_4$；$\\alpha_3=\\alpha_1-\\alpha_2$",
+      "codeWalkthrough": [
+        {
+          "lines": "拼矩阵",
+          "explanation": "数据与例题 3 只差常数倍。"
+        },
+        {
+          "lines": "行最简形",
+          "explanation": "秩为 3。"
+        },
+        {
+          "lines": "表示式",
+          "explanation": "$\\alpha_3=\\alpha_1-\\alpha_2$。"
+        }
+      ],
+      "commonMistakes": [
+        "硬算四个向量的所有三阶子式，浪费时间。"
+      ],
+      "variationTip": "这类题的数据常按比例缩放，算之前可以先观察 $\\alpha_3$ 与 $\\alpha_1-\\alpha_2$ 是否相等。"
+    },
+    {
+      "id": "linalg-ch03-we5",
+      "title": "例题 5：极大无关组与线性变换（2013 六）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2013 六 · 10 分",
+      "problemStatement": "已知 $\\alpha_1=(1,-1,2,4)^T$，$\\alpha_2=(0,3,1,2)^T$，$\\alpha_3=(3,0,7,14)^T$，$\\alpha_4=(1,-2,2,0)^T$，$\\alpha_5=(2,1,5,10)^T$。（1）找出该组向量的最大无关组；（2）已知 $A$ 是 4 阶方阵，且 $A\\alpha_1=(1,2,3,4)^T$，$A\\alpha_2=(2,3,4,5)^T$，求 $A\\alpha_3$。",
+      "thinkingSteps": [
+        "第一问与例题 1 同一组向量再加 $\\alpha_5$，继续化行最简形。",
+        "主元列 1、2、4，$\\alpha_3=3\\alpha_1+\\alpha_2$，$\\alpha_5=2\\alpha_1+\\alpha_2$。",
+        "第二问不需要求出 $A$，直接用线性性：$A\\alpha_3=3A\\alpha_1+A\\alpha_2$。"
+      ],
+      "code": "$$(\\alpha_1,\\dots,\\alpha_5)\\to\\begin{pmatrix}1&0&3&0&2\\\\0&1&1&0&1\\\\0&0&0&1&0\\\\0&0&0&0&0\\end{pmatrix}$$\n$$\\alpha_3=3\\alpha_1+\\alpha_2,\\qquad\\alpha_5=2\\alpha_1+\\alpha_2$$\n$$A\\alpha_3=3A\\alpha_1+A\\alpha_2=3(1,2,3,4)^T+(2,3,4,5)^T=(5,9,13,17)^T$$",
+      "sampleOutput": "最大无关组 $\\alpha_1,\\alpha_2,\\alpha_4$；$\\alpha_3=3\\alpha_1+\\alpha_2$；$A\\alpha_3=(5,9,13,17)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "第一问",
+          "explanation": "在例题 1 的矩阵上再加一列，行最简形的第 5 列是 $(2,1,0)$。"
+        },
+        {
+          "lines": "用线性性",
+          "explanation": "$A$ 是线性变换，$A(3\\alpha_1+\\alpha_2)=3A\\alpha_1+A\\alpha_2$。"
+        },
+        {
+          "lines": "算结果",
+          "explanation": "$3(1,2,3,4)+(2,3,4,5)=(5,9,13,17)$。"
+        }
+      ],
+      "commonMistakes": [
+        "试图先求出 $A$ 再乘 $\\alpha_3$，题目条件不足。",
+        "把 $A\\alpha_3$ 写成 $A\\alpha_5$，看错下标。"
+      ],
+      "variationTip": "若要求 $A\\alpha_5$，同理 $A\\alpha_5=2A\\alpha_1+A\\alpha_2=(4,7,10,13)^T$。"
+    },
+    {
+      "id": "linalg-ch03-we6",
+      "title": "例题 6：含参数的极大无关组（2020 三）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2020 三 · 15 分",
+      "problemStatement": "设 $A=\\begin{pmatrix}1+a&2&3&4\\\\1&2+a&3&4\\\\1&2&3+a&4\\\\1&2&3&4+a\\end{pmatrix}$，$a$ 为何值时矩阵 $A$ 的列向量组 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性相关？线性相关时求一个最大无关组，并用它表示其余向量。",
+      "thinkingSteps": [
+        "算 $|A|$：每行提出公因子或加边，得 $|A|=a^3(a+10)$。",
+        "临界值 $a=0$ 与 $a=-10$，逐个代回讨论秩。",
+        "$a=0$ 时秩 1；$a=-10$ 时秩 3。"
+      ],
+      "code": "$$|A|=a^3(a+10)$$\n$a=0$：$R(A)=1$，最大无关组 $\\alpha_1$，$\\alpha_2=2\\alpha_1,\\alpha_3=3\\alpha_1,\\alpha_4=4\\alpha_1$。\n$a=-10$：$R(A)=3$，最大无关组 $\\alpha_1,\\alpha_2,\\alpha_3$，$\\alpha_4=-\\alpha_1-\\alpha_2-\\alpha_3$。",
+      "sampleOutput": "$a=0$ 或 $a=-10$ 时相关；$a=0$：$\\alpha_1$；$a=-10$：$\\alpha_1,\\alpha_2,\\alpha_3$，$\\alpha_4=-\\alpha_1-\\alpha_2-\\alpha_3$",
+      "codeWalkthrough": [
+        {
+          "lines": "行列式",
+          "explanation": "把第 1 列拆开或加边，得到 $a^3(a+10)$。"
+        },
+        {
+          "lines": "两个临界值",
+          "explanation": "$a=0$ 时四列全成比例；$a=-10$ 时秩降为 3。"
+        },
+        {
+          "lines": "表示式",
+          "explanation": "分别在行最简形中读系数。"
+        }
+      ],
+      "commonMistakes": [
+        "只讨论 $a=0$，漏掉 $a=-10$。",
+        "$a=-10$ 时把 $\\alpha_4$ 的系数符号写错。"
+      ],
+      "variationTip": "若把对角线上的 $a$ 改成 $2a$，行列式变为 $a^3(4a+10)$，临界值随之改变，方法不变。"
+    },
+    {
+      "id": "linalg-ch03-we7",
+      "title": "例题 7：四方程三未知数的讨论（2021 六）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2021 六 · 15 分",
+      "problemStatement": "当 $a$ 取何值时，线性方程组 $\\begin{cases}x_1+x_2+x_3=0\\\\x_1+2x_2+ax_3=0\\\\x_1+4x_2+a^2x_3=0\\\\x_1+2x_2+x_3=a-1\\end{cases}$ 无解、有唯一解、有无穷多解？并在有解时求其所有解。",
+      "thinkingSteps": [
+        "这是 4 个方程 3 个未知数，不能只算前三行的行列式，必须化增广矩阵。",
+        "行变换后第 3 行出现 $(a-1)(a-2)$，第 4 行出现 $a-1$。",
+        "按 $a=1$、$a=2$、其他三种情况讨论。"
+      ],
+      "code": "$$(A\\mid b)\\to\\begin{pmatrix}1&1&1&0\\\\0&1&a-1&0\\\\0&0&(a-1)(a-2)&0\\\\0&0&0&a-1\\end{pmatrix}$$\n$a\\ne1,2$：$R(A)=3\\ne4=R(A\\mid b)$，无解。\n$a=2$：$R(A)=R(A\\mid b)=3$，唯一解 $x=(0,1,-1)^T$。\n$a=1$：$R(A)=R(A\\mid b)=2$，无穷多解 $x=k(-1,0,1)^T$。",
+      "sampleOutput": "$a\\ne1,2$：无解；$a=2$：$x=(0,1,-1)^T$；$a=1$：$x=k(-1,0,1)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "化增广矩阵",
+          "explanation": "用第 1 行消去下面三行的 $x_1$。"
+        },
+        {
+          "lines": "看第 3、4 行",
+          "explanation": "第 3 行系数含 $(a-1)(a-2)$，第 4 行常数含 $a-1$。"
+        },
+        {
+          "lines": "三种情况",
+          "explanation": "$a=2$ 时第 4 行给出 $x_3=-1$；$a=1$ 时只剩两个方程。"
+        }
+      ],
+      "commonMistakes": [
+        "只算前三行系数行列式 $(a-1)(a-2)$，忽略第 4 个方程。",
+        "$a=1$ 时忘了写「$k$ 为任意常数」。",
+        "$a=2$ 时回代符号算错。"
+      ],
+      "variationTip": "若把第 4 个方程改成 $x_1+2x_2+x_3=a^2-1$，相容条件改变，临界值仍由 $a=1,2$ 给出。"
+    },
+    {
+      "id": "linalg-ch03-we8",
+      "title": "例题 8：含 p、t 的方程组（2019 五）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2019 五 · 15 分",
+      "problemStatement": "已知 $\\begin{cases}x_1+x_2-2x_3+3x_4=0\\\\2x_1+x_2-6x_3+4x_4=-1\\\\3x_1+2x_2+px_3+7x_4=-1\\\\x_1-x_2-6x_3-x_4=t\\end{cases}$，讨论 $p$ 和 $t$ 的取值与方程组解的关系，并在有解时求出全部解。",
+      "thinkingSteps": [
+        "系数矩阵的行列式恒为 0，秩只有 3 和 2 两种。",
+        "增广矩阵的 4 阶子式给出相容条件 $(p+8)(t+2)=0$。",
+        "按 $t\\ne-2$、$t=-2,p\\ne-8$、$t=-2,p=-8$ 讨论。"
+      ],
+      "code": "$p\\ne-8$ 时 $R(A)=3$；$p=-8$ 时 $R(A)=2$。相容条件 $(p+8)(t+2)=0$。\n$t\\ne-2$：$R(A)<R(A\\mid b)$，无解。\n$t=-2,p\\ne-8$：$x=(-1,1,0,0)^T+k(-1,-2,0,1)^T$。\n$t=-2,p=-8$：$x=(-1,1,0,0)^T+k_1(-1,-2,0,1)^T+k_2(4,-2,1,0)^T$。",
+      "sampleOutput": "$t\\ne-2$ 无解；$t=-2,p\\ne-8$：$x=(-1,1,0,0)^T+k(-1,-2,0,1)^T$；$t=-2,p=-8$：$x=(-1,1,0,0)^T+k_1(-1,-2,0,1)^T+k_2(4,-2,1,0)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "秩",
+          "explanation": "系数矩阵恒奇异，$p=-8$ 时再降一档。"
+        },
+        {
+          "lines": "相容条件",
+          "explanation": "删去增广矩阵某一列得到的 4 阶子式为 $(p+8)(t+2)$。"
+        },
+        {
+          "lines": "通解",
+          "explanation": "$p\\ne-8$ 有 1 个自由未知量，$p=-8$ 有 2 个。"
+        }
+      ],
+      "commonMistakes": [
+        "只讨论 $p$ 不讨论 $t$，或反过来。",
+        "相容条件符号写错，得到 $(p-8)(t-2)=0$。",
+        "$p=-8$ 时漏掉第二个自由未知量。"
+      ],
+      "variationTip": "这类「系数矩阵恒奇异」的题，相容条件只能从增广矩阵的高阶子式得到，不能靠 $|A|$。"
+    },
+    {
+      "id": "linalg-ch03-we9",
+      "title": "例题 9：由两个解反求参数（2017 五）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2017 五 · 15 分",
+      "problemStatement": "设 $A=\\begin{pmatrix}a&1&1\\\\0&a-1&0\\\\1&1&a\\end{pmatrix}$，$b=(\\mu,1,1)^T$，其中 $a,\\mu\\in R$。已知非齐次线性方程组 $Ax=b$ 存在两个不同的解，求参数 $a,\\mu$ 的值并给出 $Ax=b$ 的通解。",
+      "thinkingSteps": [
+        "「存在两个不同的解」意味着有无穷多解，$|A|=0$。",
+        "$|A|=(a-1)^2(a+1)$，临界值 $a=1$ 与 $a=-1$。",
+        "$a=1$ 时 $R(A)=1<R(A\\mid b)=2$，无解，舍去；$a=-1$ 时相容条件给出 $\\mu=-2$。"
+      ],
+      "code": "$$|A|=(a-1)^2(a+1)=0\\Rightarrow a=1\\text{ 或 }a=-1$$\n$a=1$：$R(A)=1$，$R(A\\mid b)=2$，无解，舍去。\n$a=-1$：$R(A)=2$，相容条件 $2\\mu+4=0\\Rightarrow\\mu=-2$。\n$$x=\\begin{pmatrix}3/2\\\\-1/2\\\\0\\end{pmatrix}+k\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$$",
+      "sampleOutput": "$a=-1$，$\\mu=-2$；$x=\\left(\\frac32,-\\frac12,0\\right)^T+k(1,0,1)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "定 $a$",
+          "explanation": "两个不同解说明无穷多解，系数行列式为 0。"
+        },
+        {
+          "lines": "检验相容",
+          "explanation": "$a=1$ 时增广矩阵秩更大，舍去；$a=-1$ 时由第 3 个方程定 $\\mu$。"
+        },
+        {
+          "lines": "写通解",
+          "explanation": "特解加齐次解 $k(1,0,1)^T$。"
+        }
+      ],
+      "commonMistakes": [
+        "看到「两个不同解」直接认为 $|A|\\ne0$。",
+        "$a=1$ 时不检验相容性，保留了无解的情况。",
+        "通解的齐次解方向写错。"
+      ],
+      "variationTip": "若条件改成「存在唯一解」，则 $|A|\\ne0$，即 $a\\ne1,-1$，不需要讨论 $\\mu$。"
+    },
+    {
+      "id": "linalg-ch03-we10",
+      "title": "例题 10：含 a、b 的四元方程组（2013 七）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2013 七 · 15 分",
+      "problemStatement": "讨论 $a,b$ 取何值时，方程组 $\\begin{cases}x_1+x_2+x_3+x_4=0\\\\x_2+2x_3+2x_4=1\\\\-x_2+(a-3)x_3-2x_4=b\\\\3x_1+2x_2+x_3+ax_4=-1\\end{cases}$ 无解、有唯一解、有无穷多解，并求无穷多解时的通解。",
+      "thinkingSteps": [
+        "算系数行列式 $|A|=(a-1)^2$。",
+        "$a\\ne1$ 时唯一解；$a=1$ 时秩降为 2，相容条件 $b=-1$。",
+        "$a=1,b=-1$ 时写出特解与两个齐次解。"
+      ],
+      "code": "$|A|=(a-1)^2$。\n$a\\ne1$：唯一解。\n$a=1$：$R(A)=2$，相容条件 $b+1=0\\Rightarrow b=-1$；$a=1,b\\ne-1$ 无解。\n$a=1,b=-1$：$x=(-1,1,0,0)^T+k_1(1,-2,1,0)^T+k_2(1,-2,0,1)^T$。",
+      "sampleOutput": "$a\\ne1$ 唯一解；$a=1,b\\ne-1$ 无解；$a=1,b=-1$：$x=(-1,1,0,0)^T+k_1(1,-2,1,0)^T+k_2(1,-2,0,1)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "行列式",
+          "explanation": "$|A|=(a-1)^2$，临界值只有 $a=1$。"
+        },
+        {
+          "lines": "相容条件",
+          "explanation": "$a=1$ 时化简增广矩阵，最后一行给出 $b+1=0$。"
+        },
+        {
+          "lines": "通解",
+          "explanation": "自由未知量 $x_3,x_4$ 给出两个齐次解。"
+        }
+      ],
+      "commonMistakes": [
+        "漏掉 $b$ 的讨论。",
+        "通解的两个方向向量符号写反。"
+      ],
+      "variationTip": "若把第 3 个方程的 $-x_2$ 改成 $+x_2$，相容条件会变成 $b=1$，其余不变。"
+    },
+    {
+      "id": "linalg-ch03-we11",
+      "title": "例题 11：含 a、b 的另一组数据（2011 六）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2011 六 · 15 分",
+      "problemStatement": "讨论 $a,b$ 取何值时，方程组 $\\begin{cases}x_1+2x_2+3x_3-x_4=1\\\\x_1+x_2+2x_3+3x_4=1\\\\3x_1-x_2-x_3-2x_4=a\\\\2x_1+3x_2-x_3+bx_4=-6\\end{cases}$ 无解、有唯一解、有无穷多解，并求无穷多解时的通解。",
+      "thinkingSteps": [
+        "算系数行列式 $|A|=3(b+52)$。",
+        "$b\\ne-52$ 时唯一解；$b=-52$ 时秩为 3，相容条件 $a=-1$。",
+        "$b=-52,a=-1$ 时写通解。"
+      ],
+      "code": "$|A|=3(b+52)$。\n$b\\ne-52$：唯一解。\n$b=-52$：$R(A)=3$，相容条件 $a+1=0\\Rightarrow a=-1$；$b=-52,a\\ne-1$ 无解。\n$b=-52,a=-1$：$x=(-1/3,-4/3,4/3,0)^T+k(2,13,-9,1)^T$。",
+      "sampleOutput": "$b\\ne-52$ 唯一解；$b=-52,a\\ne-1$ 无解；$b=-52,a=-1$：$x=(-1/3,-4/3,4/3,0)^T+k(2,13,-9,1)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "行列式",
+          "explanation": "$|A|=3(b+52)$，临界值 $b=-52$。"
+        },
+        {
+          "lines": "相容条件",
+          "explanation": "$b=-52$ 时化简增广矩阵，最后一行给出 $a+1=0$。"
+        },
+        {
+          "lines": "通解",
+          "explanation": "一个自由未知量，特解与齐次解如上。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $b=-52$ 代入后忘记再讨论 $a$。",
+        "齐次解的方向 $(2,13,-9,1)$ 算错。"
+      ],
+      "variationTip": "若 $|A|$ 的临界值是两个不同的根，就要像例题 9、10 一样逐个代回。"
+    },
+    {
+      "id": "linalg-ch03-we12",
+      "title": "例题 12：两个临界值的三阶方程组（2009 三 4）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2009 三 4 · 15 分",
+      "problemStatement": "当 $a$ 取何值时，线性方程组 $\\begin{cases}-x_1-4x_2+x_3=1\\\\ax_2-3x_3=3\\\\x_1+3x_2+(a+1)x_3=0\\end{cases}$ 无解、有唯一解、有无穷多解？并在有解时求其所有解。",
+      "thinkingSteps": [
+        "算系数行列式 $|A|=-(a-1)(a+3)$。",
+        "临界值 $a=1$ 与 $a=-3$，两个都要代回。",
+        "$a=1$ 无解；$a=-3$ 无穷多解。"
+      ],
+      "code": "$|A|=-(a-1)(a+3)$。\n$a\\ne1,-3$：唯一解。\n$a=1$：$R(A)=2<R(A\\mid b)=3$，无解。\n$a=-3$：$R(A)=R(A\\mid b)=2$，$x=(3,-1,0)^T+k(5,-1,1)^T$。",
+      "sampleOutput": "$a\\ne1,-3$ 唯一解；$a=1$ 无解；$a=-3$：$x=(3,-1,0)^T+k(5,-1,1)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "行列式",
+          "explanation": "按第 2 行展开得 $-(a-1)(a+3)$。"
+        },
+        {
+          "lines": "两个临界值",
+          "explanation": "$a=1$ 时第二、三行矛盾；$a=-3$ 时秩降为 2。"
+        },
+        {
+          "lines": "通解",
+          "explanation": "特解 $(3,-1,0)$ 加齐次解 $k(5,-1,1)$。"
+        }
+      ],
+      "commonMistakes": [
+        "只讨论 $a=1$，漏掉 $a=-3$。",
+        "$a=-3$ 时代回增广矩阵的符号算错。"
+      ],
+      "variationTip": "两个临界值的题是评分标准重点，漏一个根通常直接扣一半分。"
+    },
+    {
+      "id": "linalg-ch03-we13",
+      "title": "例题 13：含 λ 的对称型方程组（2008 五）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2008 五 · 15 分",
+      "problemStatement": "$\\lambda$ 取何值时线性方程组 $\\begin{cases}\\lambda x_1-x_2-x_3=1\\\\-x_1+\\lambda x_2-x_3=-\\lambda\\\\-x_1-x_2+\\lambda x_3=\\lambda^2\\end{cases}$ 无解、有唯一解、有无穷多解，并在有无穷多解时求其通解。",
+      "thinkingSteps": [
+        "算 $|A|=(\\lambda-2)(\\lambda+1)^2$，临界值 $\\lambda=2$ 与 $\\lambda=-1$。",
+        "$\\lambda=2$ 时 $R(A)=2<R(A\\mid b)=3$，无解。",
+        "$\\lambda=-1$ 时秩为 1，两个自由未知量。"
+      ],
+      "code": "$|A|=(\\lambda-2)(\\lambda+1)^2$。\n$\\lambda\\ne2,-1$：唯一解。\n$\\lambda=2$：无解。\n$\\lambda=-1$：$x=(-1,0,0)^T+k_1(-1,1,0)^T+k_2(-1,0,1)^T$。",
+      "sampleOutput": "$\\lambda\\ne2,-1$ 唯一解；$\\lambda=2$ 无解；$\\lambda=-1$：$x=(-1,0,0)^T+k_1(-1,1,0)^T+k_2(-1,0,1)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "行列式",
+          "explanation": "三阶行列式按第一行展开，得 $(\\lambda-2)(\\lambda+1)^2$。"
+        },
+        {
+          "lines": "$\\lambda=2$",
+          "explanation": "代入后第三行与方程矛盾，无解。"
+        },
+        {
+          "lines": "$\\lambda=-1$",
+          "explanation": "三个方程都化成 $x_1+x_2+x_3=-1$，两个自由未知量。"
+        }
+      ],
+      "commonMistakes": [
+        "把 $\\lambda=-1$ 当成一重根，只给一个自由未知量。",
+        "$\\lambda=2$ 时没检查相容性就写无穷多解。"
+      ],
+      "variationTip": "$\\lambda=-1$ 是二重根，秩只有 1，这是本题最容易漏的地方。"
+    },
+    {
+      "id": "linalg-ch03-we14",
+      "title": "例题 14：三对角含参方程组（2010 四 4 / 2012 七）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2010 四 4、2012 七 · 15~20 分",
+      "problemStatement": "设 $n$ 阶方阵 $A=\\begin{pmatrix}2a&1&&\\\\a^2&2a&1&\\\\&\\ddots&\\ddots&\\ddots&\\\\&&a^2&2a\\end{pmatrix}$ 满足 $Ax=b$，其中 $x=(x_1,\\dots,x_n)^T$，$b=(1,0,\\dots,0)^T$。（1）求证 $|A|=(n+1)a^n$；（2）$a$ 为何值时方程组有唯一解；（3）$a$ 为何值时方程组有无穷多解，并求通解。",
+      "thinkingSteps": [
+        "按第一行展开得递推 $D_n=2aD_{n-1}-a^2D_{n-2}$，$D_1=2a$，$D_2=3a^2$。",
+        "由递推得 $|A|=(n+1)a^n$。",
+        "$a\\ne0$ 唯一解；$a=0$ 时 $R(A)=n-1$，无穷多解。"
+      ],
+      "code": "$$D_n=2aD_{n-1}-a^2D_{n-2},\\quad D_1=2a,\\ D_2=3a^2\\Rightarrow|A|=(n+1)a^n$$\n$a\\ne0$：$|A|\\ne0$，唯一解。\n$a=0$：$A$ 只有上对角线为 1，$R(A)=n-1$，相容，无穷多解：\n$$x=(0,1,0,\\dots,0)^T+k(1,0,\\dots,0)^T$$",
+      "sampleOutput": "$|A|=(n+1)a^n$；$a\\ne0$ 唯一解；$a=0$：$x=(0,1,0,\\dots,0)^T+k(1,0,\\dots,0)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "递推",
+          "explanation": "按第一行展开，第二项含 $a^2$，得到二阶递推。"
+        },
+        {
+          "lines": "求通项",
+          "explanation": "由 $D_1,D_2$ 归纳得 $(n+1)a^n$。"
+        },
+        {
+          "lines": "讨论",
+          "explanation": "$a=0$ 时矩阵变成上移位矩阵，秩为 $n-1$。"
+        }
+      ],
+      "commonMistakes": [
+        "递推式的第二项系数写成 $a$ 而不是 $a^2$。",
+        "$a=0$ 时把 $x_1$ 写成自由未知量之外的位置，通解写错。"
+      ],
+      "variationTip": "若 $b$ 的第一个分量改成 $c$，$a=0$ 时相容条件变成 $c=0$，需要重新讨论。"
+    },
+    {
+      "id": "linalg-ch03-we15",
+      "title": "例题 15：线性表示的三种情形（2020 五）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2020 五 · 15 分",
+      "problemStatement": "设 $\\alpha_1=(1,0,2,3)^T$，$\\alpha_2=(1,1,3,5)^T$，$\\alpha_3=(1,-1,a+2,1)^T$，$\\alpha_4=(1,2,4,a+8)^T$，$\\beta=(1,1,3,b+5)^T$。（1）$a,b$ 为何值时 $\\beta$ 能由 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性表示且表示式唯一；（2）何时不能表示；（3）何时能表示但表示式不唯一，并求全部表示式。",
+      "thinkingSteps": [
+        "算系数行列式 $|A|=(a+1)^2$。",
+        "$a\\ne-1$ 时 $R(A)=4$，表示式唯一。",
+        "$a=-1$ 时秩降为 2，相容条件 $b=0$。"
+      ],
+      "code": "$|A|=(a+1)^2$。\n$a\\ne-1$：$R(A)=R(A\\mid b)=4$，表示式唯一。\n$a=-1,b\\ne0$：$R(A)=2<R(A\\mid b)=3$，不能表示。\n$a=-1,b=0$：$\\beta=(-2k_1+k_2)\\alpha_1+(1+k_1-2k_2)\\alpha_2+k_1\\alpha_3+k_2\\alpha_4$。",
+      "sampleOutput": "$a\\ne-1$ 唯一；$a=-1,b\\ne0$ 不能表示；$a=-1,b=0$：$\\beta=(-2k_1+k_2)\\alpha_1+(1+k_1-2k_2)\\alpha_2+k_1\\alpha_3+k_2\\alpha_4$",
+      "codeWalkthrough": [
+        {
+          "lines": "行列式",
+          "explanation": "$|A|=(a+1)^2$，临界值 $a=-1$。"
+        },
+        {
+          "lines": "相容条件",
+          "explanation": "$a=-1$ 时化简增广矩阵，最后一行给出 $b=0$。"
+        },
+        {
+          "lines": "表示式",
+          "explanation": "自由未知量 $k_1,k_2$ 对应 $\\alpha_3,\\alpha_4$ 的系数。"
+        }
+      ],
+      "commonMistakes": [
+        "$a=-1,b=0$ 时把 $\\alpha_1$ 的系数写成 $1-2k_1+k_2$，多出一个 1。",
+        "只讨论唯一表示，漏掉不能表示的情形。"
+      ],
+      "variationTip": "三个小问对应 $R(A)$ 与 $R(A\\mid b)$ 的三种关系，答题时逐条写清判据。"
+    },
+    {
+      "id": "linalg-ch03-we16",
+      "title": "例题 16：含 k 的线性表示（2018 七）",
+      "difficulty": "综合压轴",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2018 七 · 15 分",
+      "problemStatement": "已知向量组 $A$：$\\alpha_1=(1,1,-1)^T$，$\\alpha_2=(1,-1,k)^T$，$\\alpha_3=(k,2,1)^T$，及 $\\beta=(4,-4,k^2)^T$。问 $k$ 为何值时：（1）$\\beta$ 不能由 $A$ 线性表示；（2）能表示且表示式唯一；（3）能表示但表示式不唯一，并求一般表示式。",
+      "thinkingSteps": [
+        "算系数行列式 $|A|=(k-4)(k+1)$。",
+        "临界值 $k=-1$ 与 $k=4$。",
+        "$k=-1$ 不能表示；$k=4$ 表示式不唯一。"
+      ],
+      "code": "$|A|=(k-4)(k+1)$。\n$k=-1$：$R(A)=2<R(A\\mid b)=3$，不能表示。\n$k\\ne4,-1$：表示式唯一。\n$k=4$：$\\beta=-3k_1\\alpha_1+(4-k_1)\\alpha_2+k_1\\alpha_3$。",
+      "sampleOutput": "$k=-1$ 不能表示；$k\\ne4,-1$ 唯一；$k=4$：$\\beta=-3k_1\\alpha_1+(4-k_1)\\alpha_2+k_1\\alpha_3$",
+      "codeWalkthrough": [
+        {
+          "lines": "行列式",
+          "explanation": "三阶行列式展开得 $(k-4)(k+1)$。"
+        },
+        {
+          "lines": "$k=-1$",
+          "explanation": "增广矩阵秩比系数矩阵大 1，无解。"
+        },
+        {
+          "lines": "$k=4$",
+          "explanation": "秩为 2，一个自由未知量，表示式含参数 $k_1$。"
+        }
+      ],
+      "commonMistakes": [
+        "$k=4$ 时表示式的系数符号写反。",
+        "把 $k=-1$ 也当成能表示。"
+      ],
+      "variationTip": "三个小问与例题 15 完全同构，只是参数名不同。"
+    },
+    {
+      "id": "linalg-ch03-we17",
+      "title": "例题 17：具体表示式（2016 三 2）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2016 三 2 · 12 分",
+      "problemStatement": "已知向量组 $A$：$a_1=(1,0,4)^T$，$a_2=(2,1,5)^T$，$a_3=(3,1,0)^T$，$a_4=(4,2,1)^T$，问 $b=(1,3,0)^T$ 能不能由向量组 $A$ 线性表示？如果能，请给出具体表示式；如果不能，请说明理由。",
+      "thinkingSteps": [
+        "解 $x_1a_1+x_2a_2+x_3a_3+x_4a_4=b$，比较秩。",
+        "$R(A)=R(A\\mid b)=3$，能表示。",
+        "四个未知数三个方程，有一个自由未知量，取一组特解。"
+      ],
+      "code": "$$(A\\mid b)\\to\\begin{pmatrix}1&0&0&-1&-40/9\\\\0&1&0&1&32/9\\\\0&0&1&1&-5/9\\end{pmatrix}$$\n$R(A)=R(A\\mid b)=3$，能表示。取 $x_4=0$：\n$$b=-\\frac{40}{9}a_1+\\frac{32}{9}a_2-\\frac{5}{9}a_3$$",
+      "sampleOutput": "$b=-\\frac{40}{9}a_1+\\frac{32}{9}a_2-\\frac{5}{9}a_3$",
+      "codeWalkthrough": [
+        {
+          "lines": "列方程组",
+          "explanation": "$x_1a_1+x_2a_2+x_3a_3+x_4a_4=b$ 是 3 个方程 4 个未知数。"
+        },
+        {
+          "lines": "比较秩",
+          "explanation": "两个秩都等于 3，说明有解。"
+        },
+        {
+          "lines": "取特解",
+          "explanation": "令 $x_4=0$，回代得三个系数。"
+        }
+      ],
+      "commonMistakes": [
+        "只比较 $R(A)$ 与未知数个数，忘记比较增广矩阵。",
+        "把 $x_4$ 也解成固定值，忽略了自由度。"
+      ],
+      "variationTip": "取 $x_4=1$ 会得到另一组表示式，说明表示不唯一；题目只要求给出一组。"
+    },
+    {
+      "id": "linalg-ch03-we18",
+      "title": "例题 18：无穷多解求参数（2015 五）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2015 五 · 10 分",
+      "problemStatement": "已知线性方程组 $\\begin{pmatrix}1&1&2\\\\1&0&1\\\\5&3&a+8\\end{pmatrix}\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}1\\\\2\\\\b+7\\end{pmatrix}$ 有无穷多解，求 $a,b$ 的值，并求出通解。",
+      "thinkingSteps": [
+        "「有无穷多解」意味着 $|A|=0$。",
+        "$|A|=-a=0\\Rightarrow a=0$；再代入增广矩阵求相容条件 $b=0$。",
+        "回代得通解。"
+      ],
+      "code": "$|A|=-a=0\\Rightarrow a=0$。代入增广矩阵，相容条件为 $b=0$。此时\n$$(A\\mid b)\\to\\begin{pmatrix}1&0&1&1\\\\0&1&1&2\\\\0&0&0&0\\end{pmatrix}$$\n$$x=(2,-1,0)^T+k(-1,-1,1)^T$$",
+      "sampleOutput": "$a=0,b=0$；$x=(2,-1,0)^T+k(-1,-1,1)^T$",
+      "codeWalkthrough": [
+        {
+          "lines": "定 $a$",
+          "explanation": "系数行列式为 $-a$，令其为 0。"
+        },
+        {
+          "lines": "定 $b$",
+          "explanation": "代入后增广矩阵最后一列必须与系数列相容，得 $b=0$。"
+        },
+        {
+          "lines": "写通解",
+          "explanation": "$x_3$ 自由，特解 $(2,-1,0)$，齐次解 $k(-1,-1,1)$。"
+        }
+      ],
+      "commonMistakes": [
+        "只算出 $a=0$ 就结束，没有定 $b$。",
+        "通解的特解取错，代回不满足原方程。"
+      ],
+      "variationTip": "若题目改成「有唯一解」，则 $a\\ne0$，$b$ 任意。"
+    },
+    {
+      "id": "linalg-ch03-we19",
+      "title": "例题 19：Vandermonde 证明线性无关（2019 七）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2019 七 · 10 分",
+      "problemStatement": "设 $t_1,t_2,\\dots,t_r$ 是 $r$（$r\\le n$）个互不相同的数，证明向量组 $\\alpha_i=(1,t_i,t_i^2,\\dots,t_i^{n-1})^T$，$i=1,2,\\dots,r$ 线性无关。",
+      "thinkingSteps": [
+        "把 $\\alpha_1,\\dots,\\alpha_r$ 按列拼成 $n\\times r$ 矩阵，取前 $r$ 行组成 $r$ 阶方阵。",
+        "这个方阵是范德蒙德行列式，值为 $\\prod_{i<j}(t_j-t_i)$。",
+        "$t_i$ 互异使行列式非零，子式非零说明秩为 $r$。"
+      ],
+      "code": "取前 $r$ 行组成 $A_1=\\begin{pmatrix}1&1&\\cdots&1\\\\t_1&t_2&\\cdots&t_r\\\\\\vdots&\\vdots&&\\vdots\\\\t_1^{r-1}&t_2^{r-1}&\\cdots&t_r^{r-1}\\end{pmatrix}$。\n$$|A_1|=\\prod_{1\\le i<j\\le r}(t_j-t_i)\\ne0$$\n所以 $R(\\alpha_1,\\dots,\\alpha_r)\\ge r$，即等于 $r$，向量组线性无关。",
+      "sampleOutput": "$\\alpha_1,\\dots,\\alpha_r$ 线性无关",
+      "codeWalkthrough": [
+        {
+          "lines": "构造方阵",
+          "explanation": "取前 $r$ 行，得到 $r$ 阶范德蒙德矩阵。"
+        },
+        {
+          "lines": "算行列式",
+          "explanation": "$t_i$ 互异使每个因子非零。"
+        },
+        {
+          "lines": "由秩推出无关",
+          "explanation": "存在非零 $r$ 阶子式，秩为 $r$。"
+        }
+      ],
+      "commonMistakes": [
+        "直接说「范德蒙德行列式不为零」而不写构造过程，步骤分拿不到。",
+        "把 $t_j-t_i$ 写成 $t_i-t_j$，符号反了但非零性不变，判卷时可能扣符号分。"
+      ],
+      "variationTip": "若向量是 $(1,t_i,t_i^2,\\dots)$ 但 $t_i$ 有重复，则秩小于 $r$，向量组相关。"
+    },
+    {
+      "id": "linalg-ch03-we20",
+      "title": "例题 20：特解与基础解系无关（2015 七）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2015 七 · 10 分",
+      "problemStatement": "设 $\\eta^*$ 是非齐次线性方程组 $Ax=b$ 的一个解，$\\xi_1,\\xi_2,\\dots,\\xi_{n-r}$ 是对应的齐次线性方程组的一个基础解系。证明：$\\eta^*,\\xi_1,\\xi_2,\\dots,\\xi_{n-r}$ 线性无关。",
+      "thinkingSteps": [
+        "设组合为零：$k_0\\eta^*+k_1\\xi_1+\\cdots+k_{n-r}\\xi_{n-r}=0$。",
+        "两边左乘 $A$，齐次部分为 0，只剩 $k_0b=0$。",
+        "$b\\ne0$ 得 $k_0=0$；再由基础解系无关得其余系数为 0。"
+      ],
+      "code": "设 $k_0\\eta^*+k_1\\xi_1+\\cdots+k_{n-r}\\xi_{n-r}=0$。两边左乘 $A$：\n$$k_0A\\eta^*+k_1A\\xi_1+\\cdots+k_{n-r}A\\xi_{n-r}=k_0b=0$$\n$b\\ne0$，故 $k_0=0$。代回原式得 $k_1\\xi_1+\\cdots+k_{n-r}\\xi_{n-r}=0$，由基础解系线性无关得 $k_1=\\cdots=k_{n-r}=0$。\n所以 $\\eta^*,\\xi_1,\\dots,\\xi_{n-r}$ 线性无关。",
+      "sampleOutput": "$\\eta^*,\\xi_1,\\dots,\\xi_{n-r}$ 线性无关",
+      "codeWalkthrough": [
+        {
+          "lines": "设组合为零",
+          "explanation": "这是证明无关的标准开头。"
+        },
+        {
+          "lines": "左乘 $A$",
+          "explanation": "利用 $A\\eta^*=b$、$A\\xi_i=0$。"
+        },
+        {
+          "lines": "两次推出系数为零",
+          "explanation": "先由 $b\\ne0$ 得 $k_0=0$，再由基础解系无关得其余。"
+        }
+      ],
+      "commonMistakes": [
+        "没有写「设组合为零」直接说显然。",
+        "忘记 $b\\ne0$ 这个条件，无法推出 $k_0=0$。"
+      ],
+      "variationTip": "若 $\\eta^*$ 换成齐次方程组的另一个解，结论不成立，因为左乘 $A$ 后全为 0。"
+    },
+    {
+      "id": "linalg-ch03-we21",
+      "title": "例题 21：由 AB=E 证明列无关（2016 四）",
+      "difficulty": "常考",
+      "source": "冲刺必做题 · 2007—2021 真题精编，答案已经符号计算与评分标准交叉验证；原题 2016 四 · 10 分",
+      "problemStatement": "设 $A$ 是 $n\\times m$ 矩阵，$B$ 是 $m\\times n$ 矩阵。若 $AB=E_n$，试证明：$B$ 的列向量组线性无关（$E_n$ 是 $n$ 阶单位矩阵）。",
+      "thinkingSteps": [
+        "要证 $B$ 的列无关，等价于 $Bx=0$ 只有零解。",
+        "两边左乘 $A$：$ABx=E_nx=x=0$。",
+        "所以 $Bx=0$ 只有零解，列向量组无关。"
+      ],
+      "code": "设 $Bx=0$，其中 $x=(x_1,\\dots,x_n)^T$。两边左乘 $A$：\n$$ABx=E_nx=x=0$$\n所以 $Bx=0$ 只有零解，$B$ 的列向量组线性无关。",
+      "sampleOutput": "$B$ 的列向量组线性无关",
+      "codeWalkthrough": [
+        {
+          "lines": "转化为方程组",
+          "explanation": "列向量组无关 $\\iff$ $Bx=0$ 只有零解。"
+        },
+        {
+          "lines": "左乘 $A$",
+          "explanation": "$AB=E_n$ 把方程变成 $x=0$。"
+        },
+        {
+          "lines": "结论",
+          "explanation": "只有零解，所以列无关。"
+        }
+      ],
+      "commonMistakes": [
+        "直接说「$B$ 的秩为 $n$」而不证明。",
+        "把 $AB=E_n$ 写成 $BA=E_n$，顺序反了。"
+      ],
+      "variationTip": "同理可证 $A$ 的行向量组线性无关：对 $y^TA=0$ 右乘 $B$。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "线性相关",
+      "snippet": "$k_1\\alpha_1+\\cdots+k_s\\alpha_s=0$ 有非零解",
+      "note": "秩小于向量个数"
+    },
+    {
+      "label": "极大无关组",
+      "snippet": "按列拼矩阵、只做行变换、主元列",
+      "note": "表示系数读行最简形"
+    },
+    {
+      "label": "齐次解",
+      "snippet": "基础解系 $n-R(A)$ 个",
+      "note": "通解是任意组合"
+    },
+    {
+      "label": "非齐次解",
+      "snippet": "$x=\\eta^*+$ 齐次通解",
+      "note": "有解 $\\iff R(A)=R(A\\mid b)$"
+    },
+    {
+      "label": "列满秩",
+      "snippet": "$R(A)=n$：唯一解或无解",
+      "note": "不可能无穷多解"
+    },
+    {
+      "label": "表示唯一",
+      "snippet": "$R(A)=R(A\\mid b)=n$",
+      "note": "与解的唯一性同义"
+    },
+    {
+      "label": "表示不唯一",
+      "snippet": "$R(A)=R(A\\mid b)<n$",
+      "note": "写出含参数的表示式"
+    },
+    {
+      "label": "不能表示",
+      "snippet": "$R(A)<R(A\\mid b)$",
+      "note": "增广矩阵秩更大"
+    }
+  ]
+}

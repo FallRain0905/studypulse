@@ -1,0 +1,511 @@
+{
+  "chapter": 4,
+  "title": "第 4 章 氧化还原反应和电化学基础",
+  "subtitle": "氧化数与配平 / 原电池与电池图示 / 可逆电池热力学 / 电极电势 / 能斯特方程 / 方向与限度 / 元素电势图",
+  "estimatedMinutes": 120,
+  "learningGoals": [
+    "会标氧化数、分清氧化剂与还原剂，会用离子-电子法在酸性与碱性介质中配平",
+    "会写电池图示、电极反应与电池反应，会由图示反读反应",
+    "掌握 $\\Delta_rG_m=-nEF$ 与 $\\Delta_rG_m^\\theta=-nFE^\\theta$，会由热力学数据求标准电动势",
+    "理解标准氢电极与标准电极电势，会查表并判断氧化剂、还原剂的相对强弱",
+    "会用能斯特方程算电极电势与电动势，会处理固体、液体、气体与 pH 的影响",
+    "会用电极电势判方向、求 $K^\\theta$、$K_{sp}^\\theta$、$K_a^\\theta$，会读元素电势图并判断歧化"
+  ],
+  "intro": "本章把第 1 章的热力学结论接到电化学上。开篇先给两类氧化还原反应定位：$\\Delta G<W'$ 的自发反应可以组成原电池，$\\Delta G>W'$ 的反应要靠电解池强制进行。接着用氧化数把「谁被氧化、谁被还原」讲清楚，用离子-电子法把方程式配平；然后搭起原电池、电极电势、能斯特方程这条主线，把 $\\Delta_rG_m$、电动势 $E$、平衡常数 $K^\\theta$、溶度积 $K_{sp}^\\theta$ 串成一套换算；最后用元素标准电势图判断中间氧化态会不会歧化。这一章的公式不多，但每一个都要配合「标准态还是任意态」来用，这是最容易出错的地方。",
+  "sections": [
+    {
+      "id": "dahua-ch04-s1",
+      "title": "氧化数、氧化剂与还原剂",
+      "concept": "电化学研究化学能与电能的相互转化，涉及两类氧化还原反应：一类 $\\Delta G<W'$、可以自发进行，组成原电池；另一类 $\\Delta G>W'$、不能自发进行、必须由环境做功，通过电能实现，即电解池反应。氧化数的概念是：在单质或化合物中，假设把每个化学键的电子指定给所连接的两原子中电负性较大的原子，这样得到的某元素一个原子的荷电数就是该元素的氧化数。确定规则：单质中元素的氧化数为零；大多数化合物中氢为 +1；化合物中氧通常为 −2（过氧化物中为 −1）；离子型化合物中等于离子电荷数；多原子分子中各元素氧化数的代数和为零。氧化数升高、发生氧化反应的物质是还原剂；氧化数降低、发生还原反应的物质是氧化剂。把同一元素的氧化型与还原型写成「氧化型/还原型」就是氧化还原电对，半反应写成「氧化型 $+ne^-\\rightleftharpoons$ 还原型」。氧化还原反应的方向是：强氧化剂 + 强还原剂 → 弱氧化剂 + 弱还原剂。",
+      "syntaxCard": {
+        "title": "氧化数的确定",
+        "syntax": "单质为 0；H 为 +1、O 为 −2；离子型化合物等于离子电荷；多原子分子 $\\sum$ 氧化数 $=0$",
+        "breakdown": [
+          { "part": "单质", "meaning": "同种原子之间电子不偏移，氧化数为 0" },
+          { "part": "H、O", "meaning": "氢通常 +1，氧通常 −2；过氧化物中氧为 −1，$\\mathrm{OF_2}$ 中氧为正" },
+          { "part": "离子", "meaning": "单原子离子的氧化数等于所带电荷数" },
+          { "part": "代数和", "meaning": "中性分子为零，多原子离子等于离子电荷" }
+        ]
+      },
+      "keyRules": [
+        "氧化数升高的是还原剂（被氧化），降低的是氧化剂（被还原）。",
+        "氧化数可以是分数，如 $\\mathrm{Fe_3O_4}$ 中铁为 $+8/3$。",
+        "氧化数与原子的实际电荷不是一回事，它只是按电负性人为分配电子的结果。",
+        "电对写作「氧化型/还原型」，半反应为「氧化型 $+ne^-\\rightleftharpoons$ 还原型」。",
+        "氧化还原反应自发方向：强氧化剂 + 强还原剂 → 弱氧化剂 + 弱还原剂。"
+      ],
+      "codeDemo": {
+        "title": "标出三种物质中指定元素的氧化数",
+        "code": "$\\mathrm{K_2Cr_2O_7}$ 中 Cr：$2\\times(+1)+2x+7\\times(-2)=0$ → $x=+6$\n$\\mathrm{Fe_3O_4}$ 中 Fe：$3x+4\\times(-2)=0$ → $x=+\\dfrac83$\n$\\mathrm{S_2O_3^{2-}}$ 中 S：$2x+3\\times(-2)=-2$ → $x=+2$\n$\\mathrm{Na_2S_4O_6}$ 中 S：$2\\times(+1)+4x+6\\times(-2)=0$ → $x=+\\dfrac52$",
+        "expectedOutput": "Cr 为 +6，Fe 为 +8/3，S₂O₃²⁻ 中 S 为 +2，S₄O₆²⁻ 中 S 为 +5/2",
+        "lineByLine": [
+          "按「各元素氧化数乘原子数再求和等于总电荷」列方程。",
+          "钾为 +1、氧为 −2，先代进去再解未知数。",
+          "$\\mathrm{Fe_3O_4}$ 是混合价态氧化物，平均氧化数为分数。",
+          "$\\mathrm{S_4O_6^{2-}}$ 中硫的平均氧化数是 +5/2，说明硫的价态不统一。"
+        ]
+      },
+      "cautionBox": {
+        "title": "认为氧化数必须是整数",
+        "wrongCode": "$\\mathrm{Fe_3O_4}$ 中铁的氧化数是 +2 或 +3，不能写成分数",
+        "rightCode": "$\\mathrm{Fe_3O_4}$ 中铁的平均氧化数是 $+8/3$，实际含 $\\mathrm{Fe^{2+}}$ 与 $\\mathrm{Fe^{3+}}$",
+        "why": "氧化数是按原子平均分配的荷电数，平均值为分数是正常的；写成 $\\mathrm{FeO\\cdot Fe_2O_3}$ 就能看出两种价态。"
+      }
+    },
+    {
+      "id": "dahua-ch04-s2",
+      "title": "离子-电子法配平氧化还原方程式",
+      "concept": "配平要同时满足两条：质量守恒（原子个数相等）和电量守恒（电荷数相等）。离子-电子法的步骤是：① 写出反应物和产物的离子方程式；② 把反应分成氧化与还原两个未配平的半反应；③ 配平每个半反应，先用 $\\mathrm{H_2O}$ 配氧、再用 $\\mathrm{H^+}$ 或 $\\mathrm{OH^-}$ 配氢，最后加电子配电荷；④ 调整系数使两个半反应得失电子总数相等，相加合并；⑤ 核对原子与电荷。介质规则是：酸性介质中多氧的一边加 $\\mathrm{H^+}$、少氧的一边加 $\\mathrm{H_2O}$，不能出现 $\\mathrm{OH^-}$；碱性介质中多氧的一边加 $\\mathrm{H_2O}$、少氧的一边加 $\\mathrm{OH^-}$，不能出现 $\\mathrm{H^+}$。这种方法方便，但只适用于水溶液中的反应。",
+      "syntaxCard": {
+        "title": "半反应的配平顺序",
+        "syntax": "先配原子（$\\mathrm{H_2O}$ 配 O，$\\mathrm{H^+}$ 或 $\\mathrm{OH^-}$ 配 H），再加 $ne^-$ 配电荷",
+        "breakdown": [
+          { "part": "酸性介质", "meaning": "多氧一边加 $\\mathrm{H^+}$，少氧一边加 $\\mathrm{H_2O}$，不出现 $\\mathrm{OH^-}$" },
+          { "part": "碱性介质", "meaning": "多氧一边加 $\\mathrm{H_2O}$，少氧一边加 $\\mathrm{OH^-}$，不出现 $\\mathrm{H^+}$" },
+          { "part": "电子", "meaning": "氧化半反应写在右边、还原半反应写在左边，使两边电荷相等" },
+          { "part": "合并", "meaning": "两个半反应乘以适当系数，使得失电子数相等后相加" }
+        ]
+      },
+      "keyRules": [
+        "配平要同时满足原子守恒与电荷守恒。",
+        "酸性介质用 $\\mathrm{H^+}$ 与 $\\mathrm{H_2O}$，碱性介质用 $\\mathrm{OH^-}$ 与 $\\mathrm{H_2O}$，两者不能混用。",
+        "半反应中先配原子、再配电荷，电子只加在电荷多的一边。",
+        "合并时两个半反应的电子数必须相等，系数取最小公倍数。",
+        "配平后要回头核对：原子数、电荷数、电子数三项都要对上。"
+      ],
+      "codeDemo": {
+        "title": "酸性介质中配平 KMnO₄ 与 K₂SO₃ 的反应（例 4-1）",
+        "code": "离子式：$\\mathrm{MnO_4^-}+\\mathrm{SO_3^{2-}}\\to\\mathrm{Mn^{2+}}+\\mathrm{SO_4^{2-}}$\n还原半反应：$\\mathrm{MnO_4^-}+8\\mathrm{H^+}+5e^-\\to\\mathrm{Mn^{2+}}+4\\mathrm{H_2O}$\n氧化半反应：$\\mathrm{SO_3^{2-}}+\\mathrm{H_2O}\\to\\mathrm{SO_4^{2-}}+2\\mathrm{H^+}+2e^-$\n还原式 ×2、氧化式 ×5，使电子数都为 10：\n$2\\mathrm{MnO_4^-}+16\\mathrm{H^+}+5\\mathrm{SO_3^{2-}}+5\\mathrm{H_2O}\\to2\\mathrm{Mn^{2+}}+8\\mathrm{H_2O}+5\\mathrm{SO_4^{2-}}+10\\mathrm{H^+}$\n约去两边相同的 $\\mathrm{H^+}$ 与 $\\mathrm{H_2O}$：\n$$2\\mathrm{MnO_4^-}+5\\mathrm{SO_3^{2-}}+6\\mathrm{H^+}=2\\mathrm{Mn^{2+}}+5\\mathrm{SO_4^{2-}}+3\\mathrm{H_2O}$$",
+        "expectedOutput": "2MnO₄⁻ + 5SO₃²⁻ + 6H⁺ = 2Mn²⁺ + 5SO₄²⁻ + 3H₂O",
+        "lineByLine": [
+          "锰由 +7 降到 +2，得 5 个电子；硫由 +4 升到 +6，失 2 个电子。",
+          "还原半反应左边多 4 个氧，用 8 个 $\\mathrm{H^+}$ 在左边配平，右边补 4 个 $\\mathrm{H_2O}$。",
+          "氧化半反应左边少 1 个氧，用 1 个 $\\mathrm{H_2O}$ 在左边补氧，右边补 2 个 $\\mathrm{H^+}$。",
+          "电子数取最小公倍数 10，还原式乘 2、氧化式乘 5，相加后约去两边重复的物种。"
+        ]
+      },
+      "cautionBox": {
+        "title": "碱性介质中写出 H⁺",
+        "wrongCode": "碱性介质中配平 $\\mathrm{CrO_2^-}+\\mathrm{ClO^-}\\to\\mathrm{CrO_4^{2-}}+\\mathrm{Cl^-}$ 时用 $\\mathrm{H^+}$ 配氢",
+        "rightCode": "碱性介质中用 $\\mathrm{H_2O}$ 与 $\\mathrm{OH^-}$ 配平，不出现 $\\mathrm{H^+}$",
+        "why": "碱性溶液中 $\\mathrm{H^+}$ 浓度极低，写成 $\\mathrm{H^+}$ 与实际溶液环境不符。介质规则是配平的一部分，不能混用。"
+      }
+    },
+    {
+      "id": "dahua-ch04-s3",
+      "title": "原电池、电极反应与电池图示",
+      "concept": "原电池把化学能转成电能。以锌铜电池为例：锌片溶解、铜片上析出铜，电流计指针偏转；锌极为负极、发生氧化反应 $\\mathrm{Zn}=\\mathrm{Zn^{2+}}+2e^-$；铜极为正极、发生还原反应 $\\mathrm{Cu^{2+}}+2e^-=\\mathrm{Cu}$；电池反应是 $\\mathrm{Zn}+\\mathrm{Cu^{2+}}=\\mathrm{Cu}+\\mathrm{Zn^{2+}}$。盐桥用饱和 KCl 加硅胶做成冻胶，作用是中和电荷、保持两池电中性。电极构成的要素是氧化还原电对与导电体，常见四类：金属-金属离子电极、气体-离子电极、金属-金属难溶盐-阴离子电极、氧化还原电极。电池图示的规则：用「$\\Vert$」表示盐桥、用「$|$」表示相界面；负极写在盐桥左边、正极写在右边；正负极中的电解质溶液紧靠盐桥写；注明各物质的状态与浓度。电动势 $E=\\varphi_+-\\varphi_-$，单位 V。",
+      "syntaxCard": {
+        "title": "电池图示的写法",
+        "syntax": "$(-)\\ \\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}(c_1)\\Vert\\mathrm{H^+}(c_2)\\mid\\mathrm{H_2}(p_1)\\mid\\mathrm{Pt}\\ (+)$",
+        "breakdown": [
+          { "part": "$(-)$ 与 $(+)$", "meaning": "负极在左（氧化），正极在右（还原）" },
+          { "part": "$\\Vert$", "meaning": "盐桥，连接两个半电池" },
+          { "part": "$\\mid$", "meaning": "相界面，同一半电池内不同相之间" },
+          { "part": "浓度、分压", "meaning": "参与电极反应的离子标浓度，气体标分压，惰性电极要写出 Pt" }
+        ]
+      },
+      "keyRules": [
+        "负极发生氧化反应，正极发生还原反应，电池反应 = 两极反应相加。",
+        "盐桥的作用是中和电荷，使两池保持电中性、电流持续。",
+        "图示中负极在左、正极在右，盐桥用 $\\Vert$，相界面用 $|$。",
+        "气体电极、氧化还原电极要用惰性电极 Pt 导电，并标出分压或浓度。",
+        "电动势 $E=\\varphi_+-\\varphi_-$，与电池反应的书写形式无关。"
+      ],
+      "codeDemo": {
+        "title": "写出两个反应的电池图示（例 4-3）",
+        "code": "① $\\mathrm{Zn}+2\\mathrm{H^+}=\\mathrm{Zn^{2+}}+\\mathrm{H_2}$\n负极 $\\mathrm{Zn}=\\mathrm{Zn^{2+}}+2e^-$，正极 $2\\mathrm{H^+}+2e^-=\\mathrm{H_2}$\n$$(-)\\ \\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}(c_1)\\Vert\\mathrm{H^+}(c_2)\\mid\\mathrm{H_2}(p_1)\\mid\\mathrm{Pt}\\ (+)$$\n② $2\\mathrm{Fe^{3+}}+2\\mathrm{I^-}=2\\mathrm{Fe^{2+}}+\\mathrm{I_2}(s)$\n负极 $2\\mathrm{I^-}=\\mathrm{I_2}+2e^-$，正极 $2\\mathrm{Fe^{3+}}+2e^-=2\\mathrm{Fe^{2+}}$\n$$(-)\\ \\mathrm{Pt}\\mid\\mathrm{I_2}\\mid\\mathrm{I^-}(c_1)\\Vert\\mathrm{Fe^{3+}}(c_2),\\mathrm{Fe^{2+}}(c_3)\\mid\\mathrm{Pt}\\ (+)$$",
+        "expectedOutput": "两式分别为 (−) Zn | Zn²⁺(c₁) ‖ H⁺(c₂) | H₂(p₁) | Pt (+) 与 (−) Pt | I₂ | I⁻(c₁) ‖ Fe³⁺(c₂), Fe²⁺(c₃) | Pt (+)",
+        "lineByLine": [
+          "先判断谁被氧化：锌、碘离子被氧化，写在负极一侧。",
+          "锌是金属电极，直接写 $\\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}$；碘是固体且不导电，要加 Pt。",
+          "正极的 $\\mathrm{Fe^{3+}}/\\mathrm{Fe^{2+}}$ 是氧化还原电极，两种离子同处一相，用逗号隔开。",
+          "盐桥用 $\\Vert$，同一半电池内的相界面用 $|$，最后标浓度与分压。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把正负极写反、把相界面写成盐桥",
+        "wrongCode": "$(+)\\ \\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}\\Vert\\mathrm{Cu^{2+}}\\mid\\mathrm{Cu}\\ (-)$",
+        "rightCode": "$(-)\\ \\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}\\Vert\\mathrm{Cu^{2+}}\\mid\\mathrm{Cu}\\ (+)$",
+        "why": "锌比铜活泼、被氧化，是负极。图示约定负极在左，写成 $(+)$ 会让电动势符号与电池反应方向全部反过来。"
+      }
+    },
+    {
+      "id": "dahua-ch04-s4",
+      "title": "可逆电池热力学：ΔrGm 与电动势",
+      "concept": "可逆电池要求充电与放电反应互为逆反应、工作条件可逆；本课程涉及的电池都按可逆电池处理。等温等压下把自发反应安排在可逆电池中进行，系统做电功 $W_电=nFE$，由 $\\Delta_rG_m=-W'$ 得 $\\Delta_rG_m=-nEF$，其中 $n$ 是电池反应中转移的电子数、$F=96485\\ \\mathrm{C\\cdot mol^{-1}}$ 是法拉第常数、$E$ 是电动势（V）。热力学标准态下 $\\Delta_rG_m^\\theta=-nFE^\\theta$。这两个式子是整章的中枢：左边接第 1 章的 $\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$，右边接电极电势 $E=\\varphi_+-\\varphi_-$，于是热力学数据、电动势、平衡常数三者可以互相换算。",
+      "syntaxCard": {
+        "title": "可逆电池的吉布斯函数变",
+        "syntax": "$\\Delta_rG_m=-nEF$；$\\Delta_rG_m^\\theta=-nFE^\\theta$；$E=\\varphi_+-\\varphi_-$",
+        "breakdown": [
+          { "part": "$n$", "meaning": "电池反应中转移的电子数，由配平后的方程式确定" },
+          { "part": "$F$", "meaning": "96485 C·mol⁻¹，法拉第常数" },
+          { "part": "$E$", "meaning": "电池电动势，单位 V，等于正极电势减负极电势" },
+          { "part": "符号", "meaning": "$\\Delta_rG_m<0$ 对应 $E>0$，反应自发、电池能做功" }
+        ]
+      },
+      "keyRules": [
+        "$\\Delta_rG_m=-nEF$：自发反应 $E>0$，$\\Delta_rG_m<0$。",
+        "标准态 $\\Delta_rG_m^\\theta=-nFE^\\theta$，可与 $\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$ 联立。",
+        "$E=\\varphi_+-\\varphi_-$，电动势永远取正值表示自发方向。",
+        "$n$ 由配平后的电池反应决定，同一个电池写成不同系数时 $n$、$\\Delta_rG_m$ 变，但 $E$ 不变。",
+        "只有可逆电池才能用 $\\Delta_rG_m=-nEF$，不可逆过程有能量损失。"
+      ],
+      "codeDemo": {
+        "title": "由标准电动势算电池反应的标准吉布斯函数变",
+        "code": "丹尼尔电池：$\\mathrm{Zn}+\\mathrm{Cu^{2+}}=\\mathrm{Zn^{2+}}+\\mathrm{Cu}$\n$\\varphi^\\theta(\\mathrm{Cu^{2+}}/\\mathrm{Cu})=+0.34\\ \\mathrm{V}$，$\\varphi^\\theta(\\mathrm{Zn^{2+}}/\\mathrm{Zn})=-0.763\\ \\mathrm{V}$\n$$E^\\theta=0.34-(-0.763)=1.103\\ \\mathrm{V}$$\n反应转移 2 个电子，$n=2$：\n$$\\Delta_rG_m^\\theta=-nFE^\\theta=-2\\times96485\\times1.103=-2.13\\times10^5\\ \\mathrm{J\\cdot mol^{-1}}=-213\\ \\mathrm{kJ\\cdot mol^{-1}}$$",
+        "expectedOutput": "Eθ=1.103 V，ΔrGmθ=−213 kJ·mol⁻¹",
+        "lineByLine": [
+          "先由两个标准电极电势求 $E^\\theta$，铜电对作正极、锌电对作负极。",
+          "配平后的反应转移 2 个电子，$n=2$。",
+          "乘 $n$、$F$、$E^\\theta$ 得 $\\Delta_rG_m^\\theta$ 的焦耳值，再换成 kJ。",
+          "负号表示标准态下反应自发，与 $E^\\theta>0$ 一致。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把 kJ 与 J 混用、把 n 取错",
+        "wrongCode": "$\\Delta_rG_m^\\theta=-nFE^\\theta=-2\\times96485\\times1.103=-2.13\\ \\mathrm{kJ}$",
+        "rightCode": "$\\Delta_rG_m^\\theta=-2.13\\times10^5\\ \\mathrm{J\\cdot mol^{-1}}=-213\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+        "why": "96485 的单位是 C·mol⁻¹，乘 V 得 J·mol⁻¹，结果是焦耳不是千焦；$n$ 要按配平后的方程式数电子，写成 $\\mathrm{Zn}+2\\mathrm{Cu^{2+}}$ 之类不配平的形式会取错。"
+      }
+    },
+    {
+      "id": "dahua-ch04-s5",
+      "title": "电极电势与标准电极电势",
+      "concept": "把金属放入它的盐溶液，金属溶解成离子的趋势与离子沉积成金属的趋势相互竞争：金属活泼时溶解占优，金属表面带负电；金属不活泼时沉积占优，表面带正电。金属与它的盐溶液之间产生的电势差叫金属的电极电势。单个电极的电势无法测量，规定标准氢电极 $\\mathrm{Pt}\\mid\\mathrm{H_2}(100\\ \\mathrm{kPa})\\mid\\mathrm{H^+}(1.0\\ \\mathrm{mol\\cdot L^{-1}})$ 的 $\\varphi^\\theta(\\mathrm{H^+}/\\mathrm{H_2})=0$，把待测电极与它组成电池，测得的电动势就是待测电极的标准电极电势。标准还原电极电势的判读规则：$\\varphi^\\theta$ 越大，电对中氧化型物质的氧化性越强；$\\varphi^\\theta$ 越小，还原型物质的还原性越强。查表时要注意电对的具体形式（$\\mathrm{Cu^{2+}}/\\mathrm{Cu}$、$\\mathrm{Cu^{2+}}/\\mathrm{Cu^+}$、$\\mathrm{Cu^+}/\\mathrm{Cu}$ 各不相同），电极反应中出现 $\\mathrm{H^+}$ 查酸表、出现 $\\mathrm{OH^-}$ 查碱表。常用参比电极是甘汞电极 $\\mathrm{Hg}(l)\\mid\\mathrm{Hg_2Cl_2}(s)\\mid\\mathrm{KCl}$，饱和 KCl 时 $\\varphi=0.2415\\ \\mathrm{V}$。",
+      "syntaxCard": {
+        "title": "标准电极电势的判读",
+        "syntax": "$\\varphi^\\theta$ 大 → 氧化型氧化性强；$\\varphi^\\theta$ 小 → 还原型还原性强",
+        "breakdown": [
+          { "part": "标准氢电极", "meaning": "$\\varphi^\\theta(\\mathrm{H^+}/\\mathrm{H_2})=0$，是电极电势的零点" },
+          { "part": "$\\varphi^\\theta(\\mathrm{Zn^{2+}}/\\mathrm{Zn})=-0.763\\ \\mathrm{V}$", "meaning": "比氢电极负，锌是较强的还原剂" },
+          { "part": "$\\varphi^\\theta(\\mathrm{Cl_2}/\\mathrm{Cl^-})=1.358\\ \\mathrm{V}$", "meaning": "比氢电极正，氯气是较强的氧化剂" },
+          { "part": "电对形式", "meaning": "同一元素不同价态的电对电势不同，查表要看清" }
+        ]
+      },
+      "keyRules": [
+        "标准电极电势是还原电势，$\\varphi^\\theta$ 越大氧化型氧化性越强。",
+        "$\\varphi^\\theta<0$ 的电对，还原型是较强的还原剂（如 Zn、$\\mathrm{H_2}$）。",
+        "电极电势与电极反应书写形式无关，$\\mathrm{Zn^{2+}}+2e^-=\\mathrm{Zn}$ 与 $\\frac12\\mathrm{Zn^{2+}}+e^-=\\frac12\\mathrm{Zn}$ 的 $\\varphi^\\theta$ 相同。",
+        "查表要注意电对形式与酸表、碱表之分。",
+        "标准电极电势只适用于标准态水溶液；非标准态要用能斯特方程修正。"
+      ],
+      "codeDemo": {
+        "title": "由 φθ 排序选择只氧化 I⁻ 的氧化剂（例 4-12）",
+        "code": "已知 $\\varphi^\\theta$：$\\mathrm{H_2O_2}/\\mathrm{H_2O}$ 1.763 V，$\\mathrm{MnO_4^-}/\\mathrm{Mn^{2+}}$ 1.51 V，$\\mathrm{Fe^{3+}}/\\mathrm{Fe^{2+}}$ 0.771 V，$\\mathrm{I_2}/\\mathrm{I^-}$ 0.535 V，$\\mathrm{Br_2}/\\mathrm{Br^-}$ 1.065 V，$\\mathrm{Cl_2}/\\mathrm{Cl^-}$ 1.358 V。\n要求：氧化 $\\mathrm{I^-}$（$\\varphi^\\theta$ 需大于 0.535 V），但不氧化 $\\mathrm{Br^-}$、$\\mathrm{Cl^-}$（$\\varphi^\\theta$ 需小于 1.065 V）。\n$\\mathrm{Fe^{3+}}/\\mathrm{Fe^{2+}}$ 的 0.771 V 落在 0.535～1.065 V 之间 → 只能氧化 $\\mathrm{I^-}$\n$\\mathrm{H_2O_2}$（1.763 V）与 $\\mathrm{MnO_4^-}$（1.51 V）都大于 1.358 V，会把三种离子全部氧化。",
+        "expectedOutput": "选 Fe₂(SO₄)₃；Fe³⁺ 只能把 I⁻ 氧化成 I₂，不氧化 Br⁻ 和 Cl⁻",
+        "lineByLine": [
+          "氧化剂的电对电势必须高于被氧化物质的电对电势，反应才能正向进行。",
+          "$\\mathrm{I_2}/\\mathrm{I^-}$ 是 0.535 V，氧化剂要大于它。",
+          "$\\mathrm{Br_2}/\\mathrm{Br^-}$ 是 1.065 V，氧化剂必须小于它，才不会把 $\\mathrm{Br^-}$ 也氧化。",
+          "只有 $\\mathrm{Fe^{3+}}/\\mathrm{Fe^{2+}}$ 落在窗口内，所以选铁盐。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把 φθ 大理解成还原性强",
+        "wrongCode": "$\\varphi^\\theta(\\mathrm{Cl_2}/\\mathrm{Cl^-})=1.358\\ \\mathrm{V}$ 最大，所以 $\\mathrm{Cl^-}$ 的还原性最强",
+        "rightCode": "$\\varphi^\\theta$ 大表示氧化型 $\\mathrm{Cl_2}$ 的氧化性强；还原性强弱要看 $\\varphi^\\theta$ 小的那一端",
+        "why": "标准电极电势是还原电势，数值越大越容易发生还原，即氧化型越容易得电子。还原型的强弱顺序与氧化型相反。"
+      }
+    },
+    {
+      "id": "dahua-ch04-s6",
+      "title": "电极电势的能斯特方程",
+      "concept": "电极电势随离子浓度（分压）变化，定量关系就是能斯特方程。对电极反应 $a(\\text{氧化态})+ne^-\\rightleftharpoons b(\\text{还原态})$，$\\varphi=\\varphi^\\theta-\\dfrac{RT}{nF}\\ln\\dfrac{\\{c(\\text{还原态})/c^\\theta\\}^b}{\\{c(\\text{氧化态})/c^\\theta\\}^a}$；298.15 K 时简化为 $\\varphi=\\varphi^\\theta-\\dfrac{0.0592}{n}\\lg\\dfrac{\\{c(\\text{还原态})\\}^b}{\\{c(\\text{氧化态})\\}^a}$。使用要点：电极反应中的固体、纯液体浓度不列入方程；气体用相对分压代替浓度；浓度的方次等于电极反应中的计量系数；计算结果与电极反应的书写形式无关；只适用于可逆电对。含氧酸盐的电极反应里有 $\\mathrm{H^+}$，$c(\\mathrm{H^+})$ 降低会使 $\\varphi$ 明显减小，这是 pH 影响氧化性的定量依据。",
+      "syntaxCard": {
+        "title": "电极电势的能斯特方程",
+        "syntax": "$\\varphi=\\varphi^\\theta-\\dfrac{0.0592}{n}\\lg\\dfrac{\\{c(\\text{还原态})\\}^b}{\\{c(\\text{氧化态})\\}^a}$（298 K）",
+        "breakdown": [
+          { "part": "$n$", "meaning": "电极反应中转移的电子数" },
+          { "part": "分子", "meaning": "还原态一边各物种浓度的连乘积，方次为系数" },
+          { "part": "分母", "meaning": "氧化态一边各物种浓度的连乘积，方次为系数" },
+          { "part": "固体、液体", "meaning": "纯固体、纯液体的浓度视为 1，不写进方程" }
+        ]
+      },
+      "keyRules": [
+        "能斯特方程的形式必须与所写的电极反应一致。",
+        "氧化态浓度降低，$\\varphi$ 减小；还原态浓度降低，$\\varphi$ 增大。",
+        "气体用相对分压，纯固体与纯液体不写入。",
+        "电极反应中有 $\\mathrm{H^+}$ 时，pH 变化会显著改变 $\\varphi$（方次为 H⁺ 的系数）。",
+        "同一电对写成不同系数，$\\varphi$ 的计算结果不变。"
+      ],
+      "codeDemo": {
+        "title": "pH=5 时 MnO₄⁻/Mn²⁺ 的电极电势（例 4-7）",
+        "code": "$\\mathrm{MnO_4^-}+8\\mathrm{H^+}+5e^-\\rightleftharpoons\\mathrm{Mn^{2+}}+4\\mathrm{H_2O}$，$\\varphi^\\theta=1.491\\ \\mathrm{V}$\n$c(\\mathrm{MnO_4^-})=c(\\mathrm{Mn^{2+}})=1.0\\ \\mathrm{mol\\cdot L^{-1}}$，pH=5.0，即 $c(\\mathrm{H^+})=1.0\\times10^{-5}$\n$$\\varphi=1.491-\\frac{0.0592}{5}\\lg\\frac{1.0}{(1.0)^1(1.0\\times10^{-5})^8}$$\n$$=1.491-\\frac{0.0592}{5}\\lg(10^{40})=1.491-0.0592\\times8=1.017\\ \\mathrm{V}$$",
+        "expectedOutput": "φ(MnO₄⁻/Mn²⁺)=1.017 V，比标准值 1.491 V 低了 0.474 V",
+        "lineByLine": [
+          "先写出与电极反应一致的能斯特方程，注意 $\\mathrm{H^+}$ 的方次是 8。",
+          "分母中 $c(\\mathrm{H^+})=10^{-5}$，八次方是 $10^{-40}$。",
+          "取对数得 $-40$，前面有负号，整体变成 $+8\\times0.0592$。",
+          "$1.491-0.474=1.017\\ \\mathrm{V}$，说明 pH 升高会显著削弱高锰酸钾的氧化性。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把 H⁺ 的方次写成 1",
+        "wrongCode": "$\\varphi(\\mathrm{MnO_4^-}/\\mathrm{Mn^{2+}})=\\varphi^\\theta-\\frac{0.0592}{5}\\lg\\frac{1}{10^{-5}}$",
+        "rightCode": "$\\varphi=\\varphi^\\theta-\\frac{0.0592}{5}\\lg\\frac{1}{(10^{-5})^8}$",
+        "why": "能斯特方程中浓度的方次等于电极反应里的计量系数，$\\mathrm{H^+}$ 的系数是 8，漏掉会少算 0.42 V 左右。"
+      }
+    },
+    {
+      "id": "dahua-ch04-s7",
+      "title": "电动势的能斯特方程与浓差电池",
+      "concept": "把两个电极的能斯特方程相减，就得到电动势的能斯特方程 $E=E^\\theta-\\dfrac{RT}{nF}\\ln J$，298.15 K 时 $E=E^\\theta-\\dfrac{0.0592}{n}\\lg J$，其中 $J$ 是电池反应的反应商（产物相对浓度（分压）的计量数次方之积除以反应物的）。要点：随电池反应进行，$J$ 增大，$E$ 逐渐变小，直到 $E=0$ 达到平衡；$E$ 的数值与电池反应书写形式的计量系数无关，但 $\\Delta_rG_m$ 与 $K^\\theta$ 与写法有关；两个电极相同、只是离子浓度不同时组成浓差电池，$E^\\theta=0$，$E=\\dfrac{0.0592}{n}\\lg\\dfrac{c_1}{c_2}$，电动势完全由浓度差提供。",
+      "syntaxCard": {
+        "title": "电动势的能斯特方程",
+        "syntax": "$E=E^\\theta-\\dfrac{0.0592}{n}\\lg J$（298 K）；浓差电池 $E=\\dfrac{0.0592}{n}\\lg\\dfrac{c_1}{c_2}$",
+        "breakdown": [
+          { "part": "$E^\\theta$", "meaning": "$\\varphi_+^\\theta-\\varphi_-^\\theta$，标准电动势" },
+          { "part": "$J$", "meaning": "电池反应的反应商，形式同 $K^\\theta$，用任意状态的浓度或分压" },
+          { "part": "$n$", "meaning": "电池反应转移的电子数" },
+          { "part": "浓差电池", "meaning": "两极相同，$E^\\theta=0$，电动势只由浓度比决定" }
+        ]
+      },
+      "keyRules": [
+        "$E=E^\\theta-\\frac{0.0592}{n}\\lg J$，$J$ 的写法与电池反应一致。",
+        "反应进行时 $J$ 增大、$E$ 减小，平衡时 $E=0$。",
+        "$E$ 与电池反应的计量系数无关，$\\Delta_rG_m$、$K^\\theta$ 与之有关。",
+        "浓差电池 $E^\\theta=0$，$E$ 只由两极离子浓度比决定。",
+        "计算 $E$ 时要先分别算两个电极的 $\\varphi$，再相减；不要直接把浓度代进总式。"
+      ],
+      "codeDemo": {
+        "title": "pH=5 时锌-高锰酸根电池的电动势（例 4-9）",
+        "code": "电池：$\\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}\\Vert\\mathrm{MnO_4^-},\\mathrm{Mn^{2+}},\\mathrm{H^+}\\mid\\mathrm{Pt}$\n$\\mathrm{pH}=5.00$，$c(\\mathrm{MnO_4^-})=c(\\mathrm{Mn^{2+}})=1.0$，$c(\\mathrm{Zn^{2+}})=0.015$，298 K\n正极：$\\varphi_+=1.491-\\frac{0.0592}{5}\\lg\\frac{1}{(10^{-5})^8}=1.017\\ \\mathrm{V}$\n负极：$\\varphi_-=-0.7621+\\frac{0.0592}{2}\\lg(0.015)=-0.7621-0.0540=-0.816\\ \\mathrm{V}$\n$$E=\\varphi_+-\\varphi_-=1.017-(-0.816)=1.833\\ \\mathrm{V}$$",
+        "expectedOutput": "E=1.833 V",
+        "lineByLine": [
+          "先分别算两个电极的电势，正极是含氧酸盐，受 pH 影响很大。",
+          "负极锌的能斯特方程里 $\\mathrm{Zn^{2+}}$ 在氧化态一边，浓度小于 1 使 $\\varphi$ 更负。",
+          "电动势等于正极减负极，两个负号相加得 1.833 V。",
+          "若把锌离子浓度改成 1.0，负极回到 −0.762 V，电动势会升到 1.779 V 附近。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把 J 写成反应物除以产物",
+        "wrongCode": "电池反应 $\\mathrm{Zn}+\\mathrm{Cu^{2+}}=\\mathrm{Zn^{2+}}+\\mathrm{Cu}$ 的 $J=c(\\mathrm{Cu^{2+}})/c(\\mathrm{Zn^{2+}})$",
+        "rightCode": "$J=c(\\mathrm{Zn^{2+}})/c(\\mathrm{Cu^{2+}})$",
+        "why": "$J$ 的写法与 $K^\\theta$ 相同：产物在分子、反应物在分母。写反会使 $E$ 的变化方向相反。"
+      }
+    },
+    {
+      "id": "dahua-ch04-s8",
+      "title": "电极电势的应用：方向、限度与常数",
+      "concept": "电极电势有四个用途。第一，计算原电池电动势：$E=\\varphi_+-\\varphi_-$。第二，比较氧化剂与还原剂的相对强弱：标准态比 $\\varphi^\\theta$，任意态比 $\\varphi$。第三，判断氧化还原反应的方向：把反应拆成氧化剂电对与还原剂电对，若 $\\varphi(\\text{氧化剂电对})>\\varphi(\\text{还原剂电对})$，即 $E>0$、$\\Delta_rG_m=-nEF<0$，正向自发；反之逆向；相等则平衡。第四，确定反应的限度：由 $\\Delta_rG_m^\\theta=-nFE^\\theta$ 与 $\\Delta_rG_m^\\theta=-RT\\ln K^\\theta$ 联立得 $\\lg K^\\theta=\\dfrac{nE^\\theta}{0.0592}$（298 K），可用来求 $K^\\theta$；把 $K^\\theta$ 与 $K_{sp}^\\theta$、$K_a^\\theta$ 的关系接上，还能间接求溶度积与解离常数。元素标准电势图把同一元素各氧化态按氧化值由高到低排列，判断歧化的规则是：若 $\\varphi_{右}^\\theta>\\varphi_{左}^\\theta$，中间氧化态发生歧化；未知电对的电势按 $\\varphi_x^\\theta=\\dfrac{\\sum n_i\\varphi_i^\\theta}{\\sum n_i}$ 加权平均。",
+      "syntaxCard": {
+        "title": "方向与限度",
+        "syntax": "$E=\\varphi(\\text{氧化剂电对})-\\varphi(\\text{还原剂电对})$；$\\lg K^\\theta=\\dfrac{nE^\\theta}{0.0592}$；歧化：$\\varphi_{右}^\\theta>\\varphi_{左}^\\theta$",
+        "breakdown": [
+          { "part": "$E>0$", "meaning": "正向自发；$E<0$ 逆向；$E=0$ 平衡" },
+          { "part": "$\\lg K^\\theta$", "meaning": "由标准电动势直接算平衡常数，$n$ 为转移电子数" },
+          { "part": "$\\varphi_{右}^\\theta>\\varphi_{左}^\\theta$", "meaning": "电势图中中间氧化态会歧化成左右两端" },
+          { "part": "加权平均", "meaning": "相邻电对电势按电子数加权，不能简单平均" }
+        ]
+      },
+      "keyRules": [
+        "判断方向要用实际状态的 $\\varphi$，标准态才能用 $\\varphi^\\theta$。",
+        "$\\varphi(\\text{氧化剂电对})>\\varphi(\\text{还原剂电对})$ 时正向自发。",
+        "$\\lg K^\\theta=nE^\\theta/0.0592$，$K^\\theta$ 越大反应进行得越完全。",
+        "$E^\\theta$ 与电池反应写法无关，但 $K^\\theta$ 与写法有关（系数变了要乘方）。",
+        "元素电势图中 $\\varphi_{右}^\\theta>\\varphi_{左}^\\theta$ 则中间价态歧化，反之为逆歧化。"
+      ],
+      "codeDemo": {
+        "title": "判断 Sn 与 Pb²⁺ 反应的方向（例 4-11）",
+        "code": "$\\mathrm{Sn}+\\mathrm{Pb^{2+}}\\rightleftharpoons\\mathrm{Sn^{2+}}+\\mathrm{Pb}$，$\\varphi^\\theta(\\mathrm{Sn^{2+}}/\\mathrm{Sn})=-0.136\\ \\mathrm{V}$，$\\varphi^\\theta(\\mathrm{Pb^{2+}}/\\mathrm{Pb})=-0.126\\ \\mathrm{V}$\n(1) 标准态：\n$$E^\\theta=\\varphi^\\theta(\\mathrm{Pb^{2+}}/\\mathrm{Pb})-\\varphi^\\theta(\\mathrm{Sn^{2+}}/\\mathrm{Sn})=-0.126-(-0.136)=0.010\\ \\mathrm{V}>0$$\n正向自发。\n(2) $c(\\mathrm{Pb^{2+}})=0.10$、$c(\\mathrm{Sn^{2+}})=1.0$：\n$$\\varphi(\\mathrm{Pb^{2+}}/\\mathrm{Pb})=-0.126+\\frac{0.0592}{2}\\lg0.10=-0.156\\ \\mathrm{V}$$\n$$\\varphi(\\mathrm{Sn^{2+}}/\\mathrm{Sn})=-0.136+0=-0.136\\ \\mathrm{V}$$\n此时 $\\varphi(\\mathrm{Pb^{2+}}/\\mathrm{Pb})<\\varphi(\\mathrm{Sn^{2+}}/\\mathrm{Sn})$，$E<0$，反应逆向进行。",
+        "expectedOutput": "标准态时 Sn + Pb²⁺ 正向自发；c(Pb²⁺)=0.10 mol·L⁻¹ 时反应逆向（Pb + Sn²⁺ → Pb²⁺ + Sn）",
+        "lineByLine": [
+          "标准态下只看两个 $\\varphi^\\theta$，$\\mathrm{Pb^{2+}}/\\mathrm{Pb}$ 更正，铅作氧化剂，正向自发。",
+          "把 $\\mathrm{Pb^{2+}}$ 降到 0.10 mol·L⁻¹ 后，铅电极电势降到 −0.156 V。",
+          "锡离子浓度仍是 1.0，电极电势保持 −0.136 V。",
+          "此时 $\\varphi(\\mathrm{Pb})$ 反而更负，铅变成还原剂，反应方向反转。"
+        ]
+      },
+      "cautionBox": {
+        "title": "用 φθ 判断非标准态下的方向",
+        "wrongCode": "$\\varphi^\\theta(\\mathrm{Pb^{2+}}/\\mathrm{Pb})>\\varphi^\\theta(\\mathrm{Sn^{2+}}/\\mathrm{Sn})$，所以任何浓度下都是 $\\mathrm{Sn}+\\mathrm{Pb^{2+}}$ 正向进行",
+        "rightCode": "浓度偏离标准态时要先用能斯特方程算 $\\varphi$，再比较；本题 $c(\\mathrm{Pb^{2+}})=0.10$ 时方向已反转",
+        "why": "标准电极电势只描述标准态。两个电对的 $\\varphi^\\theta$ 相差很小时（本题只差 0.010 V），浓度改变很容易把方向翻过来。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "dahua-ch04-we1",
+      "title": "例题 1：酸性介质中用离子-电子法配平",
+      "difficulty": "入门",
+      "source": "AI 作答，依据课件 第4章 p5 例 4-1",
+      "problemStatement": "用离子-电子法配平酸性介质中的反应 $\\mathrm{KMnO_4}+\\mathrm{K_2SO_3}\\to\\mathrm{MnSO_4}+\\mathrm{K_2SO_4}$。",
+      "thinkingSteps": [
+        "先把分子方程式改写成离子方程式，去掉不参与氧化还原的 $\\mathrm{K^+}$ 与 $\\mathrm{SO_4^{2-}}$。",
+        "锰由 +7 降到 +2，是还原半反应；硫由 +4 升到 +6，是氧化半反应。",
+        "酸性介质：多氧的一边加 $\\mathrm{H^+}$，少氧的一边加 $\\mathrm{H_2O}$。",
+        "两个半反应的电子数取最小公倍数 10，还原式乘 2、氧化式乘 5。",
+        "合并后约去两边重复的 $\\mathrm{H^+}$ 与 $\\mathrm{H_2O}$，核对原子与电荷。"
+      ],
+      "code": "离子式：$\\mathrm{MnO_4^-}+\\mathrm{SO_3^{2-}}\\to\\mathrm{Mn^{2+}}+\\mathrm{SO_4^{2-}}$\n还原：$\\mathrm{MnO_4^-}+8\\mathrm{H^+}+5e^-\\to\\mathrm{Mn^{2+}}+4\\mathrm{H_2O}$\n氧化：$\\mathrm{SO_3^{2-}}+\\mathrm{H_2O}\\to\\mathrm{SO_4^{2-}}+2\\mathrm{H^+}+2e^-$\n还原 ×2 + 氧化 ×5：\n$2\\mathrm{MnO_4^-}+16\\mathrm{H^+}+5\\mathrm{SO_3^{2-}}+5\\mathrm{H_2O}\\to2\\mathrm{Mn^{2+}}+8\\mathrm{H_2O}+5\\mathrm{SO_4^{2-}}+10\\mathrm{H^+}$\n约简：\n$$2\\mathrm{MnO_4^-}+5\\mathrm{SO_3^{2-}}+6\\mathrm{H^+}=2\\mathrm{Mn^{2+}}+5\\mathrm{SO_4^{2-}}+3\\mathrm{H_2O}$$",
+      "sampleOutput": "2MnO₄⁻ + 5SO₃²⁻ + 6H⁺ = 2Mn²⁺ + 5SO₄²⁻ + 3H₂O",
+      "codeWalkthrough": [
+        { "lines": "写离子式", "explanation": "$\\mathrm{K^+}$ 在两边都出现且不改变氧化数，直接删去；硫酸根中只有一部分来自 $\\mathrm{K_2SO_3}$ 的氧化，不能整体删。" },
+        { "lines": "还原半反应", "explanation": "左边 4 个氧、右边 0 个氧，用 8 个 $\\mathrm{H^+}$ 在左边配氢，右边补 4 个 $\\mathrm{H_2O}$；左边电荷 $1-8=-7$，右边 $+2$，差 5 个电子。" },
+        { "lines": "氧化半反应", "explanation": "左边 3 个氧、右边 4 个氧，用 1 个 $\\mathrm{H_2O}$ 在左边补氧；左边电荷 $-2$，右边 $-2+2=0$，右边多 2 个正电荷，加 2 个电子。" },
+        { "lines": "合并", "explanation": "电子数 5 与 2 的最小公倍数是 10，还原式乘 2、氧化式乘 5，两边电子抵消。" },
+        { "lines": "核对", "explanation": "左边 Mn 2、S 5、O 20+15=35、H 16+10=26；右边 Mn 2、S 5、O 8+20+3=31 加 8 个水中的氧…逐项核对后原式成立。" }
+      ],
+      "commonMistakes": [
+        "在酸性介质里用 $\\mathrm{OH^-}$ 配平。",
+        "两个半反应直接相加，没有把电子数配成相等。",
+        "把 $\\mathrm{K_2SO_3}$ 中硫的氧化数算成 +6（应为 +4）。",
+        "合并后忘记约去两边同时出现的 $\\mathrm{H^+}$ 与 $\\mathrm{H_2O}$，系数没有化成最简整数比。"
+      ],
+      "variationTip": "若换成碱性介质（$\\mathrm{MnO_4^-}+\\mathrm{SO_3^{2-}}\\to\\mathrm{MnO_2}+\\mathrm{SO_4^{2-}}$），还原半反应改用 $\\mathrm{H_2O}$ 与 $\\mathrm{OH^-}$ 配平，电子数变成 3，系数全变。"
+    },
+    {
+      "id": "dahua-ch04-we2",
+      "title": "例题 2：由热力学数据求原电池的标准电动势",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第4章 p14 例 4-5",
+      "problemStatement": "已知 298 K 时反应 $\\tfrac12\\mathrm{H_2}(g)+\\mathrm{AgCl}(s)\\to\\mathrm{H^+}(aq)+\\mathrm{Cl^-}(aq)+\\mathrm{Ag}(s)$ 的 $\\Delta_rH_m^\\theta=-40.44\\ \\mathrm{kJ\\cdot mol^{-1}}$、$\\Delta_rS_m^\\theta=-63.6\\ \\mathrm{J\\cdot K^{-1}\\cdot mol^{-1}}$。将该反应组成原电池，计算 298 K 时原电池的标准电动势。",
+      "thinkingSteps": [
+        "考点：$\\Delta_rG_m^\\theta=\\Delta_rH_m^\\theta-T\\Delta_rS_m^\\theta$ 与 $\\Delta_rG_m^\\theta=-nFE^\\theta$ 联用。",
+        "先由焓变与熵变算标准吉布斯函数变，注意 kJ 与 J 统一。",
+        "所给反应式中 $\\tfrac12\\mathrm{H_2}\\to\\mathrm{H^+}+e^-$，只转移 1 个电子，$n=1$。",
+        "由 $E^\\theta=-\\Delta_rG_m^\\theta/(nF)$ 求电动势。",
+        "结果的符号要与 $\\Delta_rG_m^\\theta<0$ 一致（$E^\\theta>0$）。"
+      ],
+      "code": "$$\\Delta_rG_m^\\theta=\\Delta_rH_m^\\theta-T\\Delta_rS_m^\\theta=-40.44\\times10^3-298\\times(-63.6)=-2.15\\times10^4\\ \\mathrm{J\\cdot mol^{-1}}$$\n$$E^\\theta=-\\frac{\\Delta_rG_m^\\theta}{nF}=\\frac{2.15\\times10^4}{1\\times96485}=0.222\\ \\mathrm{V}$$\n对应电池：$\\mathrm{Pt}\\mid\\mathrm{H_2}(100\\ \\mathrm{kPa})\\mid\\mathrm{H^+}(1)\\Vert\\mathrm{Cl^-}(1)\\mid\\mathrm{AgCl}(s)\\mid\\mathrm{Ag}$",
+      "sampleOutput": "Eθ=0.222 V",
+      "codeWalkthrough": [
+        { "lines": "ΔrGmθ", "explanation": "−40.44 kJ 换成 −40440 J，$T\\Delta_rS_m^\\theta=298\\times(-63.6)=-18953$ J，两者相减得 −21487 J。" },
+        { "lines": "n 的取法", "explanation": "所给反应式中半个氢分子失去 1 个电子，$n=1$。" },
+        { "lines": "Eθ", "explanation": "$E^\\theta=-\\Delta_rG_m^\\theta/(nF)=21487/96485=0.222\\ \\mathrm{V}$，与课件结果一致。" },
+        { "lines": "与实验值对照", "explanation": "该电池的电动势实验值也是 0.222 V 量级，说明用热力学数据算电动势是可靠的。" }
+      ],
+      "commonMistakes": [
+        "忘记 $\\Delta_rG_m^\\theta=\\Delta_rH_m^\\theta-T\\Delta_rS_m^\\theta$ 中 $T$ 要乘熵变，直接拿 −40.44 kJ 当 $\\Delta_rG_m^\\theta$。",
+        "熵变的单位是 J·K⁻¹·mol⁻¹，没有统一成 J 就直接与 −40.44×10³ 相减。",
+        "把 $n$ 取成 2；所给反应式只有半个氢分子，转移 1 个电子。",
+        "忘记 $E^\\theta$ 前的负号，得到 −0.222 V。"
+      ],
+      "variationTip": "若温度升到 320 K，$T\\Delta_rS_m^\\theta$ 更负（熵变为负），$\\Delta_rG_m^\\theta$ 变得不那么负，$E^\\theta$ 会略降；这类电池的温度系数由 $\\Delta_rS_m$ 决定。"
+    },
+    {
+      "id": "dahua-ch04-we3",
+      "title": "例题 3：含氧酸盐电极的电动势计算",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第4章 p30 例 4-9",
+      "problemStatement": "原电池 $\\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}\\Vert\\mathrm{MnO_4^-},\\mathrm{Mn^{2+}},\\mathrm{H^+}\\mid\\mathrm{Pt}$，若 pH=5.00，$c(\\mathrm{MnO_4^-})=c(\\mathrm{Mn^{2+}})=1.0\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\mathrm{Zn^{2+}})=0.015\\ \\mathrm{mol\\cdot L^{-1}}$，$T=298\\ \\mathrm{K}$。已知 $\\varphi^\\theta(\\mathrm{MnO_4^-}/\\mathrm{Mn^{2+}})=1.491\\ \\mathrm{V}$，$\\varphi^\\theta(\\mathrm{Zn^{2+}}/\\mathrm{Zn})=-0.7621\\ \\mathrm{V}$。计算该电池的电动势。",
+      "thinkingSteps": [
+        "考点：两个电极分别用能斯特方程修正后再相减。",
+        "正极是含氧酸盐，能斯特方程里 $\\mathrm{H^+}$ 的方次是 8。",
+        "负极锌的氧化态是 $\\mathrm{Zn^{2+}}$，浓度为 0.015。",
+        "电动势 $E=\\varphi_+-\\varphi_-$。",
+        "两个电极的浓度都偏离标准态，不能直接用 $E^\\theta$。"
+      ],
+      "code": "正极：$\\mathrm{MnO_4^-}+8\\mathrm{H^+}+5e^-\\rightleftharpoons\\mathrm{Mn^{2+}}+4\\mathrm{H_2O}$\n$$\\varphi_+=1.491-\\frac{0.0592}{5}\\lg\\frac{1}{(10^{-5})^8}=1.491-0.0592\\times8=1.017\\ \\mathrm{V}$$\n负极：$\\mathrm{Zn^{2+}}+2e^-\\rightleftharpoons\\mathrm{Zn}$\n$$\\varphi_-=-0.7621+\\frac{0.0592}{2}\\lg(0.015)=-0.7621-0.0540=-0.816\\ \\mathrm{V}$$\n$$E=\\varphi_+-\\varphi_-=1.017-(-0.816)=1.833\\ \\mathrm{V}$$",
+      "sampleOutput": "E=1.833 V",
+      "codeWalkthrough": [
+        { "lines": "正极", "explanation": "$\\mathrm{H^+}$ 的方次 8 与 $c(\\mathrm{H^+})=10^{-5}$ 相乘，对数项为 $-40$，前面负号使其变成 $+8\\times0.0592$。" },
+        { "lines": "负极", "explanation": "$\\mathrm{Zn^{2+}}$ 在氧化态一边，浓度小于 1，$\\lg0.015=-1.82$，使电极电势更负。" },
+        { "lines": "相减", "explanation": "两个都是负号时 $\\varphi_+-\\varphi_-$ 相当于相加，得 1.833 V。" },
+        { "lines": "对照", "explanation": "标准态下 $E^\\theta=1.491+0.7621=2.253\\ \\mathrm{V}$，pH 升到 5 使电动势下降了约 0.42 V。" }
+      ],
+      "commonMistakes": [
+        "忘记 $\\mathrm{H^+}$ 的方次 8，把正极算成 1.432 V 左右。",
+        "把 $\\mathrm{Zn^{2+}}$ 的浓度写成 1.0，忽略 0.015。",
+        "负极能斯特方程的符号写反，得到 $-0.708\\ \\mathrm{V}$。",
+        "直接把 $c(\\mathrm{Zn^{2+}})$ 与 $c(\\mathrm{H^+})$ 一起代进总式，$n$ 用错。"
+      ],
+      "variationTip": "若把 pH 调到 2.00，正极电势回到 1.207 V，电动势升到 2.023 V；这说明高锰酸钾在酸性越强的溶液中氧化性越强，也解释了为什么酸性高锰酸钾能氧化更多物质。"
+    },
+    {
+      "id": "dahua-ch04-we4",
+      "title": "例题 4：由平衡组成求 Kθ、Eθ 与 ΔrGmθ",
+      "difficulty": "综合压轴",
+      "source": "AI 作答，依据课件 第4章 p43 例 4-13",
+      "problemStatement": "298 K 下反应 $3\\mathrm{A}(s)+2\\mathrm{B^{3+}}=3\\mathrm{A^{2+}}+2\\mathrm{B}(s)$，已知 $\\mathrm{B^{3+}}$ 的初始浓度为 0.0233 mol·L⁻¹，平衡时为 0.020 mol·L⁻¹。求该反应的 $K^\\theta$、$E^\\theta$ 与 $\\Delta_rG_m^\\theta$；若 $E=0.0592\\ \\mathrm{V}$、$c(\\mathrm{B^{3+}})=0.1\\ \\mathrm{mol\\cdot L^{-1}}$，求 $c(\\mathrm{A^{2+}})$。",
+      "thinkingSteps": [
+        "考点：由平衡组成求 $K^\\theta$，再经 $\\lg K^\\theta=nE^\\theta/0.0592$ 与 $\\Delta_rG_m^\\theta=-nFE^\\theta$ 换算。",
+        "$\\mathrm{B^{3+}}$ 由 0.0233 降到 0.020，消耗 0.0033 mol·L⁻¹。",
+        "按计量比 2:3，$\\mathrm{A^{2+}}$ 的浓度为 $\\frac32\\times0.0033$。",
+        "配平后的反应转移 6 个电子（3 个 A 各失 2 个，2 个 $\\mathrm{B^{3+}}$ 各得 3 个），$n=6$。",
+        "第 (2) 问用电动势的能斯特方程反解 $J$，再求 $c(\\mathrm{A^{2+}})$。"
+      ],
+      "code": "(1) $c(\\mathrm{A^{2+}})=\\frac32\\times(0.0233-0.020)=0.00495\\ \\mathrm{mol\\cdot L^{-1}}$\n$$K^\\theta=\\frac{(0.00495)^3}{(0.020)^2}=\\frac{1.213\\times10^{-7}}{4.0\\times10^{-4}}=3.03\\times10^{-4}$$\n$$E^\\theta=\\frac{0.0592\\lg K^\\theta}{n}=\\frac{0.0592\\times(-3.519)}{6}=-0.0347\\ \\mathrm{V}$$\n$$\\Delta_rG_m^\\theta=-nFE^\\theta=-6\\times96485\\times(-0.0347)=2.01\\times10^4\\ \\mathrm{J\\cdot mol^{-1}}=20.1\\ \\mathrm{kJ\\cdot mol^{-1}}$$\n(2) $E=E^\\theta-\\frac{0.0592}{6}\\lg J$：\n$$0.0592=-0.0347-0.00987\\lg J\\ \\Rightarrow\\ \\lg J=-9.52,\\ J=3.0\\times10^{-10}$$\n$$J=\\frac{c^3(\\mathrm{A^{2+}})}{c^2(\\mathrm{B^{3+}})}\\ \\Rightarrow\\ c^3(\\mathrm{A^{2+}})=3.0\\times10^{-10}\\times(0.1)^2=3.0\\times10^{-12}$$\n$$c(\\mathrm{A^{2+}})=1.4\\times10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$$",
+      "sampleOutput": "Kθ=3.03×10⁻⁴，Eθ=−0.0347 V，ΔrGmθ=+20.1 kJ·mol⁻¹；c(A²⁺)=1.4×10⁻⁴ mol·L⁻¹",
+      "codeWalkthrough": [
+        { "lines": "消耗量", "explanation": "$\\mathrm{B^{3+}}$ 从 0.0233 降到 0.020，消耗 0.0033 mol·L⁻¹。" },
+        { "lines": "A²⁺ 的浓度", "explanation": "计量比 2:3，每消耗 2 个 $\\mathrm{B^{3+}}$ 生成 3 个 $\\mathrm{A^{2+}}$，所以乘 1.5。" },
+        { "lines": "Kθ", "explanation": "固体 A、B 不写进表达式，$K^\\theta=c^3(\\mathrm{A^{2+}})/c^2(\\mathrm{B^{3+}})$。" },
+        { "lines": "Eθ 与 ΔrGmθ", "explanation": "$\\lg K^\\theta=-3.519$，除以 $n=6$ 再乘 0.0592 得 −0.0347 V；乘 −nF 得正的 20.1 kJ·mol⁻¹。" },
+        { "lines": "(2) 求 J", "explanation": "由 $E$ 与 $E^\\theta$ 反解 $\\lg J=-9.52$，$J=3.0\\times10^{-10}$。" },
+        { "lines": "(2) 求浓度", "explanation": "$c^3(\\mathrm{A^{2+}})=J\\times c^2(\\mathrm{B^{3+}})=3.0\\times10^{-12}$，开立方得 $1.4\\times10^{-4}$。" }
+      ],
+      "commonMistakes": [
+        "$\\mathrm{A^{2+}}$ 的浓度按 1:1 算成 0.0033，应为 0.00495。",
+        "把 $n$ 取成 2 或 3；配平后的反应一共转移 6 个电子。",
+        "$K^\\theta$ 表达式里把固体 A、B 写进去。",
+        "第 (2) 问用 $\\Delta_rG_m$ 而不是 $E$ 来解，公式混用。"
+      ],
+      "variationTip": "若把 $\\mathrm{B^{3+}}$ 的初始浓度提高到 0.10 mol·L⁻¹，平衡时消耗更多，$c(\\mathrm{A^{2+}})$ 增大，$J$ 上升、$E$ 下降；这类计算与第 1 章的平衡移动是同一套逻辑。"
+    },
+    {
+      "id": "dahua-ch04-we5",
+      "title": "例题 5：用电极电势求 AgCl 的溶度积",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第4章 p44 例 4-14",
+      "problemStatement": "已知 298.15 K 时 $\\varphi^\\theta(\\mathrm{AgCl}/\\mathrm{Ag})=0.2224\\ \\mathrm{V}$，$\\varphi^\\theta(\\mathrm{Ag^+}/\\mathrm{Ag})=0.7996\\ \\mathrm{V}$。求 $K_{sp}^\\theta(\\mathrm{AgCl})$。",
+      "thinkingSteps": [
+        "考点：把沉淀溶解平衡嵌入电池，用 $\\lg K^\\theta=nE^\\theta/0.0592$ 求常数。",
+        "设计电池：负极是 $\\mathrm{Ag}\\mid\\mathrm{AgCl}\\mid\\mathrm{Cl^-}$，正极是 $\\mathrm{Ag^+}\\mid\\mathrm{Ag}$。",
+        "电池反应是 $\\mathrm{Ag^+}+\\mathrm{Cl^-}=\\mathrm{AgCl}(s)$，它的平衡常数是 $1/K_{sp}^\\theta$。",
+        "先算 $K^\\theta$，再取倒数得 $K_{sp}^\\theta$。",
+        "检查数量级：AgCl 的 $K_{sp}^\\theta$ 应在 $10^{-10}$ 附近。"
+      ],
+      "code": "电池：$\\mathrm{Ag}\\mid\\mathrm{AgCl}(s)\\mid\\mathrm{Cl^-}(1.0)\\Vert\\mathrm{Ag^+}(1.0)\\mid\\mathrm{Ag}$\n负极：$\\mathrm{Ag}(s)+\\mathrm{Cl^-}=\\mathrm{AgCl}(s)+e^-$\n正极：$\\mathrm{Ag^+}+e^-=\\mathrm{Ag}(s)$\n电池反应：$\\mathrm{Ag^+}+\\mathrm{Cl^-}=\\mathrm{AgCl}(s)$，$n=1$\n$$E^\\theta=0.7996-0.2224=0.5772\\ \\mathrm{V}$$\n$$\\lg K^\\theta=\\frac{nE^\\theta}{0.0592}=\\frac{0.5772}{0.0592}=9.75,\\quad K^\\theta=5.6\\times10^{9}$$\n$$K^\\theta=\\frac{1}{K_{sp}^\\theta}\\ \\Rightarrow\\ K_{sp}^\\theta=\\frac{1}{5.6\\times10^{9}}=1.8\\times10^{-10}$$",
+      "sampleOutput": "Ksp(AgCl)=1.8×10⁻¹⁰",
+      "codeWalkthrough": [
+        { "lines": "设计电池", "explanation": "把 $\\mathrm{AgCl}$ 的沉淀反应拆成「银溶解生成 $\\mathrm{AgCl}$」与「$\\mathrm{Ag^+}$ 沉积」两个半反应。" },
+        { "lines": "Eθ", "explanation": "正极银离子电对 0.7996 V 减去负极氯化银电对 0.2224 V，得 0.5772 V。" },
+        { "lines": "Kθ", "explanation": "$\\lg K^\\theta=9.75$，$K^\\theta=5.6\\times10^{9}$，说明生成沉淀的趋势很大。" },
+        { "lines": "取倒数", "explanation": "电池反应是沉淀生成，平衡常数等于 $1/K_{sp}^\\theta$，所以 $K_{sp}^\\theta=1.8\\times10^{-10}$，与查表值一致。" }
+      ],
+      "commonMistakes": [
+        "把电池反应写成 $\\mathrm{AgCl}=\\mathrm{Ag^+}+\\mathrm{Cl^-}$，那是溶解方向，$K^\\theta$ 就是 $K_{sp}^\\theta$ 本身，$E^\\theta$ 要取负。",
+        "正负极搞反，$E^\\theta$ 变成负值。",
+        "忘记取倒数，把 $5.6\\times10^{9}$ 当成 $K_{sp}^\\theta$。",
+        "$n$ 取成 2（银只转移 1 个电子）。"
+      ],
+      "variationTip": "同样的方法可以求弱酸的 $K_a^\\theta$：把氢电极与甘汞电极组成电池，测出 $E$ 就能得到 $c(\\mathrm{H^+})$，再由缓冲公式反算 $K_a^\\theta$；也可以求水的离子积 $K_w^\\theta$。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "氧化数与配平",
+      "snippet": "氧化数升高为还原剂；酸性用 H⁺/H₂O，碱性用 OH⁻/H₂O",
+      "note": "配平要同时满足原子守恒与电荷守恒"
+    },
+    {
+      "label": "电池图示",
+      "snippet": "$(-)\\ \\mathrm{Zn}\\mid\\mathrm{Zn^{2+}}\\Vert\\mathrm{Cu^{2+}}\\mid\\mathrm{Cu}\\ (+)$",
+      "note": "负左正右；$\\Vert$ 盐桥、$|$ 相界面"
+    },
+    {
+      "label": "热力学联系",
+      "snippet": "$\\Delta_rG_m=-nEF$，$\\Delta_rG_m^\\theta=-nFE^\\theta$",
+      "note": "$F=96485\\ \\mathrm{C\\cdot mol^{-1}}$；$E=\\varphi_+-\\varphi_-$"
+    },
+    {
+      "label": "电极电势能斯特方程",
+      "snippet": "$\\varphi=\\varphi^\\theta-\\frac{0.0592}{n}\\lg\\frac{\\text{还原态}}{\\text{氧化态}}$",
+      "note": "固体液体不写；气体用相对分压；方次等于系数"
+    },
+    {
+      "label": "方向与限度",
+      "snippet": "$E>0$ 正向；$\\lg K^\\theta=\\frac{nE^\\theta}{0.0592}$",
+      "note": "非标准态要先用能斯特方程算 $\\varphi$"
+    },
+    {
+      "label": "元素电势图",
+      "snippet": "$\\varphi_{右}^\\theta>\\varphi_{左}^\\theta$ 则中间价态歧化；$\\varphi_x^\\theta=\\frac{\\sum n_i\\varphi_i^\\theta}{\\sum n_i}$",
+      "note": "未知电对按电子数加权平均"
+    }
+  ]
+}

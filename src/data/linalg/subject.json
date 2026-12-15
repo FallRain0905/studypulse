@@ -1,0 +1,20 @@
+{
+  "id": "linalg",
+  "name": "线性代数",
+  "shortName": "线代",
+  "accent": "rose",
+  "icon": "Sigma",
+  "idPrefix": "linalg-",
+  "formula": "latex",
+  "modules": {
+    "chapters": true,
+    "scope": true,
+    "tutorials": true,
+    "mcq": false,
+    "flashcards": false,
+    "papers": true,
+    "knowledge": false
+  },
+  "storageKey": "studypulse_linalg_progress_v1",
+  "source": "资料/线代"
+}

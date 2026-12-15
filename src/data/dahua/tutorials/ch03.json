@@ -1,0 +1,592 @@
+{
+  "chapter": 3,
+  "title": "第 3 章 水溶液中的离子平衡",
+  "subtitle": "溶液浓度与依数性 / 酸碱质子理论 / 弱酸弱碱解离 / 同离子效应 / 缓冲溶液 / 酸碱指示剂 / 溶度积与沉淀",
+  "estimatedMinutes": 150,
+  "learningGoals": [
+    "会说清五种浓度表示，会用拉乌尔定律与依数性公式做稀溶液的定量计算",
+    "会用酸碱质子理论判断酸、碱、两性物质，会写共轭酸碱对并用 $K_a^\\theta\\cdot K_b^\\theta=K_w^\\theta$ 换算",
+    "会算一元弱酸弱碱、多元弱酸弱碱、两性物质溶液的 pH，并会检验近似条件",
+    "会用同离子效应解释解离度下降，会算缓冲溶液的 pH、选择缓冲对并确定配比",
+    "会由 $K_{sp}^\\theta$ 算溶解度、用溶度积规则判断沉淀的生成与溶解",
+    "会判断分步沉淀的顺序、沉淀转化的方向，会算沉淀完全所需的 pH 或试剂用量"
+  ],
+  "intro": "本章是全书计算量最大的一章，线索只有一条：把各种「平衡」都写成标准平衡常数，再用第 1 章的 $J$ 与 $K^\\theta$ 判据去读它。课件先讲溶液的浓度表示与稀溶液依数性，把「浓度」这个量立起来；接着用酸碱质子理论统一酸、碱、盐，写出解离常数 $K_a^\\theta$、$K_b^\\theta$，推出 pH 的近似公式；然后用同离子效应引出缓冲溶液；最后把同样的思路搬到难溶电解质上，得到溶度积 $K_{sp}^\\theta$、溶度积规则、分步沉淀与沉淀转化。酸碱滴定与指示剂部分课件标明在实验课进行，这里只保留指示剂的变色范围与半中和法测 $K_a$ 的要点。",
+  "sections": [
+    {
+      "id": "dahua-ch03-s1",
+      "title": "溶液浓度的表示与拉乌尔定律",
+      "concept": "溶液浓度有五种常用表示：质量分数 $w_B=m_B/m_{溶液}$；摩尔分数 $x_B=n_B/n_{溶液}$；体积摩尔浓度（简称浓度）$c_B=n_B/V_{溶液}$，单位 mol·L⁻¹；质量摩尔浓度 $b_B=n_B/m_{溶剂}$，单位 mol·kg⁻¹；质量浓度 $\\rho_B=m_B/V_{溶液}$。拉乌尔定律描述稀溶液中溶剂的蒸气压：$p_A=p_A^*x_A$，其中 $p_A^*$ 是同温度下纯溶剂的饱和蒸气压，$x_A$ 是溶剂的摩尔分数，$p_A$ 是溶剂在气相中的分压。若溶质 B 是非挥发性物质，溶液的蒸气压就等于 $p_A$，因此比纯溶剂低。溶液中任一组分在全部浓度范围内都符合拉乌尔定律的溶液叫理想溶液，化学结构和分子量非常相似的物质（如苯和甲苯）组成的溶液接近理想溶液。",
+      "syntaxCard": {
+        "title": "五种浓度与拉乌尔定律",
+        "syntax": "$w_B=\\dfrac{m_B}{m_{溶液}}$，$x_B=\\dfrac{n_B}{n_{溶液}}$，$c_B=\\dfrac{n_B}{V_{溶液}}$，$b_B=\\dfrac{n_B}{m_{溶剂}}$，$\\rho_B=\\dfrac{m_B}{V_{溶液}}$；$p_A=p_A^*x_A$",
+        "breakdown": [
+          { "part": "$b_B$", "meaning": "质量摩尔浓度，分母是溶剂的质量（kg），不是溶液质量" },
+          { "part": "$x_B$", "meaning": "摩尔分数，分母是溶液中所有物质的物质的量之和" },
+          { "part": "$p_A^*$", "meaning": "同温度下纯溶剂 A 的饱和蒸气压" },
+          { "part": "$x_A$", "meaning": "溶剂 A 的摩尔分数，$x_A=1-x_B$" }
+        ]
+      },
+      "keyRules": [
+        "质量摩尔浓度的分母是溶剂质量，体积摩尔浓度的分母是溶液体积。",
+        "摩尔分数的分母是溶液总物质的量，各组分摩尔分数之和为 1。",
+        "拉乌尔定律 $p_A=p_A^*x_A$ 只对稀溶液中的溶剂成立。",
+        "非挥发性溶质使溶液蒸气压下降，下降值 $\\Delta p=p_A^*x_B$。",
+        "理想溶液在全部浓度范围内都符合拉乌尔定律，苯-甲苯是典型例子。"
+      ],
+      "codeDemo": {
+        "title": "把 10.0 g NaCl 溶于 90.0 g 水，算 bB 与 xB",
+        "code": "$M(\\mathrm{NaCl})=58.44\\ \\mathrm{g\\cdot mol^{-1}}$，$M(\\mathrm{H_2O})=18.02\\ \\mathrm{g\\cdot mol^{-1}}$\n$$n(\\mathrm{NaCl})=\\frac{10.0}{58.44}=0.171\\ \\mathrm{mol},\\qquad n(\\mathrm{H_2O})=\\frac{90.0}{18.02}=4.99\\ \\mathrm{mol}$$\n$$b_B=\\frac{0.171}{0.0900}=1.90\\ \\mathrm{mol\\cdot kg^{-1}}$$\n$$x_B=\\frac{0.171}{0.171+4.99}=0.0331$$",
+        "expectedOutput": "bB=1.90 mol·kg⁻¹，xB=0.0331",
+        "lineByLine": [
+          "先把质量换成物质的量，NaCl 0.171 mol，水 4.99 mol。",
+          "质量摩尔浓度用溶剂质量 0.0900 kg 作分母，得 1.90 mol·kg⁻¹。",
+          "摩尔分数用总物质的量 5.16 mol 作分母，得 0.0331。",
+          "同一个溶液两种表示的数值差别很大，题目问哪一种就按哪一种算。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把质量摩尔浓度的分母写成溶液质量",
+        "wrongCode": "$b_B=\\dfrac{0.171\\ \\mathrm{mol}}{0.100\\ \\mathrm{kg}}=1.71\\ \\mathrm{mol\\cdot kg^{-1}}$",
+        "rightCode": "$b_B=\\dfrac{0.171\\ \\mathrm{mol}}{0.0900\\ \\mathrm{kg}}=1.90\\ \\mathrm{mol\\cdot kg^{-1}}$",
+        "why": "质量摩尔浓度的定义是「每千克溶剂」，不是每千克溶液。依数性公式里的 $b_B$ 都用溶剂质量，用错会系统性偏小。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s2",
+      "title": "稀溶液的依数性",
+      "concept": "难挥发的非电解质稀溶液，其蒸气压下降、沸点升高、凝固点降低、渗透压只取决于溶质的粒子数（浓度），与溶质的本性无关，这组性质叫依数性。蒸气压下降：$\\Delta p=p_A^*x_B\\approx p_A^*M_Ab_B=Kb_B$，只取决于溶剂的本性与溶液的质量摩尔浓度。沸点升高：$\\Delta T_b=T_b-T_b^*=K_bb_B$，$K_b$ 是溶剂的摩尔沸点升高常数，单位 K·kg·mol⁻¹，只与溶剂性质有关。凝固点降低：$\\Delta T_f=T_f^*-T_f=K_fb_B$，$K_f$ 是溶剂的摩尔凝固点下降常数。渗透压：$\\Pi=cRT=\\dfrac{n}{V}RT$，即 $\\Pi V=nRT$。这套公式只适用于难挥发、非电解质、稀溶液；浓溶液和电解质溶液的依数性数值更大，但不符合上述定量公式，定性变化趋势依然存在。",
+      "syntaxCard": {
+        "title": "依数性四式",
+        "syntax": "$\\Delta p\\approx p_A^*M_Ab_B$；$\\Delta T_b=K_bb_B$；$\\Delta T_f=K_fb_B$；$\\Pi=cRT$",
+        "breakdown": [
+          { "part": "$K_b$、$K_f$", "meaning": "溶剂的摩尔沸点升高常数、摩尔凝固点下降常数，单位 K·kg·mol⁻¹，只与溶剂有关" },
+          { "part": "$b_B$", "meaning": "溶质的质量摩尔浓度，分母是溶剂质量" },
+          { "part": "$\\Pi$", "meaning": "渗透压，单位 Pa 或 kPa；$c$ 是溶质的物质的量浓度" },
+          { "part": "$R$、$T$", "meaning": "8.314 J·K⁻¹·mol⁻¹，热力学温度 K" }
+        ]
+      },
+      "keyRules": [
+        "依数性只与溶液中溶质粒子的浓度有关，与溶质本性无关。",
+        "四个公式都只适用于难挥发、非电解质、稀溶液。",
+        "$K_b$、$K_f$ 只与溶剂有关，水的 $K_f=1.853\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$。",
+        "渗透压 $\\Pi=cRT$，浓度用体积摩尔浓度，温度用 K。",
+        "电解质溶液与浓溶液的依数性数值更大，但不符合定量公式，只能用定性趋势判断。"
+      ],
+      "codeDemo": {
+        "title": "由凝固点降低求醋酸的摩尔质量（例 3-1）",
+        "code": "0.9 g 醋酸溶于 50.0 g 水，测得溶液凝固点 272.59 K，水的 $K_f=1.853\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$。\n$$\\Delta T_f=273.15-272.59=0.56\\ \\mathrm{K}$$\n$$b_B=\\frac{\\Delta T_f}{K_f}=\\frac{0.56}{1.853}=0.302\\ \\mathrm{mol\\cdot kg^{-1}}$$\n$$n_B=0.302\\times0.0500=0.0151\\ \\mathrm{mol}$$\n$$M=\\frac{0.9}{0.0151}=59.6\\ \\mathrm{g\\cdot mol^{-1}}$$",
+        "expectedOutput": "醋酸的摩尔质量约 59.6 g·mol⁻¹（与 60.05 接近，说明稀溶液中醋酸基本以单分子存在）",
+        "lineByLine": [
+          "纯水凝固点 273.15 K，与实测值相减得凝固点降低值 0.56 K。",
+          "用 $\\Delta T_f=K_fb_B$ 反解 $b_B=0.302\\ \\mathrm{mol\\cdot kg^{-1}}$。",
+          "乘溶剂质量 0.0500 kg 得溶质的物质的量 0.0151 mol。",
+          "质量除以物质的量得摩尔质量 59.6 g·mol⁻¹。"
+        ]
+      },
+      "cautionBox": {
+        "title": "用依数性公式算食盐水",
+        "wrongCode": "0.20 mol·kg⁻¹ 的 KCl 水溶液，$\\Delta T_f=1.853\\times0.20=0.371\\ \\mathrm{K}$",
+        "rightCode": "KCl 完全电离成两种离子，实际 $\\Delta T_f$ 约为 0.67 K；0.371 K 只是按非电解质算的下限",
+        "why": "依数性公式只适用于非电解质。电解质电离出多个粒子，粒子浓度大于溶质浓度，实测依数性偏大但不成严格倍数（离子间相互作用）。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s3",
+      "title": "强电解质溶液：离子强度与活度",
+      "concept": "强电解质在水中完全电离，但离子之间存在相互作用，每个离子周围都聚集着反号离子，形成离子氛，离子的行动并不完全自由。因此真正发挥作用的离子数目少于完全电离时应有的数目，溶液真正表现出的离子浓度总低于完全电离时的浓度。为了描述这种偏离，引入离子强度 $I=\\dfrac12\\sum_ib_iZ_i^2$，其中 $b_i$ 是 i 离子的质量摩尔浓度，$Z_i$ 是电荷数；离子浓度越大、所带电荷越高，$I$ 越大。再用活度 $a=\\gamma b$ 代替浓度，$\\gamma$ 为活度系数。稀溶液中 $\\gamma\\approx1$，近似处理时可直接用浓度代替活度，本章后面的计算都作这种近似。",
+      "syntaxCard": {
+        "title": "离子强度",
+        "syntax": "$I=\\dfrac12\\sum_ib_iZ_i^2$；$a_i=\\gamma_ib_i$",
+        "breakdown": [
+          { "part": "$b_i$", "meaning": "i 离子的质量摩尔浓度，mol·kg⁻¹" },
+          { "part": "$Z_i$", "meaning": "i 离子的电荷数，要平方后加权" },
+          { "part": "$I$", "meaning": "离子强度，单位 mol·kg⁻¹，反映离子间相互作用的强弱" },
+          { "part": "$\\gamma_i$", "meaning": "活度系数，稀溶液中接近 1" }
+        ]
+      },
+      "keyRules": [
+        "强电解质完全电离，但离子氛使有效浓度低于完全电离值。",
+        "$I=\\frac12\\sum b_iZ_i^2$，高价离子对 $I$ 的贡献是低价的 $Z^2$ 倍。",
+        "活度 $a=\\gamma b$，$\\gamma$ 随离子强度增大而减小。",
+        "稀溶液中可用浓度近似代替活度，本章的计算都这样处理。",
+        "离子强度越大，离子的有效浓度越低，实测解离度、依数性都会偏离理想值。"
+      ],
+      "codeDemo": {
+        "title": "算三种 0.10 mol·kg⁻¹ 强电解质溶液的离子强度",
+        "code": "NaCl 0.10 mol·kg⁻¹：$\\mathrm{Na^+}$ 0.10、$\\mathrm{Cl^-}$ 0.10\n$$I=\\tfrac12\\left(0.10\\times1^2+0.10\\times1^2\\right)=0.10\\ \\mathrm{mol\\cdot kg^{-1}}$$\nCaCl₂ 0.10 mol·kg⁻¹：$\\mathrm{Ca^{2+}}$ 0.10、$\\mathrm{Cl^-}$ 0.20\n$$I=\\tfrac12\\left(0.10\\times2^2+0.20\\times1^2\\right)=\\tfrac12(0.40+0.20)=0.30\\ \\mathrm{mol\\cdot kg^{-1}}$$\nNa₂SO₄ 0.10 mol·kg⁻¹：$\\mathrm{Na^+}$ 0.20、$\\mathrm{SO_4^{2-}}$ 0.10\n$$I=\\tfrac12\\left(0.20\\times1^2+0.10\\times2^2\\right)=0.30\\ \\mathrm{mol\\cdot kg^{-1}}$$",
+        "expectedOutput": "NaCl 的 I=0.10，CaCl₂ 与 Na₂SO₄ 都是 0.30 mol·kg⁻¹",
+        "lineByLine": [
+          "先按完全电离写出每种离子的浓度。",
+          "每种离子浓度乘电荷数的平方再求和。",
+          "CaCl₂ 电离出 2 个 $\\mathrm{Cl^-}$，氯离子浓度是 0.20 而不是 0.10。",
+          "同样浓度下含二价离子的溶液 $I$ 大 3 倍，离子间作用更强。"
+        ]
+      },
+      "cautionBox": {
+        "title": "算离子强度时忘记乘 Z²",
+        "wrongCode": "0.10 mol·kg⁻¹ CaCl₂ 的 $I=\\frac12(0.10+0.20)=0.15$",
+        "rightCode": "$I=\\frac12(0.10\\times4+0.20\\times1)=0.30$",
+        "why": "公式里是 $b_iZ_i^2$。二价离子的贡献是相同浓度一价离子的 4 倍，漏掉平方会把离子强度算小一半以上。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s4",
+      "title": "酸碱质子理论",
+      "concept": "Arrhenius 电离理论把在水溶液中解离出的正离子全部是 $\\mathrm{H^+}$ 的化合物叫酸、负离子全部是 $\\mathrm{OH^-}$ 的化合物叫碱，酸碱反应的实质是 $\\mathrm{H^+}+\\mathrm{OH^-}=\\mathrm{H_2O}$。它解释不了 $\\mathrm{HCl}(g)+\\mathrm{NH_3}(g)\\to\\mathrm{NH_4Cl}(s)$ 这类没有水参与的反应。质子理论把酸定义为能给出质子的物质、碱定义为能接受质子的物质，二者通过「（共轭）酸 ⇌ 质子 +（共轭）碱」互相转化，构成共轭酸碱对。规律是：酸越强，其共轭碱越弱；既能给质子又能接受质子的物质是两性物质（如 $\\mathrm{H_2O}$、$\\mathrm{HCO_3^-}$）；质子理论不再保留「盐」的概念，$\\mathrm{NH_4^+}$ 是离子酸、$\\mathrm{CN^-}$ 是离子碱。酸碱反应的实质是两个共轭酸碱对之间的质子传递，方向是强酸 + 强碱 → 弱酸 + 弱碱。溶剂水的「拉平效应」使 $\\mathrm{HClO_4}$、$\\mathrm{HNO_3}$、$\\mathrm{H_2SO_4}$、$\\mathrm{HCl}$ 在水中都表现为强酸，改用醋酸作溶剂才能把它们区分开，所以醋酸是这四种酸的分辨试剂。",
+      "syntaxCard": {
+        "title": "共轭酸碱对",
+        "syntax": "酸 $\\rightleftharpoons$ 质子 + 共轭碱；$K_a^\\theta\\cdot K_b^\\theta=K_w^\\theta$",
+        "breakdown": [
+          { "part": "酸", "meaning": "能给出质子的物质，可以是分子，也可以是离子（$\\mathrm{NH_4^+}$）" },
+          { "part": "碱", "meaning": "能接受质子的物质，可以是分子，也可以是离子（$\\mathrm{Ac^-}$、$\\mathrm{CO_3^{2-}}$）" },
+          { "part": "共轭关系", "meaning": "酸失去一个质子变成它的共轭碱，碱得到一个质子变成它的共轭酸" },
+          { "part": "$K_a^\\theta\\cdot K_b^\\theta=K_w^\\theta$", "meaning": "共轭酸碱对的解离常数之积等于水的离子积，$K_w^\\theta=1.0\\times10^{-14}$" }
+        ]
+      },
+      "keyRules": [
+        "酸给出质子、碱接受质子，酸碱反应是两个共轭酸碱对之间的质子传递。",
+        "酸越强，共轭碱越弱；反之亦然。",
+        "同一物质既可作酸又可作碱时为两性物质，$\\mathrm{H_2O}$、$\\mathrm{HCO_3^-}$、$\\mathrm{H_2PO_4^-}$ 都是。",
+        "质子理论中没有「盐」，$\\mathrm{NH_4^+}$ 是酸、$\\mathrm{Ac^-}$ 是碱。",
+        "酸碱反应方向：强酸 + 强碱 → 弱酸 + 弱碱。",
+        "水对强酸有拉平效应，要区分强酸强弱需换用碱性更弱的溶剂（如醋酸）。"
+      ],
+      "codeDemo": {
+        "title": "判断 PO₄³⁻、NH₄⁺、H₂O、HCO₃⁻、S²⁻、Ac⁻ 的酸碱性",
+        "code": "$\\mathrm{NH_4^+}$：只能给出质子 → 酸，共轭碱 $\\mathrm{NH_3}$\n$\\mathrm{PO_4^{3-}}$：只能接受质子 → 碱，共轭酸 $\\mathrm{HPO_4^{2-}}$\n$\\mathrm{S^{2-}}$：只能接受质子 → 碱，共轭酸 $\\mathrm{HS^-}$\n$\\mathrm{Ac^-}$：只能接受质子 → 碱，共轭酸 $\\mathrm{HAc}$\n$\\mathrm{H_2O}$：既给质子又接受质子 → 两性，共轭酸 $\\mathrm{H_3O^+}$、共轭碱 $\\mathrm{OH^-}$\n$\\mathrm{HCO_3^-}$：既给质子又接受质子 → 两性，共轭酸 $\\mathrm{H_2CO_3}$、共轭碱 $\\mathrm{CO_3^{2-}}$",
+        "expectedOutput": "酸：NH₄⁺；碱：PO₄³⁻、S²⁻、Ac⁻；两性：H₂O、HCO₃⁻",
+        "lineByLine": [
+          "看这种微粒还能不能给出质子：能给出就是酸。",
+          "看它能不能接受质子：能接受就是碱。",
+          "两者都能，就是两性物质。",
+          "共轭碱是酸去掉一个质子后的产物，共轭酸是碱加上一个质子后的产物。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把 $\\mathrm{NH_4Cl}$ 当成「盐」排除在酸碱之外",
+        "wrongCode": "$\\mathrm{NH_4Cl}$ 是盐，既不是酸也不是碱，它的水溶液呈中性",
+        "rightCode": "$\\mathrm{NH_4^+}$ 是离子酸，$\\mathrm{NH_4Cl}$ 溶液因 $\\mathrm{NH_4^+}$ 给出质子而显酸性",
+        "why": "质子理论取消了盐的概念。$\\mathrm{NH_4^+}$ 能给出质子就是酸，$\\mathrm{Cl^-}$ 是极弱的碱，所以溶液显酸性。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s5",
+      "title": "一元弱酸弱碱的解离平衡",
+      "concept": "一元弱酸 $\\mathrm{HAc}$ 在水中 $\\mathrm{HAc}+\\mathrm{H_2O}\\rightleftharpoons\\mathrm{H_3O^+}+\\mathrm{Ac^-}$，标准解离常数 $K_a^\\theta(\\mathrm{HAc})=\\dfrac{\\{c^{eq}(\\mathrm{H^+})/c^\\theta\\}\\{c^{eq}(\\mathrm{Ac^-})/c^\\theta\\}}{\\{c^{eq}(\\mathrm{HAc})/c^\\theta\\}}$，简写为 $K_a^\\theta=\\dfrac{c^{eq}(\\mathrm{H^+})c^{eq}(\\mathrm{Ac^-})}{c^{eq}(\\mathrm{HAc})}$。$K_a^\\theta$ 越大给出质子的能力越强、酸越强，$K_b^\\theta$ 同理；$K_a^\\theta$、$K_b^\\theta$ 是温度的函数，但室温范围内影响不大。通常 $K_a^\\theta$ 在 10⁻²～10⁻⁷ 之间为弱酸，小于 10⁻⁷ 为极弱酸。解离度 $\\alpha=\\dfrac{\\text{已解离酸的浓度}}{\\text{酸的起始浓度}}\\times100\\%$，一定温度下随溶液稀释而增大；$K_a^\\theta$ 只与温度有关，$\\alpha$ 还与浓度有关，两者满足 $K_a^\\theta\\approx c\\alpha^2$，即 $\\alpha\\approx\\sqrt{K_a^\\theta/c}$（要求 $\\alpha<5\\%$，即 $c/K_a^\\theta>400$）。满足近似条件时 $c(\\mathrm{H^+})\\approx\\sqrt{c\\cdot K_a^\\theta}$，一元弱碱则 $c(\\mathrm{OH^-})\\approx\\sqrt{c\\cdot K_b^\\theta}$。离子酸、离子碱（$\\mathrm{Ac^-}$、$\\mathrm{NH_4^+}$）的解离就是水解，按一元弱酸弱碱同样处理，$K_a^\\theta\\cdot K_b^\\theta=K_w^\\theta$。",
+      "syntaxCard": {
+        "title": "一元弱酸的近似式",
+        "syntax": "$K_a^\\theta=\\dfrac{c(\\mathrm{H^+})c(\\mathrm{Ac^-})}{c(\\mathrm{HAc})}$；$\\alpha\\approx\\sqrt{\\dfrac{K_a^\\theta}{c}}$；$c(\\mathrm{H^+})\\approx\\sqrt{c\\cdot K_a^\\theta}$（$c/K_a^\\theta>400$）",
+        "breakdown": [
+          { "part": "$K_a^\\theta$", "meaning": "标准解离常数，无量纲，只与温度和物质本性有关" },
+          { "part": "$\\alpha$", "meaning": "解离度，已解离浓度占起始浓度的百分比" },
+          { "part": "$c/K_a^\\theta>400$", "meaning": "近似条件，等价于 $\\alpha<5\\%$，满足时可用简化式" },
+          { "part": "$\\sqrt{c\\cdot K_a^\\theta}$", "meaning": "近似得到的 $c(\\mathrm{H^+})$，弱碱换成 $\\sqrt{c\\cdot K_b^\\theta}$ 求 $c(\\mathrm{OH^-})$" }
+        ]
+      },
+      "keyRules": [
+        "$K_a^\\theta$ 越大酸越强；共轭酸碱对满足 $K_a^\\theta\\cdot K_b^\\theta=K_w^\\theta$。",
+        "稀释使解离度增大，但 $K_a^\\theta$ 不变。",
+        "$\\alpha\\approx\\sqrt{K_a^\\theta/c}$ 只在 $c/K_a^\\theta>400$（$\\alpha<5\\%$）时成立。",
+        "近似式 $c(\\mathrm{H^+})=\\sqrt{cK_a^\\theta}$ 要求忽略水的解离，条件为 $cK_a^\\theta\\gg K_w^\\theta$。",
+        "离子酸、离子碱按一元弱酸弱碱处理，例如 $K_b^\\theta(\\mathrm{Ac^-})=K_w^\\theta/K_a^\\theta(\\mathrm{HAc})$。",
+        "溶液 pH $=-\\lg c(\\mathrm{H^+})$，pOH $=-\\lg c(\\mathrm{OH^-})$，两者之和为 14（298 K）。"
+      ],
+      "codeDemo": {
+        "title": "0.10 mol·L⁻¹ HAc 的 pH 与解离度（例 3-3）",
+        "code": "$K_a^\\theta(\\mathrm{HAc})=1.76\\times10^{-5}$，$c=0.10\\ \\mathrm{mol\\cdot L^{-1}}$。\n$$\\frac{c}{K_a^\\theta}=\\frac{0.10}{1.76\\times10^{-5}}=5.7\\times10^{3}>400$$\n$$c(\\mathrm{H^+})\\approx\\sqrt{cK_a^\\theta}=\\sqrt{0.10\\times1.76\\times10^{-5}}=1.33\\times10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$$\\mathrm{pH}=-\\lg(1.33\\times10^{-3})=2.88$$\n$$\\alpha=\\frac{1.33\\times10^{-3}}{0.10}\\times100\\%=1.33\\%$$\n$c(\\mathrm{Ac^-})\\approx c(\\mathrm{H^+})=1.33\\times10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$",
+        "expectedOutput": "c(H⁺)=c(Ac⁻)=1.33×10⁻³ mol·L⁻¹，pH=2.88，α=1.33%",
+        "lineByLine": [
+          "先算 $c/K_a^\\theta=5.7\\times10^3$，远大于 400，可以用近似式。",
+          "开方得 $c(\\mathrm{H^+})=1.33\\times10^{-3}$，与 0.10 相比只占 1.33%，说明忽略解离造成的浓度减少是合理的。",
+          "取负对数得 pH=2.88。",
+          "由化学计量关系 $c(\\mathrm{Ac^-})\\approx c(\\mathrm{H^+})$，解离度就是 1.33%。"
+        ]
+      },
+      "cautionBox": {
+        "title": "不检验近似条件就用简化式",
+        "wrongCode": "$c(\\mathrm{H^+})=\\sqrt{cK_a^\\theta}$ 对任何浓度都成立",
+        "rightCode": "只在 $c/K_a^\\theta>400$（$\\alpha<5\\%$）时才能用简化式，否则要解一元二次方程",
+        "why": "简化式默认解离掉的量远小于起始浓度。浓度很低或 $K_a$ 较大时这个假设不成立，必须用 $K_a=\\frac{x^2}{c-x}$ 精确求解。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s6",
+      "title": "多元弱酸弱碱与两性物质",
+      "concept": "多元弱酸分步解离，每一步有一个解离常数，且 $K_{a1}^\\theta\\gg K_{a2}^\\theta$。以 $\\mathrm{H_2S}$ 为例，$K_{a1}^\\theta=1.07\\times10^{-7}$、$K_{a2}^\\theta=1.26\\times10^{-13}$。由于第一步解离占绝对优势，$c(\\mathrm{H^+})$ 按第一步计算，$c(\\mathrm{H^+})\\approx\\sqrt{cK_{a1}^\\theta}$；比较多元弱酸的强弱只需比较 $K_{a1}^\\theta$。第二级解离产生的酸根浓度很低：$c(\\mathrm{S^{2-}})\\approx K_{a2}^\\theta\\cdot\\dfrac{c(\\mathrm{H_2S})}{c(\\mathrm{H^+})}$，在饱和 $\\mathrm{H_2S}$（约 0.10 mol·L⁻¹）中近似有 $c(\\mathrm{S^{2-}})\\approx K_{a2}^\\theta$，所以需要大量 $\\mathrm{S^{2-}}$ 时要用其盐而不用酸。多元弱酸盐（$\\mathrm{Na_2S}$、$\\mathrm{Na_2CO_3}$）按多元弱碱处理，$K_{b1}^\\theta=K_w^\\theta/K_{a2}^\\theta$、$K_{b2}^\\theta=K_w^\\theta/K_{a1}^\\theta$，且 $K_{b1}^\\theta\\gg K_{b2}^\\theta$。两性物质（$\\mathrm{HCO_3^-}$）的酸碱性取决于它作酸与作碱的能力：$\\mathrm{HCO_3^-}$ 作酸的 $K_a^\\theta=5.6\\times10^{-11}$，作碱的 $K_b^\\theta=K_w^\\theta/K_{a1}^\\theta(\\mathrm{H_2CO_3})=2.4\\times10^{-8}$，$K_b^\\theta>K_a^\\theta$，所以 $\\mathrm{NaHCO_3}$ 溶液显碱性。需要注意：课件两个例题给出的 $\\mathrm{H_2S}$ 解离常数略有差异（例 3-4 用 $1.07\\times10^{-7}$ 与 $1.26\\times10^{-13}$，例 3-15 用 $1.3\\times10^{-7}$ 与 $7.1\\times10^{-15}$），做题时以题给数据为准。",
+      "syntaxCard": {
+        "title": "多元弱酸与两性物质",
+        "syntax": "$c(\\mathrm{H^+})\\approx\\sqrt{cK_{a1}^\\theta}$；$c(\\mathrm{S^{2-}})\\approx\\dfrac{K_{a2}^\\theta c(\\mathrm{H_2S})}{c(\\mathrm{H^+})}$；$K_{b1}^\\theta=\\dfrac{K_w^\\theta}{K_{a2}^\\theta}$",
+        "breakdown": [
+          { "part": "$K_{a1}^\\theta\\gg K_{a2}^\\theta$", "meaning": "第一步解离占主导，$c(\\mathrm{H^+})$ 只看第一步" },
+          { "part": "$c(\\mathrm{S^{2-}})$", "meaning": "第二级酸根浓度由 $K_{a2}^\\theta$ 与 $c(\\mathrm{H^+})$ 共同决定" },
+          { "part": "$K_{b1}^\\theta$", "meaning": "多元弱碱的第一级解离常数，等于 $K_w^\\theta$ 除以对应的 $K_{a2}^\\theta$" },
+          { "part": "两性判断", "meaning": "比较作酸的 $K_a^\\theta$ 与作碱的 $K_b^\\theta$，谁大显谁的性质" }
+        ]
+      },
+      "keyRules": [
+        "多元弱酸分步解离，$K_{a1}^\\theta\\gg K_{a2}^\\theta$，$c(\\mathrm{H^+})$ 按第一步算。",
+        "比较多元弱酸强弱只看 $K_{a1}^\\theta$。",
+        "饱和 $\\mathrm{H_2S}$ 中 $c(\\mathrm{S^{2-}})\\approx K_{a2}^\\theta$，浓度极低，加酸可进一步压低。",
+        "多元弱碱 $K_{b1}^\\theta=K_w^\\theta/K_{a2}^\\theta$，按第一级算 $c(\\mathrm{OH^-})$。",
+        "两性物质的酸碱性由「作酸的 $K_a^\\theta$」与「作碱的 $K_b^\\theta$」的相对大小决定。"
+      ],
+      "codeDemo": {
+        "title": "饱和 H₂S 溶液的 pH 与 S²⁻ 浓度（例 3-4）",
+        "code": "常温常压下 $\\mathrm{H_2S}$ 的溶解度为 0.10 mol·L⁻¹，$K_{a1}^\\theta=1.07\\times10^{-7}$，$K_{a2}^\\theta=1.26\\times10^{-13}$。\n$c/K_{a1}^\\theta=0.10/1.07\\times10^{-7}=9.3\\times10^{5}>400$\n$$c(\\mathrm{H^+})\\approx\\sqrt{0.10\\times1.07\\times10^{-7}}=1.03\\times10^{-4}\\ \\mathrm{mol\\cdot L^{-1}},\\quad\\mathrm{pH}=3.99$$\n$$c(\\mathrm{S^{2-}})=\\frac{K_{a2}^\\theta c(\\mathrm{H_2S})}{c(\\mathrm{H^+})}\\approx K_{a2}^\\theta=1.26\\times10^{-13}\\ \\mathrm{mol\\cdot L^{-1}}$$",
+        "expectedOutput": "c(H⁺)=1.03×10⁻⁴ mol·L⁻¹，pH≈3.99，c(S²⁻)≈1.3×10⁻¹³ mol·L⁻¹",
+        "lineByLine": [
+          "第一步解离的 $K_{a1}^\\theta$ 比第二步大 6 个数量级，$c(\\mathrm{H^+})$ 只由第一步决定。",
+          "开方得 $1.03\\times10^{-4}$，取对数得 pH≈3.99。",
+          "第二级解离时 $c(\\mathrm{H^+})\\approx c(\\mathrm{HS^-})$，代入 $K_{a2}^\\theta$ 表达式后两个浓度约掉，剩下 $c(\\mathrm{S^{2-}})\\approx K_{a2}^\\theta$。",
+          "所以饱和 $\\mathrm{H_2S}$ 中 $\\mathrm{S^{2-}}$ 只有 10⁻¹³ 量级，要靠加酸或改用硫化物盐来提高。"
+        ]
+      },
+      "cautionBox": {
+        "title": "用总量 0.10 mol·L⁻¹ 直接乘 $K_{a2}$ 求 $c(\\mathrm{S^{2-}})$",
+        "wrongCode": "$c(\\mathrm{S^{2-}})=K_{a2}^\\theta\\times0.10=1.3\\times10^{-14}$",
+        "rightCode": "$c(\\mathrm{S^{2-}})\\approx K_{a2}^\\theta c(\\mathrm{H_2S})/c(\\mathrm{H^+})\\approx1.3\\times10^{-13}$（饱和溶液中就等于 $K_{a2}^\\theta$）",
+        "why": "第二级解离的表达式里同时含 $c(\\mathrm{H^+})$ 与 $c(\\mathrm{HS^-})$，两者近似相等才能约掉；直接把浓度乘 $K_{a2}$ 少了 $c(\\mathrm{H^+})$ 这一项。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s7",
+      "title": "同离子效应",
+      "concept": "在弱电解质溶液中加入与其含有相同离子的易溶强电解质，会使弱电解质的解离度降低，这叫同离子效应。以 $\\mathrm{HAc}$ 溶液加 $\\mathrm{NaAc}$ 为例：$\\mathrm{NaAc}$ 完全电离出大量 $\\mathrm{Ac^-}$，使 $\\mathrm{HAc}$ 的解离平衡向左移动，$c(\\mathrm{H^+})$ 下降、$\\mathrm{HAc}$ 的解离度下降。同离子存在时 $c(\\mathrm{H^+})\\approx K_a^\\theta\\dfrac{c(\\mathrm{弱酸})}{c(\\mathrm{共轭碱})}$，不再能用 $\\sqrt{cK_a^\\theta}$。同离子效应有三个用途：控制 pH 调节弱酸（弱碱）在溶液中的存在形式，$\\dfrac{c(\\mathrm{Ac^-})}{c(\\mathrm{HAc})}=\\dfrac{K_a^\\theta}{c(\\mathrm{H^+})}$，比值大于 1 以 $\\mathrm{Ac^-}$ 为主、小于 1 以 $\\mathrm{HAc}$ 为主；控制溶液酸度抑制盐的水解，配制 $\\mathrm{FeCl_3}$、$\\mathrm{SnCl_2}$、$\\mathrm{NaCN}$ 溶液时要先加相应的酸或碱；分析化学中利用同离子效应降低沉淀的溶解度。",
+      "syntaxCard": {
+        "title": "同离子存在时的 c(H⁺)",
+        "syntax": "$c(\\mathrm{H^+})\\approx K_a^\\theta\\dfrac{c(\\mathrm{弱酸})}{c(\\mathrm{共轭碱})}$；$\\dfrac{c(\\mathrm{Ac^-})}{c(\\mathrm{HAc})}=\\dfrac{K_a^\\theta}{c(\\mathrm{H^+})}$",
+        "breakdown": [
+          { "part": "$c(\\mathrm{弱酸})$", "meaning": "弱酸的平衡浓度，因解离被抑制，近似等于起始浓度" },
+          { "part": "$c(\\mathrm{共轭碱})$", "meaning": "外加同离子盐提供的共轭碱浓度" },
+          { "part": "$K_a^\\theta/c(\\mathrm{H^+})$", "meaning": "两种存在形式的浓度比，用来判断溶液中以谁为主" },
+          { "part": "$\\alpha$", "meaning": "同离子存在时解离度显著下降，可按 $c(\\mathrm{H^+})/c(\\mathrm{弱酸})$ 重算" }
+        ]
+      },
+      "keyRules": [
+        "同离子效应使弱电解质的解离度降低，但 $K_a^\\theta$ 不变。",
+        "有同离子时用 $c(\\mathrm{H^+})=K_a^\\theta\\,c(\\mathrm{酸})/c(\\mathrm{碱})$，不能用 $\\sqrt{cK_a^\\theta}$。",
+        "调节 pH 可以控制弱酸两种存在形式的比例：$c(\\mathrm{碱})/c(\\mathrm{酸})=K_a^\\theta/c(\\mathrm{H^+})$。",
+        "配制易水解的盐溶液时要加相应的酸或碱抑制水解。",
+        "同离子效应与盐效应方向相反：前者降低溶解度或解离度，后者增大。"
+      ],
+      "codeDemo": {
+        "title": "0.10 mol·L⁻¹ HAc 中加入 NaAc 至 0.20 mol·L⁻¹（例 3-7）",
+        "code": "加入前：$c(\\mathrm{H^+})=\\sqrt{0.10\\times1.76\\times10^{-5}}=1.33\\times10^{-3}$，pH=2.88，$\\alpha=1.33\\%$\n加入 $\\mathrm{NaAc}$ 至 0.20 mol·L⁻¹ 后：\n$$c(\\mathrm{H^+})\\approx K_a^\\theta\\frac{c(\\mathrm{HAc})}{c(\\mathrm{Ac^-})}=1.76\\times10^{-5}\\times\\frac{0.10}{0.20}=8.8\\times10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$$\\mathrm{pH}=-\\lg(8.8\\times10^{-6})=5.06,\\qquad\\alpha=\\frac{8.8\\times10^{-6}}{0.10}=8.8\\times10^{-3}\\%$$",
+        "expectedOutput": "pH 由 2.88 升到 5.06，解离度由 1.33% 降到 8.8×10⁻³ %",
+        "lineByLine": [
+          "加入前按一元弱酸的近似式算，pH=2.88。",
+          "加入 $\\mathrm{NaAc}$ 后 $\\mathrm{Ac^-}$ 大量存在，平衡左移，$c(\\mathrm{H^+})$ 由 $10^{-3}$ 量级降到 $10^{-6}$ 量级。",
+          "pH 升高 2.2 个单位，溶液酸性显著减弱。",
+          "解离度下降约 150 倍，说明同离子对解离的抑制非常强。"
+        ]
+      },
+      "cautionBox": {
+        "title": "加入同离子后仍用 √(cKₐ) 算 c(H⁺)",
+        "wrongCode": "0.10 mol·L⁻¹ HAc 加 0.20 mol·L⁻¹ NaAc 后，$c(\\mathrm{H^+})=\\sqrt{0.10\\times1.76\\times10^{-5}}$",
+        "rightCode": "$c(\\mathrm{H^+})=K_a^\\theta\\times0.10/0.20=8.8\\times10^{-6}$",
+        "why": "简化式 $\\sqrt{cK_a^\\theta}$ 的前提是「解离产生的 $\\mathrm{H^+}$ 与 $\\mathrm{Ac^-}$ 等量」，有外加 $\\mathrm{Ac^-}$ 时这个前提被破坏。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s8",
+      "title": "缓冲溶液",
+      "concept": "在一定范围内能抵抗少量外加酸、碱或稀释而保持 pH 基本不变的溶液叫缓冲溶液。组成是弱酸与其共轭碱（如 $\\mathrm{HAc}$-$\\mathrm{NaAc}$）或弱碱与其共轭酸（如 $\\mathrm{NH_3}$-$\\mathrm{NH_4Cl}$），这一对叫缓冲对。缓冲原理：溶液中同时存在大量抗酸组分（共轭碱）与抗碱组分（弱酸），外加少量 $\\mathrm{H^+}$ 时被共轭碱消耗，外加少量 $\\mathrm{OH^-}$ 时被弱酸消耗，$\\dfrac{c(\\mathrm{酸})}{c(\\mathrm{碱})}$ 基本不变，所以 $c(\\mathrm{H^+})=K_a^\\theta\\dfrac{c(\\mathrm{酸})}{c(\\mathrm{碱})}$ 基本不变。定量式：$\\mathrm{pH}=\\mathrm{p}K_a^\\theta-\\lg\\dfrac{c(\\mathrm{弱酸})}{c(\\mathrm{共轭碱})}$，弱碱体系 $\\mathrm{pOH}=\\mathrm{p}K_b^\\theta-\\lg\\dfrac{c(\\mathrm{弱碱})}{c(\\mathrm{共轭酸})}$。缓冲能力是有限的：缓冲对浓度越大、浓度比越接近 1，缓冲能力越大；浓度比在 1:10 到 10:1 之外基本失去缓冲作用，所以缓冲范围约为 $\\mathrm{p}K_a^\\theta\\pm1$。选择缓冲对时 $\\mathrm{p}K_a^\\theta$ 应尽量接近目标 pH；$\\mathrm{pH}<2$ 可用强酸、$\\mathrm{pH}>12$ 可用强碱作缓冲溶液。",
+      "syntaxCard": {
+        "title": "缓冲溶液的 pH",
+        "syntax": "$\\mathrm{pH}=\\mathrm{p}K_a^\\theta-\\lg\\dfrac{c(\\mathrm{弱酸})}{c(\\mathrm{共轭碱})}$；$\\mathrm{pOH}=\\mathrm{p}K_b^\\theta-\\lg\\dfrac{c(\\mathrm{弱碱})}{c(\\mathrm{共轭酸})}$",
+        "breakdown": [
+          { "part": "$\\mathrm{p}K_a^\\theta$", "meaning": "$-\\lg K_a^\\theta$，由弱酸本性决定，选择缓冲对的主要依据" },
+          { "part": "$c(\\mathrm{弱酸})/c(\\mathrm{共轭碱})$", "meaning": "缓冲比，等于 1 时 pH=pKa，缓冲能力最大" },
+          { "part": "缓冲范围", "meaning": "$\\mathrm{p}K_a^\\theta\\pm1$，对应浓度比 1:10～10:1" },
+          { "part": "$\\mathrm{pOH}$ 式", "meaning": "弱碱-共轭酸体系用 $\\mathrm{p}K_b^\\theta$，再换算成 pH" }
+        ]
+      },
+      "keyRules": [
+        "缓冲对：弱酸-共轭碱或弱碱-共轭酸，两者浓度都要较大。",
+        "$\\mathrm{pH}=\\mathrm{p}K_a^\\theta-\\lg(c_{酸}/c_{碱})$，pH 由比值决定，不由浓度绝对值决定。",
+        "缓冲比越接近 1，缓冲能力越大；缓冲范围 $\\mathrm{p}K_a^\\theta\\pm1$。",
+        "选择缓冲对时 $\\mathrm{p}K_a^\\theta$ 尽量接近目标 pH（弱碱则 $\\mathrm{p}K_b^\\theta$ 接近目标 pOH）。",
+        "缓冲溶液只能减缓 pH 变化，不能无限抵抗外加酸碱。",
+        "稀释时缓冲比不变，所以 pH 基本不变，但缓冲能力下降。"
+      ],
+      "codeDemo": {
+        "title": "向 NH₃-NH₄Cl 缓冲溶液中加少量 HCl（例 3-8）",
+        "code": "50.00 mL 中 $c(\\mathrm{NH_3})=0.150\\ \\mathrm{mol\\cdot L^{-1}}$、$c(\\mathrm{NH_4^+})=0.200\\ \\mathrm{mol\\cdot L^{-1}}$，$K_b^\\theta=1.76\\times10^{-5}$，$\\mathrm{p}K_b^\\theta=4.75$。\n加入前：\n$$\\mathrm{pOH}=4.75-\\lg\\frac{0.150}{0.200}=4.75+0.125=4.88,\\quad\\mathrm{pH}=9.12$$\n加入 1.00 mL 0.100 mol·L⁻¹ HCl 后总体积 51.00 mL：\n$c(\\mathrm{NH_3})=\\dfrac{0.150\\times50.00-0.100\\times1.00}{51.00}=0.1451$\n$c(\\mathrm{NH_4^+})=\\dfrac{0.200\\times50.00+0.100\\times1.00}{51.00}=0.1980$\n$$\\mathrm{pOH}=4.75-\\lg\\frac{0.1451}{0.1980}=4.75+0.135=4.89,\\quad\\mathrm{pH}=9.11$$",
+        "expectedOutput": "加 HCl 前 pH=9.12，加 1.00 mL HCl 后 pH=9.11，只变化 0.01",
+        "lineByLine": [
+          "先按缓冲公式算加入前的 pH，$\\mathrm{pOH}=4.88$、pH=9.12。",
+          "加入的 HCl 把一部分 $\\mathrm{NH_3}$ 转成 $\\mathrm{NH_4^+}$：$\\mathrm{NH_3}$ 减少 0.100 mmol，$\\mathrm{NH_4^+}$ 增加 0.100 mmol。",
+          "体积由 50.00 mL 变为 51.00 mL，两种组分的浓度都要按新体积重算。",
+          "再代缓冲公式，pH 只从 9.12 变到 9.11；若把同样的 HCl 加到纯水里，pH 会从 7 降到 3 左右。"
+        ]
+      },
+      "cautionBox": {
+        "title": "认为缓冲溶液的 pH 只由浓度决定",
+        "wrongCode": "把 0.10 mol·L⁻¹ HAc 与 0.10 mol·L⁻¹ NaAc 各稀释一倍，pH 会明显变化",
+        "rightCode": "稀释一倍后缓冲比仍是 1:1，pH 不变（仍等于 $\\mathrm{p}K_a^\\theta$），只是缓冲能力下降",
+        "why": "缓冲公式里只有比值 $c_{酸}/c_{碱}$，两种组分同倍稀释时比值不变，所以 pH 不变。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s9",
+      "title": "酸碱指示剂与酸碱滴定",
+      "concept": "酸碱滴定是利用酸碱反应确定未知溶液浓度的分析方法，课件注明在实验课进行。酸碱指示剂是一类有机弱酸或弱碱，自身的酸型 HIn 与碱型 $\\mathrm{In^-}$ 呈现不同颜色，$\\mathrm{HIn}+\\mathrm{H_2O}\\rightleftharpoons\\mathrm{H_3O^+}+\\mathrm{In^-}$，颜色转变取决于比值 $c^{eq}(\\mathrm{HIn})/c^{eq}(\\mathrm{In^-})$：比值 ≥10 显酸色、≤1/10 显碱色、等于 1 显中间色。由此得理论变色点 $\\mathrm{pH}=\\mathrm{p}K_{HIn}^\\theta$，理论变色范围 $\\mathrm{pH}=\\mathrm{p}K_{HIn}^\\theta\\pm1$。常用指示剂：甲基橙 3.1～4.4（红～黄）、甲基红 4.4～6.2（红～黄）、中性红 6.8～8.0（红～橙黄）、酚酞 8.0～9.6（无～红）、百里酚酞 9.4～10.6（无～蓝）、溴甲酚绿 4.0～5.6（黄～蓝）、溴酚蓝 3.0～4.6（黄～紫）。课件例 3-11 用「半中和」的思路测一元弱酸的解离常数：先用 NaOH 把弱酸全部中和成 $\\mathrm{A^-}$，再用 HCl 回滴一半，使 $c(\\mathrm{HA})=c(\\mathrm{A^-})$，此时 pH 就等于 $\\mathrm{p}K_a^\\theta$。",
+      "syntaxCard": {
+        "title": "指示剂的变色范围",
+        "syntax": "$\\mathrm{pH}=\\mathrm{p}K_{HIn}^\\theta\\pm1$；变色点 $\\mathrm{pH}=\\mathrm{p}K_{HIn}^\\theta$",
+        "breakdown": [
+          { "part": "$\\mathrm{p}K_{HIn}^\\theta$", "meaning": "指示剂自身的解离常数负对数，决定变色点位置" },
+          { "part": "±1", "meaning": "颜色明显变化所需的 pH 区间，由 $c(\\mathrm{HIn})/c(\\mathrm{In^-})$ 在 1/10～10 之间决定" },
+          { "part": "酸色 / 碱色", "meaning": "比值大显酸型颜色，比值小显碱型颜色" },
+          { "part": "选择原则", "meaning": "指示剂的变色范围要落在滴定突跃之内" }
+        ]
+      },
+      "keyRules": [
+        "指示剂是弱酸或弱碱，酸型与碱型颜色不同，颜色随 pH 改变。",
+        "变色点 $\\mathrm{pH}=\\mathrm{p}K_{HIn}^\\theta$，变色范围约 $\\mathrm{p}K_{HIn}^\\theta\\pm1$。",
+        "指示剂的选择要看变色范围是否落在滴定突跃内，不能只看颜色好看。",
+        "半中和法中 $c(\\mathrm{HA})=c(\\mathrm{A^-})$ 时 $\\mathrm{pH}=\\mathrm{p}K_a^\\theta$，这是测 $K_a$ 的简便方法。",
+        "指示剂用量要少，过量会消耗滴定剂并影响变色。"
+      ],
+      "codeDemo": {
+        "title": "半中和法测一元弱酸的 Ka（例 3-11）",
+        "code": "用 0.1000 mol·L⁻¹ NaOH 滴定某一元弱酸，用去 36.12 mL，此时弱酸全部变成 $\\mathrm{A^-}$：\n$$n(\\mathrm{A^-})=0.1000\\times0.03612=3.612\\times10^{-3}\\ \\mathrm{mol}$$\n再加入 18.06 mL 0.1000 mol·L⁻¹ HCl：\n$$n(\\mathrm{HCl})=0.1000\\times0.01806=1.806\\times10^{-3}\\ \\mathrm{mol}$$\n一半的 $\\mathrm{A^-}$ 被转回 $\\mathrm{HA}$：$n(\\mathrm{HA})=1.806\\times10^{-3}$，$n(\\mathrm{A^-})=1.806\\times10^{-3}$\n$$c(\\mathrm{HA})=c(\\mathrm{A^-})\\ \\Rightarrow\\ \\mathrm{pH}=\\mathrm{p}K_a^\\theta=4.92$$\n$$K_a^\\theta=10^{-4.92}=1.2\\times10^{-5}$$",
+        "expectedOutput": "c(HA)=c(A⁻)，pKa=4.92，Ka=1.2×10⁻⁵",
+        "lineByLine": [
+          "NaOH 的物质的量等于样品中一元弱酸的物质的量，3.612×10⁻³ mol。",
+          "加入的 HCl 恰好是 NaOH 的一半（18.06 对 36.12 mL），所以把一半 $\\mathrm{A^-}$ 转成 $\\mathrm{HA}$。",
+          "此时 $\\mathrm{HA}$ 与 $\\mathrm{A^-}$ 浓度相等，缓冲公式中比值为 1，pH 直接等于 $\\mathrm{p}K_a^\\theta$。",
+          "由 pH=4.92 反算 $K_a^\\theta=1.2\\times10^{-5}$，与醋酸的 1.76×10⁻⁵ 同量级。"
+        ]
+      },
+      "cautionBox": {
+        "title": "把指示剂的变色点当成滴定终点",
+        "wrongCode": "滴定用酚酞，看到变色就说明恰好中和完全",
+        "rightCode": "指示剂在 $\\mathrm{p}K_{HIn}^\\theta\\pm1$ 范围内变色，终点与化学计量点会有偏差，要选变色范围落在突跃内的指示剂",
+        "why": "变色点由指示剂自身 $K_{HIn}^\\theta$ 决定，与反应的化学计量点不一定重合。选错指示剂会带来系统误差。"
+      }
+    },
+    {
+      "id": "dahua-ch03-s10",
+      "title": "难溶电解质的多相离子平衡与溶度积",
+      "concept": "一定温度下达到溶解平衡时，一定量溶剂中含有的溶质质量叫溶解度；大于 1 g/100 g 水为易溶，小于 0.01 g/100 g 水为难溶。难溶电解质 $\\mathrm{M}_m\\mathrm{A}_n(s)\\rightleftharpoons m\\mathrm{M}^{n+}(aq)+n\\mathrm{A}^{m-}(aq)$ 的平衡常数叫标准溶度积 $K_{sp}^\\theta=\\{c^{eq}(\\mathrm{M}^{n+})/c^\\theta\\}^m\\{c^{eq}(\\mathrm{A}^{m-})/c^\\theta\\}^n$，它表示难溶电解质的溶解能力，只与物质本性和温度有关，且 $\\Delta_rG_m^\\theta=-RT\\ln K_{sp}^\\theta$。溶解度 $s$ 与 $K_{sp}^\\theta$ 的换算随类型而变：AB 型 $s=\\sqrt{K_{sp}^\\theta}$；A₂B 或 AB₂ 型 $s=\\sqrt[3]{K_{sp}^\\theta/4}$；A₃B₂ 型 $s=\\sqrt[5]{K_{sp}^\\theta/108}$。同类型难溶电解质可以直接用 $K_{sp}^\\theta$ 比较溶解度，不同类型必须先算出 $s$ 再比较。溶度积规则用离子积 $Q_c$ 与 $K_{sp}^\\theta$ 比较：$Q_c>K_{sp}^\\theta$ 生成沉淀，$Q_c=K_{sp}^\\theta$ 饱和，$Q_c<K_{sp}^\\theta$ 沉淀溶解或未饱和。同离子效应使溶解度降低，盐效应使溶解度增大；离子浓度小于 10⁻⁵ mol·L⁻¹ 视为沉淀完全；分步沉淀时所需沉淀剂浓度小的离子先沉淀；沉淀转化向生成更难溶沉淀的方向进行。",
+      "syntaxCard": {
+        "title": "溶度积与溶解度",
+        "syntax": "$K_{sp}^\\theta=\\{c^{eq}(\\mathrm{M}^{n+})/c^\\theta\\}^m\\{c^{eq}(\\mathrm{A}^{m-})/c^\\theta\\}^n$；AB：$s=\\sqrt{K_{sp}^\\theta}$；AB₂：$s=\\sqrt[3]{K_{sp}^\\theta/4}$",
+        "breakdown": [
+          { "part": "$K_{sp}^\\theta$", "meaning": "标准溶度积，无量纲，只与物质本性和温度有关" },
+          { "part": "$s$", "meaning": "溶解度，单位 mol·L⁻¹，与 $K_{sp}^\\theta$ 的换算关系随化学式类型而变" },
+          { "part": "$Q_c$", "meaning": "任意状态的离子积，形式同 $K_{sp}^\\theta$" },
+          { "part": "$Q_c$ 与 $K_{sp}^\\theta$", "meaning": "$Q_c>K_{sp}^\\theta$ 生成沉淀；等于则饱和；小于则溶解或未饱和" }
+        ]
+      },
+      "keyRules": [
+        "$K_{sp}^\\theta$ 与 $\\Delta_rG_m^\\theta$ 的关系：$\\Delta_rG_m^\\theta=-RT\\ln K_{sp}^\\theta$。",
+        "AB 型 $s=\\sqrt{K_{sp}^\\theta}$，AB₂ 型 $s=\\sqrt[3]{K_{sp}^\\theta/4}$，A₃B₂ 型 $s=\\sqrt[5]{K_{sp}^\\theta/108}$。",
+        "同类型可直接比较 $K_{sp}^\\theta$，不同类型必须算 $s$。",
+        "溶度积规则：$Q_c>K_{sp}^\\theta$ 生成沉淀，$Q_c<K_{sp}^\\theta$ 沉淀溶解。",
+        "同离子效应降低溶解度，盐效应增大溶解度，前者是主要的。",
+        "离子浓度降到 10⁻⁵ mol·L⁻¹ 以下视为沉淀完全；分步沉淀按所需沉淀剂浓度从小到大依次析出。"
+      ],
+      "codeDemo": {
+        "title": "由 Ksp 算 AgCl 与 Ag₂CrO₄ 的溶解度（例 3-12）",
+        "code": "$K_{sp}^\\theta(\\mathrm{AgCl})=1.80\\times10^{-10}$，AB 型：\n$$s(\\mathrm{AgCl})=\\sqrt{1.80\\times10^{-10}}=1.34\\times10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$K_{sp}^\\theta(\\mathrm{Ag_2CrO_4})=1.1\\times10^{-12}$，A₂B 型，$c(\\mathrm{Ag^+})=2s$、$c(\\mathrm{CrO_4^{2-}})=s$：\n$$K_{sp}^\\theta=(2s)^2s=4s^3\\ \\Rightarrow\\ s=\\sqrt[3]{\\frac{1.1\\times10^{-12}}{4}}=6.5\\times10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$$",
+        "expectedOutput": "s(AgCl)=1.34×10⁻⁵ mol·L⁻¹，s(Ag₂CrO₄)=6.5×10⁻⁵ mol·L⁻¹；Ag₂CrO₄ 的 Ksp 更小但溶解度更大",
+        "lineByLine": [
+          "AgCl 是 AB 型，$K_{sp}^\\theta=s^2$，直接开平方。",
+          "$\\mathrm{Ag_2CrO_4}$ 是 A₂B 型，$c(\\mathrm{Ag^+})=2s$、$c(\\mathrm{CrO_4^{2-}})=s$，所以 $K_{sp}^\\theta=4s^3$。",
+          "开立方得 $6.5\\times10^{-5}$，比 AgCl 的溶解度大近 5 倍。",
+          "这个例子说明不同类型的难溶电解质不能用 $K_{sp}^\\theta$ 直接比较溶解度。"
+        ]
+      },
+      "cautionBox": {
+        "title": "直接用 Ksp 比较不同类型的溶解度",
+        "wrongCode": "$K_{sp}^\\theta(\\mathrm{Ag_2CrO_4})=1.1\\times10^{-12}<K_{sp}^\\theta(\\mathrm{AgCl})=1.80\\times10^{-10}$，所以 $\\mathrm{Ag_2CrO_4}$ 更难溶",
+        "rightCode": "算出溶解度再比：$s(\\mathrm{Ag_2CrO_4})=6.5\\times10^{-5}>s(\\mathrm{AgCl})=1.34\\times10^{-5}$，$\\mathrm{Ag_2CrO_4}$ 反而更易溶",
+        "why": "$K_{sp}^\\theta$ 的表达式中各离子浓度带有不同的方次，溶解度的换算关系不同。类型不同时 $K_{sp}^\\theta$ 的大小不能直接对应溶解度的大小。"
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "dahua-ch03-we1",
+      "title": "例题 1：一元弱酸溶液的 pH 与解离度",
+      "difficulty": "入门",
+      "source": "AI 作答，依据课件 第3章 p23 例 3-3",
+      "problemStatement": "298.15 K 时 $K_a^\\theta(\\mathrm{HAc})=1.76\\times10^{-5}$，求 0.10 mol·L⁻¹ $\\mathrm{HAc}$ 溶液中 $\\mathrm{H^+}$、$\\mathrm{Ac^-}$ 的浓度与溶液的 pH 值。",
+      "thinkingSteps": [
+        "考点：一元弱酸的解离平衡与近似条件。",
+        "先算 $c/K_a^\\theta$，判断能否用 $c(\\mathrm{H^+})=\\sqrt{cK_a^\\theta}$。",
+        "$K_a^\\theta(\\mathrm{HAc})\\gg K_w^\\theta=1.0\\times10^{-14}$，可以忽略水的解离。",
+        "由化学计量关系 $c(\\mathrm{Ac^-})=c(\\mathrm{H^+})$。",
+        "pH 与解离度都由 $c(\\mathrm{H^+})$ 推出。"
+      ],
+      "code": "$\\dfrac{c}{K_a^\\theta}=\\dfrac{0.10}{1.76\\times10^{-5}}=5.7\\times10^{3}>400$\n$$c(\\mathrm{H^+})=\\sqrt{cK_a^\\theta}=\\sqrt{0.10\\times1.76\\times10^{-5}}=1.33\\times10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$$c(\\mathrm{Ac^-})=c(\\mathrm{H^+})=1.33\\times10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$$\\mathrm{pH}=-\\lg(1.33\\times10^{-3})=2.88$$\n$$\\alpha=\\frac{1.33\\times10^{-3}}{0.10}\\times100\\%=1.33\\%$$",
+      "sampleOutput": "c(H⁺)=c(Ac⁻)=1.33×10⁻³ mol·L⁻¹，pH=2.88，α=1.33%",
+      "codeWalkthrough": [
+        { "lines": "检验条件", "explanation": "$c/K_a^\\theta=5.7\\times10^3$，远大于 400，近似式可用。" },
+        { "lines": "c(H⁺)", "explanation": "开方时 $0.10\\times1.76\\times10^{-5}=1.76\\times10^{-6}$，开方得 $1.33\\times10^{-3}$。" },
+        { "lines": "c(Ac⁻)", "explanation": "$\\mathrm{HAc}$ 解离出一个 $\\mathrm{H^+}$ 就产生一个 $\\mathrm{Ac^-}$，两者浓度相等。" },
+        { "lines": "pH 与 α", "explanation": "pH 取负对数得 2.88；解离度是 $1.33\\times10^{-3}$ 占 0.10 的百分比，1.33%。" }
+      ],
+      "commonMistakes": [
+        "把 $c(\\mathrm{HAc})$ 的平衡浓度写成 $0.10-1.33\\times10^{-3}$ 再反复迭代；在 $\\alpha<5\\%$ 时没有必要。",
+        "用 pH $=\\lg c(\\mathrm{H^+})$，漏掉负号。",
+        "认为 $c(\\mathrm{Ac^-})\\ne c(\\mathrm{H^+})$，本题没有其他 $\\mathrm{H^+}$ 来源（忽略水的解离）。",
+        "把解离度算成 13.3%（小数点错位）。"
+      ],
+      "variationTip": "把浓度改成 0.010 mol·L⁻¹，$c/K_a^\\theta=568$ 仍大于 400，$c(\\mathrm{H^+})=4.2\\times10^{-4}$、pH=3.38、$\\alpha=4.2\\%$；若浓度降到 1.0×10⁻⁴ mol·L⁻¹，$c/K_a^\\theta$ 约 5.7，必须精确解二次方程。"
+    },
+    {
+      "id": "dahua-ch03-we2",
+      "title": "例题 2：加入同离子后 pH 与解离度的变化",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第3章 p35 例 3-7",
+      "problemStatement": "在 0.10 mol·L⁻¹ 的 $\\mathrm{HAc}$ 溶液中加入固体 $\\mathrm{NaAc}$，使其浓度为 0.20 mol·L⁻¹（假设加入后体积不变）。求加入前后溶液的 pH 值与 $\\mathrm{HAc}$ 的解离度。已知 $K_a^\\theta(\\mathrm{HAc})=1.76\\times10^{-5}$。",
+      "thinkingSteps": [
+        "考点：同离子效应与缓冲公式的雏形。",
+        "加入前按一元弱酸的近似式算。",
+        "加入后 $c(\\mathrm{Ac^-})$ 由外加盐决定，$c(\\mathrm{H^+})=K_a^\\theta c(\\mathrm{HAc})/c(\\mathrm{Ac^-})$。",
+        "解离度定义为已解离的 $\\mathrm{HAc}$ 浓度除以起始浓度。",
+        "比较两组结果，说明同离子效应使解离度大幅下降。"
+      ],
+      "code": "加入前：\n$$c(\\mathrm{H^+})=\\sqrt{0.10\\times1.76\\times10^{-5}}=1.33\\times10^{-3},\\quad\\mathrm{pH}=2.88,\\quad\\alpha=1.33\\%$$\n加入后设解离了 $y$，$c(\\mathrm{HAc})=0.10-y\\approx0.10$，$c(\\mathrm{Ac^-})=0.20+y\\approx0.20$：\n$$1.76\\times10^{-5}=\\frac{y(0.20+y)}{0.10-y}\\approx\\frac{y\\times0.20}{0.10}$$\n$$y=8.8\\times10^{-6},\\quad\\mathrm{pH}=-\\lg(8.8\\times10^{-6})=5.06$$\n$$\\alpha=\\frac{8.8\\times10^{-6}}{0.10}\\times100\\%=8.8\\times10^{-3}\\%$$",
+      "sampleOutput": "加入前 pH=2.88、α=1.33%；加入后 pH=5.06、α=8.8×10⁻³ %",
+      "codeWalkthrough": [
+        { "lines": "加入前", "explanation": "$c/K_a^\\theta=5682>400$，用简化式，pH=2.88。" },
+        { "lines": "近似处理", "explanation": "同离子存在时解离被强烈抑制，$y$ 远小于 0.10 和 0.20，可把平衡浓度近似为起始浓度。" },
+        { "lines": "解出 y", "explanation": "$y=K_a^\\theta\\times0.10/0.20=8.8\\times10^{-6}$，确实远小于 0.10，近似合理。" },
+        { "lines": "pH 与 α", "explanation": "pH=5.06，解离度 8.8×10⁻³ %，比加入前小约 150 倍。" }
+      ],
+      "commonMistakes": [
+        "加入后仍用 $\\sqrt{cK_a^\\theta}$，得到与加入前相同的 pH。",
+        "把 $c(\\mathrm{Ac^-})$ 只当成解离产生的 $y$，忘记外加的 0.20。",
+        "把解离度算成 $c(\\mathrm{H^+})/c(\\mathrm{Ac^-})$（分母应为弱酸的起始浓度）。",
+        "认为加 $\\mathrm{NaAc}$ 后溶液变碱性，pH 应大于 7；本题 pH 只有 5.06，仍是酸性。"
+      ],
+      "variationTip": "若把 $\\mathrm{NaAc}$ 浓度改成 0.010 mol·L⁻¹，$c(\\mathrm{H^+})=1.76\\times10^{-4}$、pH=3.75；$\\mathrm{Ac^-}$ 浓度越大，同离子效应越强，pH 越高。"
+    },
+    {
+      "id": "dahua-ch03-we3",
+      "title": "例题 3：缓冲溶液加少量强酸后的 pH",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第3章 p42 例 3-8",
+      "problemStatement": "在 50.00 mL $c(\\mathrm{NH_3})=0.150\\ \\mathrm{mol\\cdot L^{-1}}$、$c(\\mathrm{NH_4^+})=0.200\\ \\mathrm{mol\\cdot L^{-1}}$ 的缓冲溶液中，加入 1.00 mL 0.100 mol·L⁻¹ 的 $\\mathrm{HCl}$ 溶液。计算加入 $\\mathrm{HCl}$ 前后溶液的 pH 值。已知 $K_b^\\theta(\\mathrm{NH_3})=1.76\\times10^{-5}$。",
+      "thinkingSteps": [
+        "考点：缓冲溶液的 pH 计算，以及加入强酸后缓冲对的变化。",
+        "加入前直接用 $\\mathrm{pOH}=\\mathrm{p}K_b^\\theta-\\lg(c_{碱}/c_{共轭酸})$。",
+        "加入的 HCl 与 $\\mathrm{NH_3}$ 反应生成 $\\mathrm{NH_4^+}$：$\\mathrm{NH_3}$ 减少、$\\mathrm{NH_4^+}$ 增加，物质的量变化相等。",
+        "体积变为 51.00 mL，两种组分的浓度都要按新体积算。",
+        "再代缓冲公式，比较前后的 pH 变化。"
+      ],
+      "code": "加入前：$\\mathrm{p}K_b^\\theta=-\\lg(1.76\\times10^{-5})=4.75$\n$$\\mathrm{pOH}=4.75-\\lg\\frac{0.150}{0.200}=4.75+0.125=4.88,\\quad\\mathrm{pH}=9.12$$\n加入 1.00 mL HCl：$n(\\mathrm{HCl})=0.100\\times1.00=0.100\\ \\mathrm{mmol}$\n$n(\\mathrm{NH_3})=0.150\\times50.00-0.100=7.40\\ \\mathrm{mmol}$\n$n(\\mathrm{NH_4^+})=0.200\\times50.00+0.100=10.10\\ \\mathrm{mmol}$\n$$c(\\mathrm{NH_3})=\\frac{7.40}{51.00}=0.1451,\\quad c(\\mathrm{NH_4^+})=\\frac{10.10}{51.00}=0.1980$$\n$$\\mathrm{pOH}=4.75-\\lg\\frac{0.1451}{0.1980}=4.75+0.135=4.89,\\quad\\mathrm{pH}=9.11$$",
+      "sampleOutput": "加入前 pH=9.12，加入后 pH=9.11，只下降 0.01",
+      "codeWalkthrough": [
+        { "lines": "pKb", "explanation": "$-\\lg(1.76\\times10^{-5})=4.75$，是弱碱体系缓冲公式的核心参数。" },
+        { "lines": "加入前的比值", "explanation": "$c_{碱}/c_{共轭酸}=0.150/0.200=0.75$，$\\lg0.75=-0.125$，所以 pOH 比 pKb 大 0.125。" },
+        { "lines": "物质的量变化", "explanation": "HCl 0.100 mmol 全部与 $\\mathrm{NH_3}$ 反应，$\\mathrm{NH_3}$ 减少 0.100 mmol，$\\mathrm{NH_4^+}$ 增加 0.100 mmol。" },
+        { "lines": "新浓度与新 pH", "explanation": "按 51.00 mL 重算浓度，比值由 0.75 降到 0.733，pOH 只增大 0.01，pH 由 9.12 降到 9.11。" }
+      ],
+      "commonMistakes": [
+        "忘记体积由 50.00 mL 变为 51.00 mL，直接用物质的量当浓度。",
+        "把加入的 HCl 当成直接加到 $\\mathrm{NH_4^+}$ 上（应先与 $\\mathrm{NH_3}$ 反应）。",
+        "用 $\\mathrm{pH}=\\mathrm{p}K_b^\\theta-\\lg(\\cdot)$，混淆 $\\mathrm{p}K_a$ 与 $\\mathrm{p}K_b$。",
+        "认为缓冲溶液加酸后 pH 不变；实际会小幅下降，只是变化远小于纯水。"
+      ],
+      "variationTip": "若加入 10.00 mL 同样的 HCl，$\\mathrm{NH_3}$ 只剩 5.0 mmol 而 $\\mathrm{NH_4^+}$ 增至 12.0 mmol，比值降到 0.42，pH 会明显下降；加到把 $\\mathrm{NH_3}$ 耗尽，缓冲能力就消失了。"
+    },
+    {
+      "id": "dahua-ch03-we4",
+      "title": "例题 4：由溶度积算溶解度并比较难溶程度",
+      "difficulty": "常考",
+      "source": "AI 作答，依据课件 第3章 p60 例 3-12",
+      "problemStatement": "分别计算 298 K 时 $\\mathrm{AgCl}$ 和 $\\mathrm{Ag_2CrO_4}$ 的溶解度。已知 $K_{sp}^\\theta(\\mathrm{AgCl})=1.80\\times10^{-10}$，$K_{sp}^\\theta(\\mathrm{Ag_2CrO_4})=1.1\\times10^{-12}$。",
+      "thinkingSteps": [
+        "考点：溶解度与溶度积的换算，注意化学式类型。",
+        "$\\mathrm{AgCl}$ 是 AB 型：$c(\\mathrm{Ag^+})=c(\\mathrm{Cl^-})=s$，$K_{sp}^\\theta=s^2$。",
+        "$\\mathrm{Ag_2CrO_4}$ 是 A₂B 型：$c(\\mathrm{Ag^+})=2s$、$c(\\mathrm{CrO_4^{2-}})=s$，$K_{sp}^\\theta=4s^3$。",
+        "分别解出 $s$ 后比较，说明不同类型不能直接比 $K_{sp}^\\theta$。",
+        "前提是离子在溶液中不发生其他反应（不考虑水解、配位）。"
+      ],
+      "code": "$\\mathrm{AgCl}$：$K_{sp}^\\theta=s^2$\n$$s=\\sqrt{1.80\\times10^{-10}}=1.34\\times10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$\\mathrm{Ag_2CrO_4}$：$K_{sp}^\\theta=(2s)^2s=4s^3$\n$$s=\\sqrt[3]{\\frac{1.1\\times10^{-12}}{4}}=\\sqrt[3]{2.75\\times10^{-13}}=6.5\\times10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$$",
+      "sampleOutput": "s(AgCl)=1.34×10⁻⁵ mol·L⁻¹，s(Ag₂CrO₄)=6.5×10⁻⁵ mol·L⁻¹",
+      "codeWalkthrough": [
+        { "lines": "AgCl", "explanation": "AB 型，两种离子浓度都等于 $s$，$K_{sp}^\\theta=s^2$，开平方。" },
+        { "lines": "Ag₂CrO₄ 的浓度", "explanation": "每溶解 1 个 $\\mathrm{Ag_2CrO_4}$ 产生 2 个 $\\mathrm{Ag^+}$ 和 1 个 $\\mathrm{CrO_4^{2-}}$，所以银离子浓度是 $2s$。" },
+        { "lines": "开立方", "explanation": "$2.75\\times10^{-13}$ 开立方得 $6.5\\times10^{-5}$，可回代验证 $(2\\times6.5\\times10^{-5})^2\\times6.5\\times10^{-5}=1.1\\times10^{-12}$。" },
+        { "lines": "比较", "explanation": "$K_{sp}^\\theta$ 小的 $\\mathrm{Ag_2CrO_4}$ 溶解度反而大，说明类型不同不能直接比 $K_{sp}^\\theta$。" }
+      ],
+      "commonMistakes": [
+        "对 $\\mathrm{Ag_2CrO_4}$ 也用 $s=\\sqrt{K_{sp}^\\theta}$，得到 $1.05\\times10^{-6}$ 的错误结果。",
+        "把 $K_{sp}^\\theta$ 表达式写成 $c(\\mathrm{Ag^+})c(\\mathrm{CrO_4^{2-}})$，漏掉银离子的平方。",
+        "由 $K_{sp}^\\theta$ 的大小直接判断「更难溶」，没有换算成 $s$。",
+        "忘记溶解度单位是 mol·L⁻¹，与 g/100 g 水的溶解度混用。"
+      ],
+      "variationTip": "若把 $\\mathrm{Ag_2CrO_4}$ 换成 $\\mathrm{Ag_2S}$（$K_{sp}^\\theta=6.3\\times10^{-50}$），$s=\\sqrt[3]{1.6\\times10^{-50}}$ 约 $2.5\\times10^{-17}$，比 AgCl 难溶得多；同一个 A₂B 型公式可以反复使用。"
+    },
+    {
+      "id": "dahua-ch03-we5",
+      "title": "例题 5：判断沉淀能否生成并求抑制沉淀所需的 NH₄Cl 用量",
+      "difficulty": "综合压轴",
+      "source": "AI 作答，依据课件 第3章 p68 例 3-14",
+      "problemStatement": "在 0.20 L 0.50 mol·L⁻¹ $\\mathrm{MgCl_2}$ 溶液中加入等体积的 0.10 mol·L⁻¹ 氨水。(1) 通过计算判断能否产生 $\\mathrm{Mg(OH)_2}$ 沉淀；(2) 为了不使 $\\mathrm{Mg(OH)_2}$ 沉淀析出，加入 $\\mathrm{NH_4Cl}(s)$ 的质量最低为多少（设加入后溶液体积不变）？已知 $K_b^\\theta(\\mathrm{NH_3\\cdot H_2O})=1.8\\times10^{-5}$，$K_{sp}^\\theta(\\mathrm{Mg(OH)_2})=5.1\\times10^{-12}$。",
+      "thinkingSteps": [
+        "考点：溶度积规则、弱碱的 $c(\\mathrm{OH^-})$ 计算、同离子抑制沉淀。",
+        "等体积混合后体积加倍，$\\mathrm{Mg^{2+}}$ 与 $\\mathrm{NH_3}$ 的浓度都减半。",
+        "先用 $c(\\mathrm{OH^-})=\\sqrt{cK_b^\\theta}$ 算氨水提供的 $\\mathrm{OH^-}$，再算 $Q_c$ 与 $K_{sp}^\\theta$ 比较。",
+        "第 (2) 问由 $Q_c\\le K_{sp}^\\theta$ 反解允许的最大 $c(\\mathrm{OH^-})$，再由缓冲公式求所需 $c(\\mathrm{NH_4^+})$。",
+        "由浓度乘体积得物质的量，再乘摩尔质量得质量。"
+      ],
+      "code": "混合后：$c(\\mathrm{Mg^{2+}})=0.25\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\mathrm{NH_3})=0.050\\ \\mathrm{mol\\cdot L^{-1}}$\n(1) $c/\\sqrt{K_b^\\theta}$ 检验：$c/K_b^\\theta=0.050/1.8\\times10^{-5}=2.8\\times10^{3}>400$\n$$c(\\mathrm{OH^-})=\\sqrt{0.050\\times1.8\\times10^{-5}}=9.5\\times10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$$Q_c=0.25\\times(9.5\\times10^{-4})^2=2.3\\times10^{-7}>K_{sp}^\\theta=5.1\\times10^{-12}$$\n有 $\\mathrm{Mg(OH)_2}$ 沉淀生成。\n(2) 不产生沉淀要求 $c(\\mathrm{Mg^{2+}})c^2(\\mathrm{OH^-})\\le K_{sp}^\\theta$：\n$$c(\\mathrm{OH^-})\\le\\sqrt{\\frac{5.1\\times10^{-12}}{0.25}}=4.5\\times10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$$\n弱碱-共轭酸缓冲：$c(\\mathrm{OH^-})=K_b^\\theta\\dfrac{c(\\mathrm{NH_3})}{c(\\mathrm{NH_4^+})}$\n$$c(\\mathrm{NH_4^+})=\\frac{1.8\\times10^{-5}\\times0.050}{4.5\\times10^{-6}}=0.20\\ \\mathrm{mol\\cdot L^{-1}}$$\n$$n(\\mathrm{NH_4Cl})=0.20\\times0.40=0.080\\ \\mathrm{mol},\\quad m=0.080\\times53.49=4.3\\ \\mathrm{g}$$",
+      "sampleOutput": "(1) Qc=2.3×10⁻⁷ ≫ Ksp，有沉淀；(2) 至少加入约 4.3 g NH₄Cl",
+      "codeWalkthrough": [
+        { "lines": "混合后浓度", "explanation": "等体积混合，体积由 0.20 L 变为 0.40 L，两种溶质的浓度都减半。" },
+        { "lines": "c(OH⁻)", "explanation": "氨水是弱碱，$c/K_b^\\theta$ 远大于 400，用 $\\sqrt{cK_b^\\theta}$。" },
+        { "lines": "Qc 比较", "explanation": "$Q_c=2.3\\times10^{-7}$ 比 $K_{sp}^\\theta$ 大 5 个数量级，必然生成沉淀。" },
+        { "lines": "允许的 c(OH⁻)", "explanation": "由 $Q_c\\le K_{sp}^\\theta$ 反解，$c(\\mathrm{OH^-})$ 必须降到 $4.5\\times10^{-6}$ 以下。" },
+        { "lines": "所需 NH₄⁺", "explanation": "用缓冲公式，$c(\\mathrm{OH^-})$ 由 $9.5\\times10^{-4}$ 降到 $4.5\\times10^{-6}$，需要 $c(\\mathrm{NH_4^+})$ 达到 0.20 mol·L⁻¹。" },
+        { "lines": "质量", "explanation": "0.20 mol·L⁻¹×0.40 L=0.080 mol，乘 $M(\\mathrm{NH_4Cl})=53.49$ 得 4.3 g。" }
+      ],
+      "commonMistakes": [
+        "混合后忘记体积加倍，$\\mathrm{Mg^{2+}}$ 仍用 0.50 mol·L⁻¹。",
+        "用 $\\mathrm{MgCl_2}$ 的浓度直接当 $c(\\mathrm{Mg^{2+}})$ 而不考虑混合稀释。",
+        "第 (2) 问用 $c(\\mathrm{OH^-})=\\sqrt{cK_b^\\theta}$ 反解，忽略了加入 $\\mathrm{NH_4Cl}$ 后体系变成缓冲溶液。",
+        "把所需 $\\mathrm{NH_4Cl}$ 的物质的量乘 0.20 L（混合前的体积）而不是 0.40 L。"
+      ],
+      "variationTip": "若氨水浓度改为 0.010 mol·L⁻¹，$c(\\mathrm{OH^-})$ 降到 $3.0\\times10^{-4}$，$Q_c=2.3\\times10^{-8}$ 仍大于 $K_{sp}^\\theta$，还是要加 $\\mathrm{NH_4Cl}$；若把 $\\mathrm{Mg^{2+}}$ 浓度降到 0.010 mol·L⁻¹ 以下，则可能不加也会不沉淀。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "依数性",
+      "snippet": "$\\Delta T_b=K_bb_B$，$\\Delta T_f=K_fb_B$，$\\Pi=cRT$",
+      "note": "只适用于难挥发非电解质稀溶液；$b_B$ 的分母是溶剂质量"
+    },
+    {
+      "label": "共轭酸碱对",
+      "snippet": "$K_a^\\theta\\cdot K_b^\\theta=K_w^\\theta=1.0\\times10^{-14}$",
+      "note": "质子理论中 $\\mathrm{NH_4^+}$ 是酸、$\\mathrm{Ac^-}$ 是碱"
+    },
+    {
+      "label": "一元弱酸",
+      "snippet": "$c(\\mathrm{H^+})=\\sqrt{cK_a^\\theta}$（$c/K_a^\\theta>400$）",
+      "note": "$\\alpha\\approx\\sqrt{K_a^\\theta/c}$；稀释使 $\\alpha$ 增大"
+    },
+    {
+      "label": "多元弱酸",
+      "snippet": "$c(\\mathrm{H^+})\\approx\\sqrt{cK_{a1}^\\theta}$，$c(\\mathrm{S^{2-}})\\approx K_{a2}^\\theta$",
+      "note": "比较强弱只看 $K_{a1}^\\theta$"
+    },
+    {
+      "label": "缓冲溶液",
+      "snippet": "$\\mathrm{pH}=\\mathrm{p}K_a^\\theta-\\lg(c_{酸}/c_{碱})$",
+      "note": "缓冲范围 $\\mathrm{p}K_a^\\theta\\pm1$；比值越接近 1 能力越强"
+    },
+    {
+      "label": "溶度积",
+      "snippet": "AB：$s=\\sqrt{K_{sp}^\\theta}$；AB₂：$s=\\sqrt[3]{K_{sp}/4}$",
+      "note": "$Q_c>K_{sp}$ 生成沉淀；不同类型不能直接比 $K_{sp}$"
+    }
+  ]
+}

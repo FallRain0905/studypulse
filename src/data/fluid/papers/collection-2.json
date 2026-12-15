@@ -1,0 +1,166 @@
+{
+  "paperId": "collection-2",
+  "title": "《流体力学》题集 2 · 物性、静力学与运动学计算（第 1–3 章）",
+  "totalScore": 160,
+  "durationMinutes": 90,
+  "sections": [
+    {
+      "id": "calc",
+      "no": "一",
+      "name": "计算与推导题",
+      "type": "subjective",
+      "each": 10,
+      "total": 160,
+      "questions": [
+        {
+          "id": "fluid-collection-2-q1",
+          "chapter": 1,
+          "type": "subjective",
+          "stem": "一块可动平板与另一块不动平板之间充满某种牛顿液体，两板相互平行，它们之间的距离 $h = 0.5\\ \\mathrm{mm}$。若可动平板以 $v = 0.25\\ \\mathrm{m/s}$ 的水平速度向右匀速移动，为了维持这个速度需要每平方米面积上的作用力为 $2\\ \\mathrm{N}$，求这两平板间液体的动力粘度 $\\mu$。",
+          "referenceAnswer": "1. 统一国际单位制已知量：\n   板间距 $h = 0.5\\ \\mathrm{mm} = 0.5\\times 10^{-3}\\ \\mathrm{m}$，可动平板速度 $v = 0.25\\ \\mathrm{m/s}$，剪切应力 $\\tau = 2\\ \\mathrm{N/m^2} = 2\\ \\mathrm{Pa}$。\n2. 平行平板狭缝间液体速度呈线性分布（固定板处 $u = 0$，可动板处 $u = v$），速度梯度为：\n$$\\frac{\\mathrm{d}u}{\\mathrm{d}y} = \\frac{v}{h} = \\frac{0.25}{0.5\\times 10^{-3}} = 5\\times 10^2\\ \\mathrm{s}^{-1}$$\n3. 由牛顿内摩擦定律 $\\tau = \\mu\\dfrac{\\mathrm{d}u}{\\mathrm{d}y}$，解得液体的动力粘度：\n$$\\mu = \\frac{\\tau}{\\mathrm{d}u/\\mathrm{d}y} = \\frac{2}{5\\times 10^2} = 4\\times 10^{-3}\\ \\mathrm{Pa\\cdot s}\\quad (\\text{即 } 4\\ \\mathrm{mPa\\cdot s}\\text{ 或 } 4\\ \\mathrm{cP})$$",
+          "explanation": "本题考查牛顿内摩擦定律的直接应用与单位换算。易错点有二：(1) 单位换算时务必将毫米化为米（$0.5\\ \\mathrm{mm} = 5\\times 10^{-4}\\ \\mathrm{m}$），切勿错按厘米 $10^{-2}$ 换算；(2) 注意动力粘度 $\\mu = \\tau / (\\mathrm{d}u/\\mathrm{d}y)$ 的国际单位为 $\\mathrm{Pa\\cdot s}$（原课件将结果单位误印作 $\\mathrm{Pa/s}$，实际应为 $\\mathrm{Pa\\cdot s}$）。",
+          "source": "第 1 章 流体及主要性质 · §1.3 课堂练习（原课件附解答，已修正单位笔误）"
+        },
+        {
+          "id": "fluid-collection-2-q2",
+          "chapter": 1,
+          "type": "subjective",
+          "stem": "一块上平板以匀速 $u_0$ 水平向右运动，其与固定的下平板之间充满两种互不相溶的牛顿液体（上层液体厚度为 $h_1$、动力粘度为 $\\mu_1$；下层液体厚度为 $h_2$、动力粘度为 $\\mu_2$），两液体间存在明显的水平相界面。假设两层流体内部的速度分布均为线性分布，试导出两液层相界面处的速度 $U_i$ 以及平板间流体内部的粘性切应力 $\\tau$（$\\tau$ 用 $u_0$、$\\mu_1$、$\\mu_2$、$h_1$、$h_2$ 表示）。",
+          "referenceAnswer": "设两液层水平相界面处的流体速度为 $U_i$（由无滑移条件，下板处 $u = 0$，上板处 $u = u_0$）。\n1. 在上、下两层流体中分别应用线性速度分布与牛顿内摩擦定律：\n   - 上层流体（速度从 $U_i$ 线性增至 $u_0$）：\n$$\\tau_1 = \\mu_1\\frac{u_0 - U_i}{h_1}$$\n   - 下层流体（速度从 $0$ 线性增至 $U_i$）：\n$$\\tau_2 = \\mu_2\\frac{U_i - 0}{h_2} = \\mu_2\\frac{U_i}{h_2}$$\n2. 在定常匀速剪切下，相界面两侧流体所受切应力大小相等、方向相反，满足切应力连续条件 $\\tau_1 = \\tau_2 = \\tau$：\n$$\\mu_1\\frac{u_0 - U_i}{h_1} = \\mu_2\\frac{U_i}{h_2}$$\n解得相界面速度 $U_i$：\n$$\\frac{\\mu_1}{h_1}u_0 = \\left(\\frac{\\mu_1}{h_1} + \\frac{\\mu_2}{h_2}\\right)U_i \\implies U_i = \\frac{\\mu_1 h_2}{\\mu_1 h_2 + \\mu_2 h_1}\\,u_0$$\n3. 将 $U_i$ 代回 $\\tau = \\mu_2\\dfrac{U_i}{h_2}$，得平板间流体内部的粘性切应力：\n$$\\tau = \\frac{\\mu_1\\mu_2}{\\mu_1 h_2 + \\mu_2 h_1}\\,u_0 = \\frac{u_0}{\\dfrac{h_1}{\\mu_1} + \\dfrac{h_2}{\\mu_2}}$$",
+          "explanation": "本题核心是分层剪切流中的「界面速度连续」与「界面切应力连续」两个衔接条件。由于 $\\mu_1 \\neq \\mu_2$，整体速度剖面在相界面处发生折转，切不可把两层当作总厚 $h_1+h_2$、平均粘度 $(\\mu_1+\\mu_2)/2$ 的单一流体处理。可用极限检验公式正确性：当 $\\mu_1=\\mu_2=\\mu$ 时，退化为单层公式 $\\tau = \\mu u_0/(h_1+h_2)$ 且 $U_i = h_2 u_0/(h_1+h_2)$。",
+          "source": "第 1 章 流体及主要性质 · §1.3 课后作业（AI 独立演算；原课件未附答案）"
+        },
+        {
+          "id": "fluid-collection-2-q3",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "一 U 形开口连通管中盛有两种互不相溶的静止液体，左右两管顶部均与大气相通（液面压强 $p_{01} = p_{02} = p_a$）。左管上层为密度 $\\rho_1$ 的液体，液柱高度为 $h_1$；左管两种液体的水平交界面 $A$ 以下及右管全部为密度 $\\rho_2$ 的液体，右管液面距水平面 $A$ 的高度为 $h_2$。已知 $h_1$ 与 $h_2$，求两液体的密度比 $\\rho_1 / \\rho_2$。",
+          "referenceAnswer": "1. 过左管两种液体交界面作水平等压辅助面 $A$，该水平面下方及右管均连通同一种均质静止液体（密度 $\\rho_2$）。\n2. 分别从左、右两管液面出发，由重力场水静力学基本方程 $p = p_0 + \\rho g h$ 写出平面 $A$ 处左右两支的静压强：\n   - 左管在面 $A$ 处的压强：$p_{\\text{左}} = p_{01} + \\rho_1 g h_1$\n   - 右管在面 $A$ 处的压强：$p_{\\text{右}} = p_{02} + \\rho_2 g h_2$\n3. 根据连通器原理（均质、连通、同种静止流体同一水平面压强相等），有 $p_{\\text{左}} = p_{\\text{右}}$：\n$$p_{01} + \\rho_1 g h_1 = p_{02} + \\rho_2 g h_2$$\n4. 因两端均通向大气压，$p_{01} = p_{02} = p_a$，消去 $p_a$ 与重力加速度 $g$ 得：\n$$\\rho_1 g h_1 = \\rho_2 g h_2 \\implies \\frac{\\rho_1}{\\rho_2} = \\frac{h_2}{h_1}$$",
+          "explanation": "本题考察水静力学基本方程与连通器原理。等压辅助面必须选在左管两种液体的分界面 $A$ 处（因为面 $A$ 及其下方全由同一种液体 $\\rho_2$ 连通），不能选在 $A$ 面以上左右液体不同的位置。另外，产生相同静压差时，液体密度越大所需液柱高度越短，故密度比与高度比成反比。",
+          "source": "第 2 章 流体静力学 · §2.3 课堂例题（附原课件解答）"
+        },
+        {
+          "id": "fluid-collection-2-q4",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "某多 U 型管测压装置连接盛水的容器 $A$ 与盛空气的容器 $B$。已知容器 $A$ 内水面的表压（相对压强）为 $0.25\\ \\mathrm{at}$；自容器 $A$ 水面向下经水柱（垂直总高度分为上段 $h = 500\\ \\mathrm{mm}$ 与下段 $h_1 = 200\\ \\mathrm{mm}$）连至第 1 个 U 型水银管的左支汞面 1，底部水银向右连通至更高的右支汞面 2（液面 2 高于液面 1，高差为 $h_1 = 200\\ \\mathrm{mm}$）；液面 2 上方接入充有酒精（相对密度 $S_{\\text{酒精}} = 0.8$）的倒 U 型管，经右支向下连通至更低的液面 3（液面 3 低于液面 2，高差为 $h_2 = 250\\ \\mathrm{mm}$）；液面 3 经第 2 个底部 U 型水银管向右连通至更高的液面 4（液面 4 高于液面 3，高差为 $h_3 = 300\\ \\mathrm{mm}$），液面 4 上方连通容器 $B$ 中的空气。隐含条件：水银的相对密度为 $13.6$，忽略空气重度。求容器 $B$ 中空气压强 $p_B$。",
+          "referenceAnswer": "1. 确定基准重度与已知参数（按课程单位换算 $1\\ \\mathrm{at} = 9.8\\times 10^4\\ \\mathrm{Pa} = 10\\ \\mathrm{m}$ 水柱，对应 $g = 9.8\\ \\mathrm{m/s^2}$）：\n   - 水的重度 $\\gamma_{\\text{水}} = 9800\\ \\mathrm{N/m^3}$；\n   - 酒精重度 $\\gamma_{\\text{酒精}} = 0.8\\times 9800 = 7840\\ \\mathrm{N/m^3}$；\n   - 水银重度 $\\gamma_{\\text{Hg}} = 13.6\\times 9800 = 133280\\ \\mathrm{N/m^3}$；\n   - 容器 $A$ 水面表压 $p_A = 0.25\\times 9.8\\times 10^4 = 24500\\ \\mathrm{Pa}$；\n   - 高度参数：$h = 0.50\\ \\mathrm{m}$，$h_1 = 0.20\\ \\mathrm{m}$，$h_2 = 0.25\\ \\mathrm{m}$，$h_3 = 0.30\\ \\mathrm{m}$。\n2. 沿第 1 个 U 型水银管从 $A$ 追踪至液面 2（面 1 低于面 2 高度 $h_1$）：\n   - 容器 $A$ 水面距液面 1 的垂直水柱总高为 $h + h_1 = 0.70\\ \\mathrm{m}$，故面 1 处表压：\n$$p_1 = p_A + \\gamma_{\\text{水}}(h + h_1) = 24500 + 9800\\times 0.70 = 24500 + 6860 = 31360\\ \\mathrm{Pa}$$\n   - 过面 1 作等压辅助线至右支同一水平高度，再向上升高 $h_1 = 0.20\\ \\mathrm{m}$ 至面 2：\n$$p_2 = p_1 - \\gamma_{\\text{Hg}} h_1 = 31360 - 133280\\times 0.20 = 31360 - 26656 = 4704\\ \\mathrm{Pa}$$\n3. 沿倒 U 型酒精管追踪至液面 3（液面 3 低于液面 2 高度 $h_2$，同种酒精顶弯高差互相抵消）：\n$$p_3 = p_2 + \\gamma_{\\text{酒精}} h_2 = 4704 + 7840\\times 0.25 = 4704 + 1960 = 6664\\ \\mathrm{Pa}$$\n4. 沿第 2 个 U 型水银管追踪至液面 4 及容器 $B$（液面 4 高于液面 3 高度 $h_3$，忽略空气重度则 $p_B = p_4$）：\n$$p_B = p_3 - \\gamma_{\\text{Hg}} h_3 = 6664 - 133280\\times 0.30 = 6664 - 39984 = -33320\\ \\mathrm{Pa} = -33.32\\ \\mathrm{kPa}\\quad (\\text{表压})$$\n即容器 $B$ 中空气表压为 $-33.32\\ \\mathrm{kPa}$（处于真空状态，真空度为 $33.32\\ \\mathrm{kPa}$；若已知当地大气压 $p_a$，则绝对压强 $p_{B,\\mathrm{ab}} = p_a - 33.32\\ \\mathrm{kPa}$）。",
+          "explanation": "多 U 型管测压计统一遵循「向下走加 $\\gamma\\Delta h$、向上走减 $\\gamma\\Delta h$、跨越同种连通静止流体水平面等压过渡」的准则。本题易错处在于：(1) 从容器 $A$ 到汞面 1 的水柱高差是两段之和 $h + h_1 = 0.70\\ \\mathrm{m}$；(2) 倒 U 型管虽向上弯折，但只要管内均为同种酒精，上升段与下降段高差恰好抵消，净压差只取决于 2、3 液面高差 $h_2$；(3) 工程大气压 $1\\ \\mathrm{at} = 9.8\\times 10^4\\ \\mathrm{Pa}$ 对应 $g = 9.8\\ \\mathrm{m/s^2}$（若取 $g = 9.81\\ \\mathrm{m/s^2}$ 且 $p_A = 24.5\\ \\mathrm{kPa}$，结果约为 $-33.38\\ \\mathrm{kPa}$）。",
+          "source": "第 2 章 流体静力学 · §2.4 课后作业（AI 独立演算；原课件未附答案）"
+        },
+        {
+          "id": "fluid-collection-2-q5",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "一盛有不可压缩液体（密度为 $\\rho$）的开口圆筒容器，以恒定角速度 $\\omega$ 绕其中心铅直轴旋转，液体随容器整体处于相对平衡状态（表面自由液面压强为 $p_0$）。试确定：(1) 容器中流体内静压强的分布规律；(2) 容器中流体内等压面方程及自由液面方程。",
+          "referenceAnswer": "1. 建立坐标系与确定单位质量力：\n   以自由液面最低点（旋转轴与自由液面交点）为坐标原点 $O(0,0,0)$，$z$ 轴沿中心轴竖直向上，$x, y$ 轴在水平面内相互垂直，任一质点到旋转轴的径向距离满足 $r^2 = x^2 + y^2$。\n   在随容器旋转的非惯性参照系中，质点受到沿径向向外的离心惯性力（离心加速度 $r\\omega^2$）和竖直向下的重力，单位质量力三分量为：\n$$f_x = \\omega^2 x,\\qquad f_y = \\omega^2 y,\\qquad f_z = -g$$\n2. 积分欧拉平衡微分方程全微分式求压强分布：\n$$\\mathrm{d}p = \\rho(f_x\\,\\mathrm{d}x + f_y\\,\\mathrm{d}y + f_z\\,\\mathrm{d}z) = \\rho(\\omega^2 x\\,\\mathrm{d}x + \\omega^2 y\\,\\mathrm{d}y - g\\,\\mathrm{d}z)$$\n   因液体不可压缩（$\\rho = \\text{const}$），直接积分得：\n$$p = \\rho\\left[\\frac{\\omega^2(x^2 + y^2)}{2} - gz\\right] + C = \\rho\\left(\\frac{\\omega^2 r^2}{2} - gz\\right) + C$$\n   代入原点边界条件 $O(0,0,0)$ 处 $p = p_0$，得 $C = p_0$，故容器内静压强分布规律为：\n$$p(r,z) = p_0 + \\rho\\left(\\frac{\\omega^2 r^2}{2} - gz\\right)$$\n   （若记点 $(r,z)$ 正上方自由液面高度为 $z_s = \\dfrac{\\omega^2 r^2}{2g}$，则该点距自由液面的铅垂沉没深度为 $h = z_s - z$，压强亦可写成 $p = p_0 + \\rho g h$。）\n3. 确定等压面方程与自由液面方程：\n   令 $\\mathrm{d}p = 0$（即 $p = \\text{const}$），得流体内等压面方程族：\n$$\\frac{\\omega^2 r^2}{2} - gz = C_1 \\implies z = \\frac{\\omega^2 r^2}{2g} + C' = \\frac{\\omega^2(x^2 + y^2)}{2g} + C'$$\n   这是一族以 $z$ 轴为对称轴、开口向上的共形旋转抛物面。自由液面即 $p = p_0$（过原点 $O$，$C' = 0$）的等压面，其方程为：\n$$z = \\frac{\\omega^2 r^2}{2g}$$",
+          "explanation": "相对静止问题应遵循「建坐标系 → 列重力与反向惯性力 → 代入欧拉全微分式 → 定压积分与定常数」步骤。注意离心惯性力沿径向向外（与向心加速度反向），故 $f_x = +\\omega^2 x$、$f_y = +\\omega^2 y$，切勿写成负号；原课件部分版本将角速度记作 $\\varpi$，此处统一记为 $\\omega$。",
+          "source": "第 2 章 流体静力学 · §2.5 课后作业（AI 独立演算；原课件未附答案）"
+        },
+        {
+          "id": "fluid-collection-2-q6",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "一倾斜放置的矩形闸门，与水平底板成 $\\alpha = 45^\\circ$ 倾角，闸门宽度 $b = 1\\ \\mathrm{m}$，底端抵在水平底板上，两面均受到静止水的压力作用：左侧水深 $H_1 = 4.5\\ \\mathrm{m}$，右侧水深 $H_2 = 2.5\\ \\mathrm{m}$。求作用在该矩形闸门上的静水总压力大小及合力作用点位置（以作用点距闸门底端的斜距 $l_0$ 表示）。",
+          "referenceAnswer": "1. 分别计算左、右两侧水的浸水斜长与受压面积：\n$$l_1 = \\frac{H_1}{\\sin 45^\\circ} = 4.5\\sqrt{2}\\ \\mathrm{m},\\qquad A_1 = b l_1 = 4.5\\sqrt{2}\\ \\mathrm{m^2}$$\n$$l_2 = \\frac{H_2}{\\sin 45^\\circ} = 2.5\\sqrt{2}\\ \\mathrm{m},\\qquad A_2 = b l_2 = 2.5\\sqrt{2}\\ \\mathrm{m^2}$$\n2. 求左、右两侧静水总压力及净总压力：\n   两侧形心淹没深度分别为 $h_{c1} = \\dfrac{H_1}{2}$、$h_{c2} = \\dfrac{H_2}{2}$，由平面总压力公式 $P = \\rho g h_c A$：\n$$P_1 = \\rho g\\frac{H_1}{2}\\cdot\\frac{b H_1}{\\sin 45^\\circ} = \\frac{\\rho g b H_1^2}{2\\sin 45^\\circ} = \\frac{4.5^2}{\\sqrt{2}}\\,\\rho g = \\frac{20.25}{\\sqrt{2}}\\,\\rho g$$\n$$P_2 = \\rho g\\frac{H_2}{2}\\cdot\\frac{b H_2}{\\sin 45^\\circ} = \\frac{\\rho g b H_2^2}{2\\sin 45^\\circ} = \\frac{2.5^2}{\\sqrt{2}}\\,\\rho g = \\frac{6.25}{\\sqrt{2}}\\,\\rho g$$\n   净总压力 $P$（垂直闸门指向右下方）：\n$$P = P_1 - P_2 = \\frac{20.25 - 6.25}{\\sqrt{2}}\\,\\rho g = 7\\sqrt{2}\\,\\rho g$$\n   取水 $\\rho = 1000\\ \\mathrm{kg/m^3}$、$g = 9.8\\ \\mathrm{m/s^2}$（即 $\\gamma = 9.8\\ \\mathrm{kN/m^3}$），得：\n$$P_1 \\approx 140.33\\ \\mathrm{kN},\\qquad P_2 \\approx 43.31\\ \\mathrm{kN},\\qquad P = 7\\sqrt{2}\\times 9.8 \\approx 97.02\\ \\mathrm{kN}$$\n   （若取 $g = 9.81\\ \\mathrm{m/s^2}$，则 $P \\approx 97.11\\ \\mathrm{kN}$。）\n3. 用合力矩定理求合力作用点位置（距闸门底端斜距 $l_0$）：\n   两侧自由液面均处于空气中，单侧压强沿闸门斜长呈三角形分布（顶部为 $0$，底部最大），故单侧压力中心距闸门底端斜距分别为：\n$$y_1 = \\frac{l_1}{3} = 1.5\\sqrt{2}\\ \\mathrm{m} \\approx 2.121\\ \\mathrm{m},\\qquad y_2 = \\frac{l_2}{3} = \\frac{5\\sqrt{2}}{6}\\ \\mathrm{m} \\approx 1.179\\ \\mathrm{m}$$\n   以闸门底端为矩心列力矩平衡方程 $P\\cdot l_0 = P_1\\cdot y_1 - P_2\\cdot y_2$：\n$$l_0 = \\frac{P_1\\cdot\\frac{l_1}{3} - P_2\\cdot\\frac{l_2}{3}}{P_1 - P_2} = \\frac{H_1^3 - H_2^3}{3\\sin 45^\\circ\\,(H_1^2 - H_2^2)} = \\frac{H_1^2 + H_1 H_2 + H_2^2}{3\\sin 45^\\circ\\,(H_1 + H_2)}$$\n   代入数值：\n$$l_0 = \\frac{4.5^2 + 4.5\\times 2.5 + 2.5^2}{3\\times(\\sqrt{2}/2)\\times(4.5 + 2.5)} = \\frac{37.75\\sqrt{2}}{21} \\approx 2.542\\ \\mathrm{m}$$\n   （对应作用点距水平底板的竖直高度为 $h_0 = l_0\\sin 45^\\circ = \\dfrac{37.75}{21} \\approx 1.798\\ \\mathrm{m}$。）",
+          "explanation": "本题考察倾斜矩形平面静水总压力及平行异向力合成的作用点求解。常见错误包括：(1) 计算浸水面积时漏除 $\\sin 45^\\circ$，错将铅垂水深直接当成斜面长度；(2) 对合力作用点误套 $\\frac{1}{3}(l_1 - l_2)$，必须对同一基准点（如闸门底端）列力矩平衡方程。结果检验：$l_0 \\approx 2.542\\ \\mathrm{m} > y_1 \\approx 2.121\\ \\mathrm{m}$，因为右侧水压主要抵消了闸门下部的压强，使剩余净压力重心相对左压力中心上移。",
+          "source": "第 2 章 流体静力学 · §2.6 课后作业（AI 独立演算；原课件未附答案）"
+        },
+        {
+          "id": "fluid-collection-2-q7",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "有一水平放置的圆形滚门置于水平河床上，垂直图面方向长度 $L = 1\\ \\mathrm{m}$，直径 $D = 4\\ \\mathrm{m}$（半径 $R = 2\\ \\mathrm{m}$），滚门两侧有静止水：上游（左侧）水深 $4\\ \\mathrm{m}$（自由液面与滚门顶端齐平），下游（右侧）水深 $2\\ \\mathrm{m}$（自由液面与滚门圆心齐平）。求作用在该圆形滚门上的总压力大小及作用线位置。",
+          "referenceAnswer": "1. 计算水平分力 $P_x$：\n   - 上游（左侧）受水曲面在铅垂面上的投影为高 $H_1 = 4\\ \\mathrm{m}$、宽 $L = 1\\ \\mathrm{m}$ 的矩形，形心水深 $h_{c1} = 2\\ \\mathrm{m}$：\n$$P_{x1} = \\rho g h_{c1} A_{x1} = \\rho g\\times 2\\times(4\\times 1) = 8\\rho g\\quad (\\text{水平向右})$$\n   - 下游（右侧）受水曲面在铅垂面上的投影为高 $H_2 = 2\\ \\mathrm{m}$、宽 $L = 1\\ \\mathrm{m}$ 的矩形，形心水深 $h_{c2} = 1\\ \\mathrm{m}$：\n$$P_{x2} = \\rho g h_{c2} A_{x2} = \\rho g\\times 1\\times(2\\times 1) = 2\\rho g\\quad (\\text{水平向左})$$\n   - 净水平分力（取 $\\rho = 1000\\ \\mathrm{kg/m^3},\\ g = 9.8\\ \\mathrm{m/s^2}$，即 $\\gamma = 9.8\\ \\mathrm{kN/m^3}$）：\n$$P_x = P_{x1} - P_{x2} = 6\\rho g = 6\\times 9.8 = 58.80\\ \\mathrm{kN}\\quad (\\text{水平向右})$$\n2. 计算铅垂分力 $P_z$（压力体虚实判定与叠加）：\n   - **上游左半圆弧**：以左半圆最左端（圆心水平线）为界分段——左上四分之一圆弧水位于弧面上方，形成实压力体（分力向下）；左下四分之一圆弧水位于弧面下方，压力体自弧面向上延至上游自由液面，形成虚压力体（分力向上）。两部分重叠区一上一下抵消，净压力体恰好为**左半圆体积**的虚压力体，方向竖直向上：\n$$V_1 = \\frac{1}{2}\\pi R^2 L = \\frac{1}{2}\\pi\\times 2^2\\times 1 = 2\\pi\\ \\mathrm{m^3},\\qquad P_{z1} = 2\\pi\\rho g\\quad (\\text{竖直向上})$$\n   - **下游右下四分之一圆弧**：水位于弧面右侧下方，过弧底端与圆心右缘作铅垂线至圆心高度的下游自由液面，围成的虚压力体恰好为**右下四分之一圆体积**，方向竖直向上：\n$$V_2 = \\frac{1}{4}\\pi R^2 L = \\frac{1}{4}\\pi\\times 2^2\\times 1 = \\pi\\ \\mathrm{m^3},\\qquad P_{z2} = \\pi\\rho g\\quad (\\text{竖直向上})$$\n   - 净铅垂分力：\n$$P_z = P_{z1} + P_{z2} = 3\\pi\\rho g = 3\\pi\\times 9.8 \\approx 92.36\\ \\mathrm{kN}\\quad (\\text{竖直向上})$$\n3. 合成总压力大小、方向与作用线位置：\n$$P_T = \\sqrt{P_x^2 + P_z^2} = \\rho g\\sqrt{6^2 + (3\\pi)^2} = \\rho g\\sqrt{36 + 9\\pi^2} \\approx 11.1726\\,\\rho g \\approx 109.49\\ \\mathrm{kN}$$\n   （若取 $g = 9.81\\ \\mathrm{m/s^2}$，则 $P_x = 58.86\\ \\mathrm{kN}$、$P_z \\approx 92.46\\ \\mathrm{kN}$、$P_T \\approx 109.60\\ \\mathrm{kN}$。）\n   合力方向斜向右上方，与水平向右方向的夹角为：\n$$\\beta = \\arctan\\frac{P_z}{P_x} = \\arctan\\frac{\\pi}{2} \\approx 57.52^\\circ\\quad (\\text{与铅垂向上方向夹角 } \\alpha \\approx 32.48^\\circ)$$\n   **作用线位置**：由于圆柱滚门表面每一点的静水压强微元 $\\mathrm{d}P$ 都沿法线（半径方向）指向圆心 $O$，对圆心 $O$ 不产生力矩，因此总压力 $P_T$ 的作用线**必然通过圆柱滚门圆心 $O$**。",
+          "explanation": "本题综合考察曲面总压力的投影与压力体分析法。重点在于：(1) 左侧半圆必须从切线竖直的最左端拆成上下两段，实压力体与虚压力体重叠抵消后净剩左半圆面积对应的向上浮力；(2) 圆弧柱面的静压微元全部通过圆心，利用这一几何对称性可直接判定合力作用线必过滚门圆心 $O$（也可直接计算上下游各自水平分力矩与铅垂分力矩对圆心精确相消为零）。",
+          "source": "第 2 章 流体静力学 · §2.7 课后作业（AI 独立演算；原课件未附答案）"
+        },
+        {
+          "id": "fluid-collection-2-q8",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知三维速度场为 $u_x = yzt$，$u_y = zxt$，$u_z = 0$；温度场为 $T = At^2(x^2 + y^2 + z^2)$（$A$ 为常数）。求流场的温度随时间变化率（含固定空间点的当地变化率 $\\dfrac{\\partial T}{\\partial t}$ 与流体质点的随体变化率 $\\dfrac{\\mathrm{d}T}{\\mathrm{d}t}$）和流体质点的总加速度 $\\dfrac{\\mathrm{d}\\vec{u}}{\\mathrm{d}t}$（当地加速度 + 迁移加速度）。",
+          "referenceAnswer": "一、求温度随时间变化率：\n1. 温度的**当地变化率**（固定空间点处温度随时间的变化率）：\n$$\\frac{\\partial T}{\\partial t} = 2At(x^2 + y^2 + z^2)$$\n2. 计算温度的空间偏导数与**迁移变化率**：\n$$\\frac{\\partial T}{\\partial x} = 2At^2 x,\\qquad \\frac{\\partial T}{\\partial y} = 2At^2 y,\\qquad \\frac{\\partial T}{\\partial z} = 2At^2 z$$\n$$(\\vec{u}\\cdot\\nabla)T = u_x\\frac{\\partial T}{\\partial x} + u_y\\frac{\\partial T}{\\partial y} + u_z\\frac{\\partial T}{\\partial z} = (yzt)(2At^2 x) + (zxt)(2At^2 y) + 0 = 4Axyzt^3$$\n3. 合成流体质点温度的**随体导数**（质点随时间总变化率）：\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}t} = \\frac{\\partial T}{\\partial t} + (\\vec{u}\\cdot\\nabla)T = 2At(x^2 + y^2 + z^2) + 4Axyzt^3$$\n\n二、求总加速度 $\\dfrac{\\mathrm{d}\\vec{u}}{\\mathrm{d}t}$：\n1. **当地加速度**：\n$$\\frac{\\partial \\vec{u}}{\\partial t} = \\frac{\\partial u_x}{\\partial t}\\vec{i} + \\frac{\\partial u_y}{\\partial t}\\vec{j} + \\frac{\\partial u_z}{\\partial t}\\vec{k} = yz\\vec{i} + zx\\vec{j}$$\n2. **迁移加速度**：\n   - $x$ 分量：$\\dfrac{\\partial u_x}{\\partial x}=0,\\ \\dfrac{\\partial u_x}{\\partial y}=zt,\\ \\dfrac{\\partial u_x}{\\partial z}=yt$，故\n$$u_x\\frac{\\partial u_x}{\\partial x} + u_y\\frac{\\partial u_x}{\\partial y} + u_z\\frac{\\partial u_x}{\\partial z} = (yzt)(0) + (zxt)(zt) + 0 = xz^2t^2$$\n   - $y$ 分量：$\\dfrac{\\partial u_y}{\\partial x}=zt,\\ \\dfrac{\\partial u_y}{\\partial y}=0,\\ \\dfrac{\\partial u_y}{\\partial z}=xt$，故\n$$u_x\\frac{\\partial u_y}{\\partial x} + u_y\\frac{\\partial u_y}{\\partial y} + u_z\\frac{\\partial u_y}{\\partial z} = (yzt)(zt) + (zxt)(0) + 0 = yz^2t^2$$\n   - $z$ 分量：因 $u_z \\equiv 0$，局部项与迁移项均为 $0$。\n   因此迁移加速度为：\n$$(\\vec{u}\\cdot\\nabla)\\vec{u} = xz^2t^2\\vec{i} + yz^2t^2\\vec{j}$$\n3. **总加速度**：\n$$\\vec{a} = \\frac{\\mathrm{d}\\vec{u}}{\\mathrm{d}t} = (yz + xz^2t^2)\\vec{i} + (zx + yz^2t^2)\\vec{j}$$",
+          "explanation": "本题考查欧拉流场下随体导数算子 $\\frac{\\mathrm{d}}{\\mathrm{d}t} = \\frac{\\partial}{\\partial t} + u_x\\frac{\\partial}{\\partial x} + u_y\\frac{\\partial}{\\partial y} + u_z\\frac{\\partial}{\\partial z}$ 对标量场（$T$）与矢量场（$\\vec{u}$）的统一应用。常见失误是：(1) 求温度随时间变化率时仅求了 $\\partial T/\\partial t$ 而忘记结合速度场计算迁移项 $4Axyzt^3$；(2) 求迁移加速度时看到 $\\partial u_x/\\partial x = 0$ 就忽略交叉项 $u_y\\partial u_x/\\partial y = xz^2t^2$。",
+          "source": "第 3 章 流体运动学 · §3.2 课堂练习（原课件附加速度解答，AI 补全温度变化率解答）"
+        },
+        {
+          "id": "fluid-collection-2-q9",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "平面流场的速度表达式为 $u_x = (a + 1)e^t - 1$，$u_y = (b + 1)e^t - 1$，且 $t = 0$ 时 $x = a$、$y = b$。试分析该速度采用拉格朗日变数还是欧拉变数，并求：(1) $t = 2$ 时质点 $(a,b)$ 的空间位置；(2) 质点 $(a = 1, b = 2)$ 的迹线；(3) 质点加速度。",
+          "referenceAnswer": "速度表达式以质点初始标号 $(a,b)$ 与时间 $t$ 为自变量，属于**拉格朗日变数**。\n由拉格朗日速度与位移关系 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = u_x(a,b,t)$、$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = u_y(a,b,t)$，固定 $(a,b)$ 对 $t$ 积分：\n$$\\begin{cases} x = (a + 1)e^t - t + C_1 \\\\ y = (b + 1)e^t - t + C_2 \\end{cases}$$\n代入初始条件 $t = 0$ 时 $x = a,\\ y = b$：\n$$\\begin{cases} a = (a + 1)e^0 - 0 + C_1 = a + 1 + C_1 \\implies C_1 = -1 \\\\ b = (b + 1)e^0 - 0 + C_2 = b + 1 + C_2 \\implies C_2 = -1 \\end{cases}$$\n得到质点 $(a,b)$ 随时间变化的位置方程：\n$$\\begin{cases} x = (a + 1)e^t - t - 1 \\\\ y = (b + 1)e^t - t - 1 \\end{cases}$$\n(1) 当 $t = 2$ 时质点 $(a,b)$ 的空间位置：\n$$\\begin{cases} x = (a + 1)e^2 - 3 \\\\ y = (b + 1)e^2 - 3 \\end{cases}$$\n(2) 将 $a = 1,\\ b = 2$ 代入位置方程，得质点 $(1,2)$ 的迹线（参数形式）：\n$$\\begin{cases} x = 2e^t - t - 1 \\\\ y = 3e^t - t - 1 \\end{cases}$$\n（消去 $e^t$ 亦可表示为 $3(x + t + 1) = 2(y + t + 1)$。）\n(3) 在拉格朗日描述下直接对时间 $t$ 求导得质点加速度：\n$$\\begin{cases} a_x = \\dfrac{\\mathrm{d}u_x}{\\mathrm{d}t} = (a + 1)e^t \\\\[6pt] a_y = \\dfrac{\\mathrm{d}u_y}{\\mathrm{d}t} = (b + 1)e^t \\end{cases}$$",
+          "explanation": "本题考察拉格朗日描述下的积分定常数与求导规则。两大易错点：(1) 积分 $(a+1)e^t$ 后在 $t=0$ 处 $e^0 = 1$，因此必须代入初始条件算出 $C_1 = C_2 = -1$，切勿直接令积分常数为零；(2) 因速度已用质点标号 $(a,b)$ 表达，求加速度只需固定 $(a,b)$ 对 $t$ 求导，不能代入欧拉随体导数或流线方程。",
+          "source": "第 3 章 流体运动学 · §3.3 课堂练习例题 1（附原课件解答）"
+        },
+        {
+          "id": "fluid-collection-2-q10",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "平面流场速度表达式为 $u_x = -\\dfrac{ky}{x^2 + y^2}$，$u_y = \\dfrac{kx}{x^2 + y^2}$，$u_z = 0$（常数 $k \\neq 0$，$(x,y) \\neq (0,0)$）。试分析该速度采用拉格朗日变数还是欧拉变数，并求流线分布与迹线分布。",
+          "referenceAnswer": "1. **变量类型判别**：\n   速度表达式以空间固定点坐标 $(x,y)$ 为自变量，属于**欧拉变数**；且速度场不显含时间 $t$（$\\dfrac{\\partial\\vec{u}}{\\partial t} = 0$），故为**稳定（定常）流动**。\n2. **求流线分布**：\n   代入二维流线微分方程 $\\dfrac{\\mathrm{d}x}{u_x} = \\dfrac{\\mathrm{d}y}{u_y}$：\n$$\\frac{\\mathrm{d}x}{-\\dfrac{ky}{x^2 + y^2}} = \\frac{\\mathrm{d}y}{\\dfrac{kx}{x^2 + y^2}}$$\n   两边分子同乘公因子 $\\dfrac{k}{x^2 + y^2}$ 约去分母公共部分：\n$$\\frac{\\mathrm{d}x}{-y} = \\frac{\\mathrm{d}y}{x} \\implies x\\,\\mathrm{d}x + y\\,\\mathrm{d}y = 0$$\n   积分得：\n$$x^2 + y^2 = C\\quad (C > 0)$$\n   因此流线是以坐标原点为圆心、不同半径的一族同心圆。\n3. **求迹线分布**：\n   因该流动为稳定流动，流场中各点速度矢不随时间改变，流线的形状和位置固定不变，故**迹线与流线完全重合**。对于初始时刻位于 $(a,b)$ 的流体质点，其几何迹线方程为：\n$$x^2 + y^2 = a^2 + b^2$$",
+          "explanation": "由欧拉速度求流线时，先观察速度分量是否带有公共正标量因子（本题为 $k/(x^2+y^2)$），约去后方程瞬间简化为可分离变量微分方程 $x\\,\\mathrm{d}x + y\\,\\mathrm{d}y = 0$。同时由于流场不显含时间 $t$，定常流中无需硬解非线性 ODE 即可直接判定迹线与流线重合为同心圆（$(0,0)$ 为速度奇点）。",
+          "source": "第 3 章 流体运动学 · §3.3 课堂练习例题 2（附原课件流线解答并补充迹线分析）"
+        },
+        {
+          "id": "fluid-collection-2-q11",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知流体运动的拉格朗日描述为 $\\begin{cases} x = a e^t \\\\ y = b e^{-t} \\end{cases}$。求：(1) 拉格朗日速度与加速度；(2) 欧拉速度与加速度；(3) 迹线分布；(4) 流线分布；(5) 迹线与流线是否重合？(6) 是否为稳定流动？",
+          "referenceAnswer": "(1) **拉格朗日速度与加速度**（固定质点标号 $a,b$ 对 $t$ 求导）：\n$$\\begin{cases} u_x(a,b,t) = \\dfrac{\\partial x}{\\partial t} = a e^t \\\\[6pt] u_y(a,b,t) = \\dfrac{\\partial y}{\\partial t} = -b e^{-t} \\end{cases} \\qquad \\begin{cases} a_x(a,b,t) = \\dfrac{\\partial u_x}{\\partial t} = a e^t \\\\[6pt] a_y(a,b,t) = \\dfrac{\\partial u_y}{\\partial t} = b e^{-t} \\end{cases}$$\n(2) **欧拉速度与加速度**：\n   由 $x = a e^t$、$y = b e^{-t}$ 消去拉格朗日标号 $(a,b)$，代入第 (1) 问速度式得欧拉速度场：\n$$\\begin{cases} u_x(x,y,t) = x \\\\ u_y(x,y,t) = -y \\end{cases}$$\n   由欧拉随体导数公式计算加速度：\n$$a_x = \\frac{\\partial u_x}{\\partial t} + u_x\\frac{\\partial u_x}{\\partial x} + u_y\\frac{\\partial u_x}{\\partial y} = 0 + x(1) + (-y)(0) = x$$\n$$a_y = \\frac{\\partial u_y}{\\partial t} + u_x\\frac{\\partial u_y}{\\partial x} + u_y\\frac{\\partial u_y}{\\partial y} = 0 + x(0) + (-y)(-1) = y$$\n   （注：代回 $x = ae^t, y = be^{-t}$ 即得 $a_x = ae^t, a_y = be^{-t}$，与拉格朗日加速度完全吻合。）\n(3) **迹线分布**（同一质点 $(a,b)$ 在不同时刻的位置，消去时间参数 $t$）：\n$$xy = (ae^t)(be^{-t}) = ab$$\n   即迹线为质点 $(a,b)$ 所在象限的双曲线分支。\n(4) **流线分布**（由欧拉速度场列流线微分方程）：\n$$\\frac{\\mathrm{d}x}{x} = \\frac{\\mathrm{d}y}{-y} \\implies \\ln|x| = -\\ln|y| + \\ln C' \\implies xy = C$$\n   流线族为双曲线族。\n(5) **迹线与流线是否重合**：**重合**。因为欧拉速度场不随时间变化，流线图形固定不变；对于初始（$t=0$）位于 $(a,b)$ 的质点，过该点的流线常数为 $C = ab$，与迹线方程 $xy = ab$ 在同一分支上完全重合。\n(6) **是否为稳定流动**：**是稳定（定常）流动**。稳定流动必须依据欧拉速度场检验，由第 (2) 问得 $\\dfrac{\\partial u_x}{\\partial t} = 0$、$\\dfrac{\\partial u_y}{\\partial t} = 0$，即流场任一固定空间点处速度均不随时间变化。",
+          "explanation": "本题完整打通了拉格朗日法与欧拉法的相互转换与互相校核。特别需要注意第 (6) 问的陷阱：不能看见拉格朗日速度 $u_x = ae^t$ 中含有 $t$ 就误判为非定常流——判断定常性必须在欧拉描述 $u(x,y,z,t)$ 下看 $\\partial\\vec{u}/\\partial t$ 是否为零。同时，该流场也体现了「定常流动中质点加速度（迁移加速度）仍可不为零」。",
+          "source": "第 3 章 流体运动学 · §3.3 课堂练习例题 3（原课件附前 4 问解答，AI 补全第 5、6 问）"
+        },
+        {
+          "id": "fluid-collection-2-q12",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知平面流场的速度表达式为 $\\begin{cases} u_x = x + t \\\\ u_y = -y - t \\end{cases}$。求：(1) 流线方程及 $t = 1$ 时过空间点 $(1,1)$ 的流线方程；(2) 迹线方程及 $t = 1$ 时初始质点 $(1,1)$ 的空间位置（以 $t = 0$ 时质点坐标 $(a,b)$ 为标号）；(3) 迹线与流线是否重合？(4) 是否为稳定流动？",
+          "referenceAnswer": "(1) **求流线方程及指定瞬时流线**：\n   求流线时将时间 $t$ 视为常数（冻结参变量），代入流线微分方程：\n$$\\frac{\\mathrm{d}x}{x + t} = \\frac{\\mathrm{d}y}{-y - t} \\implies \\frac{\\mathrm{d}(x+t)}{x+t} = -\\frac{\\mathrm{d}(y+t)}{y+t}$$\n   积分得一般流线族：\n$$\\ln|x+t| = -\\ln|y+t| + \\ln C' \\implies (x + t)(y + t) = C$$\n   当 $t = 1$ 且过空间点 $(1,1)$ 时，代入得 $C = (1 + 1)(1 + 1) = 4$，故所求流线方程为：\n$$(x + 1)(y + 1) = 4$$\n(2) **求迹线方程及指定时刻质点位置**：\n   欧拉速度转化为质点轨迹微分方程组：\n$$\\begin{cases} \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = x + t \\\\[6pt] \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = -y - t \\end{cases}$$\n   作变量代换 $\\alpha = x + t$、$\\beta = y + t$，则 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = \\dfrac{\\mathrm{d}\\alpha}{\\mathrm{d}t} - 1$， $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = \\dfrac{\\mathrm{d}\\beta}{\\mathrm{d}t} - 1$，代入得：\n$$\\begin{cases} \\dfrac{\\mathrm{d}\\alpha}{\\mathrm{d}t} = \\alpha + 1 \\\\[6pt] \\dfrac{\\mathrm{d}\\beta}{\\mathrm{d}t} = 1 - \\beta \\end{cases}$$\n   分离变量积分：\n$$\\ln|\\alpha + 1| = t + C_1' \\implies x + t + 1 = K_1 e^t$$\n$$-\\ln|1 - \\beta| = t + C_2' \\implies y + t - 1 = K_2 e^{-t}$$\n   代入初始条件 $t = 0$ 时 $x = a,\\ y = b$，得 $K_1 = a + 1$、$K_2 = b - 1$，故一般质点 $(a,b)$ 的迹线方程为：\n$$\\begin{cases} x = (a + 1)e^t - t - 1 \\\\ y = (b - 1)e^{-t} - t + 1 \\end{cases}$$\n   对初始质点 $(a,b) = (1,1)$，其迹线简化为：\n$$\\begin{cases} x = 2e^t - t - 1 \\\\ y = 1 - t \\end{cases}$$\n   当 $t = 1$ 时，质点 $(1,1)$ 到达的空间位置为：\n$$x = 2e - 2,\\qquad y = 0$$\n(3) **迹线与流线是否重合**：**不重合**。不仅流场随时间变化，且速度方向斜率 $\\dfrac{u_y}{u_x} = -\\dfrac{y+t}{x+t}$ 显含时间 $t$，流线形状随时间移动（亦可验证 $t=1$ 时质点位置 $(2e-2, 0)$ 不满足流线方程 $(x+1)(y+1)=4$）。\n(4) **是否为稳定流动**：**不是稳定流动（是非定常流动）**，因为 $\\dfrac{\\partial u_x}{\\partial t} = 1 \\neq 0$、$\\dfrac{\\partial u_y}{\\partial t} = -1 \\neq 0$。",
+          "explanation": "本题重点考察非定常流场下求流线与求迹线的本质数学差异：求流线时 $t$ 是冻结常数，可直接写 $\\mathrm{d}(x+t) = \\mathrm{d}x$；求迹线时 $t$ 是自变量，必须严格换元 $\\alpha = x+t$ 并计入 $\\mathrm{d}x/\\mathrm{d}t = \\mathrm{d}\\alpha/\\mathrm{d}t - 1$，切忌直接照搬凑微分导致求解错误。",
+          "source": "第 3 章 流体运动学 · §3.3 课堂练习例题 4（附原课件解答）"
+        },
+        {
+          "id": "fluid-collection-2-q13",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "已知平面流场的速度表达式为 $\\begin{cases} u_x = -t x \\\\ u_y = t(y + 1) \\end{cases}$。求：(1) 流线方程及 $t = 1$ 时过空间点 $(1,1)$ 的流线方程；(2) 迹线方程及 $t = 1$ 时初始质点 $(1,1)$ 的空间位置（以 $t = 0$ 时质点坐标 $(a,b)$ 为标号）；(3) 迹线与流线是否重合？(4) 是否为稳定流动？",
+          "referenceAnswer": "(1) **求流线方程及指定瞬时流线**：\n   对于任意非零时刻 $t \\neq 0$，将 $t$ 视为常数代入流线微分方程：\n$$\\frac{\\mathrm{d}x}{-tx} = \\frac{\\mathrm{d}y}{t(y + 1)}$$\n   两边同乘 $t$ 消去时间因子后得：\n$$-\\frac{\\mathrm{d}x}{x} = \\frac{\\mathrm{d}y}{y + 1}$$\n   积分得一般流线族：\n$$-\\ln|x| = \\ln|y + 1| + \\ln C' \\implies x(y + 1) = C$$\n   （注：$t = 0$ 时全流场速度为零，流向不定；$t \\neq 0$ 的所有时刻流线族均为 $x(y+1) = C$。）\n   当 $t = 1$ 且过空间点 $(1,1)$ 时，代入得 $C = 1\\times(1 + 1) = 2$，故所求流线方程为：\n$$x(y + 1) = 2$$\n(2) **求迹线方程及指定时刻质点位置**：\n   由欧拉速度写为质点轨迹微分方程组：\n$$\\begin{cases} \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = -t x \\\\[6pt] \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = t(y + 1) \\end{cases}$$\n   分离变量对 $t$ 积分：\n$$\\frac{\\mathrm{d}x}{x} = -t\\,\\mathrm{d}t \\implies \\ln|x| = -\\frac{t^2}{2} + C_1' \\implies x = K_1 e^{-t^2/2}$$\n$$\\frac{\\mathrm{d}y}{y + 1} = t\\,\\mathrm{d}t \\implies \\ln|y + 1| = \\frac{t^2}{2} + C_2' \\implies y + 1 = K_2 e^{t^2/2}$$\n   代入初始条件 $t = 0$ 时 $x = a,\\ y = b$，得 $K_1 = a$、$K_2 = b + 1$，故一般质点 $(a,b)$ 的迹线方程为：\n$$\\begin{cases} x = a\\,e^{-t^2/2} \\\\ y = (b + 1)e^{t^2/2} - 1 \\end{cases}$$\n   消去 $t$ 可得几何迹线方程为 $x(y + 1) = a(b + 1)$。\n   取初始质点 $(a,b) = (1,1)$，其迹线为 $x = e^{-t^2/2},\\ y = 2e^{t^2/2} - 1$。在 $t = 1$ 时质点所在空间位置为：\n$$x = e^{-1/2} \\approx 0.6065,\\qquad y = 2e^{1/2} - 1 \\approx 2.2974$$\n(3) **迹线与流线是否重合**：**重合**。虽然流场随时间变化，但速度分量之比 $\\dfrac{u_y}{u_x} = -\\dfrac{y + 1}{x}$ 与时间 $t$ 无关（即速度仅大小随时间改变、方向保持不变），故流线形状和位置始终固定为 $x(y+1) = C$，且过 $(1,1)$ 的迹线消去 $t$ 后恰好为 $x(y+1) = 2$（也可检验 $t=1$ 时 $e^{-1/2}\\cdot 2e^{1/2} = 2$），二者完全重合。\n(4) **是否为稳定流动**：**不是稳定流动（是不稳定/非定常流动）**，因为 $\\dfrac{\\partial u_x}{\\partial t} = -x \\neq 0$、$\\dfrac{\\partial u_y}{\\partial t} = y + 1 \\neq 0$。",
+          "explanation": "本题与上一题构成重要对比：两题均为非定常流动，但本题的时间因子 $t$ 能从速度分量之比 $u_y/u_x$ 中完全约去，属于「速度大小随时间变化而方向不变」的特殊非定常流，因此流线与迹线依然重合！解题时切忌看到「非定常」就惯性断定「不重合」，也注意积分 $\\int t\\,\\mathrm{d}t = \\frac{1}{2}t^2$ 勿漏系数 $1/2$。",
+          "source": "第 3 章 流体运动学 · §3.3 课后作业（例题 5，AI 独立演算；原课件未附答案）"
+        },
+        {
+          "id": "fluid-collection-2-q14",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "两平行平板之间的平面剪切流动，其速度分布为 $\\begin{cases} u_x = c y \\\\ u_y = 0 \\end{cases}$（$u_z = 0$，常数 $c \\neq 0$）。试计算流体微团的旋转角速度三分量 $\\omega_x, \\omega_y, \\omega_z$，并确定此流动是否有旋。",
+          "referenceAnswer": "由流体微团旋转角速度矢量 $\\vec{\\omega} = \\omega_x\\vec{i} + \\omega_y\\vec{j} + \\omega_z\\vec{k}$ 的三分量公式计算：\n$$\\begin{cases}\n\\omega_x = \\dfrac{1}{2}\\left(\\dfrac{\\partial u_z}{\\partial y} - \\dfrac{\\partial u_y}{\\partial z}\\right) = 0 \\\\[8pt]\n\\omega_y = \\dfrac{1}{2}\\left(\\dfrac{\\partial u_x}{\\partial z} - \\dfrac{\\partial u_z}{\\partial x}\\right) = 0 \\\\[8pt]\n\\omega_z = \\dfrac{1}{2}\\left(\\dfrac{\\partial u_y}{\\partial x} - \\dfrac{\\partial u_x}{\\partial y}\\right) = \\dfrac{1}{2}(0 - c) = -\\dfrac{c}{2} \\neq 0\n\\end{cases}$$\n因为旋转角速度矢量 $\\vec{\\omega} = -\\dfrac{c}{2}\\vec{k} \\neq 0$，所以该流动为**有旋流动**。",
+          "explanation": "本题反直观地证明了「流线为平行直线的流动未必无旋」。尽管所有流线都是平行于 $x$ 轴的直线，但由于上下流层存在速度梯度 $\\partial u_x/\\partial y = c$，流体微团在被拉斜变形（角变形速率 $\\gamma_z = c/2$）的同时，其角平分线以角速度 $\\omega_z = -c/2$ 绕 $z$ 轴发生自转。计算时注意 $\\omega_z$ 表达式中 $\\partial u_y/\\partial x$ 在前、$\\partial u_x/\\partial y$ 在后，勿写反符号。",
+          "source": "第 3 章 流体运动学 · §3.4 课堂练习例题 6（附原课件解答）"
+        },
+        {
+          "id": "fluid-collection-2-q15",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "试分析平面自由涡流动 $\\begin{cases} u_x = \\dfrac{cy}{x^2 + y^2} \\\\[6pt] u_y = -\\dfrac{cx}{x^2 + y^2} \\end{cases}$（$u_z = 0$，常数 $c \\neq 0$，$(x,y) \\neq (0,0)$）的：(1) 流线分布及是否与迹线重合；(2) 线变形速率与体积变化率；(3) 角变形速率；(4) 旋转角速度与有旋性。",
+          "referenceAnswer": "(1) **求流线分布**：\n   代入流线微分方程并约去公因子 $\\dfrac{c}{x^2 + y^2}$：\n$$\\frac{\\mathrm{d}x}{\\dfrac{cy}{x^2 + y^2}} = \\frac{\\mathrm{d}y}{-\\dfrac{cx}{x^2 + y^2}} \\implies \\frac{\\mathrm{d}x}{y} = \\frac{\\mathrm{d}y}{-x} \\implies x\\,\\mathrm{d}x + y\\,\\mathrm{d}y = 0 \\implies x^2 + y^2 = C$$\n   流线是以原点为圆心的同心圆族；因速度场不显含时间 $t$，为稳定流动，流线与迹线重合。\n(2) **线变形速率与体积变化率**：\n   严格按商/复合求导法则求偏导：\n$$\\varepsilon_x = \\frac{\\partial u_x}{\\partial x} = cy\\cdot\\frac{-2x}{(x^2 + y^2)^2} = -\\frac{2cxy}{(x^2 + y^2)^2}$$\n$$\\varepsilon_y = \\frac{\\partial u_y}{\\partial y} = -cx\\cdot\\frac{-2y}{(x^2 + y^2)^2} = \\frac{2cxy}{(x^2 + y^2)^2}$$\n$$\\varepsilon_z = \\frac{\\partial u_z}{\\partial z} = 0$$\n   体积变化率（体膨胀率）：\n$$\\varepsilon = \\varepsilon_x + \\varepsilon_y + \\varepsilon_z = -\\frac{2cxy}{(x^2 + y^2)^2} + \\frac{2cxy}{(x^2 + y^2)^2} + 0 = 0$$\n   说明**无体变形**，该流动满足**不可压缩**条件（但在 $xy \\neq 0$ 处各方向仍存在数值相等、符号相反的线变形速率）。\n(3) **角变形速率**：\n$$\\frac{\\partial u_x}{\\partial y} = c\\cdot\\frac{(x^2 + y^2) - y(2y)}{(x^2 + y^2)^2} = \\frac{c(x^2 - y^2)}{(x^2 + y^2)^2}$$\n$$\\frac{\\partial u_y}{\\partial x} = -c\\cdot\\frac{(x^2 + y^2) - x(2x)}{(x^2 + y^2)^2} = \\frac{c(x^2 - y^2)}{(x^2 + y^2)^2}$$\n$$\\gamma_x = 0,\\qquad \\gamma_y = 0,\\qquad \\gamma_z = \\frac{1}{2}\\left(\\frac{\\partial u_x}{\\partial y} + \\frac{\\partial u_y}{\\partial x}\\right) = \\frac{c(x^2 - y^2)}{(x^2 + y^2)^2}$$\n   在一般位置（$x^2 \\neq y^2$）存在角变形。\n(4) **旋转角速度与有旋性**：\n$$\\omega_x = 0,\\qquad \\omega_y = 0,\\qquad \\omega_z = \\frac{1}{2}\\left(\\frac{\\partial u_y}{\\partial x} - \\frac{\\partial u_x}{\\partial y}\\right) = 0$$\n   在除原点奇点外的全流场中 $\\vec{\\omega} = 0$，属于**无旋流动**。",
+          "explanation": "【原课件勘误说明】原课件在本题第 (2) 问将 $\\varepsilon_x$ 与 $\\varepsilon_y$ 的正负号互换（误印为 $\\varepsilon_x = +\\frac{2cxy}{(x^2+y^2)^2}$、$\\varepsilon_y = -\\frac{2cxy}{(x^2+y^2)^2}$），且将「无体变形」误打印为「无线变形」。从 $u_x = cy(x^2+y^2)^{-1}$ 对 $x$ 求导时，负指数 $-1$ 降下必然产生负号，故 $\\varepsilon_x = -\\frac{2cxy}{(x^2+y^2)^2}$、$\\varepsilon_y = +\\frac{2cxy}{(x^2+y^2)^2}$；在 $xy \\neq 0$ 处存在线变形，只是二者恰好相互抵消，使体变形率 $\\varepsilon = 0$。此外，本题（自由涡 $u_\\theta = c/r$）流线为同心圆却无旋（$\\omega_z = 0$），证明「流线为圆的流动未必有旋」。",
+          "source": "第 3 章 流体运动学 · §3.4 课堂练习例题 7（附原课件解答，已更正线变形速率正负号笔误）"
+        },
+        {
+          "id": "fluid-collection-2-q16",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "试分析平面强制涡流动 $\\begin{cases} u_x = -c y \\\\ u_y = c x \\end{cases}$（$u_z = 0$，常数 $c \\neq 0$）的：(1) 流线分布及是否与迹线重合；(2) 线变形速率与体积变化率；(3) 角变形速率；(4) 旋转角速度与有旋性。",
+          "referenceAnswer": "(1) **求流线分布**：\n   代入流线微分方程：\n$$\\frac{\\mathrm{d}x}{-cy} = \\frac{\\mathrm{d}y}{cx} \\implies x\\,\\mathrm{d}x + y\\,\\mathrm{d}y = 0 \\implies x^2 + y^2 = C$$\n   流线是以原点为圆心的同心圆族；因速度场不显含时间 $t$，为稳定流动，流线与迹线重合。\n(2) **线变形速率与体积变化率**：\n$$\\varepsilon_x = \\frac{\\partial u_x}{\\partial x} = 0,\\qquad \\varepsilon_y = \\frac{\\partial u_y}{\\partial y} = 0,\\qquad \\varepsilon_z = \\frac{\\partial u_z}{\\partial z} = 0$$\n   体积变化率 $\\varepsilon = \\varepsilon_x + \\varepsilon_y + \\varepsilon_z = 0$，既无线变形也无体变形，满足**不可压缩**条件。\n(3) **角变形速率**：\n$$\\gamma_x = 0,\\qquad \\gamma_y = 0,\\qquad \\gamma_z = \\frac{1}{2}\\left(\\frac{\\partial u_x}{\\partial y} + \\frac{\\partial u_y}{\\partial x}\\right) = \\frac{1}{2}(-c + c) = 0$$\n   流体微团无任何角变形。\n(4) **旋转角速度与有旋性**：\n$$\\omega_x = 0,\\qquad \\omega_y = 0,\\qquad \\omega_z = \\frac{1}{2}\\left(\\frac{\\partial u_y}{\\partial x} - \\frac{\\partial u_x}{\\partial y}\\right) = \\frac{1}{2}[c - (-c)] = c \\neq 0$$\n   全流场具有恒定的旋转角速度 $\\vec{\\omega} = c\\vec{k} \\neq 0$，属于**有旋流动**。",
+          "explanation": "本例即刚体式旋转流动（强制涡，$u_\\theta = cr$）：流体微团既无任何线变形也无任何角变形（$\\varepsilon = 0,\\ \\gamma = 0$），微团整体像刚体一样以恒定角速度 $c$ 绕 $z$ 轴自转。将第 14 题（直线流线、有旋）、第 15 题（圆周流线、无旋但有角变形）与本题（圆周流线、有旋但无变形）对照复习，即可彻底厘清有旋性与流线形状无关的物理本质。",
+          "source": "第 3 章 流体运动学 · §3.4 课堂练习例题 8（附原课件解答）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本题集整理自《流体力学》第 1–3 章课件中的全部计算与推导类课堂练习、课堂例题及课后作业（共 16 题，推定每题 10 分，满分 160 分，建议自测时长 90 分钟）。",
+    "原课件中部分例题附有解答，其余课后作业及缺答子问由 AI 独立演算补全；第 1 题与第 15 题已更正原课件印刷笔误（第 1 题单位修正为 Pa·s，第 15 题更正 ε_x 与 ε_y 的正负号互换笔误）。"
+  ]
+}

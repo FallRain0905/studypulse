@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mini-q-001",
+    "chapter": 1,
+    "section": "1.1 二阶行列式的定义",
+    "stem": "二阶行列式 $\\begin{vmatrix}2&3\\\\1&4\\end{vmatrix}$ 的值是（　）",
+    "code": null,
+    "options": {
+      "A": "5",
+      "B": "11",
+      "C": "-5",
+      "D": "-11"
+    },
+    "answer": "A",
+    "explanation": "按定义 $ad-bc=2\\times4-3\\times1=8-3=5$。",
+    "source": "第 1 章 行列式 · 练习题 1"
+  },
+  {
+    "id": "mini-q-002",
+    "chapter": 2,
+    "section": "2.1 行列式的数乘",
+    "stem": "设 $A$ 为 3 阶方阵，且 $\\det(A)=2$，则 $\\det(2A)$ 等于（　）",
+    "code": null,
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "8",
+      "D": "16"
+    },
+    "answer": "D",
+    "explanation": "$\\det(kA)=k^n\\det(A)$，这里 $n=3$，所以 $\\det(2A)=2^3\\times2=16$。",
+    "source": "第 2 章 矩阵及其运算 · 练习题 1"
+  },
+  {
+    "id": "mini-q-003",
+    "chapter": 3,
+    "section": "3.1 齐次方程组的解",
+    "stem": "齐次线性方程组 $Ax=0$ 有非零解的充要条件是（　）",
+    "code": null,
+    "options": {
+      "A": "系数矩阵的秩等于未知数个数",
+      "B": "系数矩阵的秩小于未知数个数",
+      "C": "系数矩阵的行列式不为零",
+      "D": "方程个数少于未知数个数"
+    },
+    "answer": "B",
+    "explanation": "齐次方程组有非零解 $\\Leftrightarrow r(A)<n$，$n$ 为未知数个数。",
+    "source": "第 3 章 向量组与线性方程组 · 练习题 1"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "chapter": 1,
+    "title": "基本概念",
+    "shortTitle": "第 1 章 基本概念",
+    "subtitle": "工质与热力系统 / 状态参数 / 准平衡与可逆 / 功量与热量",
+    "accent": "indigo",
+    "icon": "Flame",
+    "summary": "分清闭口、开口、绝热、孤立系统，掌握状态参数、准平衡与可逆过程的判据，会算可逆过程的膨胀功与热量。"
+  },
+  {
+    "chapter": 2,
+    "title": "热力学第一定律",
+    "shortTitle": "第 2 章 第一定律",
+    "subtitle": "热力学能与总能 / 闭口系统能量方程 / 开口系统稳定流动 / 焓与轴功",
+    "accent": "sky",
+    "icon": "Thermometer",
+    "summary": "熟练写出闭口与开口系统能量方程，理解焓和流动功，会对汽轮机、压气机做简化计算。"
+  },
+  {
+    "chapter": 3,
+    "title": "理想气体",
+    "shortTitle": "第 3 章 理想气体",
+    "subtitle": "状态方程 / 比热与迈耶公式 / 内能与焓 / 四种基本热力过程 / 熵变",
+    "accent": "teal",
+    "icon": "Wind",
+    "summary": "掌握理想气体状态方程和比热关系，会算四种基本过程的功、热量、内能、焓与熵变。"
+  },
+  {
+    "chapter": 4,
+    "title": "热力学第二定律",
+    "shortTitle": "第 4 章 第二定律",
+    "subtitle": "热力循环 / 卡诺循环 / 克劳修斯不等式 / 熵与熵增原理",
+    "accent": "violet",
+    "icon": "RefreshCw",
+    "summary": "会算循环热效率与制冷系数，掌握卡诺循环、熵变和熵增原理，能判断循环与过程的可逆性。"
+  },
+  {
+    "chapter": 5,
+    "title": "水蒸气",
+    "shortTitle": "第 5 章 水蒸气",
+    "subtitle": "汽化与饱和 / 干度 / 水蒸气表 / 热力过程 / 锅炉计算",
+    "accent": "cyan",
+    "icon": "Droplets",
+    "summary": "理解饱和状态与干度，会查水蒸气表算湿蒸汽和过热蒸汽的参数、过程热量与锅炉耗煤量。"
+  },
+  {
+    "chapter": 6,
+    "title": "导热",
+    "shortTitle": "第 6 章 导热",
+    "subtitle": "傅里叶定律 / 导热系数 / 平壁与圆筒壁 / 非稳态导热 / 临界绝热层",
+    "accent": "amber",
+    "icon": "Grid3x3",
+    "summary": "掌握傅里叶定律和热阻法，会算平壁、圆筒壁的稳态导热，了解 Bi、Fo 与临界绝热层。"
+  },
+  {
+    "chapter": 7,
+    "title": "对流换热",
+    "shortTitle": "第 7 章 对流换热",
+    "subtitle": "牛顿冷却公式 / 边界层 / 相似准则 / 平板层流换热 / Bi 与 Nu",
+    "accent": "rose",
+    "icon": "ArrowRightLeft",
+    "summary": "掌握牛顿冷却公式、边界层与相似准则，会用平板层流关联式计算表面传热系数和换热量。"
+  },
+  {
+    "chapter": 8,
+    "title": "辐射换热",
+    "shortTitle": "第 8 章 辐射换热",
+    "subtitle": "热辐射基本概念 / 黑体辐射定律 / 角系数 / 辐射热阻 / 辐射屏蔽",
+    "accent": "emerald",
+    "icon": "Sun",
+    "summary": "理解黑体与灰体辐射特性，掌握斯蒂芬-玻尔兹曼定律、角系数和辐射热阻网络，会算两表面辐射换热。"
+  },
+  {
+    "chapter": 9,
+    "title": "复合传热",
+    "shortTitle": "第 9 章 复合传热",
+    "subtitle": "总传热系数 / 圆筒壁热阻网络 / 管道保温 / 辐射与对流复合 / 蒸汽干度",
+    "accent": "indigo",
+    "icon": "Layers",
+    "summary": "会用热阻网络分析复合传热，计算管道散热损失、保温层温度和蒸汽输送中的干度变化。"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "id": "dahua",
+  "name": "大学化学",
+  "shortName": "大化",
+  "accent": "emerald",
+  "icon": "Atom",
+  "idPrefix": "dahua-",
+  "formula": "latex",
+  "modules": {
+    "chapters": true,
+    "scope": true,
+    "tutorials": true,
+    "mcq": false,
+    "flashcards": false,
+    "papers": false,
+    "knowledge": false
+  },
+  "storageKey": "studypulse_dahua_progress_v1",
+  "source": "资料/大化"
+}

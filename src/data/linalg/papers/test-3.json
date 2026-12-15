@@ -1,0 +1,235 @@
+{
+  "paperId": "test-3",
+  "title": "线性代数试题 3（原卷无年份标注）",
+  "totalScore": 100,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "单项选择题",
+      "type": "mcq",
+      "each": 3,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-test-3-q1",
+          "chapter": 2,
+          "type": "mcq",
+          "stem": "设 $A$ 为 $n$ 阶方阵，下面命题不正确的是（　）。",
+          "options": {
+            "A": "若 $A^TA$ 是可逆矩阵，则 $A$ 也是可逆矩阵",
+            "B": "若 $A^TA$ 是零矩阵，则 $A$ 也是零矩阵",
+            "C": "若 $A^2$ 是可逆矩阵，则 $A$ 也是可逆矩阵",
+            "D": "若 $A^2$ 是零矩阵，则 $A$ 也是零矩阵"
+          },
+          "answer": "D",
+          "explanation": "A 对：$R(A^TA)=R(A)$，$A^TA$ 可逆说明 $R(A)=n$，$A$ 可逆。B 对：$A^TA=O$ 的对角元是各列平方和，全为 0 说明 $A=O$。C 对：$|A^2|=|A|^2\\ne0$，$A$ 可逆。D 错：$A^2=O$ 不能推出 $A=O$，例如 $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 单项选择题 1（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q2",
+          "chapter": 5,
+          "type": "mcq",
+          "stem": "设 $A,B$ 均为 $n$ 阶实对称阵，下面结论不正确的是（　）。",
+          "options": {
+            "A": "若 $A$ 与 $B$ 合同，则 $A$ 与 $B$ 相似",
+            "B": "若 $A$ 与 $B$ 合同，则 $A$ 与 $B$ 等价",
+            "C": "若 $A$ 与 $B$ 相似，则 $A$ 与 $B$ 合同",
+            "D": "若 $A$ 与 $B$ 相似，则 $A$ 与 $B$ 等价"
+          },
+          "answer": "A",
+          "explanation": "A 错：合同只保证正负惯性指数相同，不保证特征值相同，所以不一定相似。B 对：合同是等价的一种（$C$ 可逆时 $A=C^TBC$ 也是 $P,Q$ 可逆的等价）。C 对：实对称矩阵相似则特征值相同，正负惯性指数相同，故合同。D 对：相似推出同秩，同秩即等价。",
+          "source": "线性代数试题 3（原卷无年份标注） · 单项选择题 2（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q3",
+          "chapter": 6,
+          "type": "mcq",
+          "stem": "下列集合中（　）是 $R^3$ 的真子空间。",
+          "options": {
+            "A": "$\\{x\\in R^3:x\\text{ 与 }(0,0,0)^T\\text{ 线性相关}\\}$",
+            "B": "$\\{x\\in R^3:x\\text{ 与 }(0,0,0)^T\\text{ 线性无关}\\}$",
+            "C": "$\\{x\\in R^3:x\\text{ 与 }(1,1,1)^T\\text{ 线性无关}\\}$",
+            "D": "$\\{x\\in R^3:x\\text{ 与 }(1,1,1)^T\\text{ 线性相关}\\}$"
+          },
+          "answer": "D",
+          "explanation": "A 中任意 $x$ 都与零向量线性相关，集合就是整个 $R^3$，不是真子空间。B 中 $x$ 与零向量线性无关的集合是空集，不是子空间。C 中与 $(1,1,1)^T$ 线性无关的向量不构成子空间（不含零向量）。D 是与 $(1,1,1)^T$ 线性相关的全体，即 $\\operatorname{span}\\{(1,1,1)^T\\}$，是 1 维真子空间。",
+          "source": "线性代数试题 3（原卷无年份标注） · 单项选择题 3（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q4",
+          "chapter": 4,
+          "type": "mcq",
+          "stem": "三阶实矩阵 $A$ 的特征值为 $1,1,2$，$\\alpha,\\beta$ 是属于 $1$ 的特征向量，$\\gamma$ 是属于 $2$ 的特征向量，则下列命题正确的是（　）。",
+          "options": {
+            "A": "如果 $\\alpha,\\beta$ 线性相关，则 $A$ 不能对角化",
+            "B": "如果 $\\alpha,\\beta$ 线性无关，则 $A$ 能对角化且 $A$ 相似于 $\\operatorname{diag}(1,1,2)$",
+            "C": "如果 $A$ 能对角化，则 $\\alpha,\\beta$ 线性无关",
+            "D": "属于 1 的全部特征向量可表示为 $k\\alpha+l\\beta$（$k,l$ 不全为零）"
+          },
+          "answer": "B",
+          "explanation": "A 错：$\\alpha,\\beta$ 相关只说明这两个向量成比例，不代表特征子空间只有 1 维。B 对：$\\lambda=1$ 有两个线性无关特征向量，加上 $\\lambda=2$ 的特征向量，共 3 个线性无关，可对角化且相似于 $\\operatorname{diag}(1,1,2)$。C 错：可对角化不要求给定的 $\\alpha,\\beta$ 无关。D 错：属于 1 的全部特征向量是特征子空间去掉零向量，只有当 $\\alpha,\\beta$ 张成该子空间时才成立。",
+          "source": "线性代数试题 3（原卷无年份标注） · 单项选择题 4（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q5",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "下面说法正确的是（　）。",
+          "options": {
+            "A": "若 $A$ 列满秩，则 $Ax=b$ 不可能有无穷多解",
+            "B": "若 $A$ 列满秩，则 $Ax=b$ 不可能有唯一解",
+            "C": "若 $A$ 列满秩，则 $Ax=b$ 无解",
+            "D": "若 $A$ 列满秩，则 $Ax=b$ 有唯一解"
+          },
+          "answer": "A",
+          "explanation": "A 对：列满秩时 $Ax=b$ 唯一解或无解，不可能无穷多解。B 错：列满秩时可以有唯一解。C 错：列满秩时也可能有解。D 错：列满秩时也可能无解，不能保证对任意 $b$ 都有唯一解。",
+          "source": "线性代数试题 3（原卷无年份标注） · 单项选择题 5（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "no": "二",
+      "name": "填空题",
+      "type": "fill-blank",
+      "each": 3,
+      "total": 15,
+      "questions": [
+        {
+          "id": "linalg-test-3-q6",
+          "chapter": 6,
+          "type": "fill-blank",
+          "stem": "设向量 $\\alpha=(1,2,3)^T$，$\\beta=(3,-2,1)^T$，$c=\\alpha-\\lambda\\beta$。如果 $\\alpha$ 与 $c$ 正交，则 $\\lambda=$ ______。",
+          "blanks": [
+            "7"
+          ],
+          "explanation": "$\\alpha\\perp c$ 给出 $\\alpha^T(\\alpha-\\lambda\\beta)=0$，即 $\\alpha^T\\alpha=\\lambda\\alpha^T\\beta$。$\\alpha^T\\alpha=14$，$\\alpha^T\\beta=3-4+3=2$，所以 $\\lambda=7$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 填空题 6（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q7",
+          "chapter": 1,
+          "type": "fill-blank",
+          "stem": "已知 4 阶行列式 $D=\\begin{vmatrix}1&1&0&0\\\\2&0&2&0\\\\3&0&0&3\\\\4&0&0&0\\end{vmatrix}$，$M_{ij}$ 表示第 $i$ 行第 $j$ 列元素的余子式，则 $M_{11}-M_{21}-M_{41}=$ ______。",
+          "blanks": [
+            "-6"
+          ],
+          "explanation": "$M_{11}=\\begin{vmatrix}0&2&0\\\\0&0&3\\\\0&0&0\\end{vmatrix}=0$；$M_{21}=\\begin{vmatrix}1&0&0\\\\0&0&3\\\\0&0&0\\end{vmatrix}=0$；$M_{41}=\\begin{vmatrix}1&0&0\\\\0&2&0\\\\0&0&3\\end{vmatrix}=6$。所以原式 $=0-0-6=-6$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 填空题 7（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q8",
+          "chapter": 4,
+          "type": "fill-blank",
+          "stem": "$1,-1$ 是 3 阶奇异矩阵 $A$ 的特征值，则 $|-2A^2-A+2E|=$ ______。",
+          "blanks": [
+            "-2"
+          ],
+          "explanation": "$A$ 奇异说明 $0$ 也是特征值。对每个特征值 $\\lambda$，$-2A^2-A+2E$ 的特征值是 $-2\\lambda^2-\\lambda+2$：$\\lambda=1$ 得 $-1$，$\\lambda=-1$ 得 $1$，$\\lambda=0$ 得 $2$。行列式为乘积 $(-1)\\cdot1\\cdot2=-2$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 填空题 8（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q9",
+          "chapter": 1,
+          "type": "fill-blank",
+          "stem": "设 $\\alpha,\\beta,\\gamma,\\eta$ 是 3 维列向量，$A=(\\alpha,\\eta,3\\gamma)$，$B=2(\\beta,\\eta,\\gamma)$，且 $|A|=54$，$|B|=32$，则 $|A-B|=$ ______。",
+          "blanks": [
+            "-10"
+          ],
+          "explanation": "$|A|=3|(\\alpha,\\eta,\\gamma)|=54$，故 $|(\\alpha,\\eta,\\gamma)|=18$；$|B|=8|(\\beta,\\eta,\\gamma)|=32$，故 $|(\\beta,\\eta,\\gamma)|=4$。$A-B=(\\alpha-2\\beta,-\\eta,\\gamma)$，行列式 $=-[|(\\alpha,\\eta,\\gamma)|-2|(\\beta,\\eta,\\gamma)|]=-(18-8)=-10$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 填空题 9（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q10",
+          "chapter": 3,
+          "type": "fill-blank",
+          "stem": "设齐次线性方程组 $Ax=0$ 的基础解系为 $\\alpha_1=(6,6,6,6)^T$，$\\alpha_2=(6,8,8,8)^T$，$\\alpha_3=(6,6,8,8)^T$，则 $R(A)=$ ______。",
+          "blanks": [
+            "1"
+          ],
+          "explanation": "三个基础解向量线性无关（逐个比较分量可验证），解空间维数为 3。未知数 4 个，所以 $R(A)=4-3=1$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 填空题 10（AI 作答，非原卷答案）"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "no": "三",
+      "name": "计算证明题",
+      "type": "subjective",
+      "each": 10,
+      "total": 70,
+      "questions": [
+        {
+          "id": "linalg-test-3-q11",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "已知 $E$ 为 $n$ 阶单位阵，设 $J$ 为元素全为 $2$ 的 $n$ 阶方阵，$n$ 阶方阵 $X$ 满足 $JX+E=J^2+X$，求 $X$（$n\\ge2$）。",
+          "score": 10,
+          "referenceAnswer": "$X=J+E$，即 $x_{ii}=3$，$x_{ij}=2$（$i\\ne j$）。",
+          "explanation": "移项得 $(J-E)X=J^2-E=(J-E)(J+E)$。$J$ 的特征值为 $2n$ 与 $0$（$n-1$ 重），$J-E$ 的特征值为 $2n-1$ 与 $-1$，可逆。所以 $X=J+E$，即对角元为 3、其余元素为 2 的矩阵。",
+          "source": "线性代数试题 3（原卷无年份标注） · 计算证明题 11（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q12",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "求矩阵 $\\begin{pmatrix}2&1&6&-7&3\\\\3&4&5&-2&3\\\\4&3&7&3&2\\\\5&7&9&-7&6\\end{pmatrix}$ 列向量组的一个最大线性无关组，并将其余向量用该最大线性无关组线性表示出来。",
+          "score": 10,
+          "referenceAnswer": "最大无关组 $\\alpha_1,\\alpha_2,\\alpha_3$；$\\alpha_4=10\\alpha_1-3\\alpha_2-4\\alpha_3$，$\\alpha_5=-2\\alpha_1+\\alpha_2+\\alpha_3$。",
+          "explanation": "化行最简形得 $\\begin{pmatrix}1&0&0&10&-2\\\\0&1&0&-3&1\\\\0&0&1&-4&1\\\\0&0&0&0&0\\end{pmatrix}$，主元在第 1、2、3 列，最大无关组为 $\\alpha_1,\\alpha_2,\\alpha_3$；第 4 列为 $(10,-3,-4)^T$，第 5 列为 $(-2,1,1)^T$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 计算证明题 12（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q13",
+          "chapter": 4,
+          "type": "subjective",
+          "stem": "公司要求租车人必须在租车当天还车，但还车地点和租车地点可以不同。每天在北京租车在北京和天津还车的概率分别为 $0.8$ 和 $0.2$；在天津租车在北京和天津还车的概率分别为 $0.3$ 和 $0.7$。记 $x_n,y_n$ 分别表示第 $n$ 天北京和天津两个营业部的汽车数量。请写出关系式 $\\begin{pmatrix}x_{n+1}\\\\y_{n+1}\\end{pmatrix}=A\\begin{pmatrix}x_n\\\\y_n\\end{pmatrix}$ 中的矩阵 $A$，并求 $\\begin{pmatrix}x_{90}\\\\y_{90}\\end{pmatrix}$（结果四舍五入取整，$x_0=180$，$y_0=220$）。",
+          "score": 10,
+          "referenceAnswer": "$A=\\begin{pmatrix}0.8&0.3\\\\0.2&0.7\\end{pmatrix}$；$\\begin{pmatrix}x_{90}\\\\y_{90}\\end{pmatrix}=\\begin{pmatrix}240\\\\160\\end{pmatrix}$。",
+          "explanation": "北京第二天车数 $=0.8x_n+0.3y_n$，天津第二天车数 $=0.2x_n+0.7y_n$，故 $A=\\begin{pmatrix}0.8&0.3\\\\0.2&0.7\\end{pmatrix}$。$A$ 的特征值为 $1$ 与 $0.5$，$0.5^{90}$ 可忽略，序列收敛到平稳分布。由 $0.8x+0.3y=x$ 与 $x+y=400$ 得 $x=240,y=160$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 计算证明题 13（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q14",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "当 $a$ 取何值时，线性方程组 $\\begin{cases}x_1+x_2-x_3=1\\\\4x_1+(2a+4)x_2-4x_3=6\\\\5x_1+(2a+5)x_2-5x_3=7\\\\x_1+(1-3a)x_2+(a+2b-1)x_3=-2\\end{cases}$ 无解、有唯一解、有无穷多解？并在有解时求其所有解。",
+          "score": 15,
+          "referenceAnswer": "$a=0$：无解。$a\\ne0$ 且 $a+2b\\ne0$：唯一解 $x=\\left(\\frac{a-1}a,\\frac1a,0\\right)^T$。$a\\ne0$ 且 $a+2b=0$：$x=\\left(1-\\frac1a,\\frac1a,0\\right)^T+t(1,0,1)^T$，$t\\in R$。",
+          "explanation": "第 2 式减 $4$ 倍第 1 式得 $2ax_2=2$，即 $ax_2=1$。$a=0$ 时矛盾，无解。$a\\ne0$ 时 $x_2=1/a$；第 4 式减第 1 式得 $-3ax_2+(a+2b)x_3=-3$，代入得 $(a+2b)x_3=0$。$a+2b\\ne0$ 时 $x_3=0$，唯一解；$a+2b=0$ 时 $x_3$ 自由，无穷多解。",
+          "source": "线性代数试题 3（原卷无年份标注） · 计算证明题 14（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q15",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "用正交变换 $x=Py$ 将二次型 $f(x_1,x_2,x_3)=6x_1^2+6x_2^2+6x_3^2-6x_1x_2-6x_1x_3-6x_2x_3$ 化成标准形，写出正交矩阵 $P$ 及对应的标准形，并判断该二次型是否正定。",
+          "score": 15,
+          "referenceAnswer": "$P=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt6}&\\frac1{\\sqrt3}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}&\\frac1{\\sqrt3}\\\\0&-\\frac2{\\sqrt6}&\\frac1{\\sqrt3}\\end{pmatrix}$；$f=9y_1^2+9y_2^2$；不正定。",
+          "explanation": "矩阵 $A=\\begin{pmatrix}6&-3&-3\\\\-3&6&-3\\\\-3&-3&6\\end{pmatrix}$，特征值 $9,9,0$。$\\lambda=9$ 的特征子空间是 $x_1+x_2+x_3=0$，取 $(1,-1,0)^T$ 与 $(1/2,1/2,-1)^T$；$\\lambda=0$ 取 $(1,1,1)^T$。单位化后排成 $P$，$f=9y_1^2+9y_2^2$，半正定，不正定。",
+          "source": "线性代数试题 3（原卷无年份标注） · 计算证明题 15（AI 作答，非原卷答案）"
+        },
+        {
+          "id": "linalg-test-3-q16",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "若 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性无关，$\\beta_1=4\\alpha_1+\\alpha_2+\\alpha_4$，$\\beta_2=9\\alpha_1+4\\alpha_2+\\alpha_3$，$\\beta_3=16\\alpha_1+9\\alpha_2+4\\alpha_3+\\alpha_4$，$\\beta_4=25\\alpha_1+16\\alpha_2+9\\alpha_3+4\\alpha_4$。问：$\\beta_1,\\beta_2,\\beta_3,\\beta_4$ 线性相关还是线性无关，并证明你的结论。",
+          "score": 10,
+          "referenceAnswer": "线性相关，因为 $-\\beta_1+3\\beta_2-3\\beta_3+\\beta_4=0$：系数矩阵 $C$ 的行列式为 0，$C(-1,3,-3,1)^T=0$。",
+          "explanation": "$(\\beta_1,\\dots,\\beta_4)=(\\alpha_1,\\dots,\\alpha_4)C$，$C=\\begin{pmatrix}4&9&16&25\\\\1&4&9&16\\\\0&1&4&9\\\\1&0&1&4\\end{pmatrix}$。计算 $|C|=0$，所以 $\\beta$ 组线性相关。进一步解 $Cx=0$ 得 $x=(-1,3,-3,1)^T$，即 $-\\beta_1+3\\beta_2-3\\beta_3+\\beta_4=0$。",
+          "source": "线性代数试题 3（原卷无年份标注） · 计算证明题 16（AI 作答，非原卷答案）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "原卷只有标题「试题 3」，没有年份、学校、考试时长等信息；总分 100 由各题分值相加得到。",
+    "原卷未印考试时长，120 分钟为按同课程结构推定。",
+    "原卷没有答案，本卷答案为 AI 作答，非原卷答案。",
+    "计算证明题 14 的题干只写「当 $a$ 取何值时」，但第 4 个方程的系数含 $b$（$a+2b-1$）；本卷按原式保留 $b$，并在参考答案中同时给出 $a$ 与 $b$ 的讨论。",
+    "计算证明题 13 的最终结果按题意四舍五入取整，收敛到平稳分布 $(240,160)^T$。"
+  ]
+}

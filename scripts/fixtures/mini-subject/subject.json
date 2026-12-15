@@ -1,0 +1,20 @@
+{
+  "id": "mini",
+  "name": "自测样例科目",
+  "shortName": "样例",
+  "accent": "teal",
+  "icon": "Sigma",
+  "idPrefix": "mini-",
+  "formula": "latex",
+  "modules": {
+    "chapters": true,
+    "scope": true,
+    "tutorials": true,
+    "mcq": true,
+    "flashcards": true,
+    "papers": true,
+    "knowledge": true
+  },
+  "storageKey": "studypulse_mini_progress_v1",
+  "source": "scripts/fixtures/mini-subject（自测样例，不对应真实资料）"
+}

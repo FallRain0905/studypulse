@@ -46,7 +46,7 @@ export function SpotlightCard({
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       whileHover={{ y: -2, transition: { type: 'spring', stiffness: 420, damping: 30 } }}
-      className={`group relative overflow-hidden rounded-2xl glass-panel transition-colors duration-200 hover:border-zinc-400/40 dark:hover:border-white/[0.18] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl glass-panel transition-[border-color] duration-150 hover:border-zinc-400/40 dark:hover:border-white/[0.18] ${className}`}
     >
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"

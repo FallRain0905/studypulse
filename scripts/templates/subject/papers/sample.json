@@ -1,0 +1,91 @@
+{
+  "paperId": "sample",
+  "title": "【示例-待替换】样卷标题",
+  "totalScore": 25,
+  "durationMinutes": 60,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "选择题",
+      "type": "mcq",
+      "each": 5,
+      "total": 5,
+      "questions": [
+        {
+          "id": "__ID_PREFIX__sample-q1",
+          "chapter": 1,
+          "type": "mcq",
+          "stem": "示例选择题题干（　）",
+          "options": {
+            "A": "选项 A",
+            "B": "选项 B",
+            "C": "选项 C",
+            "D": "选项 D"
+          },
+          "answer": "A",
+          "explanation": "示例解析",
+          "source": "【示例-待替换】样卷 · 选择题 1"
+        }
+      ]
+    },
+    {
+      "id": "tf",
+      "no": "二",
+      "name": "判断题",
+      "type": "true-false",
+      "each": 5,
+      "total": 5,
+      "questions": [
+        {
+          "id": "__ID_PREFIX__sample-q2",
+          "chapter": 1,
+          "type": "true-false",
+          "stem": "示例判断题题干。（　）",
+          "answer": "T",
+          "explanation": "示例解析：T 表示正确，F 表示错误。",
+          "source": "【示例-待替换】样卷 · 判断题 1"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "no": "三",
+      "name": "填空题",
+      "type": "fill-blank",
+      "each": 5,
+      "total": 5,
+      "questions": [
+        {
+          "id": "__ID_PREFIX__sample-q3",
+          "chapter": 1,
+          "type": "fill-blank",
+          "stem": "示例填空题题干 ______。",
+          "blanks": ["答案"],
+          "explanation": "示例解析",
+          "source": "【示例-待替换】样卷 · 填空题 1"
+        }
+      ]
+    },
+    {
+      "id": "subjective",
+      "no": "四",
+      "name": "计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 10,
+      "questions": [
+        {
+          "id": "__ID_PREFIX__sample-q4",
+          "chapter": 1,
+          "type": "subjective",
+          "stem": "示例计算题题干",
+          "referenceAnswer": "完整参考答案",
+          "explanation": "示例解析",
+          "source": "【示例-待替换】样卷 · 计算题 1"
+        }
+      ]
+    }
+  ],
+  "notes": ["考试说明原文里的注意事项"]
+}

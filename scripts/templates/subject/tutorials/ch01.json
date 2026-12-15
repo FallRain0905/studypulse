@@ -1,0 +1,49 @@
+{
+  "chapter": 1,
+  "title": "第 1 章 示例章节标题",
+  "subtitle": "示例副标题：这一章覆盖的知识点",
+  "estimatedMinutes": 60,
+  "learningGoals": ["学完这一章能做什么"],
+  "intro": "【示例-待替换】用一段话说明这一章解决什么问题、和其他章的关系。",
+  "sections": [
+    {
+      "id": "__ID_PREFIX__ch01-s1",
+      "title": "【示例-待替换】小节标题",
+      "concept": "这一节讲什么、为什么这样讲。",
+      "keyRules": ["必须记住的规则"],
+      "codeDemo": {
+        "title": "演算演示",
+        "code": "第 1 步：……\n第 2 步：……",
+        "expectedOutput": "结论：……",
+        "lineByLine": ["第 1 步的说明", "第 2 步的说明"]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "__ID_PREFIX__ch01-we1",
+      "title": "例题 1：示例标题",
+      "difficulty": "入门",
+      "source": "【示例-待替换】第 1 章 章节名 · 例题 1",
+      "problemStatement": "题目原文。",
+      "thinkingSteps": ["考点：……", "思路：……"],
+      "code": "完整解答步骤",
+      "sampleOutput": "最终答案",
+      "codeWalkthrough": [
+        {
+          "lines": "第 1 步",
+          "explanation": "为什么这样做"
+        }
+      ],
+      "commonMistakes": ["常见错误"],
+      "variationTip": "同一考点换个数据会怎么变"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "自查项：能说出……",
+      "snippet": "关键式子或关键词",
+      "note": "自查项"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "__ID__",
+  "name": "__NAME__",
+  "shortName": "__SHORT_NAME__",
+  "accent": "__ACCENT__",
+  "icon": "__ICON__",
+  "idPrefix": "__ID_PREFIX__",
+  "formula": "__FORMULA__",
+  "modules": {
+    "chapters": true,
+    "scope": true,
+    "tutorials": true,
+    "mcq": true,
+    "flashcards": true,
+    "papers": true,
+    "knowledge": true
+  },
+  "storageKey": "__STORAGE_KEY__",
+  "source": "__SOURCE__"
+}

@@ -1,0 +1,215 @@
+{
+  "paperId": "textbook-ch12",
+  "title": "《流体力学》教材第 12 章 可压缩流体的一维流动 · 习题",
+  "totalScore": 180,
+  "durationMinutes": 120,
+  "sections": [
+    {
+      "id": "subjective",
+      "no": "一",
+      "name": "思考、推导与计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 180,
+      "questions": [
+        {
+          "id": "fluid-textbook-ch12-q1",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试证明：\n(1) 若假定声速传播过程为等温过程，则完全气体的声速应为\n$$c_T = \\sqrt{RT}$$\n(2) 若液体的体积弹性模量为 $E$，密度为 $\\rho$，则液体中的声速为\n$$c_F = \\sqrt{E/\\rho}$$",
+          "referenceAnswer": "由流体力学微弱压强波传播的动量与连续性方程，任一可压缩介质中的声速普遍表达式为\n$$c = \\sqrt{\\left(\\frac{\\partial p}{\\partial \\rho}\\right)_{\\text{过程}}}$$\n\n(1) **完全气体的等温声速 $c_T = \\sqrt{RT}$**：\n   完全气体状态方程为 $p = \\rho R T$。若假定微弱扰动传播为等温过程（$T = \\text{const}$），两边对密度 $\\rho$ 求偏导：\n$$\\left(\\frac{\\partial p}{\\partial \\rho}\\right)_T = R T$$\n   代入声速普遍式即得牛顿等温声速公式：\n$$c_T = \\sqrt{\\left(\\frac{\\partial p}{\\partial \\rho}\\right)_T} = \\sqrt{RT}$$\n\n(2) **液体中的声速 $c_F = \\sqrt{E/\\rho}$**：\n   液体体积弹性模量 $E$（亦记作 $K$）定义为等温/绝热条件下压强增量与相对体积压缩率之比：\n$$E = -V\\frac{\\mathrm{d}p}{\\mathrm{d}V}$$\n   由于质量 $m = \\rho V = \\text{const}$，有 $\\rho\\,\\mathrm{d}V + V\\,\\mathrm{d}\\rho = 0 \\implies -\\dfrac{\\mathrm{d}V}{V} = \\dfrac{\\mathrm{d}\\rho}{\\rho}$，因此：\n$$E = \\rho\\frac{\\mathrm{d}p}{\\mathrm{d}\\rho} \\implies \\frac{\\mathrm{d}p}{\\mathrm{d}\\rho} = \\frac{E}{\\rho}$$\n   代入声速定义式即得：\n$$c_F = \\sqrt{\\frac{\\mathrm{d}p}{\\mathrm{d}\\rho}} = \\sqrt{\\frac{E}{\\rho}}$$",
+          "explanation": "1. 声速通用推导可取随声波以速度 $c$ 运动的坐标系：连续性方程给出 $\\rho c = (\\rho + \\mathrm{d}\\rho)(c - \\mathrm{d}V) \\implies \\rho\\,\\mathrm{d}V = c\\,\\mathrm{d}\\rho$，动量方程给出 $\\mathrm{d}p = \\rho c\\,\\mathrm{d}V$，消去 $\\mathrm{d}V$ 即得 $c^2 = \\mathrm{d}p/\\mathrm{d}\\rho$。\n2. 物理辨析：实际空气中声波频率高、传播快，质点几乎来不及导热，应为等熵过程而非等温过程（故实际声速为拉普拉斯式 $c = \\sqrt{\\gamma RT}$，牛顿等温声速 $c_T = \\sqrt{RT}$ 约偏小 $\\sqrt{1.4} \\approx 1.18$ 倍）。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-1（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q2",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "在离开海平面 $0 \\sim 11\\ \\mathrm{km}$ 的范围内，大气温度随高度的变化规律为\n$$T = T_0 - ah$$\n式中 $T_0 = 288\\ \\mathrm{K}$，$a = 0.006\\,5\\ \\mathrm{K/m}$。现一飞机在 $h = 10\\,000\\ \\mathrm{m}$ 高空飞行，飞行当地马赫数 $Ma = 0.8$，求飞机相对于地面的速度 $V_0$，取气体常数 $R = 287\\ \\mathrm{J/(kg\\cdot K)}$。",
+          "referenceAnswer": "1. **求 $h = 10\\,000\\ \\mathrm{m}$ 高空处的大气热力学温度 $T$**：\n$$T = T_0 - a h = 288 - 0.006\\,5\\times 10\\,000 = 288 - 65 = 223.0\\ \\mathrm{K}\\quad (-50.15^\\circ\\mathrm{C})$$\n2. **求该高度处的当地声速 $c$**（空气取比热容比 $\\gamma = 1.4$）：\n$$c = \\sqrt{\\gamma R T} = \\sqrt{1.4\\times 287\\times 223.0} = \\sqrt{89\\,601.4} = 299.335\\ \\mathrm{m/s}$$\n3. **求飞机相对于地面的飞行速度 $V_0$**：\n$$V_0 = Ma\\cdot c = 0.8\\times 299.335 = 239.47\\ \\mathrm{m/s} \\approx 239.5\\ \\mathrm{m/s}\\quad (\\text{合 } 862.1\\ \\mathrm{km/h})$$",
+          "explanation": "在标准对流层（$0 \\sim 11\\ \\mathrm{km}$）内，气温随海拔线性下降（每升高 $1\\ \\mathrm{km}$ 下降 $6.5\\ \\mathrm{K}$），导致当地声速明显低于海平面声速（约 $340\\ \\mathrm{m/s}$）。因此即使马赫数同为 $Ma = 0.8$，万米高空的实际地速也低于海平面同等马赫数飞行速度。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-2（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q3",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "某一等熵气流的马赫数 $Ma = 0.8$，并已知其滞止压强 $p_0 = 5 \\times 98\\,100\\ \\mathrm{N/m^2}$，温度 $t_0 = 20^\\circ\\mathrm{C}$，试求滞止声速 $c_0$，当地声速 $c$，气流速度 $V$ 和气流绝对压强 $p$。",
+          "referenceAnswer": "已知空气 $\\gamma = 1.4$，$R = 287\\ \\mathrm{J/(kg\\cdot K)}$；滞止压强 $p_0 = 5\\times 98\\,100 = 490\\,500\\ \\mathrm{Pa} = 490.5\\ \\mathrm{kPa}$，滞止热力学温度 $T_0 = 20 + 273.15 = 293.15\\ \\mathrm{K}$。\n1. **滞止声速 $c_0$**：\n$$c_0 = \\sqrt{\\gamma R T_0} = \\sqrt{1.4\\times 287\\times 293.15} = 343.20\\ \\mathrm{m/s}$$\n2. **当地温度 $T$ 与当地声速 $c$**：\n   由绝能等熵滞止温度关系，其中因子 $1 + \\dfrac{\\gamma - 1}{2}Ma^2 = 1 + 0.2\\times 0.8^2 = 1.128$：\n$$T = \\frac{T_0}{1 + \\dfrac{\\gamma - 1}{2}Ma^2} = \\frac{293.15}{1.128} = 259.88\\ \\mathrm{K}$$\n$$c = \\frac{c_0}{\\sqrt{1 + \\dfrac{\\gamma - 1}{2}Ma^2}} = \\frac{343.20}{\\sqrt{1.128}} = 323.14\\ \\mathrm{m/s}$$\n3. **气流速度 $V$**：\n$$V = Ma\\cdot c = 0.8\\times 323.14 = 258.51\\ \\mathrm{m/s}$$\n4. **气流绝对静压 $p$**：\n   由等熵滞止压强关系（$\\dfrac{\\gamma}{\\gamma - 1} = 3.5$）：\n$$p = p_0\\left(1 + \\frac{\\gamma - 1}{2}Ma^2\\right)^{-\\frac{\\gamma}{\\gamma - 1}} = 490\\,500\\times (1.128)^{-3.5} = 490\\,500\\times 0.656\\,02 = 321\\,779\\ \\mathrm{Pa} \\approx 321.8\\ \\mathrm{kPa}$$",
+          "explanation": "1. 注意 $p_0$ 与 $t_0$ 的下标 `0` 表示**滞止参数**（总压与总温），而 $V$ 须乘以当地静温对应的**当地声速 $c$**，不可直接用 $Ma\\cdot c_0$（否则会高估速度约 $6.2\\%$）。\n2. 若换算开氏温标取 $T_0 = 293\\ \\mathrm{K}$，得 $c_0 = 343.11\\ \\mathrm{m/s}$、$c = 323.06\\ \\mathrm{m/s}$、$V = 258.45\\ \\mathrm{m/s}$，差异小于 $0.03\\%$。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-3（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q4",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "对于静止的理想气体，试证经过微弱压强扰动后，压强相对变化值为\n$$\\frac{\\mathrm{d}p}{p} = \\gamma \\frac{\\mathrm{d}V}{c}$$\n而热力学温度的相对变化值为\n$$\\frac{\\mathrm{d}T}{T} = (\\gamma - 1)\\frac{\\mathrm{d}V}{c}$$\n提示：用类似于求声速的方法证。",
+          "referenceAnswer": "1. **取随微弱扰动波以声速 $c$ 运动的参考系**：\n   设在静止参考系中，波前气体静止（速度 $0$，状态 $p, \\rho, T$），波后气体被压缩扰动并获得微小速度 $\\mathrm{d}V$（状态 $p+\\mathrm{d}p,\\ \\rho+\\mathrm{d}\\rho,\\ T+\\mathrm{d}T$）。转换到随波左行的参考系中，波前气体以速度 $c$ 流入波阵面，波后气体以速度 $c - \\mathrm{d}V$ 流出波阵面。\n2. **证压强相对变化 $\\dfrac{\\mathrm{d}p}{p} = \\gamma\\dfrac{\\mathrm{d}V}{c}$**：\n   对跨波阵面的微元控制体列定常动量方程（无外力与摩阻）：\n$$p - (p + \\mathrm{d}p) = (\\rho c)\\left[(c - \\mathrm{d}V) - c\\right] \\implies \\mathrm{d}p = \\rho c\\,\\mathrm{d}V$$\n   对微弱扰动按绝热无摩擦（等熵）过程处理，有声速公式 $c^2 = \\gamma\\dfrac{p}{\\rho} \\implies \\rho = \\dfrac{\\gamma p}{c^2}$。代入上式：\n$$\\mathrm{d}p = \\frac{\\gamma p}{c^2}\\cdot c\\,\\mathrm{d}V \\implies \\frac{\\mathrm{d}p}{p} = \\gamma\\frac{\\mathrm{d}V}{c}$$\n3. **证热力学温度相对变化 $\\dfrac{\\mathrm{d}T}{T} = (\\gamma - 1)\\dfrac{\\mathrm{d}V}{c}$**：\n   利用等熵绝热过程方程 $T\\,p^{-\\frac{\\gamma - 1}{\\gamma}} = \\text{const}$，两边取对数并微分：\n$$\\frac{\\mathrm{d}T}{T} = \\frac{\\gamma - 1}{\\gamma}\\frac{\\mathrm{d}p}{p}$$\n   将已证的 $\\dfrac{\\mathrm{d}p}{p} = \\gamma\\dfrac{\\mathrm{d}V}{c}$ 代入即得：\n$$\\frac{\\mathrm{d}T}{T} = \\frac{\\gamma - 1}{\\gamma}\\cdot \\gamma\\frac{\\mathrm{d}V}{c} = (\\gamma - 1)\\frac{\\mathrm{d}V}{c}$$\n   （亦可在波阵面坐标系中直接由绝热能量方程 $c_p\\,\\mathrm{d}T = c\\,\\mathrm{d}V$ 与 $c_p = \\dfrac{\\gamma R}{\\gamma - 1} = \\dfrac{c^2}{(\\gamma - 1)T}$ 一步导出。）",
+          "explanation": "这两条微分关系揭示了极弱压缩波（马赫波）的基本物理图像：流速扰动增量与当地声速之比 $\\mathrm{d}V/c$ 是一切热力状态相对跳变的度量尺度；当 $\\mathrm{d}V/c \\ll 1$ 时，$\\mathrm{d}p/p$ 与 $\\mathrm{d}T/T$ 同阶极小，可按线性声学近似处理。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-4（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q5",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "有一充满压缩空气的贮气罐，其内绝对压强 $p_0 = 9.8\\ \\mathrm{MPa}$，温度 $t_0 = 27^\\circ\\mathrm{C}$，打开活门后，空气经渐缩喷管流入大气中，在出口处直径 $d = 5\\ \\mathrm{cm}$，试确定在出口处的空气流速 $V$ 和质量流量 $q_m$（取 $R = 287\\ \\mathrm{J/(kg\\cdot K)}$）。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_12_5_1.png",
+              "caption": "题 12-5 图"
+            }
+          ],
+          "referenceAnswer": "1. **判别渐缩喷管出口是否处于壅塞（临界）状态**：\n   已知 $\\gamma = 1.4$，$p_0 = 9.8\\times 10^6\\ \\mathrm{Pa}$，$T_0 = 27 + 273.15 = 300.15\\ \\mathrm{K}$，标准大气背压 $p_b = 101.325\\ \\mathrm{kPa}$。空气临界压强比与临界压强为\n$$\\frac{p_{\\mathrm{cr}}}{p_0} = \\left(\\frac{2}{\\gamma + 1}\\right)^{\\frac{\\gamma}{\\gamma - 1}} = \\left(\\frac{2}{2.4}\\right)^{3.5} = 0.528\\,28$$\n$$p_{\\mathrm{cr}} = 9.8\\times 10^6\\times 0.528\\,28 = 5.1772\\ \\mathrm{MPa} \\gg p_b$$\n   由于背压远低于临界压强，**渐缩喷管出口达到声速壅塞状态**（$Ma_e = 1$，$p_e = p_{\\mathrm{cr}} = 5.1772\\ \\mathrm{MPa}$），出口截面上速度不可能继续升高而保持在当地临界声速。\n2. **计算出口流速 $V$**：\n   出口临界温度 $T_e = T_{\\mathrm{cr}} = T_0\\left(\\dfrac{2}{\\gamma + 1}\\right) = \\dfrac{300.15}{1.2} = 250.125\\ \\mathrm{K}$，故出口流速（即当地临界声速 $c_{\\mathrm{cr}}$）为\n$$V = c_e = \\sqrt{\\gamma R T_e} = \\sqrt{1.4\\times 287\\times 250.125} = 317.02\\ \\mathrm{m/s}$$\n3. **计算出口质量流量 $q_m$**：\n   出口断面积 $A_e = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times 0.05^2}{4} = 1.9635\\times 10^{-3}\\ \\mathrm{m^2}$，出口密度 $\\rho_e = \\dfrac{p_e}{R T_e} = \\dfrac{5.1772\\times 10^6}{287\\times 250.125} = 72.120\\ \\mathrm{kg/m^3}$，于是\n$$q_m = \\rho_e A_e V = 72.120\\times 1.9635\\times 10^{-3}\\times 317.02 = 44.89\\ \\mathrm{kg/s}$$",
+          "explanation": "渐缩喷管最大的物理陷阱是**忽略临界压强比判据**，直接把背压 $p_b = 101.3\\ \\mathrm{kPa}$ 当作出口静压 $p_e$ 代入圣维南流量公式，那会得到超光速式的虚假结果或虚数！渐缩喷管内气流最高只能加速到出口 $Ma_e = 1$，出口静压停留在 $p_{\\mathrm{cr}} = 0.5283\\,p_0$，多余的压降将在喷管外部通过普朗特-迈耶膨胀波完成。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-5（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q6",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试计算从一大容器经其侧壁上的小孔流入大气的质量流量 $q_m$。设容器中绝对压强 $p_0 = 172\\ \\mathrm{kN/m^2}$，温度 $16^\\circ\\mathrm{C}$，孔径 $25\\ \\mathrm{mm}$，此时收缩因数 $\\varepsilon = 0.72$，大气压强为 $101\\ \\mathrm{kN/m^2}$（取 $R = 287\\ \\mathrm{J/(kg\\cdot K)}$）。",
+          "referenceAnswer": "1. **判别流动状态（亚临界或临界）**：\n   已知 $\\gamma = 1.4$，$p_0 = 172\\ \\mathrm{kPa}$，$p_b = 101\\ \\mathrm{kPa}$，$T_0 = 16 + 273.15 = 289.15\\ \\mathrm{K}$。压强比\n$$\\frac{p_b}{p_0} = \\frac{101}{172} = 0.587\\,21 > \\left(\\frac{2}{\\gamma + 1}\\right)^{\\frac{\\gamma}{\\gamma - 1}} = 0.528\\,28$$\n   因此小孔出流处于**亚临界（未壅塞）亚声速流动**，最小收缩断面静压等于大气背压：$p_e = p_b = 101\\ \\mathrm{kPa}$。\n2. **计算收缩断面有效面积 $A_c$ 与容器内滞止密度 $\\rho_0$**：\n$$A_c = \\varepsilon\\frac{\\pi d^2}{4} = 0.72\\times\\frac{\\pi\\times 0.025^2}{4} = 3.5343\\times 10^{-4}\\ \\mathrm{m^2}$$\n$$\\rho_0 = \\frac{p_0}{R T_0} = \\frac{172\\,000}{287\\times 289.15} = 2.0726\\ \\mathrm{kg/m^3}$$\n3. **由等熵圣维南公式求质量流量 $q_m$**：\n$$q_m = A_c\\sqrt{\\frac{2\\gamma}{\\gamma - 1}\\,p_0\\rho_0\\left[\\left(\\frac{p_b}{p_0}\\right)^{\\frac{2}{\\gamma}} - \\left(\\frac{p_b}{p_0}\\right)^{\\frac{\\gamma + 1}{\\gamma}}\\right]}$$\n   代入 $\\dfrac{2}{\\gamma} = 1.428\\,57$、$\\dfrac{\\gamma + 1}{\\gamma} = 1.714\\,29$：\n$$\\left(0.587\\,21\\right)^{1.42857} - \\left(0.587\\,21\\right)^{1.71429} = 0.467\\,04 - 0.400\\,73 = 0.066\\,31$$\n$$q_m = 3.5343\\times 10^{-4}\\sqrt{7\\times 172\\,000\\times 2.0726\\times 0.066\\,31} = 0.1434\\ \\mathrm{kg/s}$$",
+          "explanation": "可用当地马赫数独立交叉验算：由等熵压强比得 $Ma_e = \\sqrt{5\\left[(172/101)^{2/7} - 1\\right]} = 0.9063$，$T_e = 289.15 / (1 + 0.2\\times 0.9063^2) = 248.35\\ \\mathrm{K}$，$V_e = 0.9063\\sqrt{1.4\\times 287\\times 248.35} = 286.30\\ \\mathrm{m/s}$，$\\rho_e = 101\\,000 / (287\\times 248.35) = 1.4170\\ \\mathrm{kg/m^3}$，$q_m = \\rho_e A_c V_e = 0.1434\\ \\mathrm{kg/s}$，与圣维南公式完全一致。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-6（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q7",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试证对于等熵流动在 $\\frac{\\mathrm{d}A}{\\mathrm{d}x} = 0$ 的断面上，如果有 $Ma \\neq 1$，那么 $\\frac{\\mathrm{d}V}{\\mathrm{d}x}$，$\\frac{\\mathrm{d}p}{\\mathrm{d}x}$ 必为零。",
+          "referenceAnswer": "1. **列出定常一维等熵管流三大基本微分方程**：\n   - 连续性方程（$\\rho A V = \\text{const}$ 取对数微分）：\n$$\\frac{\\mathrm{d}\\rho}{\\rho} + \\frac{\\mathrm{d}A}{A} + \\frac{\\mathrm{d}V}{V} = 0$$\n   - 欧拉运动方程（忽略质量力）：\n$$V\\,\\mathrm{d}V + \\frac{\\mathrm{d}p}{\\rho} = 0 \\implies \\mathrm{d}p = -\\rho V\\,\\mathrm{d}V$$\n   - 等熵声速关系：$c^2 = \\dfrac{\\mathrm{d}p}{\\mathrm{d}\\rho} \\implies \\mathrm{d}\\rho = \\dfrac{\\mathrm{d}p}{c^2} = -\\dfrac{\\rho V\\,\\mathrm{d}V}{c^2}$。\n2. **导出于格尼奥（Hugoniot）面积-速度关系**：\n   将 $\\dfrac{\\mathrm{d}\\rho}{\\rho} = -Ma^2\\dfrac{\\mathrm{d}V}{V}$（其中 $Ma = V/c$）代回连续性微分式：\n$$\\frac{\\mathrm{d}A}{A} + \\left(1 - Ma^2\\right)\\frac{\\mathrm{d}V}{V} = 0 \\implies \\frac{1}{A}\\frac{\\mathrm{d}A}{\\mathrm{d}x} = \\left(Ma^2 - 1\\right)\\frac{1}{V}\\frac{\\mathrm{d}V}{\\mathrm{d}x}$$\n3. **由已知条件完成证明**：\n   在管道极值截面（或等直段）处 $\\dfrac{\\mathrm{d}A}{\\mathrm{d}x} = 0$，且已知 $Ma \\neq 1$（即 $Ma^2 - 1 \\neq 0$），上式两边唯有\n$$\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$$\n   再代入欧拉运动方程 $\\dfrac{\\mathrm{d}p}{\\mathrm{d}x} = -\\rho V\\dfrac{\\mathrm{d}V}{\\mathrm{d}x}$，立即得到\n$$\\frac{\\mathrm{d}p}{\\mathrm{d}x} = 0$$\n   证毕。",
+          "explanation": "该定理说明在等熵变截面管道的喉部（$\\mathrm{d}A/\\mathrm{d}x = 0$），若未达到声速（$Ma \\neq 1$），则流速和压强同时取极值（$\\mathrm{d}V/\\mathrm{d}x = \\mathrm{d}p/\\mathrm{d}x = 0$，亚声速流在喉部速度极大而未逾声速，超声速流在喉部减速到极小）；唯有当 $Ma = 1$ 时才允许 $\\mathrm{d}V/\\mathrm{d}x \\neq 0$，实现亚声速向超声速的平滑过渡（即拉瓦尔喷管原理）。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-7（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q8",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "试计算流过进口直径 $d_1 = 100\\ \\mathrm{mm}$，绝对压强 $p_1 = 420\\ \\mathrm{kN/m^2}$，温度 $t_1 = 20^\\circ\\mathrm{C}$；喉部直径 $d_2 = 50\\ \\mathrm{mm}$，绝对压强 $p_2 = 350\\ \\mathrm{kN/m^2}$ 的文丘里管的空气质量流量 $q_m$。设为等熵过程。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_12_8_1.png",
+              "caption": "题 12-8 图"
+            }
+          ],
+          "referenceAnswer": "已知空气 $\\gamma = 1.4,\\ R = 287\\ \\mathrm{J/(kg\\cdot K)}$，$T_1 = 20 + 273.15 = 293.15\\ \\mathrm{K}$，$d_1 = 0.10\\ \\mathrm{m},\\ d_2 = 0.05\\ \\mathrm{m}$，$p_1 = 420\\ \\mathrm{kPa},\\ p_2 = 350\\ \\mathrm{kPa}$。\n1. **由等熵关系计算断面 1、2 的密度与面积**：\n$$A_1 = \\frac{\\pi\\times 0.10^2}{4} = 7.8540\\times 10^{-3}\\ \\mathrm{m^2},\\qquad A_2 = \\frac{\\pi\\times 0.05^2}{4} = 1.9635\\times 10^{-3}\\ \\mathrm{m^2}$$\n$$\\rho_1 = \\frac{p_1}{R T_1} = \\frac{420\\,000}{287\\times 293.15} = 4.9920\\ \\mathrm{kg/m^3}$$\n   压强比 $p_2/p_1 = 350/420 = 5/6 = 0.833\\,33$，由等熵关系 $p/\\rho^\\gamma = \\text{const}$ 与 $T/p^{(\\gamma-1)/\\gamma} = \\text{const}$：\n$$\\rho_2 = \\rho_1\\left(\\frac{p_2}{p_1}\\right)^{\\frac{1}{\\gamma}} = 4.9920\\times\\left(\\frac{5}{6}\\right)^{1/1.4} = 4.3825\\ \\mathrm{kg/m^3}$$\n$$T_2 = T_1\\left(\\frac{p_2}{p_1}\\right)^{\\frac{\\gamma - 1}{\\gamma}} = 293.15\\times\\left(\\frac{5}{6}\\right)^{0.4/1.4} = 278.27\\ \\mathrm{K}$$\n2. **联立连续性方程与等熵能量方程求喉部速度 $V_2$**：\n   由连续性 $\\rho_1 A_1 V_1 = \\rho_2 A_2 V_2$ 得速度比：\n$$\\frac{V_1}{V_2} = \\frac{\\rho_2 A_2}{\\rho_1 A_1} = \\left(\\frac{p_2}{p_1}\\right)^{\\frac{1}{\\gamma}}\\left(\\frac{d_2}{d_1}\\right)^2 = \\left(\\frac{5}{6}\\right)^{1/1.4}\\times 0.25 = 0.219\\,48$$\n   由绝热等熵能量方程 $\\dfrac{V_2^2 - V_1^2}{2} = \\dfrac{\\gamma}{\\gamma - 1}\\dfrac{p_1}{\\rho_1}\\left[1 - \\left(\\dfrac{p_2}{p_1}\\right)^{\\frac{\\gamma - 1}{\\gamma}}\\right]$：\n$$\\frac{1}{2}\\left(1 - 0.219\\,48^2\\right)V_2^2 = 3.5\\times\\frac{420\\,000}{4.9920}\\times\\left[1 - \\left(\\frac{5}{6}\\right)^{2/7}\\right] = 14\\,945.9\\ \\mathrm{J/kg}$$\n$$V_2 = \\sqrt{\\frac{2\\times 14\\,945.9}{1 - 0.048\\,17}} = 177.22\\ \\mathrm{m/s}$$\n   （校核马赫数：$Ma_1 = 0.1133,\\ Ma_2 = 0.5300 < 1$，确为亚声速连续等熵流动。）\n3. **求空气质量流量 $q_m$**：\n$$q_m = \\rho_2 A_2 V_2 = 4.3825\\times 1.9635\\times 10^{-3}\\times 177.22 = 1.525\\ \\mathrm{kg/s}$$",
+          "explanation": "与第 12-5、12-6 题的“大容器滞止出发”不同，文丘里管入口处 $p_1, T_1$ 是具有来流速度 $V_1 > 0$ 的静参数，因此必须同时联立连续性方程消去 $V_1^2$ 项（占约 $4.8\\%$ 的动能分母修正），不能简单令 $V_1 = 0$。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-8（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q9",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "有气流等熵地流过一文丘里管（题 12-8 图）。此文丘里管进口直径 $d_1 = 75\\ \\mathrm{mm}$，压强 $p_1 = 138\\ \\mathrm{kN/m^2}$，温度 $t_1 = 15^\\circ\\mathrm{C}$，当流量 $q_m = 335\\ \\mathrm{kg/h}$ 时，喉部压强 $p_2$ 不得低于 $127.5\\ \\mathrm{kN/m^2}$，问喉部直径 $d_2$ 应为多少？取 $R = 287\\ \\mathrm{J/(kg\\cdot K)}$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_12_8_1.png",
+              "caption": "题 12-8 图（题 12-9 通用）"
+            }
+          ],
+          "referenceAnswer": "已知 $\\gamma = 1.4,\\ R = 287\\ \\mathrm{J/(kg\\cdot K)}$，$d_1 = 0.075\\ \\mathrm{m}$，$p_1 = 138\\ \\mathrm{kPa}$，$T_1 = 15 + 273.15 = 288.15\\ \\mathrm{K}$，$q_m = \\dfrac{335}{3\\,600} = 0.093\\,056\\ \\mathrm{kg/s}$。取喉部最小允许压强 $p_2 = 127.5\\ \\mathrm{kPa}$ 求临界最小喉径 $d_2$。\n1. **计算进口断面密度 $\\rho_1$、面积 $A_1$ 与进口流速 $V_1$**：\n$$A_1 = \\frac{\\pi\\times 0.075^2}{4} = 4.4179\\times 10^{-3}\\ \\mathrm{m^2},\\qquad \\rho_1 = \\frac{p_1}{R T_1} = \\frac{138\\,000}{287\\times 288.15} = 1.6687\\ \\mathrm{kg/m^3}$$\n$$V_1 = \\frac{q_m}{\\rho_1 A_1} = \\frac{0.093\\,056}{1.6687\\times 4.4179\\times 10^{-3}} = 12.623\\ \\mathrm{m/s}$$\n2. **由等熵关系计算喉部密度 $\\rho_2$ 与能量方程求喉部流速 $V_2$**：\n   压强比 $\\dfrac{p_2}{p_1} = \\dfrac{127.5}{138} = 0.923\\,91$：\n$$\\rho_2 = \\rho_1\\left(\\frac{p_2}{p_1}\\right)^{\\frac{1}{\\gamma}} = 1.6687\\times (0.923\\,91)^{1/1.4} = 1.5770\\ \\mathrm{kg/m^3}$$\n   由等熵能量方程：\n$$\\frac{V_2^2 - V_1^2}{2} = \\frac{\\gamma}{\\gamma - 1}\\frac{p_1}{\\rho_1}\\left[1 - \\left(\\frac{p_2}{p_1}\\right)^{\\frac{\\gamma - 1}{\\gamma}}\\right] = 3.5\\times\\frac{138\\,000}{1.6687}\\left[1 - (0.923\\,91)^{2/7}\\right] = 6\\,471.0\\ \\mathrm{J/kg}$$\n$$V_2 = \\sqrt{12.623^2 + 2\\times 6\\,471.0} = 114.46\\ \\mathrm{m/s}$$\n3. **由连续性方程求喉部面积 $A_2$ 与喉部直径 $d_2$**：\n$$A_2 = \\frac{q_m}{\\rho_2 V_2} = \\frac{0.093\\,056}{1.5770\\times 114.46} = 5.1552\\times 10^{-4}\\ \\mathrm{m^2}$$\n$$d_2 = \\sqrt{\\frac{4 A_2}{\\pi}} = \\sqrt{\\frac{4\\times 5.1552\\times 10^{-4}}{\\pi}} = 0.025\\,62\\ \\mathrm{m} \\approx 25.6\\ \\mathrm{mm}$$\n   故为保证 $p_2 \\ge 127.5\\ \\mathrm{kPa}$，喉部直径应满足 $d_2 \\ge 25.6\\ \\mathrm{mm}$（最小直径为 $25.6\\ \\mathrm{mm}$）。",
+          "explanation": "本题给定了上游全套参数 $(d_1, p_1, T_1)$ 及质量流量 $q_m$，因此可先直接算出进口流速 $V_1$，再由能量方程显式求 $V_2$，避免了直接用直径比的四次方隐式方程迭代。若工程上把 $d_2$ 选小，则 $V_2$ 升高导致 $p_2$ 进一步降到 $127.5\\ \\mathrm{kPa}$ 以下，因此所求 $25.6\\ \\mathrm{mm}$ 是满足压降限制的**下限喉径**。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-9（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q10",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "用皮托管测得静压为 $35\\,850\\ \\mathrm{N/m^2}$（表压），总压强与静压强之差 $h = 49.4\\ \\mathrm{cm}$ 水银柱，由气压计读得大气压为 $75.5\\ \\mathrm{cm}$ 水银柱，而空气流的滞止温度为 $27^\\circ\\mathrm{C}$。假设两种情况：$(1)$ 空气是不可压缩的；$(2)$ 空气可压缩且为等熵过程。试分别计算空气流的速度 $V$。取 $R = 287\\ \\mathrm{J/(kg\\cdot K)}$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_12_10_1.png",
+              "caption": "题 12-10 图"
+            }
+          ],
+          "referenceAnswer": "先统一将各压强换算为国际单位绝对压强（取水银密度 $\\rho_{\\mathrm{Hg}} = 13\\,600\\ \\mathrm{kg/m^3},\\ g = 9.81\\ \\mathrm{m/s^2},\\ \\gamma = 1.4$，$T_0 = 27 + 273.15 = 300.15\\ \\mathrm{K}$）：\n- 当地大气压：$p_a = \\rho_{\\mathrm{Hg}} g h_a = 13\\,600\\times 9.81\\times 0.755 = 100\\,729\\ \\mathrm{Pa}$；\n- 气流绝对静压：$p = p_a + 35\\,850 = 136\\,579\\ \\mathrm{Pa}$；\n- 动压压差：$\\Delta p = p_0 - p = \\rho_{\\mathrm{Hg}} g h = 13\\,600\\times 9.81\\times 0.494 = 65\\,907.5\\ \\mathrm{Pa}$；\n- 气流绝对总压（滞止压强）：$p_0 = p + \\Delta p = 202\\,487\\ \\mathrm{Pa}$。\n\n(1) **按不可压缩流体计算**：\n   在不可压缩假设下温度不随滞止变化（$T \\approx T_0 = 300.15\\ \\mathrm{K}$），由静压算得空气常密度\n$$\\rho = \\frac{p}{R T_0} = \\frac{136\\,579}{287\\times 300.15} = 1.5855\\ \\mathrm{kg/m^3}$$\n   由不可压缩伯努利公式 $p_0 - p = \\dfrac{1}{2}\\rho V^2$ 得：\n$$V_{\\text{不可压}} = \\sqrt{\\frac{2\\Delta p}{\\rho}} = \\sqrt{\\frac{2\\times 65\\,907.5}{1.5855}} = 288.34\\ \\mathrm{m/s} \\approx 288.3\\ \\mathrm{m/s}$$\n\n(2) **按可压缩等熵流动计算**：\n   由等熵亚声速皮托管压强比公式 $\\dfrac{p_0}{p} = \\left(1 + \\dfrac{\\gamma - 1}{2}Ma^2\\right)^{\\frac{\\gamma}{\\gamma - 1}}$ 求马赫数：\n$$Ma = \\sqrt{\\frac{2}{\\gamma - 1}\\left[\\left(\\frac{p_0}{p}\\right)^{\\frac{\\gamma - 1}{\\gamma}} - 1\\right]} = \\sqrt{5\\left[\\left(\\frac{202\\,487}{136\\,579}\\right)^{2/7} - 1\\right]} = 0.7716$$\n   当地静温 $T = \\dfrac{T_0}{1 + 0.2 Ma^2} = \\dfrac{300.15}{1 + 0.2\\times 0.7716^2} = 268.21\\ \\mathrm{K}$，当地声速 $c = \\sqrt{\\gamma R T} = 328.29\\ \\mathrm{m/s}$，因此真实气流速度为：\n$$V_{\\text{可压}} = Ma\\cdot c = 0.7716\\times 328.29 = 253.31\\ \\mathrm{m/s} \\approx 253.3\\ \\mathrm{m/s}$$",
+          "explanation": "1. 本题直观体现了可压缩效应对高亚声速测速的显著影响：真实马赫数高达 $Ma = 0.772 > 0.3$，若套用不可压公式 $\\sqrt{2\\Delta p/\\rho}$ 会高估速度约 $13.8\\%$（若不可压公式误按滞止密度 $\\rho_0 = p_0/(RT_0)$ 估算则会偏低至 $236.8\\ \\mathrm{m/s}$）。\n2. 请特别注意：算气体的绝热等熵压缩比 $p_0/p$ 时，**必须将表压加上大气压化为绝对压强**，切不可直接用表压与压差相除。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-10（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q11",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "气体流过一扩压器（题 12-11 图），入口速度、压强、温度分别是 $V_1$，$p_1$，$T_1$，出口温度是 $T_2$。扩压器的进、出口面积分别是 $A_1$ 和 $A_2$，气体流过扩压器时，与外界是绝热的。求在理想情况下，扩压器出口截面上的压强 $p_2$。设气体常数为 $R$，比热容比为 $\\gamma$。",
+          "images": [
+            {
+              "src": "subjects/fluid/fig_12_11_1.png",
+              "caption": "题 12-11 图"
+            }
+          ],
+          "referenceAnswer": "按“理想气体 + 定常绝热流动”三大守恒方程（充分使用题干全部已知物理量 $A_1, A_2, V_1, p_1, T_1, T_2, R, \\gamma$）推导：\n1. **定常绝热能量方程求出口速度 $V_2$**：\n   无外功且与外界绝热，比定压热容 $c_p = \\dfrac{\\gamma R}{\\gamma - 1}$，有\n$$c_p T_1 + \\frac{V_1^2}{2} = c_p T_2 + \\frac{V_2^2}{2}$$\n   解得出口速度：\n$$V_2 = \\sqrt{V_1^2 - \\frac{2\\gamma R}{\\gamma - 1}(T_2 - T_1)}$$\n2. **连续性方程与理想气体状态方程求出口压强 $p_2$**：\n   由定常质量守恒 $\\rho_1 A_1 V_1 = \\rho_2 A_2 V_2$，代入理想气体状态方程 $\\rho = \\dfrac{p}{R T}$：\n$$\\frac{p_1}{R T_1} A_1 V_1 = \\frac{p_2}{R T_2} A_2 V_2$$\n   消去 $R$ 并代入 $V_2$ 表达式，即得出口截面上的压强：\n$$p_2 = p_1\\frac{A_1}{A_2}\\frac{T_2}{T_1}\\frac{V_1}{\\sqrt{V_1^2 - \\dfrac{2\\gamma R}{\\gamma - 1}(T_2 - T_1)}} = p_1\\frac{A_1}{A_2}\\frac{T_2}{T_1}\\left[1 - \\frac{2\\gamma R(T_2 - T_1)}{(\\gamma - 1)V_1^2}\\right]^{-1/2}$$\n\n**附（无摩擦可逆等熵极限情况）**：若“理想情况”进一步指无任何粘性损失的等熵过程，则直接满足等熵状态方程\n$$p_2 = p_1\\left(\\frac{T_2}{T_1}\\right)^{\\frac{\\gamma}{\\gamma - 1}}$$\n（此时温度比 $T_2/T_1$ 与面积比 $A_2/A_1$ 不再相互独立，由同一马赫数方程唯一耦合，与上式给出完全相同的 $p_2$ 值。）",
+          "explanation": "题干同时给出了 $A_1, A_2, V_1, p_1, T_1, T_2, R, \\gamma$ 八个独立符号：在一般理想气体绝热扩压器（只需绝热、理想气体且无需先验假定无摩阻）中，联立能量方程与连续性方程恰好不重不漏地用到全部八个符号；若额外附加“可逆无摩擦（等熵）”假设，上式自动等价于 $p_1(T_2/T_1)^{\\gamma/(\\gamma-1)}$，两者均给出且辨清条件最为严谨。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-11（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q12",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "空气在直径为 $10.16\\ \\mathrm{cm}$ 的管道中等熵流动，其质量流量为 $1\\ \\mathrm{kg/s}$，滞止温度为 $38^\\circ\\mathrm{C}$。在管道某截面处的静压为 $41\\,360\\ \\mathrm{N/m^2}$，试求该截面处的马赫数 $Ma$，速度 $V$ 及滞止压强 $p_0$（取 $R = 287\\ \\mathrm{J/(kg\\cdot K)}$）。",
+          "referenceAnswer": "已知 $\\gamma = 1.4,\\ R = 287\\ \\mathrm{J/(kg\\cdot K)}$，$d = 0.1016\\ \\mathrm{m}$，$q_m = 1.0\\ \\mathrm{kg/s}$，$T_0 = 38 + 273.15 = 311.15\\ \\mathrm{K}$，$p = 41\\,360\\ \\mathrm{Pa}$。\n1. **建立以静压 $p$、滞止温度 $T_0$ 与质量流量 $q_m$ 表示的马赫数方程**：\n   过流断面积 $A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times 0.1016^2}{4} = 8.1073\\times 10^{-3}\\ \\mathrm{m^2}$。\n   将 $\\rho = \\dfrac{p}{R T}$、$V = Ma\\sqrt{\\gamma R T}$ 及 $T = \\dfrac{T_0}{1 + \\frac{\\gamma - 1}{2}Ma^2}$ 代入 $q_m = \\rho A V$：\n$$q_m = p A\\,Ma\\sqrt{\\frac{\\gamma}{R T}} = p A\\,Ma\\sqrt{\\frac{\\gamma}{R T_0}\\left(1 + \\frac{\\gamma - 1}{2}Ma^2\\right)}$$\n   两边平方并整理为关于 $Ma^2$ 的一元二次方程：\n$$\\frac{\\gamma - 1}{2}(Ma^2)^2 + Ma^2 - K = 0,\\qquad \\text{其中 } K = \\frac{q_m^2 R T_0}{\\gamma p^2 A^2}$$\n2. **代入数值求解 $Ma$**：\n$$K = \\frac{1^2\\times 287\\times 311.15}{1.4\\times 41\\,360^2\\times (8.1073\\times 10^{-3})^2} = 0.567\\,25$$\n   方程为 $0.2(Ma^2)^2 + Ma^2 - 0.567\\,25 = 0$，取正根：\n$$Ma^2 = \\frac{-1 + \\sqrt{1 + 0.8\\times 0.567\\,25}}{0.4} = 0.514\\,42 \\implies Ma = 0.7172$$\n3. **求截面静温 $T$、气流速度 $V$ 与滞止压强 $p_0$**：\n$$T = \\frac{T_0}{1 + 0.2 Ma^2} = \\frac{311.15}{1 + 0.2\\times 0.514\\,42} = 282.13\\ \\mathrm{K}$$\n$$V = Ma\\sqrt{\\gamma R T} = 0.7172\\times\\sqrt{1.4\\times 287\\times 282.13} = 241.47\\ \\mathrm{m/s} \\approx 241.5\\ \\mathrm{m/s}$$\n$$p_0 = p\\left(1 + 0.2 Ma^2\\right)^{3.5} = 41\\,360\\times (1.102\\,88)^{3.5} = 58\\,267\\ \\mathrm{Pa} \\approx 58.27\\ \\mathrm{kPa}$$",
+          "explanation": "本题给定静压 $p$ 与滞止温度 $T_0$（而非双滞止参数），直接利用气动函数 $y(Ma) = \\dfrac{q_m\\sqrt{T_0}}{p A}\\sqrt{\\dfrac{R}{\\gamma}} = Ma\\sqrt{1 + \\dfrac{\\gamma - 1}{2}Ma^2}$ 化为一元二次方程即可一次性精确求解 $Ma$（且正根唯一）。校验：$\\rho = \\dfrac{41\\,360}{287\\times 282.13} = 0.5108\\ \\mathrm{kg/m^3}$，$\\rho A V = 0.5108\\times 8.1073\\times 10^{-3}\\times 241.47 = 1.0000\\ \\mathrm{kg/s}$。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-12（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q13",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "有直径 $75\\ \\mathrm{mm}$，长 $900\\ \\mathrm{m}$ 的水平管道输送等温 $18^\\circ\\mathrm{C}$ 的压缩空气。入口和出口压强分别为 $1\\,240\\ \\mathrm{kN/m^2}$ 和 $380\\ \\mathrm{kN/m^2}$，沿程损失因数 $\\lambda = 0.018$，试决定流过此管道的质量流量 $q_m$（取 $R = 287\\ \\mathrm{J/(kg\\cdot K)}$）。",
+          "referenceAnswer": "已知 $d = 0.075\\ \\mathrm{m},\\ L = 900\\ \\mathrm{m},\\ T = 18 + 273.15 = 291.15\\ \\mathrm{K},\\ p_1 = 1\\,240\\ \\mathrm{kPa},\\ p_2 = 380\\ \\mathrm{kPa},\\ \\lambda = 0.018,\\ R = 287\\ \\mathrm{J/(kg\\cdot K)}$。\n1. **列水平等温管流微分动量-摩阻方程并积分**：\n   质量通量 $G = \\rho V = \\dfrac{q_m}{A} = \\text{const}$，由状态方程 $\\rho = \\dfrac{p}{R T}$ 及连续性 $\\dfrac{\\mathrm{d}V}{V} = -\\dfrac{\\mathrm{d}p}{p}$，动量方程 $\\dfrac{\\mathrm{d}p}{\\rho} + V\\,\\mathrm{d}V + \\dfrac{\\lambda}{2d}V^2\\,\\mathrm{d}x = 0$ 两边乘 $\\rho^2$ 后积分得\n$$\\frac{p_1^2 - p_2^2}{R T} = G^2\\left(\\lambda\\frac{L}{d} + 2\\ln\\frac{p_1}{p_2}\\right)$$\n2. **代入数值求质量通量 $G$ 与质量流量 $q_m$**：\n   - 摩阻项：$\\lambda\\dfrac{L}{d} = 0.018\\times\\dfrac{900}{0.075} = 216.0$；\n   - 加速度对数修正项：$2\\ln\\dfrac{p_1}{p_2} = 2\\ln\\dfrac{1\\,240}{380} = 2.365\\,4$；\n   - 分母总系数：$216.0 + 2.3654 = 218.3654$。\n$$G = \\sqrt{\\frac{1\\,240\\,000^2 - 380\\,000^2}{287\\times 291.15\\times 218.3654}} = \\sqrt{\\frac{1.3932\\times 10^{12}}{1.8246\\times 10^7}} = 276.33\\ \\mathrm{kg/(m^2\\cdot s)}$$\n   管截面积 $A = \\dfrac{\\pi\\times 0.075^2}{4} = 4.4179\\times 10^{-3}\\ \\mathrm{m^2}$，故\n$$q_m = G A = 276.33\\times 4.4179\\times 10^{-3} = 1.221\\ \\mathrm{kg/s}$$\n   （校核出口马赫数：$V_2 = \\dfrac{G R T}{p_2} = 60.76\\ \\mathrm{m/s},\\ Ma_2 = 0.178 < \\dfrac{1}{\\sqrt{\\gamma}} = 0.845$，管内远未发生等温壅塞。）",
+          "explanation": "1. 若按长管进一步略去动能加速修正项 $2\\ln(p_1/p_2)$（仅取 $\\lambda L/d = 216$），算得 $q_m = 1.227\\ \\mathrm{kg/s}$，与精确值 $1.221\\ \\mathrm{kg/s}$ 相差仅 $0.5\\%$。\n2. 提醒：等温压缩气体长管流量正比于 $\\sqrt{p_1^2 - p_2^2}$（压强平方差），而非不可压流体的 $\\sqrt{p_1 - p_2}$（压强一次差）；若误按不可压流密估算，会产生很大误差。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-13（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q14",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "气体在等径管道中作等温流动，设气体获得的能量远小于其摩擦损失，试证管道出口处压强 $p_2$ 应为\n$$p_2 = p_1\\sqrt{1 - \\frac{\\lambda L V_1^2}{dRT}}$$\n式中 $p_1$ 为管道入口处压强，$\\lambda$ 为沿程损失因数，$T$ 为热力学温度，$V_1$ 为入口流速，$L$ 和 $d$ 分别为管道的长度和直径。",
+          "referenceAnswer": "1. **列一维水平等径定常管流的微分机械能/动量方程**：\n   微元管段 $\\mathrm{d}x$ 上的机械能/动量平衡（计及摩擦损失 $\\mathrm{d}h_w = \\dfrac{\\lambda}{d}\\dfrac{V^2}{2}\\,\\mathrm{d}x$）为\n$$\\frac{\\mathrm{d}p}{\\rho} + V\\,\\mathrm{d}V + \\frac{\\lambda}{d}\\frac{V^2}{2}\\,\\mathrm{d}x = 0$$\n   依题意“气体动能增量远小于摩擦损失”，即忽略加速度项 $V\\,\\mathrm{d}V$（相比摩擦项 $\\dfrac{\\lambda V^2}{2d}\\mathrm{d}x$）：\n$$\\frac{\\mathrm{d}p}{\\rho} + \\frac{\\lambda V^2}{2d}\\mathrm{d}x = 0$$\n2. **利用等温状态方程与连续性方程分离变量积分**：\n   管道等径且作等温流动（$T = \\text{const}$），质量通量 $G = \\rho V = \\rho_1 V_1 = \\text{const}$，而由理想气体状态方程 $\\rho = \\dfrac{p}{R T}$，$\\rho_1 = \\dfrac{p_1}{R T}$。将上式两边同乘 $\\rho^2$：\n$$\\rho\\,\\mathrm{d}p + \\frac{\\lambda}{2d}(\\rho V)^2\\,\\mathrm{d}x = 0 \\implies \\frac{p\\,\\mathrm{d}p}{R T} + \\frac{\\lambda}{2d}\\left(\\frac{p_1 V_1}{R T}\\right)^2\\mathrm{d}x = 0$$\n   从管道入口（$x = 0,\\ p = p_1$）积分至出口（$x = L,\\ p = p_2$）：\n$$\\frac{1}{R T}\\int_{p_1}^{p_2} p\\,\\mathrm{d}p = -\\frac{\\lambda p_1^2 V_1^2}{2 d R^2 T^2}\\int_0^L \\mathrm{d}x$$\n$$\\frac{p_2^2 - p_1^2}{2 R T} = -\\frac{\\lambda L p_1^2 V_1^2}{2 d R^2 T^2}$$\n3. **化简求出口压强 $p_2$**：\n   两边同乘 $2 R T$：\n$$p_2^2 - p_1^2 = -p_1^2\\frac{\\lambda L V_1^2}{d R T} \\implies p_2^2 = p_1^2\\left(1 - \\frac{\\lambda L V_1^2}{d R T}\\right)$$\n   开平方即得（物理上 $p_2 > 0$）：\n$$p_2 = p_1\\sqrt{1 - \\frac{\\lambda L V_1^2}{d R T}}$$\n   证毕。",
+          "explanation": "本题即第 12-13 题积分式忽略 $2\\ln(p_1/p_2)$ 项后的直接变形：注意方程有实数正压解须满足 $\\dfrac{\\lambda L V_1^2}{d R T} < 1$（物理上说明若来流流速过大或管路过长，压降会达到极限而必须考虑惯性加速项与等温壅塞现象）。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-14（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q15",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "有一声源在空气中超声速运动。当空气温度 $t = 15^\\circ\\mathrm{C}$ 时，所形成的马赫角 $\\mu = 30^\\circ$。试求此声源的运动速度。",
+          "referenceAnswer": "1. **求运动马赫数 $Ma$**：\n   由马赫角定义 $\\sin\\mu = \\dfrac{1}{Ma}$，得\n$$Ma = \\frac{1}{\\sin 30^\\circ} = \\frac{1}{0.5} = 2.0$$\n2. **求该温度下空气中的声速 $c$**：\n   已知 $T = 15 + 273.15 = 288.15\\ \\mathrm{K}$，空气取 $\\gamma = 1.4,\\ R = 287\\ \\mathrm{J/(kg\\cdot K)}$：\n$$c = \\sqrt{\\gamma R T} = \\sqrt{1.4\\times 287\\times 288.15} = 340.26\\ \\mathrm{m/s}$$\n3. **求声源运动速度 $V$**：\n$$V = Ma\\cdot c = 2.0\\times 340.26 = 680.53\\ \\mathrm{m/s} \\approx 680.5\\ \\mathrm{m/s}$$",
+          "explanation": "超声速运动点声源向四周辐射的球面扰动包络形成马赫锥，半顶角 $\\mu$（马赫角）精确满足几何关系 $\\sin\\mu = c\\Delta t / (V\\Delta t) = 1/Ma$；因此仅需测得波面夹角即可直接反推飞行速度。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-15（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q16",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "已知某空气流的 $Ma = 0.6$，气流温度为 $30^\\circ\\mathrm{C}$，求此空气流的速度 $V$。",
+          "referenceAnswer": "1. **计算当地声速 $c$**：\n   气流热力学温度 $T = 30 + 273.15 = 303.15\\ \\mathrm{K}$，空气取 $\\gamma = 1.4,\\ R = 287\\ \\mathrm{J/(kg\\cdot K)}$：\n$$c = \\sqrt{\\gamma R T} = \\sqrt{1.4\\times 287\\times 303.15} = 349.01\\ \\mathrm{m/s}$$\n2. **计算气流速度 $V$**：\n$$V = Ma\\cdot c = 0.6\\times 349.01 = 209.40\\ \\mathrm{m/s} \\approx 209.4\\ \\mathrm{m/s}$$",
+          "explanation": "本题所给“气流温度 $30^\\circ\\mathrm{C}$”是指气流当地静温 $T$（而非滞止总温 $T_0$），故可直接计算当地声速 $c = \\sqrt{\\gamma R T}$ 后乘以马赫数 $Ma$ 得到流速 $V$。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-16（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q17",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "氮气在内径为 $20\\ \\mathrm{cm}$，损失因数 $\\lambda = 0.025$ 的等截面管中作绝热流动。在管道进口处的参数为 $p_1 = 300\\ \\mathrm{kPa}$（绝对压强），$t_1 = 40^\\circ\\mathrm{C}$，$V_1 = 550\\ \\mathrm{m/s}$。求管道的最大长度以及出口处的压强、温度和速度。",
+          "referenceAnswer": "氮气（$\\mathrm{N_2}$）为双原子理想气体，取 $\\gamma = 1.4$，气体常数 $R = \\dfrac{R_u}{M_{\\mathrm{N_2}}} = \\dfrac{8\\,314.5}{28.013} = 296.8\\ \\mathrm{J/(kg\\cdot K)}$；进口温度 $T_1 = 40 + 273.15 = 313.15\\ \\mathrm{K}$，$d = 0.20\\ \\mathrm{m}$。\n1. **计算进口声速 $c_1$ 与进口马赫数 $Ma_1$**：\n$$c_1 = \\sqrt{\\gamma R T_1} = \\sqrt{1.4\\times 296.8\\times 313.15} = 360.72\\ \\mathrm{m/s}$$\n$$Ma_1 = \\frac{V_1}{c_1} = \\frac{550}{360.72} = 1.5247 > 1\\quad (\\text{超声速进口})$$\n2. **求绝热摩擦管流（范诺流）的最大无激波长度 $L_{\\max}$**：\n   在最大长度处出口达到临界声速状态（$Ma_2 = 1$）。由范诺流摩擦特征长度公式：\n$$\\frac{\\lambda L_{\\max}}{d} = \\frac{1 - Ma_1^2}{\\gamma Ma_1^2} + \\frac{\\gamma + 1}{2\\gamma}\\ln\\left[\\frac{(\\gamma + 1)Ma_1^2}{2 + (\\gamma - 1)Ma_1^2}\\right]$$\n   代入 $Ma_1 = 1.5247$（$Ma_1^2 = 2.3248$）：\n$$\\frac{\\lambda L_{\\max}}{d} = \\frac{1 - 2.3248}{1.4\\times 2.3248} + \\frac{2.4}{2.8}\\ln\\left(\\frac{2.4\\times 2.3248}{2 + 0.4\\times 2.3248}\\right) = -0.4070 + 0.5521 = 0.145\\,07$$\n$$L_{\\max} = 0.145\\,07\\times\\frac{0.20}{0.025} = 1.161\\ \\mathrm{m}$$\n3. **求最大长度出口处（临界状态 $*$）的压强 $p^*$、温度 $T^*$ 和速度 $V^*$**：\n   由范诺流等滞止焓关系：\n$$T_2 = T^* = T_1\\frac{2 + (\\gamma - 1)Ma_1^2}{\\gamma + 1} = 313.15\\times\\frac{2 + 0.4\\times 2.3248}{2.4} = 382.29\\ \\mathrm{K}\\quad (t_2 = 109.14^\\circ\\mathrm{C})$$\n$$p_2 = p^* = p_1\\,Ma_1\\sqrt{\\frac{2 + (\\gamma - 1)Ma_1^2}{\\gamma + 1}} = 300\\times 1.5247\\times\\sqrt{\\frac{2.9299}{2.4}} = 505.4\\ \\mathrm{kPa}$$\n$$V_2 = V^* = c^* = \\sqrt{\\gamma R T^*} = \\sqrt{1.4\\times 296.8\\times 382.29} = 398.56\\ \\mathrm{m/s}$$",
+          "explanation": "1. **物理方向自检**：进口 $Ma_1 = 1.525 > 1$ 为**超声速范诺流**，摩擦使超声速气流不断减速趋向 $Ma = 1$，因此沿流程压强升高（$300\\to 505.4\\ \\mathrm{kPa}$）、静温升高（$40\\to 109.1^\\circ\\mathrm{C}$）、流速下降（$550\\to 398.6\\ \\mathrm{m/s}$）。\n2. 质量通量守恒校核：$\\rho_1 V_1 = \\dfrac{300\\,000}{296.8\\times 313.15}\\times 550 = 1\\,775.3\\ \\mathrm{kg/(m^2\\cdot s)}$，出口 $\\rho^* V^* = \\dfrac{505\\,398}{296.8\\times 382.29}\\times 398.56 = 1\\,775.3\\ \\mathrm{kg/(m^2\\cdot s)}$，完全相等。若取 $R_{\\mathrm{N_2}} = 297\\ \\mathrm{J/(kg\\cdot K)}$，则 $L_{\\max} = 1.159\\ \\mathrm{m},\\ p^* = 505.2\\ \\mathrm{kPa}$。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-17（AI 独立演算，原教材未附答案，仅供参考）"
+        },
+        {
+          "id": "fluid-textbook-ch12-q18",
+          "chapter": 5,
+          "type": "subjective",
+          "stem": "空气以 $Ma_1 = 0.4$ 流入并以 $Ma = 0.8$ 流出绝热等截面管道。试问在哪一断面上 $Ma = 0.6$？",
+          "referenceAnswer": "在绝热等截面摩阻管流（范诺流）中，任一截面马赫数 $Ma$ 距临界声速极限截面（$Ma = 1$）的无量纲摩阻管长参数为\n$$f(Ma) = \\frac{\\lambda L_{\\max}(Ma)}{d} = \\frac{1 - Ma^2}{\\gamma Ma^2} + \\frac{\\gamma + 1}{2\\gamma}\\ln\\left[\\frac{(\\gamma + 1)Ma^2}{2 + (\\gamma - 1)Ma^2}\\right]$$\n对于 $\\gamma = 1.4$，分别计算进口 $Ma_1 = 0.4$、中间截面 $Ma_m = 0.6$ 与出口 $Ma_2 = 0.8$ 的范诺参数：\n- $f(0.4) = \\dfrac{1 - 0.16}{1.4\\times 0.16} + \\dfrac{2.4}{2.8}\\ln\\left(\\dfrac{2.4\\times 0.16}{2 + 0.4\\times 0.16}\\right) = 3.750\\,00 - 1.441\\,51 = 2.308\\,49$；\n- $f(0.6) = \\dfrac{1 - 0.36}{1.4\\times 0.36} + \\dfrac{2.4}{2.8}\\ln\\left(\\dfrac{2.4\\times 0.36}{2 + 0.4\\times 0.36}\\right) = 1.269\\,84 - 0.779\\,02 = 0.490\\,82$；\n- $f(0.8) = \\dfrac{1 - 0.64}{1.4\\times 0.64} + \\dfrac{2.4}{2.8}\\ln\\left(\\dfrac{2.4\\times 0.64}{2 + 0.4\\times 0.64}\\right) = 0.401\\,79 - 0.329\\,50 = 0.072\\,29$。\n设全管长为 $L$、$Ma = 0.6$ 断面距进口距离为 $x$，因 $\\dfrac{\\lambda x}{d} = f(0.4) - f(0.6)$ 且 $\\dfrac{\\lambda L}{d} = f(0.4) - f(0.8)$，两式相除消去 $\\lambda/d$ 得：\n$$\\frac{x}{L} = \\frac{f(0.4) - f(0.6)}{f(0.4) - f(0.8)} = \\frac{2.308\\,49 - 0.490\\,82}{2.308\\,49 - 0.072\\,29} = \\frac{1.817\\,67}{2.236\\,20} = 0.8128$$",
+          "explanation": "因此 $Ma = 0.6$ 位于距管道进口 **$81.28\\%$ 总管长**（即 $\\frac{x}{L} \\approx 0.813$）的断面上。切忌把马赫数随管长线性插值成 $\\frac{0.6 - 0.4}{0.8 - 0.4} = 50\\%$：由于亚声速流越接近声速，密度骤降、流速剧升使摩阻梯度成倍增大，因此马赫数从 $0.4\\to 0.6$ 消耗了超过八成的管长，而从 $0.6\\to 0.8$ 仅需不到两成管长。",
+          "source": "《工程流体力学（第 3 版）》第 12 章 可压缩流体的一维流动 · 习题 12-18（AI 独立演算，原教材未附答案，仅供参考）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "本卷整理自《工程流体力学（第 3 版）》第 12 章「可压缩流体的一维流动」全部 18 道教材习题（12-1 ~ 12-18），作为 StudyPulse 科目中的「可压缩流体动力学拓展」内容统一映射到第 5 章「理想流体流动」（核心 7 章大纲第 5 章聚焦不可压缩理想流），满分 180 分（每题 10 分）。",
+    "除题目另有说明外，空气取 $\\gamma = 1.4$、$R = 287\\ \\mathrm{J/(kg\\cdot K)}$；第 12-17 题氮气取 $\\gamma = 1.4$、$R_{\\mathrm{N_2}} = 296.8\\ \\mathrm{J/(kg\\cdot K)}$；开氏温标换算取 $T(\\mathrm{K}) = t(^\\circ\\mathrm{C}) + 273.15$，标准大气压取 $101.325\\ \\mathrm{kPa}$，水银密度取 $13\\,600\\ \\mathrm{kg/m^3}$，$g = 9.81\\ \\mathrm{m/s^2}$。",
+    "全部数值解与关键推导均已通过 Python 独立演算核验，第 12-9 题复用题 12-8 的文丘里管示意图。"
+  ]
+}

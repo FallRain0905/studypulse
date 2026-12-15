@@ -1,0 +1,347 @@
+{
+  "chapter": 4,
+  "title": "第 4 章 热力学第二定律",
+  "subtitle": "热力循环 / 卡诺循环 / 克劳修斯不等式 / 熵与熵增原理",
+  "estimatedMinutes": 80,
+  "learningGoals": [
+    "会算热机热效率、制冷系数和供热系数",
+    "掌握卡诺循环的效率与逆卡诺循环的制冷系数",
+    "理解克劳修斯不等式和熵的定义",
+    "会用熵增原理判断过程与循环的可逆性",
+    "会比较实际循环与同温限卡诺循环的效率"
+  ],
+  "intro": "第一定律只说明能量守恒，不说明能量转换的方向和限度。第二定律回答：热不能自发地从低温传向高温，热机效率不可能达到 100%，一切实际过程都伴随熵产。本章用循环、卡诺循环、克劳修斯不等式和熵增原理把“方向”和“限度”量化。",
+  "sections": [
+    {
+      "id": "regong-ch04-s1",
+      "title": "热力循环与热效率",
+      "concept": "热力循环是工质从某一状态出发，经过一系列过程又回到初态。循环中工质的内能变化为零，所以净热量等于净功。热机从高温热源吸热 Q1，向低温热源放热 Q2，对外做净功 W=Q1-Q2，热效率 η=W/Q1=1-Q2/Q1。制冷机消耗功 W，从低温热源吸热 Q2，制冷系数 COP=Q2/W。",
+      "syntaxCard": {
+        "title": "循环效率与制冷系数",
+        "syntax": "$\\eta=\\frac{W}{Q_1}=1-\\frac{Q_2}{Q_1},\\qquad \\mathrm{COP}_R=\\frac{Q_2}{W},\\qquad \\mathrm{COP}_{HP}=\\frac{Q_1}{W}$",
+        "breakdown": [
+          {
+            "part": "$Q_1$",
+            "meaning": "从高温热源吸收的热量"
+          },
+          {
+            "part": "$Q_2$",
+            "meaning": "向低温热源放出的热量"
+          },
+          {
+            "part": "$W$",
+            "meaning": "循环净功，$W=Q_1-Q_2$"
+          },
+          {
+            "part": "$\\mathrm{COP}_R$",
+            "meaning": "制冷系数，制冷机从低温拿走的热量与耗功之比"
+          }
+        ]
+      },
+      "keyRules": [
+        "循环回到初态，$Delta U=0$，所以 $Q_{\text{net}}=W_{\text{net}}$。",
+        "热机效率一定小于 1，因为必须向低温热源放热。",
+        "制冷系数可以大于 1，因为它衡量的是从低温拿走的热量，不是效率。",
+        "同一装置按热机用时效率为 η，按制冷机用时制冷系数为 COP，二者不是倒数关系。",
+        "循环净功在 p-v 图上等于循环包围的面积。"
+      ],
+      "codeDemo": {
+        "title": "热机效率",
+        "code": "某热机每循环从高温热源吸热 $Q_1=1000\\ \\mathrm{kJ}$，向低温热源放热 $Q_2=600\\ \\mathrm{kJ}$。\n$$W=Q_1-Q_2=400\\ \\mathrm{kJ},\\qquad \\eta=\\frac{W}{Q_1}=\\frac{400}{1000}=40\\%$$",
+        "expectedOutput": "$W=400\\ \\mathrm{kJ}$，$\\eta=40\\%$",
+        "lineByLine": [
+          "先由能量守恒求净功。",
+          "净功除以吸热量得热效率。",
+          "放热 600 kJ 是必须的，效率不可能到 100%。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch04-s2",
+      "title": "卡诺循环与卡诺定理",
+      "concept": "卡诺循环由两个可逆定温过程和两个可逆绝热过程组成，工作在温度 T1 的高温热源和 T2 的低温热源之间。卡诺热机效率只取决于两个热源的温度：ηC=1-T2/T1。逆卡诺循环的制冷系数为 T2/(T1-T2)。卡诺定理指出：同温限间一切热机中，可逆热机效率最高；所有可逆热机效率相等，与工质无关。",
+      "syntaxCard": {
+        "title": "卡诺循环",
+        "syntax": "$\\eta_C=1-\\frac{T_2}{T_1},\\qquad \\mathrm{COP}_{R,C}=\\frac{T_2}{T_1-T_2},\\qquad \\mathrm{COP}_{HP,C}=\\frac{T_1}{T_1-T_2}$",
+        "breakdown": [
+          {
+            "part": "$T_1$",
+            "meaning": "高温热源温度，K"
+          },
+          {
+            "part": "$T_2$",
+            "meaning": "低温热源温度，K"
+          },
+          {
+            "part": "$\\eta_C$",
+            "meaning": "卡诺热机效率，同温限间最高"
+          },
+          {
+            "part": "$\\mathrm{COP}_{R,C}$",
+            "meaning": "逆卡诺循环制冷系数，同温限间最高"
+          }
+        ]
+      },
+      "keyRules": [
+        "卡诺循环效率只与 T1、T2 有关，与工质无关。",
+        "提高热效率的方向：提高高温热源温度、降低低温热源温度。",
+        "实际热机效率一定低于同温限卡诺效率。",
+        "逆卡诺循环制冷系数随低温热源温度降低而降低。",
+        "卡诺定理只对可逆热机给等式，对不可逆热机给不等式。"
+      ],
+      "codeDemo": {
+        "title": "卡诺效率与制冷系数",
+        "code": "高温热源 $800\\ \\mathrm{K}$，低温热源 $300\\ \\mathrm{K}$：\n$$\\eta_C=1-\\frac{300}{800}=62.5\\%$$\n$$\\mathrm{COP}_{R,C}=\\frac{300}{800-300}=0.60$$",
+        "expectedOutput": "$\\eta_C=62.5\\%$，$\\mathrm{COP}_{R,C}=0.60$",
+        "lineByLine": [
+          "温度必须用 K。",
+          "热机效率用 1-T2/T1。",
+          "制冷系数用 T2/(T1-T2)。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch04-s3",
+      "title": "克劳修斯不等式与熵",
+      "concept": "克劳修斯不等式 ∮δq/T≤0 对任何循环成立，等号对应可逆循环。由此定义熵：可逆过程中 ds=δq/T，熵是状态参数。不可逆过程中 ds>δq/T，多出来的部分叫熵产。熵流由传热引起，熵产由不可逆因素引起。",
+      "syntaxCard": {
+        "title": "克劳修斯不等式与熵",
+        "syntax": "$\\oint\\frac{\\delta q}{T}\\le0,\\qquad \\mathrm{d}s=\\frac{\\delta q_{\\mathrm{rev}}}{T},\\qquad \\Delta s=\\int\\frac{\\delta q}{T}+s_g$",
+        "breakdown": [
+          {
+            "part": "$\\oint\\delta q/T\\le0$",
+            "meaning": "克劳修斯不等式，等号为可逆循环"
+          },
+          {
+            "part": "$\\mathrm{d}s=\\delta q_{\\mathrm{rev}}/T$",
+            "meaning": "可逆过程的熵变定义"
+          },
+          {
+            "part": "$s_g$",
+            "meaning": "熵产，不可逆因素造成，可逆过程为零"
+          }
+        ]
+      },
+      "keyRules": [
+        "熵是状态参数，循环一周 $Delta S=0$。",
+        "可逆过程 $mathrm{d}s=delta q/T$；不可逆过程 $mathrm{d}s>delta q/T$。",
+        "熵流可以为正、负或零，取决于传热方向。",
+        "熵产永远大于等于零，可逆过程为零。",
+        "绝热过程的熵流为零，熵变等于熵产。"
+      ],
+      "codeDemo": {
+        "title": "可逆定温吸热的熵变",
+        "code": "某工质在 $400\\ \\mathrm{K}$ 下可逆定温吸热 $Q=800\\ \\mathrm{kJ}$。\n$$\\Delta S=\\frac{Q}{T}=\\frac{800}{400}=2.0\\ \\mathrm{kJ/K}$$",
+        "expectedOutput": "$\\Delta S=2.0\\ \\mathrm{kJ/K}$",
+        "lineByLine": [
+          "可逆定温过程 T 不变。",
+          "熵变等于热量除以温度。",
+          "吸热为正，熵增加。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch04-s4",
+      "title": "熵增原理与熵产",
+      "concept": "孤立系统的熵不会减少：ΔS_iso≥0，这就是熵增原理。可逆过程取等号，不可逆过程取大于号。对非孤立系统，熵变等于熵流加熵产：ΔS=ΔSf+Sg。熵产是过程不可逆程度的度量，熵产越大，可用能损失越大。",
+      "syntaxCard": {
+        "title": "熵增原理",
+        "syntax": "$\\Delta S_{\\mathrm{iso}}\\ge0,\\qquad \\Delta S=\\Delta S_f+S_g,\\qquad S_g\\ge0$",
+        "breakdown": [
+          {
+            "part": "$\\Delta S_{\\mathrm{iso}}$",
+            "meaning": "孤立系统熵变，可逆为零，不可逆大于零"
+          },
+          {
+            "part": "$\\Delta S_f$",
+            "meaning": "熵流，由系统与外界传热引起"
+          },
+          {
+            "part": "$S_g$",
+            "meaning": "熵产，由摩擦、温差传热等不可逆因素引起"
+          }
+        ]
+      },
+      "keyRules": [
+        "孤立系统包括系统与相关外界，熵增原理对孤立系统成立。",
+        "可逆过程熵产为零，不可逆过程熵产大于零。",
+        "熵产不是状态参数，与过程有关。",
+        "温差传热、摩擦、节流、自由膨胀都会产生熵产。",
+        "熵增原理可以用来判断过程能否实现。"
+      ],
+      "codeDemo": {
+        "title": "温差传热的熵产",
+        "code": "$Q=100\\ \\mathrm{kJ}$ 的热量从 $500\\ \\mathrm{K}$ 的物体传给 $300\\ \\mathrm{K}$ 的物体。\n$$\\Delta S=-\\frac{100}{500}+\\frac{100}{300}=-0.200+0.333=0.133\\ \\mathrm{kJ/K}>0$$",
+        "expectedOutput": "$\\Delta S=0.133\\ \\mathrm{kJ/K}>0$，传热不可逆",
+        "lineByLine": [
+          "高温物体放热，熵变为负。",
+          "低温物体吸热，熵变为正。",
+          "两者相加大于零，说明有温差传热不可逆。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch04-s5",
+      "title": "不可逆性的判断",
+      "concept": "判断循环是否可逆有两种常用方法：一是算实际效率（或制冷系数），与同温限卡诺效率比较；二是算循环的克劳修斯积分或总熵产。实际效率低于卡诺效率、克劳修斯积分小于零、总熵产大于零，都说明循环不可逆。若实际效率高于卡诺效率，则循环不可能实现。",
+      "syntaxCard": {
+        "title": "不可逆性判据",
+        "syntax": "$\\eta<\\eta_C\\ \\text{或}\\ \\mathrm{COP}<\\mathrm{COP}_C\\ \\Rightarrow\\ \\text{不可逆};\\qquad \\oint\\frac{\\delta q}{T}<0\\ \\Rightarrow\\ \\text{不可逆}$",
+        "breakdown": [
+          {
+            "part": "$\\eta<\\eta_C$",
+            "meaning": "实际热机效率低于同温限卡诺效率，不可逆"
+          },
+          {
+            "part": "$\\mathrm{COP}<\\mathrm{COP}_C$",
+            "meaning": "实际制冷系数低于逆卡诺，不可逆"
+          },
+          {
+            "part": "$\\oint\\delta q/T<0$",
+            "meaning": "克劳修斯积分小于零，循环不可逆"
+          },
+          {
+            "part": "超过卡诺",
+            "meaning": "实际效率高于卡诺效率，循环不可能实现"
+          }
+        ]
+      },
+      "keyRules": [
+        "先判断装置是热机还是制冷机：净功输出为热机，净功输入为制冷机。",
+        "热机效率用 $W/Q_1$，制冷系数用 $Q_2/W$。",
+        "同温限卡诺效率是最高的理论极限。",
+        "实际效率等于卡诺效率且循环可逆，才可能是可逆循环。",
+        "熵产大于零与效率低于卡诺是等价的判据。"
+      ],
+      "codeDemo": {
+        "title": "判断热机循环",
+        "code": "某循环从 $600\\ \\mathrm{K}$ 热源吸热 $1000\\ \\mathrm{kJ}$，向 $300\\ \\mathrm{K}$ 冷源放热 $600\\ \\mathrm{kJ}$，输出功 $400\\ \\mathrm{kJ}$。\n$$\\eta=\\frac{400}{1000}=0.40,\\qquad \\eta_C=1-\\frac{300}{600}=0.50$$\n$\\eta<\\eta_C$，所以是可能实现的不可逆热机。",
+        "expectedOutput": "不可逆热机",
+        "lineByLine": [
+          "净功为正，是热机。",
+          "实际效率 40%，卡诺效率 50%。",
+          "实际低于卡诺，说明存在不可逆因素。"
+        ]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "regong-ch04-we1",
+      "title": "例题 1：制冷机能否实现",
+      "difficulty": "常考",
+      "source": "第 4 章 热力学第二定律 · 计算题 1（AI 作答，非原卷答案；习题课本章见第 12–13 页）",
+      "problemStatement": "某制冷机工作在 $30\\ \\mathrm{^\\circ C}$ 的环境中，冷冻室温度保持在 $-30\\ \\mathrm{^\\circ C}$。每个循环从低温热源吸热 $2000\\ \\mathrm{kJ}$，消耗压缩功 $500\\ \\mathrm{kJ}$。问该制冷机能否实现？若可实现，是可逆还是不可逆制冷机？",
+      "thinkingSteps": [
+        "温度换成 K。",
+        "算实际制冷系数。",
+        "算同温限逆卡诺制冷系数。",
+        "比较两者并判断可逆性。"
+      ],
+      "code": "$$T_H=30+273.15=303.15\\ \\mathrm{K},\\qquad T_L=-30+273.15=243.15\\ \\mathrm{K}$$\n$$\\mathrm{COP}=\\frac{Q_L}{W}=\\frac{2000}{500}=4.00$$\n$$\\mathrm{COP}_C=\\frac{T_L}{T_H-T_L}=\\frac{243.15}{303.15-243.15}=4.05$$\n$\\mathrm{COP}<\\mathrm{COP}_C$，所以可以实现，且是不可逆制冷机。",
+      "sampleOutput": "可以实现；$\\mathrm{COP}=4.00<4.05$，为不可逆制冷机",
+      "codeWalkthrough": [
+        {
+          "lines": "实际 COP",
+          "explanation": "从低温吸热 2000 kJ，耗功 500 kJ，COP=4.00。"
+        },
+        {
+          "lines": "逆卡诺 COP",
+          "explanation": "243.15/(303.15-243.15)=4.05，是同温限的理论上限。"
+        },
+        {
+          "lines": "判断",
+          "explanation": "实际 COP 低于逆卡诺 COP，说明有熵产，过程不可逆。"
+        }
+      ],
+      "commonMistakes": [
+        "把高温、低温温度代反，算出 COP=0.247。",
+        "把 COP 与热效率混为一谈，认为 COP 不能大于 1。",
+        "用摄氏度直接代入卡诺公式。"
+      ],
+      "variationTip": "若实际 COP 大于逆卡诺 COP，则装置不可能实现；若等于且无其他不可逆因素，才是可逆制冷机。"
+    },
+    {
+      "id": "regong-ch04-we2",
+      "title": "例题 2：双热源装置是热机还是制冷机",
+      "difficulty": "综合压轴",
+      "source": "第 4 章 热力学第二定律 · 计算题 2（AI 作答，非原卷答案；习题课本章见第 12–13 页）",
+      "problemStatement": "温度分别为 $2000\\ \\mathrm{K}$ 和 $1000\\ \\mathrm{K}$ 的两个恒温热源之间有一循环装置。该装置与高温热源交换的热量为 $2000\\ \\mathrm{kJ}$，与外界交换的功量为 $600\\ \\mathrm{kJ}$。判断此装置是热机还是制冷机，是否可逆。",
+      "thinkingSteps": [
+        "先判断能量流向：若从高温吸热、对外做功，则为热机。",
+        "由能量守恒求与低温热源交换的热量。",
+        "算实际热效率并与卡诺效率比较。",
+        "也可用总熵产判断。"
+      ],
+      "code": "取高温吸热 $Q_H=2000\\ \\mathrm{kJ}$、输出功 $W=600\\ \\mathrm{kJ}$，则向低温热源放热\n$$Q_L=Q_H-W=2000-600=1400\\ \\mathrm{kJ}$$\n$$\\eta=\\frac{W}{Q_H}=\\frac{600}{2000}=0.30,\\qquad \\eta_C=1-\\frac{1000}{2000}=0.50$$\n$\\eta<\\eta_C$，是热机，不可逆。总熵产\n$$S_g=-\\frac{2000}{2000}+\\frac{1400}{1000}=0.40\\ \\mathrm{kJ/K}>0$$\n也说明不可逆。",
+      "sampleOutput": "热机；$\\eta=0.30<0.50$，不可逆",
+      "codeWalkthrough": [
+        {
+          "lines": "装置类型",
+          "explanation": "从高温吸热 2000 kJ、输出功 600 kJ，剩余 1400 kJ 排给低温热源，是热机。"
+        },
+        {
+          "lines": "效率比较",
+          "explanation": "实际效率 30%，同温限卡诺效率 50%，实际低于卡诺。"
+        },
+        {
+          "lines": "熵产",
+          "explanation": "高温热源熵变 -1.0 kJ/K，低温热源熵变 +1.4 kJ/K，总熵产 +0.4 kJ/K。"
+        }
+      ],
+      "commonMistakes": [
+        "看到“与外界交换的功量”就默认是输出功，没有先判断方向。",
+        "把 Q_L 算成 Q_H+W=2600 kJ。",
+        "用 1000/2000 直接算效率，得到 0.5 后误判为可逆。"
+      ],
+      "variationTip": "若题目给的是输入功，则先按制冷机算 COP=Q_L/W，再与逆卡诺 COP 比较；两种假设都试一遍，取物理上说得通的那个。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "热机效率",
+      "snippet": "$\\eta=1-\\frac{Q_2}{Q_1}$",
+      "note": "一定小于 1"
+    },
+    {
+      "label": "制冷系数",
+      "snippet": "$\\mathrm{COP}_R=\\frac{Q_2}{W}$",
+      "note": "可以大于 1"
+    },
+    {
+      "label": "卡诺效率",
+      "snippet": "$\\eta_C=1-\\frac{T_2}{T_1}$",
+      "note": "只与热源温度有关"
+    },
+    {
+      "label": "逆卡诺制冷系数",
+      "snippet": "$\\mathrm{COP}_C=\\frac{T_2}{T_1-T_2}$",
+      "note": "同温限最高"
+    },
+    {
+      "label": "克劳修斯不等式",
+      "snippet": "$\\oint\\frac{\\delta q}{T}\\le0$",
+      "note": "等号为可逆循环"
+    },
+    {
+      "label": "熵的定义",
+      "snippet": "$\\mathrm{d}s=\\frac{\\delta q_{\\mathrm{rev}}}{T}$",
+      "note": "熵是状态参数"
+    },
+    {
+      "label": "熵产",
+      "snippet": "$\\Delta s=\\int\\frac{\\delta q}{T}+s_g$",
+      "note": "$s_gge0$"
+    },
+    {
+      "label": "熵增原理",
+      "snippet": "$\\Delta S_{\\mathrm{iso}}\\ge0$",
+      "note": "判断过程能否实现"
+    },
+    {
+      "label": "不可逆判据",
+      "snippet": "$\\eta<\\eta_C$",
+      "note": "实际低于卡诺即不可逆"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "chapter": 1,
+    "title": "油气藏流体的化学组成与性质",
+    "shortTitle": "第 1 章 流体组成",
+    "subtitle": "石油 / 原油物性 / 天然气组成 / 油气藏分类 / 地层水",
+    "accent": "emerald",
+    "icon": "FlaskConical",
+    "summary": "掌握石油与天然气的化学组成、原油的物性与分类、油气藏分类，以及地层水的化学组成与分类。",
+    "sourceNo": 1,
+    "sourceTitle": "油气藏流体的化学组成与性质"
+  },
+  {
+    "chapter": 2,
+    "title": "天然气的高压物理性质",
+    "shortTitle": "第 2 章 天然气物性",
+    "subtitle": "相对分子质量与密度 / 状态方程 / 对比状态原理 / 含水量与水合物",
+    "accent": "teal",
+    "icon": "Gauge",
+    "summary": "会算天然气的视分子量与相对密度，掌握真实气体状态方程、偏差系数与对比状态原理，了解天然气含水量与水合物。",
+    "sourceNo": 2,
+    "sourceTitle": "天然气的高压物理性质"
+  },
+  {
+    "chapter": 3,
+    "title": "油气藏烃类的相态和气液平衡",
+    "shortTitle": "第 3 章 相态与平衡",
+    "subtitle": "相态特征 / 气-液相平衡计算 / 气体的溶解与分离",
+    "accent": "cyan",
+    "icon": "GitCompare",
+    "summary": "理解单组分与多组分烃类体系的相态特征，会做气-液相平衡计算，掌握气体在油中的溶解与脱气（一次脱气、差异分离）。",
+    "sourceNo": 3,
+    "sourceTitle": "油气藏烃类的相态和气液平衡"
+  },
+  {
+    "chapter": 4,
+    "title": "储层流体的高压物性",
+    "shortTitle": "第 4 章 高压物性",
+    "subtitle": "地层油的高压物性 / 地层水的高压物性",
+    "accent": "sky",
+    "icon": "Droplets",
+    "summary": "掌握地层油的溶解气油比、体积系数、压缩系数、粘度随压力的变化规律，以及地层水的高压物性。",
+    "sourceNo": 4,
+    "sourceTitle": "储层流体的高压物性"
+  },
+  {
+    "chapter": 5,
+    "title": "储层多孔介质的孔隙特性",
+    "shortTitle": "第 5 章 孔隙特性",
+    "subtitle": "砂岩的构成 / 孔隙性 / 孔隙度 / 压缩性 / 流体饱和度",
+    "accent": "amber",
+    "icon": "Grid3x3",
+    "summary": "掌握砂岩的粒度与胶结、孔隙类型与孔隙度、岩石压缩性，以及流体饱和度的概念与测定。",
+    "sourceNo": 5,
+    "sourceTitle": "储层多孔介质的孔隙特性"
+  },
+  {
+    "chapter": 6,
+    "title": "储层岩石的流体渗透性",
+    "shortTitle": "第 6 章 渗透性",
+    "subtitle": "达西定律 / 气测渗透率与滑脱效应 / 影响因素 / 测定计算 / 储层敏感性",
+    "accent": "rose",
+    "icon": "ArrowRightLeft",
+    "summary": "掌握达西定律与绝对渗透率、气测渗透率与克氏渗透率、影响渗透率的因素，以及速敏、水敏等储层敏感性。",
+    "sourceNo": 6,
+    "sourceTitle": "储层岩石的流体渗透性"
+  },
+  {
+    "chapter": 7,
+    "title": "储层岩石中的界面现象与润湿性",
+    "shortTitle": "第 7 章 界面与润湿",
+    "subtitle": "相间界面张力 / 界面吸附 / 岩石润湿性",
+    "accent": "violet",
+    "icon": "Blend",
+    "summary": "理解相间界面张力与界面吸附现象，掌握岩石润湿性的概念、测定与影响因素。",
+    "sourceNo": 8,
+    "sourceTitle": "储层岩石中的界面现象与润湿性"
+  },
+  {
+    "chapter": 8,
+    "title": "储层多孔介质中的毛管压力及毛管压力曲线",
+    "shortTitle": "第 8 章 毛管压力",
+    "subtitle": "毛管压力概念 / 曲线测定与换算 / 基本特征 / 应用",
+    "accent": "indigo",
+    "icon": "ChartLine",
+    "summary": "掌握毛管压力的概念与公式、岩石毛管压力曲线的测定与换算、曲线的基本特征及其应用。",
+    "sourceNo": 9,
+    "sourceTitle": "储层多孔介质中的毛管压力及毛管压力曲线"
+  },
+  {
+    "chapter": 9,
+    "title": "孔隙介质中多相渗流特性与相对渗透率曲线",
+    "shortTitle": "第 9 章 相渗曲线",
+    "subtitle": "多相渗流特性 / 两相相对渗透率 / 曲线测定与计算 / 应用",
+    "accent": "amber",
+    "icon": "Layers",
+    "summary": "理解水驱油的非活塞性，掌握两相相对渗透率曲线的特征、测定与计算，以及流度比、驱油效率等应用。",
+    "sourceNo": 10,
+    "sourceTitle": "孔隙介质中多相渗流特性与相对渗透率曲线"
+  }
+]

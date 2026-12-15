@@ -1,0 +1,364 @@
+{
+  "chapter": 7,
+  "title": "第 7 章 对流换热",
+  "subtitle": "牛顿冷却公式 / 边界层 / 相似准则 / 平板层流换热 / Bi 与 Nu",
+  "estimatedMinutes": 80,
+  "learningGoals": [
+    "写出牛顿冷却公式并说明表面传热系数的含义",
+    "理解边界层、雷诺数和临界雷诺数",
+    "掌握 Nu、Re、Pr 的定义与物理意义",
+    "会用平板层流关联式计算局部和平均表面传热系数",
+    "分清 Bi 与 Nu 的区别"
+  ],
+  "intro": "对流换热是流体与固体壁面之间有相对运动时的热量传递，既包括流体导热，也包括流体的宏观运动。本章用牛顿冷却公式定义表面传热系数 h，用边界层和相似准则把实验关联式组织起来，最后给出平板层流换热的计算方法。",
+  "sections": [
+    {
+      "id": "regong-ch07-s1",
+      "title": "牛顿冷却公式",
+      "concept": "牛顿冷却公式把对流换热量写成 Φ=hA(tw-tf)，热流密度 q=h(tw-tf)。表面传热系数 h 不是物性参数，而是取决于流体物性、流速、壁面形状、表面状态和相变等因素的综合系数。h 的单位是 W/(m²·K)。",
+      "syntaxCard": {
+        "title": "牛顿冷却公式",
+        "syntax": "$\\Phi=hA(t_w-t_f),\\qquad q=h(t_w-t_f)$",
+        "breakdown": [
+          {
+            "part": "$h$",
+            "meaning": "表面传热系数，W/(m²·K)，不是物性参数"
+          },
+          {
+            "part": "$A$",
+            "meaning": "换热面积，m²"
+          },
+          {
+            "part": "$t_w$",
+            "meaning": "壁面温度，℃"
+          },
+          {
+            "part": "$t_f$",
+            "meaning": "流体主流温度，℃"
+          }
+        ]
+      },
+      "keyRules": [
+        "牛顿冷却公式是定义式，h 的大小要由实验关联式计算。",
+        "h 与流体物性、流速、壁面几何、表面状态、相变等有关。",
+        "h 不是物性参数，不能像 λ 那样只查表。",
+        "强制对流 h 通常大于自然对流；相变换热 h 通常更大。",
+        "计算换热量时，温差取壁面温度与流体主流温度之差。"
+      ],
+      "codeDemo": {
+        "title": "算对流换热量",
+        "code": "壁面温度 $t_w=80\\ \\mathrm{^\\circ C}$，流体 $t_f=20\\ \\mathrm{^\\circ C}$，$h=50\\ \\mathrm{W/(m^2\\cdot K)}$，面积 $A=2\\ \\mathrm{m^2}$。\n$$\\Phi=hA(t_w-t_f)=50\\times2\\times60=6000\\ \\mathrm{W}$$",
+        "expectedOutput": "$\\Phi=6.0\\ \\mathrm{kW}$",
+        "lineByLine": [
+          "温差 80-20=60 K。",
+          "乘 h 和面积。",
+          "得到 6000 W。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch07-s2",
+      "title": "边界层与雷诺数",
+      "concept": "流体掠过壁面时，靠近壁面的一层速度显著降低，称为速度边界层；温度显著变化的一层称为温度边界层。边界层从层流开始，达到临界雷诺数后转捩为湍流。平板外掠的临界雷诺数约为 5×10^5。雷诺数 Re=ux/ν 表示惯性力与黏性力之比。",
+      "syntaxCard": {
+        "title": "雷诺数与边界层厚度",
+        "syntax": "$Re=\\frac{ux}{\\nu}=\\frac{\\rho ux}{\\mu},\\qquad \\delta=4.64\\frac{x}{\\sqrt{Re_x}},\\qquad \\delta_m=3.09\\frac{L}{\\sqrt{Re_L}}$",
+        "breakdown": [
+          {
+            "part": "$u$",
+            "meaning": "来流速度，m/s"
+          },
+          {
+            "part": "$x$",
+            "meaning": "距平板前缘的距离，m"
+          },
+          {
+            "part": "$\\nu$",
+            "meaning": "运动黏度，m²/s"
+          },
+          {
+            "part": "$\\delta$",
+            "meaning": "局部边界层厚度，m"
+          },
+          {
+            "part": "$\\delta_m$",
+            "meaning": "平均边界层厚度，m"
+          }
+        ]
+      },
+      "keyRules": [
+        "平板外掠临界雷诺数约 $5\times10^5$。",
+        "$Re<5\times10^5$ 为层流，$Re>5\times10^5$ 为湍流（混合边界层）。",
+        "边界层厚度随 x 增大而增厚。",
+        "层流边界层局部厚度 $\\delta=4.64x/\\sqrt{Re_x}$。",
+        "平均边界层厚度 $\\delta_m=3.09L/\\sqrt{Re_L}$。"
+      ],
+      "codeDemo": {
+        "title": "判断平板边界层流态",
+        "code": "空气 $u=10\\ \\mathrm{m/s}$，$\\nu=16.97\\times10^{-6}\\ \\mathrm{m^2/s}$，$x=0.4\\ \\mathrm{m}$。\n$$Re_x=\\frac{10\\times0.4}{16.97\\times10^{-6}}=2.36\\times10^5<5\\times10^5$$\n所以该处为层流边界层。",
+        "expectedOutput": "$Re_x=2.36\\times10^5$，层流",
+        "lineByLine": [
+          "代入 Re=ux/ν。",
+          "与临界雷诺数 5×10^5 比较。",
+          "小于临界值，仍为层流。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch07-s3",
+      "title": "相似准则：Nu、Re、Pr",
+      "concept": "对流换热实验关联式由相似准则组成。努塞尔数 Nu=hL/λ 表示对流换热与流体导热的相对大小；雷诺数 Re 表示惯性力与黏性力之比；普朗特数 Pr=ν/a=μcp/λ 表示动量扩散与热量扩散之比。两个对流换热现象相似，必须 Re、Pr 对应相等，Nu 也相等。",
+      "syntaxCard": {
+        "title": "三个相似准则",
+        "syntax": "$Nu=\\frac{hL}{\\lambda},\\qquad Re=\\frac{uL}{\\nu},\\qquad Pr=\\frac{\\nu}{a}=\\frac{\\mu c_p}{\\lambda}$",
+        "breakdown": [
+          {
+            "part": "$Nu$",
+            "meaning": "努塞尔数，无量纲表面传热系数"
+          },
+          {
+            "part": "$Re$",
+            "meaning": "雷诺数，惯性力与黏性力之比"
+          },
+          {
+            "part": "$Pr$",
+            "meaning": "普朗特数，动量扩散与热量扩散之比"
+          },
+          {
+            "part": "$L$",
+            "meaning": "特征长度，平板取长度 x 或 L"
+          }
+        ]
+      },
+      "keyRules": [
+        "Nu 中的 λ 是流体的导热系数。",
+        "Re 中的 ν 是流体的运动黏度。",
+        "Pr 的物理意义是动量扩散能力与热量扩散能力之比，不是反过来。",
+        "相似现象要求 Re、Pr 相等，Nu 也相等。",
+        "Nu 不是物性参数，随流动状态和几何条件变化。"
+      ],
+      "codeDemo": {
+        "title": "判断两个对流现象是否相似",
+        "code": "两个外掠平板层流换热现象，流体不同但 $Re$、$Pr$ 分别相等。\n由相似原理，$Nu$ 也相等；但表面传热系数 $h=Nu\\,\\lambda/L$ 还取决于各自的 $\\lambda$ 和 $L$，不一定相等。",
+        "expectedOutput": "Nu 相等；h 不一定相等",
+        "lineByLine": [
+          "相似条件给出 Re、Pr 相等。",
+          "Nu 是 Re、Pr 的函数，所以 Nu 相等。",
+          "h=Nu λ/L，λ 和 L 不同时 h 仍可能不同。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch07-s4",
+      "title": "平板层流换热计算",
+      "concept": "常物性、不可压缩牛顿流体外掠等温平板，层流边界层的局部努塞尔数为 Nux=0.332Rex^0.5Pr^1/3，平均努塞尔数为 NuL=0.664ReL^0.5Pr^1/3。平均表面传热系数是局部值的 2 倍（层流、等壁温）。物性按膜温度取。",
+      "syntaxCard": {
+        "title": "平板层流关联式",
+        "syntax": "$Nu_x=0.332Re_x^{1/2}Pr^{1/3},\\qquad Nu_L=0.664Re_L^{1/2}Pr^{1/3},\\qquad h_m=2h_x$",
+        "breakdown": [
+          {
+            "part": "$Nu_x$",
+            "meaning": "距前缘 x 处的局部努塞尔数"
+          },
+          {
+            "part": "$Nu_L$",
+            "meaning": "长度 L 上的平均努塞尔数"
+          },
+          {
+            "part": "$h_x$",
+            "meaning": "局部表面传热系数，$h_x=Nu_x\\lambda/x$"
+          },
+          {
+            "part": "$h_m$",
+            "meaning": "平均表面传热系数，$h_m=Nu_L\\lambda/L$"
+          }
+        ]
+      },
+      "keyRules": [
+        "关联式适用于层流、常物性、不可压缩牛顿流体、无内热源。",
+        "物性按膜温度 $t_m=(t_w+t_f)/2$ 取。",
+        "局部 Nu 用 x 作特征长度，平均 Nu 用 L 作特征长度。",
+        "层流等壁温时 $h_m=2h_x$。",
+        "若 $Re_L>5\times10^5$，要改用混合边界层或湍流关联式。"
+      ],
+      "codeDemo": {
+        "title": "算局部与平均表面传热系数",
+        "code": "20 ℃ 水以 $1\\ \\mathrm{m/s}$ 流过平板，$x=0.2\\ \\mathrm{m}$，$\\lambda=0.599\\ \\mathrm{W/(m\\cdot K)}$，$\\nu=1.006\\times10^{-6}\\ \\mathrm{m^2/s}$，$Pr=7.02$。\n$$Re_x=\\frac{1\\times0.2}{1.006\\times10^{-6}}=1.99\\times10^5$$\n$$Nu_x=0.332\\times(1.99\\times10^5)^{0.5}\\times7.02^{1/3}=283$$\n$$h_x=\\frac{283\\times0.599}{0.2}=849\\ \\mathrm{W/(m^2\\cdot K)},\\qquad h_m=2h_x=1698\\ \\mathrm{W/(m^2\\cdot K)}$$",
+        "expectedOutput": "$h_x\\approx849\\ \\mathrm{W/(m^2\\cdot K)}$，$h_m\\approx1.70\\times10^3\\ \\mathrm{W/(m^2\\cdot K)}$",
+        "lineByLine": [
+          "先算 Re_x，确认小于 5×10^5。",
+          "代入层流局部 Nu 关联式。",
+          "由 h=Nu λ/x 得局部系数，平均系数取 2 倍。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch07-s5",
+      "title": "Bi 与 Nu 的区别",
+      "concept": "Bi 和 Nu 的表达式都是 hL/λ，但物理意义不同。Bi 中的 λ 是固体导热系数，表示固体内部导热热阻与表面对流热阻之比；Nu 中的 λ 是流体导热系数，表示表面对流换热与流体导热的相对大小。Bi 用于固体内部温度场，Nu 用于流体侧换热。",
+      "syntaxCard": {
+        "title": "Bi 与 Nu",
+        "syntax": "$Bi=\\frac{hL}{\\lambda_s},\\qquad Nu=\\frac{hL}{\\lambda_f}$",
+        "breakdown": [
+          {
+            "part": "$Bi$",
+            "meaning": "毕渥数，λs 为固体导热系数"
+          },
+          {
+            "part": "$Nu$",
+            "meaning": "努塞尔数，λf 为流体导热系数"
+          },
+          {
+            "part": "Bi 的用途",
+            "meaning": "判断固体内部温度是否均匀，集总参数法判据"
+          },
+          {
+            "part": "Nu 的用途",
+            "meaning": "关联流体侧对流换热强度"
+          }
+        ]
+      },
+      "keyRules": [
+        "Bi 用固体导热系数，Nu 用流体导热系数。",
+        "Bi 小表示固体内部导热快、温度均匀。",
+        "Nu 大表示流体侧对流换热强。",
+        "两者形式相同，但特征长度和导热系数的对象不同。",
+        "不能把 Bi 和 Nu 混用，也不能用 Nu 判断集总参数法是否适用。"
+      ],
+      "codeDemo": {
+        "title": "同一 h 下的 Bi 与 Nu",
+        "code": "某壁面 $h=100\\ \\mathrm{W/(m^2\\cdot K)}$，特征长度 $L=0.05\\ \\mathrm{m}$。固体 $\\lambda_s=1\\ \\mathrm{W/(m\\cdot K)}$，流体 $\\lambda_f=0.6\\ \\mathrm{W/(m\\cdot K)}$。\n$$Bi=\\frac{100\\times0.05}{1}=5.0,\\qquad Nu=\\frac{100\\times0.05}{0.6}=8.33$$",
+        "expectedOutput": "$Bi=5.0$，$Nu=8.33$",
+        "lineByLine": [
+          "两式形式相同，但分母的导热系数不同。",
+          "Bi 用固体 λs=1。",
+          "Nu 用流体 λf=0.6。"
+        ]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "regong-ch07-we1",
+      "title": "例题 1：空气外掠平板的边界层厚度",
+      "difficulty": "入门",
+      "source": "习题课 第 8 页 · 作业题 7-2（AI 作答，非原卷答案；原页公式为图片）",
+      "problemStatement": "40 ℃ 空气以 $u=10\\ \\mathrm{m/s}$ 外掠平板，距前缘 $x=0.4\\ \\mathrm{m}$ 处，空气运动黏度 $\\nu=16.97\\times10^{-6}\\ \\mathrm{m^2/s}$。求该处雷诺数、局部边界层厚度和平均边界层厚度。",
+      "thinkingSteps": [
+        "算 Re_x。",
+        "与临界雷诺数比较，确认层流。",
+        "用局部边界层厚度公式。",
+        "用平均边界层厚度公式。"
+      ],
+      "code": "$$Re_x=\\frac{ux}{\\nu}=\\frac{10\\times0.4}{16.97\\times10^{-6}}=2.36\\times10^5<5\\times10^5$$\n$$\\delta=4.64\\frac{x}{\\sqrt{Re_x}}=4.64\\times\\frac{0.4}{\\sqrt{2.36\\times10^5}}=3.82\\times10^{-3}\\ \\mathrm{m}=3.82\\ \\mathrm{mm}$$\n$$\\delta_m=3.09\\frac{x}{\\sqrt{Re_x}}=3.09\\times\\frac{0.4}{485.8}=2.55\\times10^{-3}\\ \\mathrm{m}=2.55\\ \\mathrm{mm}$$",
+      "sampleOutput": "$Re_x=2.36\\times10^5$；$\\delta=3.82\\ \\mathrm{mm}$；$\\delta_m=2.55\\ \\mathrm{mm}$",
+      "codeWalkthrough": [
+        {
+          "lines": "雷诺数",
+          "explanation": "10×0.4/(16.97×10^-6)=2.36×10^5，小于 5×10^5。"
+        },
+        {
+          "lines": "局部厚度",
+          "explanation": "4.64×0.4/485.8=0.00382 m。"
+        },
+        {
+          "lines": "平均厚度",
+          "explanation": "3.09×0.4/485.8=0.00255 m。"
+        }
+      ],
+      "commonMistakes": [
+        "把运动黏度 16.97×10^-6 当成 16.97。",
+        "用平均厚度公式算局部厚度。",
+        "忘记把 m 换成 mm。"
+      ],
+      "variationTip": "若 Re 超过 5×10^5，边界层从层流转为湍流，局部厚度和换热系数要用湍流关联式。"
+    },
+    {
+      "id": "regong-ch07-we2",
+      "title": "例题 2：水外掠平板的表面传热系数",
+      "difficulty": "常考",
+      "source": "第 7 章 对流换热 · 计算题 1（AI 作答，非原卷答案；习题课本章见第 7–9 页）",
+      "problemStatement": "20 ℃ 水在常压下以 $1\\ \\mathrm{m/s}$ 流过平板，壁面温度 $80\\ \\mathrm{^\\circ C}$，临界雷诺数 $Re_c=5\\times10^5$。查表取 20 ℃ 水的 $\\lambda=0.599\\ \\mathrm{W/(m\\cdot K)}$、$\\nu=1.006\\times10^{-6}\\ \\mathrm{m^2/s}$、$Pr=7.02$。求距前缘 $200\\ \\mathrm{mm}$ 处的局部表面传热系数 $h_x$ 和平均表面传热系数 $h_m$。",
+      "thinkingSteps": [
+        "算 x=0.2 m 处的 Re_x。",
+        "与临界雷诺数比较，确认层流。",
+        "用局部 Nu 关联式求 Nu_x。",
+        "由 h_x=Nu_x λ/x 求局部系数。",
+        "层流等壁温时平均系数为局部系数的 2 倍。"
+      ],
+      "code": "$$Re_x=\\frac{ux}{\\nu}=\\frac{1\\times0.2}{1.006\\times10^{-6}}=1.99\\times10^5<5\\times10^5$$\n$$Nu_x=0.332Re_x^{1/2}Pr^{1/3}=0.332\\times(1.99\\times10^5)^{0.5}\\times7.02^{1/3}=283$$\n$$h_x=\\frac{Nu_x\\lambda}{x}=\\frac{283\\times0.599}{0.2}=849\\ \\mathrm{W/(m^2\\cdot K)}$$\n$$h_m=2h_x=1698\\ \\mathrm{W/(m^2\\cdot K)}$$",
+      "sampleOutput": "$h_x\\approx849\\ \\mathrm{W/(m^2\\cdot K)}$，$h_m\\approx1.70\\times10^3\\ \\mathrm{W/(m^2\\cdot K)}$",
+      "codeWalkthrough": [
+        {
+          "lines": "雷诺数",
+          "explanation": "0.2/(1.006×10^-6)=1.99×10^5，层流。"
+        },
+        {
+          "lines": "努塞尔数",
+          "explanation": "0.332×445.9×1.914=283。"
+        },
+        {
+          "lines": "局部系数",
+          "explanation": "283×0.599/0.2=849 W/(m²·K)。"
+        },
+        {
+          "lines": "平均系数",
+          "explanation": "层流等壁温，平均系数是局部的 2 倍。"
+        }
+      ],
+      "commonMistakes": [
+        "物性按壁温 80 ℃ 取，而不是按膜温度或主流温度取。",
+        "把 x=200 mm 直接当成 200 m。",
+        "用平均 Nu 公式算局部系数。"
+      ],
+      "variationTip": "若壁面为定热流而不是定壁温，层流局部 Nu 的系数改为 0.453，平均系数改为 0.680。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "牛顿冷却公式",
+      "snippet": "$q=h(t_w-t_f)$",
+      "note": "h 不是物性参数"
+    },
+    {
+      "label": "雷诺数",
+      "snippet": "$Re=\\frac{ux}{\\nu}$",
+      "note": "平板临界值约 5×10^5"
+    },
+    {
+      "label": "努塞尔数",
+      "snippet": "$Nu=\\frac{hL}{\\lambda}$",
+      "note": "λ 用流体导热系数"
+    },
+    {
+      "label": "普朗特数",
+      "snippet": "$Pr=\\frac{\\nu}{a}$",
+      "note": "动量扩散与热量扩散之比"
+    },
+    {
+      "label": "局部 Nu",
+      "snippet": "$Nu_x=0.332Re_x^{1/2}Pr^{1/3}$",
+      "note": "层流、等壁温"
+    },
+    {
+      "label": "平均 Nu",
+      "snippet": "$Nu_L=0.664Re_L^{1/2}Pr^{1/3}$",
+      "note": "层流、等壁温"
+    },
+    {
+      "label": "平均系数",
+      "snippet": "$h_m=2h_x$",
+      "note": "层流等壁温"
+    },
+    {
+      "label": "Bi",
+      "snippet": "$Bi=\\frac{hL}{\\lambda_s}$",
+      "note": "λ 用固体导热系数"
+    },
+    {
+      "label": "Nu 与 Bi",
+      "snippet": "$Nu=\\frac{hL}{\\lambda_f}$",
+      "note": "λ 用流体导热系数"
+    }
+  ]
+}

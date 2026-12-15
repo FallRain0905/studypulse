@@ -1,0 +1,20 @@
+{
+  "id": "regong",
+  "name": "热工学",
+  "shortName": "热工学",
+  "accent": "indigo",
+  "icon": "Flame",
+  "idPrefix": "regong-",
+  "formula": "latex",
+  "modules": {
+    "chapters": true,
+    "scope": true,
+    "tutorials": true,
+    "mcq": false,
+    "flashcards": false,
+    "papers": true,
+    "knowledge": false
+  },
+  "storageKey": "studypulse_regong_progress_v1",
+  "source": "资料/热工学"
+}

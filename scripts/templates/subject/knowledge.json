@@ -1,0 +1,16 @@
+[
+  {
+    "id": "__ID_PREFIX__kp-001",
+    "chapter": 1,
+    "title": "示例知识点",
+    "summary": "【示例-待替换】一句话概括这个知识点。",
+    "bullets": ["要点一", "要点二"],
+    "examples": [
+      {
+        "title": "示例标题",
+        "content": "示例内容"
+      }
+    ],
+    "pitfall": "常见错误（可选）"
+  }
+]

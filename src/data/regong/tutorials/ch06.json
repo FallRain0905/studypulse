@@ -1,0 +1,401 @@
+{
+  "chapter": 6,
+  "title": "第 6 章 导热",
+  "subtitle": "傅里叶定律 / 导热系数 / 平壁与圆筒壁 / 非稳态导热 / 临界绝热层",
+  "estimatedMinutes": 90,
+  "learningGoals": [
+    "写出傅里叶定律并说明负号的物理意义",
+    "理解导热系数与热扩散率的区别",
+    "会用热阻法计算单层、多层平壁的稳态导热",
+    "会用热阻法计算圆筒壁的稳态导热",
+    "了解 Bi、Fo 的物理意义和临界绝热层半径"
+  ],
+  "intro": "导热是热量在物体内部依靠微观粒子运动传递的过程。傅里叶定律给出热流密度与温度梯度的关系，稳态导热问题可以化成热阻串联。本章先讲傅里叶定律和导热系数，再讲平壁、圆筒壁的热阻法，最后介绍非稳态导热的 Bi、Fo 和临界绝热层。",
+  "sections": [
+    {
+      "id": "regong-ch06-s1",
+      "title": "傅里叶定律",
+      "concept": "傅里叶定律是导热的基本规律：热流密度与温度梯度成正比，方向与温度梯度相反。一维形式为 q=-λ dt/dx，总热流量为 Φ=-λA dt/dx。负号表示热量从高温流向低温，与温度梯度方向相反。",
+      "syntaxCard": {
+        "title": "傅里叶定律",
+        "syntax": "$q=-\\lambda\\frac{\\mathrm{d}t}{\\mathrm{d}x},\\qquad \\Phi=-\\lambda A\\frac{\\mathrm{d}t}{\\mathrm{d}x}$",
+        "breakdown": [
+          {
+            "part": "$q$",
+            "meaning": "热流密度，W/m²，方向沿温度降低方向"
+          },
+          {
+            "part": "$\\lambda$",
+            "meaning": "导热系数，W/(m·K)"
+          },
+          {
+            "part": "$\\mathrm{d}t/\\mathrm{d}x$",
+            "meaning": "温度梯度，K/m"
+          },
+          {
+            "part": "$\\Phi$",
+            "meaning": "总热流量，W"
+          },
+          {
+            "part": "负号",
+            "meaning": "热量流向与温度梯度方向相反"
+          }
+        ]
+      },
+      "keyRules": [
+        "傅里叶定律适用于稳态和非稳态导热。",
+        "负号不能丢，它保证热量从高温流向低温。",
+        "一维平壁稳态导热时温度分布是线性的，$q$ 为常数。",
+        "圆筒壁稳态导热时总热流量 Φ 为常数，但热流密度 q 随半径变化。",
+        "导热系数是物性参数，随材料、温度变化。"
+      ],
+      "codeDemo": {
+        "title": "单层平壁的热流密度",
+        "code": "平壁厚 $\\delta=0.2\\ \\mathrm{m}$，导热系数 $\\lambda=0.5\\ \\mathrm{W/(m\\cdot K)}$，两侧温差 $\\Delta t=100\\ \\mathrm{K}$。\n$$q=\\lambda\\frac{\\Delta t}{\\delta}=0.5\\times\\frac{100}{0.2}=250\\ \\mathrm{W/m^2}$$",
+        "expectedOutput": "$q=250\\ \\mathrm{W/m^2}$",
+        "lineByLine": [
+          "稳态平壁温度梯度为 Δt/δ。",
+          "代入傅里叶定律，负号表示方向，大小取 Δt/δ。",
+          "得到 250 W/m²。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch06-s2",
+      "title": "导热系数与热扩散率",
+      "concept": "导热系数 λ 表示材料导热能力的大小，金属最大，液体次之，气体最小。热扩散率 a=λ/(ρc) 表示温度变化在材料中传播的快慢：a 越大，温度扰动传播越快，达到热平衡越快。λ 是稳态导热的物性，a 是非稳态导热的重要参数。",
+      "syntaxCard": {
+        "title": "热扩散率",
+        "syntax": "$a=\\frac{\\lambda}{\\rho c}\\quad(\\mathrm{m^2/s})$",
+        "breakdown": [
+          {
+            "part": "$\\lambda$",
+            "meaning": "导热系数，W/(m·K)"
+          },
+          {
+            "part": "$\\rho$",
+            "meaning": "密度，kg/m³"
+          },
+          {
+            "part": "$c$",
+            "meaning": "比热容，J/(kg·K)"
+          },
+          {
+            "part": "$a$",
+            "meaning": "热扩散率（导温系数），m²/s"
+          }
+        ]
+      },
+      "keyRules": [
+        "导热系数 λ 越大，导热能力越强。",
+        "热扩散率 $a=lambda/(\rho c)$ 越大，温度变化传播越快。",
+        "λ 大不代表 a 大：还要看单位体积热容 ρc。",
+        "气体的 λ 很小，但 a 不一定最小；金属的 λ 和 a 通常都大。",
+        "保温材料要求 λ 小，常采用多孔、低密度材料。"
+      ],
+      "codeDemo": {
+        "title": "算气体的热扩散率",
+        "code": "某气体 $\\rho=0.617\\ \\mathrm{kg/m^3}$，$c=1122\\ \\mathrm{J/(kg\\cdot K)}$，$\\lambda=0.0484\\ \\mathrm{W/(m\\cdot K)}$。\n$$a=\\frac{0.0484}{0.617\\times1122}=6.99\\times10^{-5}\\ \\mathrm{m^2/s}=69.9\\times10^{-6}\\ \\mathrm{m^2/s}$$",
+        "expectedOutput": "$a=69.9\\times10^{-6}\\ \\mathrm{m^2/s}$",
+        "lineByLine": [
+          "先算分母 ρc=0.617×1122=692.3 J/(m³·K)。",
+          "λ 除以 ρc 得 6.99×10^-5 m²/s。",
+          "换成 69.9×10^-6 m²/s，与选项 B 对应。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch06-s3",
+      "title": "平壁稳态导热",
+      "concept": "单层平壁稳态导热的热阻为 R=δ/(λA)，热流量 Φ=Δt/R，热流密度 q=Δt/(δ/λ)。多层平壁串联时，总热阻等于各层热阻之和，层间温度按热阻分配。热阻法与电路欧姆定律形式相同，是本章最常用的方法。",
+      "syntaxCard": {
+        "title": "平壁热阻",
+        "syntax": "$R=\\frac{\\delta}{\\lambda A},\\qquad \\Phi=\\frac{\\Delta t}{R},\\qquad R_{\\text{总}}=\\sum_i\\frac{\\delta_i}{\\lambda_iA}$",
+        "breakdown": [
+          {
+            "part": "$\\delta$",
+            "meaning": "平壁厚度，m"
+          },
+          {
+            "part": "$\\lambda$",
+            "meaning": "导热系数，W/(m·K)"
+          },
+          {
+            "part": "$A$",
+            "meaning": "垂直于热流的面积，m²"
+          },
+          {
+            "part": "$R$",
+            "meaning": "导热热阻，K/W"
+          }
+        ]
+      },
+      "keyRules": [
+        "单层平壁 $R=delta/(lambda A)$。",
+        "多层平壁总热阻等于各层热阻之和。",
+        "稳态时通过各层的热流量相等。",
+        "层间温度按各层热阻分配，热阻大的层温差大。",
+        "平壁稳态温度分布是线性的（常物性时）。"
+      ],
+      "codeDemo": {
+        "title": "单层平壁的总热流量",
+        "code": "墙厚 $0.24\\ \\mathrm{m}$，$\\lambda=0.8\\ \\mathrm{W/(m\\cdot K)}$，面积 $10\\ \\mathrm{m^2}$，两侧温差 $20\\ \\mathrm{K}$。\n$$R=\\frac{0.24}{0.8\\times10}=0.030\\ \\mathrm{K/W},\\qquad \\Phi=\\frac{20}{0.030}=667\\ \\mathrm{W}$$",
+        "expectedOutput": "$\\Phi=667\\ \\mathrm{W}$",
+        "lineByLine": [
+          "先算热阻 δ/(λA)。",
+          "再用 Φ=Δt/R。",
+          "热阻越小，热流量越大。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch06-s4",
+      "title": "圆筒壁稳态导热",
+      "concept": "圆筒壁稳态导热的热阻为 R=ln(r2/r1)/(2πλl)，单位管长热阻为 ln(r2/r1)/(2πλ)。与平壁不同，圆筒壁面积随半径增大，热流密度 q 随半径减小，但总热流量 Φ 沿半径不变。多层圆筒壁同样按热阻串联计算。",
+      "syntaxCard": {
+        "title": "圆筒壁热阻",
+        "syntax": "$R=\\frac{\\ln(r_2/r_1)}{2\\pi\\lambda l},\\qquad \\Phi=\\frac{2\\pi\\lambda l(t_1-t_2)}{\\ln(r_2/r_1)},\\qquad q_l=\\frac{\\Phi}{l}$",
+        "breakdown": [
+          {
+            "part": "$r_1,r_2$",
+            "meaning": "圆筒壁内、外半径，m"
+          },
+          {
+            "part": "$l$",
+            "meaning": "圆筒长度，m"
+          },
+          {
+            "part": "$q_l$",
+            "meaning": "单位管长热流量，W/m"
+          },
+          {
+            "part": "$\\ln(r_2/r_1)$",
+            "meaning": "圆筒壁热阻中的对数项"
+          }
+        ]
+      },
+      "keyRules": [
+        "圆筒壁热阻含对数项 $\\ln(r_2/r_1)$，不是简单的 δ/(λA)。",
+        "稳态时总热流量 Φ 沿半径不变，热流密度 q=Φ/(2πrl) 随半径减小。",
+        "多层圆筒壁总热阻等于各层热阻之和。",
+        "保温层越厚，热阻越大，但外径增大也会改变外表面对流热阻。",
+        "单位管长热阻在管道保温计算中最常用。"
+      ],
+      "codeDemo": {
+        "title": "保温圆管单位管长热损",
+        "code": "管道内半径 $r_1=0.05\\ \\mathrm{m}$，保温层外半径 $r_2=0.08\\ \\mathrm{m}$，$\\lambda=0.05\\ \\mathrm{W/(m\\cdot K)}$，内外温差 $30\\ \\mathrm{K}$。\n$$R_l=\\frac{\\ln(0.08/0.05)}{2\\pi\\times0.05}=\\frac{0.4700}{0.3142}=1.496\\ \\mathrm{K\\cdot m/W}$$\n$$q_l=\\frac{30}{1.496}=20.1\\ \\mathrm{W/m}$$",
+        "expectedOutput": "$q_l=20.1\\ \\mathrm{W/m}$",
+        "lineByLine": [
+          "先算单位管长热阻。",
+          "ln(1.6)=0.4700，除以 2πλ。",
+          "温差除以热阻得单位管长热损。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch06-s5",
+      "title": "非稳态导热与 Bi、Fo",
+      "concept": "非稳态导热中温度随时间变化。集总参数法把物体看成温度均匀的整体，适用条件是 Bi=hL/λ 很小（通常 Bi<0.1）。此时过余温度按指数衰减：θ/θ0=exp(-Bi·Fo)，Fo=aτ/L² 为傅里叶数。Fo 越大，过程进行得越深。",
+      "syntaxCard": {
+        "title": "Bi 与 Fo",
+        "syntax": "$Bi=\\frac{hL}{\\lambda},\\qquad Fo=\\frac{a\\tau}{L^2},\\qquad \\frac{\\theta}{\\theta_0}=e^{-Bi\\cdot Fo}$",
+        "breakdown": [
+          {
+            "part": "$Bi$",
+            "meaning": "毕渥数，内部导热热阻与表面对流热阻之比"
+          },
+          {
+            "part": "$Fo$",
+            "meaning": "傅里叶数，无量纲时间"
+          },
+          {
+            "part": "$\\theta=t-t_\\infty$",
+            "meaning": "过余温度"
+          },
+          {
+            "part": "$L$",
+            "meaning": "特征长度，平板取半厚，圆柱取半径"
+          }
+        ]
+      },
+      "keyRules": [
+        "Bi 小表示内部导热快、表面换热慢，物体内部温度接近均匀。",
+        "集总参数法适用于 $Bi<0.1$（或 $BiV/A$ 判据）。",
+        "Fo 是无量纲时间，Fo 越大，温度变化传播越深。",
+        "Fo≥0.2 后进入正规状况阶段，$ln\theta$ 随时间线性变化，θ 本身按指数衰减。",
+        "Bi 中的 λ 是固体导热系数，不是流体导热系数。"
+      ],
+      "codeDemo": {
+        "title": "集总参数法的冷却时间",
+        "code": "小铜球 $L=0.01\\ \\mathrm{m}$，$Bi=0.05$，$Fo=2$：\n$$\\frac{\\theta}{\\theta_0}=e^{-0.05\\times2}=e^{-0.1}=0.905$$\n即过余温度还剩初始值的 90.5%。",
+        "expectedOutput": "过余温度衰减到初始值的 90.5%",
+        "lineByLine": [
+          "Bi·Fo=0.1。",
+          "取指数 e^-0.1=0.905。",
+          "说明还有 90.5% 的初始温差。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch06-s6",
+      "title": "临界绝热层",
+      "concept": "圆管外增加保温层时，热阻由保温层导热热阻和外表面对流热阻串联组成。保温层外半径小于临界半径 rc=λ/h 时，增加厚度反而使总热阻减小、热损失增大；超过临界半径后，继续加厚才使热损失减小。平壁没有临界绝热层问题。",
+      "syntaxCard": {
+        "title": "临界绝热层半径",
+        "syntax": "$r_c=\\frac{\\lambda}{h}\\quad(\\text{圆筒}),\\qquad \\delta_c=r_c-r_o$",
+        "breakdown": [
+          {
+            "part": "$r_c$",
+            "meaning": "临界绝热层半径，m"
+          },
+          {
+            "part": "$\\lambda$",
+            "meaning": "保温材料导热系数，W/(m·K)"
+          },
+          {
+            "part": "$h$",
+            "meaning": "外表面对流换热系数，W/(m²·K)"
+          },
+          {
+            "part": "$r_o$",
+            "meaning": "未加保温层时的管道外半径，m"
+          }
+        ]
+      },
+      "keyRules": [
+        "临界半径 $r_c=lambda/h$，只对圆筒壁有意义。",
+        "管道外半径小于 $r_c$ 时，加薄保温层可能使热损失增大。",
+        "细管、低导热保温材料、小对流换热系数时更容易出现临界问题。",
+        "超过临界半径后，保温层越厚，热损失越小。",
+        "平壁加保温层总是增大热阻、减小热损失。"
+      ],
+      "codeDemo": {
+        "title": "判断加保温层是否有效",
+        "code": "管道外半径 $r_o=0.003\\ \\mathrm{m}$，保温材料 $\\lambda=0.05\\ \\mathrm{W/(m\\cdot K)}$，表面 $h=10\\ \\mathrm{W/(m^2\\cdot K)}$。\n$$r_c=\\frac{0.05}{10}=0.005\\ \\mathrm{m}=5\\ \\mathrm{mm}$$\n因为 $r_o=3\\ \\mathrm{mm}<r_c$，加到 5 mm 之前热损失会增大，超过 5 mm 后才开始减小。",
+        "expectedOutput": "$r_c=5\\ \\mathrm{mm}$；管半径 3 mm 时，薄保温层反而增大热损失",
+        "lineByLine": [
+          "算临界半径 λ/h=5 mm。",
+          "比较管道外半径 3 mm 与 5 mm。",
+          "小于临界半径时，加厚保温层会增大热损失。"
+        ]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "regong-ch06-we1",
+      "title": "例题 1：保温层厚度",
+      "difficulty": "常考",
+      "source": "习题课 第 5–6 页 · 作业题 6-2（AI 作答，非原卷答案；原页公式为图片）",
+      "problemStatement": "某管道外半径 $r_1=0.133\\ \\mathrm{m}$，外表面温度 $t_{w1}=400\\ \\mathrm{^\\circ C}$，保温层外表面温度 $t_{w2}=50\\ \\mathrm{^\\circ C}$，单位管长热损失 $\\Phi_l=465\\ \\mathrm{W/m}$。保温材料导热系数取 $\\lambda=0.0651\\ \\mathrm{W/(m\\cdot K)}$。求保温层厚度。",
+      "thinkingSteps": [
+        "写出圆筒壁单位管长热阻。",
+        "由热流量公式反解外半径。",
+        "外半径减内半径得厚度。"
+      ],
+      "code": "$$\\Phi_l=\\frac{2\\pi\\lambda(t_{w1}-t_{w2})}{\\ln(r_2/r_1)}$$\n$$\\ln\\frac{r_2}{r_1}=\\frac{2\\pi\\lambda(t_{w1}-t_{w2})}{\\Phi_l}\n=\\frac{2\\pi\\times0.0651\\times350}{465}=0.3079$$\n$$r_2=r_1e^{0.3079}=0.133\\times1.360=0.1809\\ \\mathrm{m}$$\n$$\\delta=r_2-r_1=0.1809-0.133=0.0479\\ \\mathrm{m}=47.9\\ \\mathrm{mm}$$",
+      "sampleOutput": "$\\delta=47.9\\ \\mathrm{mm}$",
+      "codeWalkthrough": [
+        {
+          "lines": "热阻公式",
+          "explanation": "单位管长热阻为 ln(r2/r1)/(2πλ)。"
+        },
+        {
+          "lines": "反解",
+          "explanation": "把已知的 Φl、λ、温差代入，得到 ln(r2/r1)=0.3079。"
+        },
+        {
+          "lines": "厚度",
+          "explanation": "r2=0.133×e^0.3079=0.1809 m，减去 r1 得 47.9 mm。"
+        }
+      ],
+      "commonMistakes": [
+        "把圆筒壁热阻当成平壁 δ/(λA)。",
+        "忘记单位管长热损失是 W/m，不是 W。",
+        "对数反解时把 e 的指数算成 0.3079 的倒数。"
+      ],
+      "variationTip": "若保温层外还有对流换热，总热阻要加上 $1/(2pi r_2h)$，此时不能只用两层温差反解。"
+    },
+    {
+      "id": "regong-ch06-we2",
+      "title": "例题 2：双层保温的排列顺序",
+      "difficulty": "综合压轴",
+      "source": "习题课 第 6–7 页 · 作业题 6-3（AI 作答，非原卷答案；数据为说明性取值）",
+      "problemStatement": "双层圆筒壁，内半径 $r_1=1$、界面半径 $r_2=3$、外半径 $r_3=4$（单位相同）。两种材料导热系数分别为 $\\lambda_{\\mathrm{high}}=1$、$\\lambda_{\\mathrm{low}}=0.1$（单位相同）。比较“高导热层在内侧”和“高导热层在外侧”两种布置的总热阻，说明哪种布置热损失小。",
+      "thinkingSteps": [
+        "写出双层圆筒壁单位管长热阻。",
+        "分别算两种布置的总热阻。",
+        "热阻大的布置热损失小。"
+      ],
+      "code": "单位管长热阻（略去 $2\\pi l$ 的共同因子）：\n$$R=\\frac{\\ln(r_2/r_1)}{\\lambda_1}+\\frac{\\ln(r_3/r_2)}{\\lambda_2}$$\n高导热层在内侧：\n$$R_1=\\frac{\\ln3}{1}+\\frac{\\ln(4/3)}{0.1}=1.0986+2.8768=3.975$$\n高导热层在外侧：\n$$R_2=\\frac{\\ln3}{0.1}+\\frac{\\ln(4/3)}{1}=10.986+0.2877=11.274$$\n$R_2>R_1$，所以高导热层放在外侧时总热阻更大、热损失更小。",
+      "sampleOutput": "高导热层在外侧时总热阻约 $11.27$，是内侧布置的 2.84 倍，热损失更小",
+      "codeWalkthrough": [
+        {
+          "lines": "公式",
+          "explanation": "两层圆筒壁热阻串联，分母分别是各自的导热系数。"
+        },
+        {
+          "lines": "内侧布置",
+          "explanation": "高导热层在内，低导热层在外，低导热层承担较大的对数项，但总热阻仍较小。"
+        },
+        {
+          "lines": "外侧布置",
+          "explanation": "低导热层在内，高导热层在外，低导热层承担较大的对数项，总热阻显著增大。"
+        }
+      ],
+      "commonMistakes": [
+        "认为高导热层放在内侧热阻更大，结论正好相反。",
+        "把圆筒壁热阻当成平壁，忽略半径对对数项的影响。",
+        "忘记两层热阻是串联相加。"
+      ],
+      "variationTip": "若两层厚度相同而不是半径相同，结论可能改变；判断时要按实际半径算 ln 比值，不能只看材料顺序。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "傅里叶定律",
+      "snippet": "$q=-\\lambda\\frac{\\mathrm{d}t}{\\mathrm{d}x}$",
+      "note": "负号表示热量向低温方向"
+    },
+    {
+      "label": "热扩散率",
+      "snippet": "$a=\\frac{\\lambda}{\\rho c}$",
+      "note": "温度变化传播快慢"
+    },
+    {
+      "label": "平壁热阻",
+      "snippet": "$R=\\frac{\\delta}{\\lambda A}$",
+      "note": "多层串联相加"
+    },
+    {
+      "label": "圆筒壁热阻",
+      "snippet": "$R=\\frac{\\ln(r_2/r_1)}{2\\pi\\lambda l}$",
+      "note": "单位管长热阻去掉 l"
+    },
+    {
+      "label": "热流量",
+      "snippet": "$\\Phi=\\frac{\\Delta t}{R}$",
+      "note": "与欧姆定律同形"
+    },
+    {
+      "label": "毕渥数",
+      "snippet": "$Bi=\\frac{hL}{\\lambda}$",
+      "note": "λ 用固体导热系数"
+    },
+    {
+      "label": "傅里叶数",
+      "snippet": "$Fo=\\frac{a\\tau}{L^2}$",
+      "note": "无量纲时间"
+    },
+    {
+      "label": "集总参数",
+      "snippet": "$\\frac{\\theta}{\\theta_0}=e^{-Bi\\cdot Fo}$",
+      "note": "Bi<0.1 时适用"
+    },
+    {
+      "label": "临界半径",
+      "snippet": "$r_c=\\frac{\\lambda}{h}$",
+      "note": "只对圆筒壁"
+    }
+  ]
+}

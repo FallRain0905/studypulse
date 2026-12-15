@@ -1,0 +1,29 @@
+[
+  {
+    "chapter": 1,
+    "title": "行列式",
+    "shortTitle": "第 1 章 行列式",
+    "subtitle": "二阶 / 三阶行列式 · 性质 · 按行（列）展开",
+    "accent": "teal",
+    "icon": "Grid2x2",
+    "summary": "会算二阶、三阶行列式，能用性质化简，并按行（列）展开。"
+  },
+  {
+    "chapter": 2,
+    "title": "矩阵及其运算",
+    "shortTitle": "第 2 章 矩阵",
+    "subtitle": "乘法 · 转置 · 逆矩阵 · 初等变换",
+    "accent": "cyan",
+    "icon": "Grid3x3",
+    "summary": "掌握矩阵乘法与逆矩阵，会用初等行变换求逆。"
+  },
+  {
+    "chapter": 3,
+    "title": "向量组与线性方程组",
+    "shortTitle": "第 3 章 方程组",
+    "subtitle": "线性相关 · 秩 · 齐次与非齐次方程组",
+    "accent": "rose",
+    "icon": "Sigma",
+    "summary": "会判别向量组线性相关性，能用秩判断方程组解的情况。"
+  }
+]

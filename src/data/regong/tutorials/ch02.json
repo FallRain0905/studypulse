@@ -1,0 +1,365 @@
+{
+  "chapter": 2,
+  "title": "第 2 章 热力学第一定律",
+  "subtitle": "热力学能与总能 / 闭口系统能量方程 / 开口系统稳定流动 / 焓与轴功",
+  "estimatedMinutes": 75,
+  "learningGoals": [
+    "写出闭口系统能量方程并正确使用符号约定",
+    "理解热力学能、总能、焓和流动功的物理意义",
+    "写出开口系统稳定流动能量方程并会按条件简化",
+    "会算汽轮机、压气机的轴功与功率",
+    "分清膨胀功、技术功和轴功"
+  ],
+  "intro": "热力学第一定律是能量守恒在热现象中的表达。本章从闭口系统出发，把 Q=ΔU+W 写清楚；再推广到开口系统稳定流动，引入焓 h=u+pv 和轴功 ws。汽轮机、压气机、换热器等设备都可以用同一个能量方程，只是简化条件不同。",
+  "sections": [
+    {
+      "id": "regong-ch02-s1",
+      "title": "热力学能与总能",
+      "concept": "热力学能 U 是系统内部所有分子热运动动能和分子间势能的总和，是状态参数。总能 E 还包括系统整体运动的动能 Ek 和重力势能 Ep，即 E=U+Ek+Ep。热力学第一定律的实质是能量守恒：系统能量的增加等于进入系统的能量减去离开系统的能量。",
+      "syntaxCard": {
+        "title": "总能与热力学能",
+        "syntax": "$E=U+E_k+E_p,\\qquad \\Delta E=\\Delta U+\\Delta E_k+\\Delta E_p$",
+        "breakdown": [
+          {
+            "part": "$U$",
+            "meaning": "热力学能，系统内部微观能量的总和，状态参数"
+          },
+          {
+            "part": "$E_k$",
+            "meaning": "系统整体运动的动能"
+          },
+          {
+            "part": "$E_p$",
+            "meaning": "系统整体在重力场中的势能"
+          },
+          {
+            "part": "$E$",
+            "meaning": "总能，三者之和"
+          }
+        ]
+      },
+      "keyRules": [
+        "热力学能是状态参数，其变化只取决于初、终态。",
+        "总能包括热力学能、宏观动能和宏观势能。",
+        "热力学第一定律是能量守恒，不能创造也不能消灭能量。",
+        "闭口系统能量方程中，热力学能变化用 ΔU；开口系统还要考虑流体带入、带出的能量。"
+      ],
+      "codeDemo": {
+        "title": "由能量方程求热力学能变化",
+        "code": "1 kg 空气在闭口气缸中吸收热量 $Q=50\\ \\mathrm{kJ}$，对外做功 $W=20\\ \\mathrm{kJ}$。\n$$Q=\\Delta U+W\\ \\Rightarrow\\ \\Delta U=Q-W=50-20=30\\ \\mathrm{kJ}$$",
+        "expectedOutput": "$\\Delta u=30\\ \\mathrm{kJ/kg}$",
+        "lineByLine": [
+          "取空气为闭口系统，Q 吸热为正，W 对外做功为正。",
+          "把 Q、W 代入 Q=ΔU+W。",
+          "解得 ΔU=30 kJ，折合比热力学能变化 30 kJ/kg。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch02-s2",
+      "title": "闭口系统能量方程",
+      "concept": "闭口系统与外界没有质量交换，能量方程写成 Q=ΔU+W。对可逆过程，膨胀功 W=∫p dV；定容过程 W=0，定压过程 W=p(V2-V1)。循环过程回到初态，ΔU=0，所以 Q=W。",
+      "syntaxCard": {
+        "title": "闭口系统能量方程",
+        "syntax": "$Q=\\Delta U+W,\\qquad q=\\Delta u+w,\\qquad W=\\int_1^2 p\\,\\mathrm{d}V\\ \\text{（可逆）}$",
+        "breakdown": [
+          {
+            "part": "$Q$",
+            "meaning": "系统吸收的热量，吸热为正"
+          },
+          {
+            "part": "$\\Delta U$",
+            "meaning": "热力学能变化，状态量之差"
+          },
+          {
+            "part": "$W$",
+            "meaning": "系统对外做的功，对外做功为正"
+          },
+          {
+            "part": "$w=\\int p\\,\\mathrm{d}v$",
+            "meaning": "比膨胀功，可逆过程才等于 p-v 图面积"
+          }
+        ]
+      },
+      "keyRules": [
+        "Q=ΔU+W 对闭口系统的任何过程都成立，不要求可逆。",
+        "只有可逆过程的膨胀功才能用 ∫p dV 计算。",
+        "定容过程 W=0，Q=ΔU。",
+        "定压过程 W=p(V2-V1)，Q=ΔH。",
+        "循环过程 ΔU=0，Q=W。"
+      ],
+      "codeDemo": {
+        "title": "定压加热的功与热量",
+        "code": "1 kg 理想气体在气缸中定压加热，压力 $p=0.2\\ \\mathrm{MPa}$，比体积由 $0.4\\ \\mathrm{m^3/kg}$ 增到 $0.6\\ \\mathrm{m^3/kg}$。\n$$w=p(v_2-v_1)=0.2\\times10^6\\times(0.6-0.4)=4.0\\times10^4\\ \\mathrm{J/kg}=40\\ \\mathrm{kJ/kg}$$",
+        "expectedOutput": "$w=40\\ \\mathrm{kJ/kg}$",
+        "lineByLine": [
+          "定压过程 p 不变，膨胀功等于 p 乘比体积增量。",
+          "把 MPa 换成 Pa，得到 4.0×10^4 J/kg。",
+          "若还要求热量，用 q=Δh，需要比定压热容和温度变化。"
+        ]
+      },
+      "cautionBox": {
+        "title": "功的正负号",
+        "wrongCode": "压缩过程也把 W 写成正值，再代入 Q=ΔU+W",
+        "rightCode": "压缩时外界对系统做功，W 取负值",
+        "why": "约定系统对外做功为正。压缩时功的流向相反，必须取负，否则能量方程会算错。"
+      }
+    },
+    {
+      "id": "regong-ch02-s3",
+      "title": "开口系统稳定流动能量方程",
+      "concept": "开口系统有质量进出。稳定流动时，进出口质量流量相等，系统内部储存的能量不随时间变化。把流体带入、带出的能量（热力学能、流动功、动能、势能）和轴功一起代入能量守恒，得到 q=Δh+Δke+Δpe+ws。这是本章最重要的方程，汽轮机、压气机、换热器、喷管都用它。",
+      "syntaxCard": {
+        "title": "稳定流动能量方程",
+        "syntax": "$q=\\Delta h+\\Delta e_k+\\Delta e_p+w_s,\\qquad \\Delta h=h_2-h_1,\\quad \\Delta e_k=\\frac{c_2^2-c_1^2}{2}$",
+        "breakdown": [
+          {
+            "part": "$q$",
+            "meaning": "单位质量工质吸收的热量"
+          },
+          {
+            "part": "$\\Delta h$",
+            "meaning": "进出口比焓差，$h=u+pv$"
+          },
+          {
+            "part": "$\\Delta e_k$",
+            "meaning": "进出口动能差，$c$ 为流速"
+          },
+          {
+            "part": "$\\Delta e_p$",
+            "meaning": "进出口重力势能差，$g(z_2-z_1)$"
+          },
+          {
+            "part": "$w_s$",
+            "meaning": "轴功，对外输出为正"
+          }
+        ]
+      },
+      "keyRules": [
+        "稳定流动：进出口质量流量相等，系统内储存能量不随时间变化。",
+        "焓 $h=u+pv$ 把热力学能和流动功合在一起，是状态参数。",
+        "汽轮机、压气机通常忽略动能和势能变化。",
+        "换热器通常不输出轴功，$w_s=0$，$q=Delta h$。",
+        "喷管通常绝热且无轴功，$q=0$、$w_s=0$，动能增加等于焓降。"
+      ],
+      "codeDemo": {
+        "title": "汽轮机的简化",
+        "code": "汽轮机绝热，$q=0$；进出口动能、势能变化忽略。\n$$0=\\Delta h+w_s\\ \\Rightarrow\\ w_s=h_1-h_2$$\n若 $h_1=3232\\ \\mathrm{kJ/kg}$、$h_2=2300\\ \\mathrm{kJ/kg}$，则 $w_s=932\\ \\mathrm{kJ/kg}$。",
+        "expectedOutput": "$w_s=h_1-h_2=932\\ \\mathrm{kJ/kg}$",
+        "lineByLine": [
+          "绝热给出 q=0。",
+          "忽略动能、势能，方程只剩 Δh 和 ws。",
+          "移项得 ws=h1-h2，焓降就是轴功。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch02-s4",
+      "title": "焓、流动功与轴功",
+      "concept": "焓定义为 h=u+pv，其中 pv 是流动功，表示流体被压入或推出控制体时外界对它做的功。技术功 wt 是轴功与动能、势能变化之和；对可逆稳定流动，wt=-∫v dp。轴功 ws 是机器轴上传入或传出的功，和技术功不是同一个量。",
+      "syntaxCard": {
+        "title": "焓、技术功与轴功",
+        "syntax": "$h=u+pv,\\qquad w_t=-\\int_1^2 v\\,\\mathrm{d}p,\\qquad w_s=w_t-\\Delta e_k-\\Delta e_p$",
+        "breakdown": [
+          {
+            "part": "$h=u+pv$",
+            "meaning": "焓，状态参数；pv 为流动功"
+          },
+          {
+            "part": "$w_t=-\\int v\\,\\mathrm{d}p$",
+            "meaning": "可逆稳定流动的技术功"
+          },
+          {
+            "part": "$w_s$",
+            "meaning": "轴功，机器轴上的功"
+          },
+          {
+            "part": "$w_t=w_s+\\Delta e_k+\\Delta e_p$",
+            "meaning": "技术功等于轴功加动能、势能增量"
+          }
+        ]
+      },
+      "keyRules": [
+        "焓是状态参数，$h=u+pv$，不能理解为“热量”。",
+        "流动功 $pv$ 只在开口系统中出现，随流体进出而传递。",
+        "可逆稳定流动：$w_t=-int v,mathrm{d}p$。",
+        "轴功 $w_s=w_t-Delta e_k-Delta e_p$；忽略动能、势能时 $w_s=w_t$。",
+        "节流过程 $h_1=h_2$，但压力下降、熵增加，是不可逆过程。"
+      ],
+      "codeDemo": {
+        "title": "求流动功与焓",
+        "code": "某状态下水蒸气 $u=2500\\ \\mathrm{kJ/kg}$，$p=1\\ \\mathrm{MPa}$，$v=0.2\\ \\mathrm{m^3/kg}$。\n$$pv=1\\times10^6\\times0.2=2.0\\times10^5\\ \\mathrm{J/kg}=200\\ \\mathrm{kJ/kg}$$\n$$h=u+pv=2500+200=2700\\ \\mathrm{kJ/kg}$$",
+        "expectedOutput": "$h=2700\\ \\mathrm{kJ/kg}$",
+        "lineByLine": [
+          "先算流动功 pv，注意把 MPa 换成 Pa。",
+          "把 pv 换算成 kJ/kg。",
+          "按 h=u+pv 相加。"
+        ]
+      }
+    },
+    {
+      "id": "regong-ch02-s5",
+      "title": "汽轮机与压气机的简化",
+      "concept": "汽轮机、压气机都是稳定流动设备。汽轮机对外输出轴功，通常绝热，忽略动能、势能变化，ws=h1-h2；压气机消耗轴功，通常也按绝热处理，ws=h2-h1（输入功取正）。实际过程不可逆，出口焓高于等熵出口焓，用等熵效率修正。",
+      "syntaxCard": {
+        "title": "汽轮机与压气机",
+        "syntax": "$\\text{汽轮机}:w_s=h_1-h_2;\\qquad \\text{压气机}:w_s=h_2-h_1;\\qquad \\eta_s=\\frac{h_1-h_2}{h_1-h_{2s}}$",
+        "breakdown": [
+          {
+            "part": "汽轮机",
+            "meaning": "绝热、忽略动能势能，轴功等于焓降"
+          },
+          {
+            "part": "压气机",
+            "meaning": "绝热、忽略动能势能，耗功等于焓升"
+          },
+          {
+            "part": "$\\eta_s$",
+            "meaning": "汽轮机等熵效率，实际焓降与等熵焓降之比"
+          }
+        ]
+      },
+      "keyRules": [
+        "汽轮机：$w_s=h_1-h_2$，输出功为正。",
+        "压气机：$w_s=h_2-h_1$，输入功为正。",
+        "实际绝热过程不可逆，出口熵大于进口熵。",
+        "等熵效率用等熵出口状态作基准，不能用实际出口状态。",
+        "功率等于质量流量乘比轴功：$P=dot m w_s$。"
+      ],
+      "codeDemo": {
+        "title": "压气机功率",
+        "code": "空气在压气机中从 $h_1=300\\ \\mathrm{kJ/kg}$ 压缩到 $h_2=480\\ \\mathrm{kJ/kg}$，质量流量 $\\dot m=0.5\\ \\mathrm{kg/s}$。\n$$w_s=h_2-h_1=180\\ \\mathrm{kJ/kg},\\qquad P=\\dot m w_s=0.5\\times180=90\\ \\mathrm{kW}$$",
+        "expectedOutput": "$P=90\\ \\mathrm{kW}$（输入功率）",
+        "lineByLine": [
+          "压气机耗功按出口焓减进口焓。",
+          "比轴功 180 kJ/kg。",
+          "乘质量流量 0.5 kg/s，得 90 kW。"
+        ]
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "regong-ch02-we1",
+      "title": "例题 1：汽轮机轴功与动能占比",
+      "difficulty": "常考",
+      "source": "习题课 第 4 页 · 汽轮机例题（AI 作答，非原卷答案；原页中间值与复算值有差异）",
+      "problemStatement": "蒸汽进入汽轮机时 $h_1=3232\\ \\mathrm{kJ/kg}$、$c_1=120\\ \\mathrm{m/s}$，出口 $h_2=2300\\ \\mathrm{kJ/kg}$、$c_2=50\\ \\mathrm{m/s}$。汽轮机绝热，进出口高度差忽略。求每千克蒸汽输出的轴功、动能变化占轴功的百分比；若蒸汽流量为 $10000\\ \\mathrm{kg/h}$，求功率。",
+      "thinkingSteps": [
+        "取汽轮机为开口系统，稳定流动。",
+        "绝热 q=0，忽略势能。",
+        "由能量方程解出 ws。",
+        "动能项单独计算并求占比。",
+        "功率等于质量流量乘比轴功。"
+      ],
+      "code": "$$q=\\Delta h+\\Delta e_k+\\Delta e_p+w_s,\\qquad q=0,\\quad \\Delta e_p=0$$\n$$w_s=h_1-h_2+\\frac{c_1^2-c_2^2}{2}$$\n$$w_s=(3232-2300)+\\frac{120^2-50^2}{2\\times1000}=932+5.95=937.95\\ \\mathrm{kJ/kg}$$\n动能占比 $=\\frac{5.95}{937.95}\\times100\\%=0.63\\%$。\n$$P=\\dot m w_s=\\frac{10000}{3600}\\times937.95=2605\\ \\mathrm{kW}$$",
+      "sampleOutput": "$w_s\\approx938\\ \\mathrm{kJ/kg}$；动能项约占 0.63%；功率约 $2.61\\times10^3\\ \\mathrm{kW}$",
+      "codeWalkthrough": [
+        {
+          "lines": "能量方程",
+          "explanation": "绝热、忽略势能，q=0、Δep=0，只剩焓差、动能差和轴功。"
+        },
+        {
+          "lines": "焓差",
+          "explanation": "3232-2300=932 kJ/kg。"
+        },
+        {
+          "lines": "动能差",
+          "explanation": "(120²-50²)/2=5950 J/kg=5.95 kJ/kg，进口速度高，动能减少，使轴功增大。"
+        },
+        {
+          "lines": "功率",
+          "explanation": "10000 kg/h=2.7778 kg/s，乘 937.95 kJ/kg 得 2605 kW。"
+        }
+      ],
+      "commonMistakes": [
+        "把动能项符号取反，得到 926.05 kJ/kg；进口速度高于出口，动能减少应使输出功增大。",
+        "忘记把 J/kg 换算成 kJ/kg。",
+        "功率计算时没有把 kg/h 换成 kg/s。"
+      ],
+      "variationTip": "若进出口速度相同或动能差小于焓降的 1%，可按 w_s=h1-h2 简化；本题动能项只占 0.63%，工程上常忽略。"
+    },
+    {
+      "id": "regong-ch02-we2",
+      "title": "例题 2：压气机的耗功与电机功率",
+      "difficulty": "常考",
+      "source": "第 2 章 热力学第一定律 · 计算题 1（AI 作答，非原卷答案；习题课本章见第 3–5 页）",
+      "problemStatement": "空气在压气机中被压缩，压缩前 $p_1=0.1\\ \\mathrm{MPa}$、$v_1=0.845\\ \\mathrm{m^3/kg}$；压缩后 $p_2=0.8\\ \\mathrm{MPa}$、$v_2=0.15\\ \\mathrm{m^3/kg}$。压缩过程中 1 kg 空气热力学能增加 $146\\ \\mathrm{kJ}$，同时向外放热 $50\\ \\mathrm{kJ}$。压气机每分钟生产压缩空气 $10\\ \\mathrm{kg}$，忽略动能、势能变化。求带动压气机至少需要的电机功率，以及压缩过程中对每千克空气所做的功。",
+      "thinkingSteps": [
+        "取压气机为开口系统，稳定流动。",
+        "由 p1v1、p2v2 算焓差。",
+        "用稳定流动能量方程求轴功。",
+        "质量流量换算成 kg/s 后求功率。"
+      ],
+      "code": "$$\\Delta h=\\Delta u+\\Delta(pv)=146+(0.8\\times10^6\\times0.15-0.1\\times10^6\\times0.845)/1000$$\n$$=146+(120-84.5)=181.5\\ \\mathrm{kJ/kg}$$\n$$q=\\Delta h+w_s,\\qquad -50=181.5+w_s\\ \\Rightarrow\\ w_s=-231.5\\ \\mathrm{kJ/kg}$$\n$$\\dot m=\\frac{10}{60}=0.1667\\ \\mathrm{kg/s},\\qquad P=0.1667\\times231.5=38.6\\ \\mathrm{kW}$$",
+      "sampleOutput": "对每千克空气做功 $231.5\\ \\mathrm{kJ/kg}$；电机功率至少 $38.6\\ \\mathrm{kW}$",
+      "codeWalkthrough": [
+        {
+          "lines": "焓差",
+          "explanation": "Δh=Δu+Δ(pv)，pv 项要分别用 Pa 和 m³/kg 计算后再换成 kJ/kg。"
+        },
+        {
+          "lines": "轴功",
+          "explanation": "放热 q=-50 kJ/kg，代入 q=Δh+ws，得 ws=-231.5 kJ/kg，负号表示外界对系统做功。"
+        },
+        {
+          "lines": "功率",
+          "explanation": "10 kg/min=1/6 kg/s，乘 231.5 kJ/kg 得 38.6 kW。"
+        }
+      ],
+      "commonMistakes": [
+        "把放热 q 取正号，算出的轴功偏小。",
+        "把 pv 项直接按 MPa·m³/kg 相加，没有换算成 kJ/kg。",
+        "把 10 kg/min 直接当成 kg/s。"
+      ],
+      "variationTip": "若给出的是压气机轴功率和流量，反求出口焓：$h_2=h_1+(P/dot m-q)$，注意 q 的符号。"
+    }
+  ],
+  "summaryCheatsheet": [
+    {
+      "label": "闭口系统能量方程",
+      "snippet": "$Q=\\Delta U+W$",
+      "note": "任何过程都成立"
+    },
+    {
+      "label": "可逆膨胀功",
+      "snippet": "$W=\\int p\\,\\mathrm{d}V$",
+      "note": "只对可逆过程"
+    },
+    {
+      "label": "稳定流动能量方程",
+      "snippet": "$q=\\Delta h+\\Delta e_k+\\Delta e_p+w_s$",
+      "note": "开口系统核心公式"
+    },
+    {
+      "label": "焓",
+      "snippet": "$h=u+pv$",
+      "note": "状态参数，pv 为流动功"
+    },
+    {
+      "label": "技术功",
+      "snippet": "$w_t=-\\int v\\,\\mathrm{d}p$",
+      "note": "可逆稳定流动"
+    },
+    {
+      "label": "汽轮机",
+      "snippet": "$w_s=h_1-h_2$",
+      "note": "绝热、忽略动能势能"
+    },
+    {
+      "label": "压气机",
+      "snippet": "$w_s=h_2-h_1$",
+      "note": "输入功取正"
+    },
+    {
+      "label": "换热器",
+      "snippet": "$q=h_2-h_1$",
+      "note": "无轴功"
+    },
+    {
+      "label": "节流",
+      "snippet": "$h_1=h_2$",
+      "note": "不可逆，压力下降、熵增加"
+    }
+  ]
+}

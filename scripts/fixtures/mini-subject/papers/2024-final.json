@@ -1,0 +1,143 @@
+{
+  "paperId": "2024-final",
+  "title": "自测样例 · 2024 期末试卷",
+  "totalScore": 60,
+  "durationMinutes": 60,
+  "sections": [
+    {
+      "id": "mcq",
+      "no": "一",
+      "name": "选择题",
+      "type": "mcq",
+      "each": 5,
+      "total": 20,
+      "questions": [
+        {
+          "id": "mini-2024-final-q1",
+          "chapter": 1,
+          "type": "mcq",
+          "stem": "若行列式 $\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=3$，则 $\\begin{vmatrix}a&b\\\\2c&2d\\end{vmatrix}$ 等于（　）",
+          "options": { "A": "3", "B": "6", "C": "9", "D": "12" },
+          "answer": "B",
+          "explanation": "第二行乘以 2，行列式也乘以 2。",
+          "source": "2024 期末试卷 · 选择题 1"
+        },
+        {
+          "id": "mini-2024-final-q2",
+          "chapter": 1,
+          "type": "mcq",
+          "stem": "互换一个行列式的两列，其值（　）",
+          "options": { "A": "不变", "B": "变号", "C": "变为 0", "D": "变为原来的 2 倍" },
+          "answer": "B",
+          "explanation": "互换两行或两列，行列式变号。",
+          "source": "2024 期末试卷 · 选择题 2"
+        },
+        {
+          "id": "mini-2024-final-q3",
+          "chapter": 2,
+          "type": "mcq",
+          "stem": "设 $A$ 为 2 阶方阵且 $\\det(A)=0$，则 $A$（　）",
+          "options": { "A": "一定可逆", "B": "一定不可逆", "C": "可能可逆", "D": "无法判断" },
+          "answer": "B",
+          "explanation": "方阵可逆当且仅当行列式不为零。",
+          "source": "2024 期末试卷 · 选择题 3"
+        },
+        {
+          "id": "mini-2024-final-q4",
+          "chapter": 3,
+          "type": "mcq",
+          "stem": "向量组 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关的充要条件是其秩（　）",
+          "options": { "A": "小于 3", "B": "等于 3", "C": "大于 3", "D": "等于 2" },
+          "answer": "B",
+          "explanation": "三个向量线性无关当且仅当秩为 3。",
+          "source": "2024 期末试卷 · 选择题 4"
+        }
+      ]
+    },
+    {
+      "id": "tf",
+      "no": "二",
+      "name": "判断题",
+      "type": "true-false",
+      "each": 5,
+      "total": 10,
+      "questions": [
+        {
+          "id": "mini-2024-final-q5",
+          "chapter": 1,
+          "type": "true-false",
+          "stem": "互换一个行列式的两行，行列式的值变号。（　）",
+          "answer": "T",
+          "explanation": "互换两行，行列式变号。",
+          "source": "2024 期末试卷 · 判断题 1"
+        },
+        {
+          "id": "mini-2024-final-q6",
+          "chapter": 2,
+          "type": "true-false",
+          "stem": "若 $A$ 可逆，则 $\\det(A)=0$。（　）",
+          "answer": "F",
+          "explanation": "$A$ 可逆当且仅当 $\\det(A)\\neq0$。",
+          "source": "2024 期末试卷 · 判断题 2"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "no": "三",
+      "name": "填空题",
+      "type": "fill-blank",
+      "each": 5,
+      "total": 10,
+      "questions": [
+        {
+          "id": "mini-2024-final-q7",
+          "chapter": 1,
+          "type": "fill-blank",
+          "stem": "三阶单位矩阵的行列式等于 ______；上三角行列式等于 ______。",
+          "blanks": ["1", "主对角线元素之积"],
+          "explanation": "单位矩阵是上三角矩阵，主对角线全为 1。",
+          "source": "2024 期末试卷 · 填空题 1"
+        },
+        {
+          "id": "mini-2024-final-q8",
+          "chapter": 2,
+          "type": "fill-blank",
+          "stem": "设 $A$ 可逆，则 $(AB)^{-1}=$ ______。",
+          "blanks": ["$B^{-1}A^{-1}$"],
+          "explanation": "乘积求逆要交换次序。",
+          "source": "2024 期末试卷 · 填空题 2"
+        }
+      ]
+    },
+    {
+      "id": "calc",
+      "no": "四",
+      "name": "计算题",
+      "type": "subjective",
+      "each": 10,
+      "total": 20,
+      "questions": [
+        {
+          "id": "mini-2024-final-q9",
+          "chapter": 2,
+          "type": "subjective",
+          "stem": "用初等行变换求 $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ 的逆矩阵。",
+          "referenceAnswer": "构造 $\\left(\\begin{array}{cc|cc}1&2&1&0\\\\3&4&0&1\\end{array}\\right)$，用 $r_2-3r_1$、$r_2/(-2)$、$r_1-2r_2$ 化为 $\\left(\\begin{array}{cc|cc}1&0&-2&1\\\\0&1&\\frac32&-\\frac12\\end{array}\\right)$，所以 $A^{-1}=\\begin{pmatrix}-2&1\\\\\\frac32&-\\frac12\\end{pmatrix}$。",
+          "explanation": "初等行变换把 $(A\\mid E)$ 化为 $(E\\mid A^{-1})$。",
+          "source": "2024 期末试卷 · 计算题 1"
+        },
+        {
+          "id": "mini-2024-final-q10",
+          "chapter": 3,
+          "type": "subjective",
+          "stem": "求齐次方程组 $x_1+x_2-x_3=0$，$2x_1+2x_2-2x_3=0$ 的基础解系。",
+          "referenceAnswer": "系数矩阵的秩为 1，自由未知量有 2 个；取 $x_2=1,x_3=0$ 得 $( -1,1,0)^T$，取 $x_2=0,x_3=1$ 得 $(1,0,1)^T$，基础解系为 $\\{(-1,1,0)^T,(1,0,1)^T\\}$。",
+          "explanation": "基础解系所含向量个数等于 $n-r(A)=3-1=2$。",
+          "source": "2024 期末试卷 · 计算题 2"
+        }
+      ]
+    }
+  ],
+  "notes": ["闭卷。", "计算题需写出主要步骤。"]
+}
